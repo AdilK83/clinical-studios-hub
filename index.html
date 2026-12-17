@@ -939,7 +939,7 @@
           </div>
 
           <div class="results-meta">
-            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 12 studios</p>
+            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 13 studios</p>
             <button type="button" id="reset-inline" class="reset-inline-btn">Reset filters</button>
           </div>
         </div>
@@ -952,7 +952,7 @@
       <div id="empty-state" class="empty-state" role="region" aria-live="polite">
         <p class="empty-title">No matching studios found</p>
         <p class="empty-desc" id="empty-desc">Try a broader clinical term or switch back to all specialties.</p>
-        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 12 studios</button>
+        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 13 studios</button>
       </div>
     </div>
   </main>
@@ -1094,6 +1094,19 @@
         path: "./ngs/",
         offlineFile: "ngs-clinical-metagenomic-studio.html",
         keywords: ["ngs", "sequencing", "metagenomics", "mngs", "wes", "wgs", "illumina", "oxford nanopore", "ont", "turnaround time", "tat", "nabl", "qc", "diagnostics", "molecular"]
+      },
+      {
+        id: "ngs-blueprint",
+        title: "Clinical NGS & mNGS Procurement Blueprint",
+        specialty: "ID & Microbiology",
+        scope: "Interactive Gate 0 sizing simulator (DNBSEQ-G99 vs. MiSeq i100 Plus vs. mid-throughput), BioFire PNplus/ME triage, inactivate-first BSL-2+ mNGS, Deep UMI, and Phase 2 WES Go/No-Go gate.",
+        version: "v2.9",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./ngs-blueprint/",
+        offlineHref: "./ngs-blueprint/assets/aistudio/Departmental_NGS_mNGS_Proposal_v2.9_fb82c95a.html",
+        offlineFile: "Departmental_NGS_mNGS_Proposal_v2.9.html",
+        keywords: ["ngs", "mngs", "blueprint", "procurement", "mgi", "dnbseq-g99", "g99", "miseq", "i100", "aviti", "gfr", "144(xi)", "dpiit", "biofire", "pnplus", "bsl-2", "umi", "uba1", "vexas", "wes", "nabl", "iso 15189", "fcu", "fcn"]
       },
       {
         id: "osteoporosis",
@@ -1289,7 +1302,7 @@
 
         const downloadLink = document.createElement("a");
         downloadLink.className = "action-download";
-        downloadLink.href = studio.path.replace(/\/?$/, "/") + "index.html";
+        downloadLink.href = studio.offlineHref || (studio.path.replace(/\/?$/, "/") + "index.html");
         downloadLink.setAttribute("download", studio.offlineFile || (studio.id + ".html"));
         downloadLink.setAttribute("title", "Download standalone HTML file for offline ward use");
         downloadLink.setAttribute("aria-label", "Save " + studio.title + " for offline use");

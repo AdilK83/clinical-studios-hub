@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departmental Strategy &amp; Gated Procurement Proposal: Single Short-Read Core, Inactivate-First mNGS &amp; Scenario 1a / 1b / 2 Fork</title>
+<style>
+  :root {
+    --bg-canvas: #FFFFFF;
+    --bg-panel: #F8FAFC;
+    --ink-primary: #0F172A;
+    --ink-body: #334155;
+    --ink-muted: #64748B;
+    --accent-blue: #1D4ED8;
+    --accent-blue-soft: #EFF6FF;
+    --accent-blue-border: #BFDBFE;
+    --accent-teal: #047857;
+    --accent-teal-soft: #ECFDF5;
+    --accent-teal-border: #A7F3D0;
+    --accent-amber: #B45309;
+    --accent-amber-soft: #FFFBEB;
+    --accent-amber-border: #FDE68A;
+    --border-hairline: #E2E8F0;
+    --border-strong: #CBD5E1;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 13mm 14mm 13mm;
+    @top-left {
+      content: "Departmental Proposal: Single Short-Read Core, Inactivate-First mNGS & Scenario 1a / 1b / 2 Fork";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #64748B;
+      border-bottom: 0.5pt solid #E2E8F0;
+      padding-bottom: 2.5pt;
+      margin-bottom: 3.5pt;
+      width: 100%;
+    }
+    @bottom-left {
+      content: "Departmental Procurement-, Ethics- & Audit-Ready Gated Pilot Proposal";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #64748B;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: #334155;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  @page :first {
+    @top-left {
+      content: none;
+      border-bottom: none;
+    }
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-canvas);
+    color: var(--ink-body);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 8.65pt;
+    line-height: 1.39;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .document {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: var(--bg-canvas);
+  }
+
+  @media screen {
+    body {
+      background: #E2E8F0;
+      padding: 18px 0;
+    }
+    .document {
+      padding: 13mm 14mm;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      border-radius: 4px;
+    }
+  }
+
+  /* Clean Minimal Title Block */
+  .title-block {
+    border-top: 3.2pt solid var(--ink-primary);
+    border-bottom: 1pt solid var(--border-strong);
+    padding: 5.5pt 0 5.5pt 0;
+    margin-bottom: 6pt;
+  }
+
+  .doc-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8pt;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin: 0 0 3.5pt 0;
+  }
+
+  .version-pill {
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 1.5pt 6pt;
+    border-radius: 3px;
+    font-size: 7.2pt;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .doc-title {
+    font-size: 14.2pt;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink-primary);
+    margin: 0 0 2.5pt 0;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-subtitle {
+    font-size: 8.45pt;
+    font-weight: 500;
+    line-height: 1.26;
+    color: var(--ink-body);
+    margin: 0;
+  }
+
+  .placeholder {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 7.3pt;
+    font-weight: 600;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 0.5pt solid #FCD34D;
+    padding: 0.2pt 3pt;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* Executive Callout */
+  .exec-callout {
+    background: var(--bg-panel);
+    border: 0.9pt solid var(--border-hairline);
+    border-left: 3.5pt solid var(--accent-blue);
+    border-radius: 5px;
+    padding: 4.5pt 8pt;
+    margin-bottom: 5pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .exec-callout-label {
+    font-size: 7.25pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-blue);
+    margin: 0 0 2pt 0;
+  }
+
+  .exec-callout p {
+    margin: 0 0 2.2pt 0;
+    font-size: 7.55pt;
+    color: var(--ink-primary);
+    line-height: 1.24;
+  }
+
+  .exec-callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 10.65pt;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin: 9.5pt 0 4pt 0;
+    padding-bottom: 2.5pt;
+    border-bottom: 1.1pt solid var(--ink-primary);
+    letter-spacing: -0.005em;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h2 .sec-num {
+    color: var(--accent-blue);
+    margin-right: 4pt;
+  }
+
+  h3 {
+    font-size: 9.05pt;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 6.5pt 0 2.8pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 4.4pt 0;
+  }
+
+  ul, ol {
+    margin: 0 0 5pt 0;
+    padding-left: 14pt;
+  }
+
+  li {
+    margin-bottom: 2pt;
+  }
+
+  li strong {
+    color: var(--ink-primary);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 7.75pt;
+    background: #F1F5F9;
+    color: #0F172A;
+    padding: 0.3pt 2.3pt;
+    border-radius: 3px;
+    border: 0.4pt solid #E2E8F0;
+  }
+
+  sup.cite {
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: var(--accent-blue);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 6.7pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 1pt 3.8pt;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+
+  .badge-blue {
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue);
+    border: 0.5pt solid var(--accent-blue-border);
+  }
+
+  .badge-teal {
+    background: var(--accent-teal-soft);
+    color: var(--accent-teal);
+    border: 0.5pt solid var(--accent-teal-border);
+  }
+
+  .badge-amber {
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
+    border: 0.5pt solid var(--accent-amber-border);
+  }
+
+  .badge-slate {
+    background: #F1F5F9;
+    color: #334155;
+    border: 0.5pt solid #CBD5E1;
+  }
+
+  /* Figures */
+  .figure-box {
+    background: #FFFFFF;
+    border: 0.8pt solid var(--border-hairline);
+    border-radius: 6px;
+    padding: 5pt 6pt 4.5pt 6pt;
+    margin: 4.5pt 0 7pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .figure-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .figure-caption {
+    margin-top: 3.5pt;
+    font-size: 7.6pt;
+    line-height: 1.31;
+    color: var(--ink-muted);
+  }
+
+  .figure-caption strong {
+    color: var(--ink-primary);
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3.8pt 0 6.5pt 0;
+    font-size: 7.55pt;
+    line-height: 1.29;
+    table-layout: fixed;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #0F172A;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.5pt 4.4pt;
+    border: 0.5pt solid #0F172A;
+    font-size: 7.35pt;
+    letter-spacing: 0.01em;
+  }
+
+  td {
+    padding: 3.5pt 4.4pt;
+    border: 0.5pt solid var(--border-hairline);
+    vertical-align: top;
+    color: var(--ink-body);
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Callout Panels */
+  .callout-panel {
+    background: var(--bg-panel);
+    border: 0.8pt solid var(--border-hairline);
+    border-left: 3pt solid var(--accent-teal);
+    border-radius: 5px;
+    padding: 5.5pt 8pt;
+    margin: 4.5pt 0 6.5pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .callout-panel.amber {
+    border-left-color: var(--accent-amber);
+    background: var(--accent-amber-soft);
+    border-color: var(--accent-amber-border);
+  }
+
+  .callout-panel.blue {
+    border-left-color: var(--accent-blue);
+    background: var(--accent-blue-soft);
+    border-color: var(--accent-blue-border);
+  }
+
+  .callout-panel h4 {
+    margin: 0 0 2.8pt 0;
+    font-size: 8.35pt;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .callout-panel p,
+  .callout-panel li {
+    font-size: 7.95pt;
+    line-height: 1.34;
+  }
+
+  .callout-panel p:last-child,
+  .callout-panel ul:last-child,
+  .callout-panel ol:last-child {
+    margin-bottom: 0;
+  }
+
+  .formula-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 7.65pt;
+    font-weight: 700;
+    color: #0F172A;
+    background: #FFFFFF;
+    border: 0.7pt solid #93C5FD;
+    border-radius: 4px;
+    padding: 4pt 7pt;
+    margin: 4pt 0 5pt 0;
+    text-align: center;
+  }
+
+  .table-note {
+    font-size: 7.35pt;
+    color: var(--ink-muted);
+    margin: -3pt 0 6pt 0;
+    line-height: 1.31;
+  }
+
+  /* References */
+  .ref-list {
+    font-size: 6.85pt;
+    line-height: 1.21;
+    padding-left: 14pt;
+    color: var(--ink-body);
+    margin: 0 0 4pt 0;
+  }
+
+  .ref-list li {
+    margin-bottom: 0.6pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Final-Page Compact Document Control & COI Disclosure Box */
+  .doc-control-footer {
+    background: var(--bg-panel);
+    border: 0.8pt solid var(--border-strong);
+    border-top: 2pt solid var(--ink-primary);
+    border-radius: 4px;
+    padding: 4pt 7pt;
+    margin-top: 4pt;
+    font-size: 7.05pt;
+    line-height: 1.3;
+    color: var(--ink-body);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-control-footer strong {
+    color: var(--ink-primary);
+  }
+</style>
+</head>
+<body>
+<main class="document">
+
+  <!-- 0. CLEAN MINIMAL TITLE BLOCK -->
+  <header class="title-block">
+    <div class="doc-kicker">
+      <span>Departmental Strategy &amp; Capital Procurement Proposal — Single Short-Read Core</span>
+    </div>
+    <h1 class="doc-title">Departmental Clinical Next-Generation Sequencing (NGS) &amp; Pathogen-Agnostic mNGS Infrastructure</h1>
+    <p class="doc-subtitle">BioFire PNplus + ME Syndromic Triage, Inactivate-First Short-Read mNGS (24–48 h Weekday TAT in Scenario 1a/1b; 48–96 h in Scenario 2) &amp; Blood/Marrow Deep UMI Core, Scenario 1a / 1b / 2 Sizing Fork, and 5-Point Phase 2 WES Gate</p>
+  </header>
+
+  <!-- EXECUTIVE RECOMMENDATION -->
+  <section class="exec-callout">
+    <div class="exec-callout-label">Executive Recommendation — Single-Platform Governance Win, BioFire Triage &amp; Scenario Dominance Order</div>
+    <p>
+      <strong>1. Single-Platform Governance Advantage (Core Rationale):</strong> For a lean 2.5–3.0 FTE departmental laboratory, consolidating onto <strong>one short-read platform means one SOP set, one ISO 15189 competency framework, one EQA stream, one change-control process, and one NABL scope conversation</strong>—delivering greater operational resilience than hardware savings alone.
+    </p>
+    <p>
+      <strong>2. BioFire PNplus + BioFire ME + Xpert Ultra &rarr; Weekday-Daily Short-Read Service:</strong> Existing Hour 0 <strong>BioFire PNplus (~1 h, 34 targets; 96.2% PPA / 98.1% NPA for bacterial BAL targets vs. culture<sup class="cite">[23]</sup>; multicenter: 100% sensitivity for 15/22 BAL targets, specificity ≥87.2%<sup class="cite">[19]</sup>)</strong> answers the 7 highest-yield transmissible AMR families upfront—sharply narrowing nanopore’s streaming advantage—while <strong>off-panel OXA-23/24/58 carbapenemases (dominant in Indian ICU CRAB), <em>S. maltophilia</em>, and <em>Burkholderia</em> spp. remain with phenotypic AST and residual <code>mNGS</code></strong>; <code>Xpert Ultra</code> (~2 h) covers <em>M. tb</em> and <strong>BioFire ME (~1 h, 14 targets)<sup class="cite">[20]</sup></strong> resolves acute meningitis. Surviving residual targets (moulds, PJP, NTM, <em>Nocardia</em>, <em>B. pseudomallei</em>, <em>S. maltophilia</em>, TBM, arboviruses, CNS parasites) run via <strong>weekday-daily small runs</strong> delivering <strong>24–48 h weekday TAT (Scenario 1a/1b; 48–96 h in Scenario 2)</strong> on platform-matched PE150 read-pair cells (Table 6A), adding an RNA virus arm to BAL. Weekend arrivals (<span class="placeholder">[AUDIT: __%]</span>, Table 5C) enter Monday’s run (<strong>~72–96 h</strong>) or backup NABL send-out SLA. Phase 1 host somatic testing targets <strong>blood/marrow Deep <code>UMI</code></strong> (<code>UBA1</code>, <code>NLRP3</code>, <code>NOD2</code>, myeloid co-mutations; weekly <strong>7–10 d TAT</strong> with 1–2 d <code>ddPCR</code> bridge—or 2–3 d on-demand if Gate 0 TCO converges at ~20–30/yr); tissue MAPK panels are deferred post-Gate 3.
+    </p>
+    <p>
+      <strong>3. Inactivate-First BSL-2+ Safety, GFR 2017 Rule 144(xi) &amp; Scenario Dominance Order:</strong> Every matrix uses <strong>inactivate-first chemical inactivation</strong> (≥6-log kill for <em>M. tb</em> &amp; <em>B. pseudomallei</em>; supplier certification requested in Gate 0; where unavailable, published chaotropic-alcohol data + in-house non-BSL-3 <em>M. smegmatis</em>/BCG surrogate kill curve under an IBSC-approved risk assessment). Because MGI Tech is a Chinese OEM, <strong>GFR 2017 Rule 144(xi)</strong> (DoE order 23 July 2020) mandates <strong>DPIIT Competent Authority registration</strong>—<strong>if absent, Scenario 1b is legally untenderable and dominance collapses to Scenario 1a regardless of FCU pricing</strong>. <strong>Strict Gate 0 dominance order:</strong> (1) DPIIT 144(xi) + verified FCU INR pricing &rarr; <strong>Scenario 1b (<code>DNBSEQ-G99</code></strong>, 24–48 h TAT + same-box Phase 2 WES); (2) DPIIT absent or FCU unavailable/uncompetitive &rarr; <strong>Scenario 1a (<code>MiSeq i100 Plus</code></strong>, 24–48 h TAT); (3) <strong>Scenario 2 (<code>AVITI</code> | <code>NextSeq 1000/2000</code> | <code>DNBSEQ-G400</code>)</strong> ONLY if Scenario 1b is ineligible/uncompetitive AND the Department signs both a WES referral MoU (≥100–150+/yr) and formal clinical acceptance of 48–96 h batched <code>mNGS</code>. <strong>MGI pre-tender checklist (3 items):</strong> (1) DPIIT Rule 144(xi) registration, (2) dated INR pricing &amp; India lead time for <code>FCU</code> (<code>940-002775-00</code>) &amp; <code>FCN</code> (<code>940-003156-00</code>) plus written confirmation of which FCU capacity is supplied in India (160M = 48 Gb, 6 WES/run; or 200M = 60 Gb, 8 WES/run), and (3) contractual PE150 read-pair confirmation (published outputs confirm <code>FCL 80M = 24 Gb</code>, <code>FCU 200M = 60 Gb</code>). Downtime is mitigated by 5-yr CMC (<strong>≤48–72 h response + loaner SLA</strong>), backup send-out, and Hour 0 BioFire/Xpert.
+    </p>
+  </section>
+
+  <!-- FIGURE 0 (680x350, ALL TEXT >= 9px) -->
+  <figure class="figure-box">
+    
+<svg viewBox="0 0 680 350" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Master Swimlane and Gate Navigation Flowchart with Scenario 1a, 1b, and 2 Sizing and Phase 2 WES Go or No-Go Forks">
+  <defs>
+    <filter id="sh0" x="-3%" y="-6%" width="106%" height="116%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="a0-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="a0-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="a0-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/>
+    </marker>
+    <marker id="a0-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="350" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- TOP MILESTONE RIBBON (Y: 8..46) -->
+  <line x1="60" y1="20" x2="622" y2="20" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Node 0 -->
+  <circle cx="60" cy="20" r="10.5" fill="#0F172A"/>
+  <text x="60" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">0</text>
+  <text x="60" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Gate 0 (Mo 0–3)</text>
+
+  <!-- Node 1 -->
+  <circle cx="316" cy="20" r="10.5" fill="#1D4ED8"/>
+  <text x="316" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">1</text>
+  <text x="316" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Staggered Gate 1</text>
+
+  <!-- Node 2 -->
+  <circle cx="436" cy="20" r="10.5" fill="#B45309"/>
+  <text x="436" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">2</text>
+  <text x="436" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">Gate 2 Shadow</text>
+
+  <!-- Node 3 -->
+  <circle cx="536" cy="20" r="10.5" fill="#047857"/>
+  <text x="536" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">3</text>
+  <text x="536" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">Staged Gate 3</text>
+
+  <!-- Node P2 -->
+  <circle cx="622" cy="20" r="10.5" fill="#334155"/>
+  <text x="622" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">P2</text>
+  <text x="622" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#334155">Phase 2 Fork</text>
+
+  <!-- ========================================================= -->
+  <!-- UPPER TRACK (TEAL): MULTI-MATRIX mNGS (Y: 50..186)        -->
+  <!-- ========================================================= -->
+  <rect x="10" y="50" width="660" height="136" rx="6" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="10" y="50" width="4" height="136" rx="2" fill="#047857"/>
+  <text x="20" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#047857">MULTI-MATRIX mNGS · 24–48 h (1a/1b) / 48–96 h (2) · INACTIVATE-FIRST</text>
+
+  <!-- Gate 0 Sizing Diamond -->
+  <g filter="url(#sh0)">
+    <polygon points="54,76 92,108 54,140 16,108" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/>
+    <text x="54" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#92400E">144(xi)+</text>
+    <text x="54" y="117" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400E">FCU?</text>
+  </g>
+
+  <!-- YES / NO Branches (1b → 1a → 2 dominance) -->
+  <path d="M 92 108 L 99 108 Q 102 108 102 88 L 107 88" fill="none" stroke="#047857" stroke-width="1.4" marker-end="url(#a0-teal)"/>
+  <path d="M 92 108 L 99 108 Q 102 108 102 129 L 105 129" fill="none" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#a0-blue)"/>
+  <text x="86" y="79" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#047857">YES</text>
+  <text x="88" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#1D4ED8">NO</text>
+
+  <!-- Scenario 1b & Scenario 1a / 2* Pills -->
+  <g filter="url(#sh0)">
+    <rect x="110" y="72" width="96" height="32" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1"/>
+    <text x="158" y="85" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#047857">Scen. 1b (G99)</text>
+    <text x="158" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#0F172A">Dual FC · Same-Box</text>
+  </g>
+  <g filter="url(#sh0)">
+    <rect x="108" y="112" width="102" height="34" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+    <text x="159" y="125.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#1D4ED8">1a (Default): i100+</text>
+    <text x="159" y="138.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">2*: MoU + 48–96 h</text>
+  </g>
+
+  <!-- Converge -> Hour 0 Filter Pill -->
+  <path d="M 206 88 Q 213 88 213 108 L 216 108" fill="none" stroke="#047857" stroke-width="1.3" marker-end="url(#a0-teal)"/>
+  <path d="M 210 129 Q 213 129 213 108 L 216 108" fill="none" stroke="#1D4ED8" stroke-width="1.3"/>
+
+  <!-- Hour 0 Filter Pill -->
+  <g filter="url(#sh0)">
+    <rect x="219" y="74" width="54" height="68" rx="8" fill="#0F172A"/>
+    <text x="246" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#93C5FD">Hour 0</text>
+    <text x="246" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">PNplus</text>
+    <text x="246" y="119" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">+ ME</text>
+    <text x="246" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#CBD5E1">+ Xpert</text>
+  </g>
+
+  <!-- Incoming arrows to ALL THREE Gate 1 boxes (1A, 1B, 1C) -->
+  <path d="M 273 92 Q 280 92 280 84 L 285 84" fill="none" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#a0-blue)"/>
+  <path d="M 273 112 L 285 112" fill="none" stroke="#047857" stroke-width="1.4" marker-end="url(#a0-teal)"/>
+  <path d="M 273 130 Q 279 130 279 154 L 285 154" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a0-amber)"/>
+
+  <!-- Staggered Gate 1 Stack -->
+  <g filter="url(#sh0)">
+    <rect x="288" y="70" width="92" height="27" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+    <rect x="288" y="70" width="3.5" height="27" rx="1.5" fill="#1D4ED8"/>
+    <text x="296" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">1A CSF</text>
+    <text x="296" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Mo 3–9</text>
+  </g>
+  <g filter="url(#sh0)">
+    <rect x="288" y="101" width="92" height="27" rx="5" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1"/>
+    <rect x="288" y="101" width="3.5" height="27" rx="1.5" fill="#047857"/>
+    <text x="296" y="113" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">1B BAL</text>
+    <text x="296" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Mo 6–12</text>
+  </g>
+  <g filter="url(#sh0)">
+    <rect x="288" y="138" width="92" height="36" rx="5" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+    <rect x="288" y="138" width="3.5" height="36" rx="1.5" fill="#B45309"/>
+    <text x="296" y="151" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">1C Pus/Tiss.</text>
+    <text x="296" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Mo 12–20</text>
+  </g>
+
+  <!-- 1A/1B -> Gate 2 Shadow -->
+  <path d="M 380 84 Q 387 84 387 100 L 393 100" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a0-amber)"/>
+  <path d="M 380 114 Q 387 114 387 100 L 393 100" fill="none" stroke="#B45309" stroke-width="1.4"/>
+
+  <!-- Gate 2 Shadow Card -->
+  <g filter="url(#sh0)">
+    <rect x="396" y="72" width="92" height="58" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.1"/>
+    <rect x="396" y="72" width="3.5" height="58" rx="1.5" fill="#B45309"/>
+    <text x="404" y="87" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B45309">Gate 2 Shadow</text>
+    <text x="404" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">CSF &amp; BAL</text>
+    <text x="404" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400E">24 h Safety</text>
+    <text x="404" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#92400E">Escalation</text>
+  </g>
+
+  <!-- Gate 2 -> Gate 3 -->
+  <line x1="488" y1="101" x2="504" y2="101" stroke="#047857" stroke-width="1.6" marker-end="url(#a0-teal)"/>
+
+  <!-- Gate 3 Staged NABL Clinical Service -->
+  <g filter="url(#sh0)">
+    <rect x="508" y="70" width="154" height="68" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.2"/>
+    <rect x="508" y="70" width="4" height="68" rx="1.5" fill="#047857"/>
+    <text x="517" y="85" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="800" fill="#047857">Staged Gate 3 Service</text>
+    <text x="517" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">CSF Mo 15 · BAL Mo 18</text>
+    <text x="517" y="113" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">1C Mo 20+ (6m bridge)</text>
+    <text x="517" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#065F46">MD Microbiologist</text>
+  </g>
+
+  <!-- Gate 1C Post-Mo 20 Dashed Feed-In to Gate 3 -->
+  <path d="M 380 158 L 574 158 Q 584 158 584 148 L 584 142" fill="none" stroke="#B45309" stroke-width="1.4" stroke-dasharray="4,2.5" marker-end="url(#a0-amber)"/>
+  <rect x="424" y="148" width="98" height="19" rx="9.5" fill="#FFFBEB" stroke="#B45309" stroke-width="0.8"/>
+  <text x="473" y="160.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#B45309">POST-MO 20</text>
+
+  <!-- ========================================================= -->
+  <!-- MIDDLE STRIP (BLUE): BLOOD/MARROW DEEP UMI (Y: 194..254)  -->
+  <!-- ========================================================= -->
+  <rect x="10" y="194" width="660" height="60" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="10" y="194" width="4" height="60" rx="2" fill="#1D4ED8"/>
+  <text x="20" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#1D4ED8">BLOOD / MARROW DEEP UMI (UBA1/NLRP3/NOD2 · 7–10 d OR 2–3 d · MAPK DEFERRED)</text>
+
+  <!-- Gate 0 Award -> Gate 1-Somatic Incoming Pill & Arrow -->
+  <g filter="url(#sh0)">
+    <rect x="20" y="216" width="114" height="28" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="77" y="233.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Gate 0 Award</text>
+  </g>
+  <line x1="134" y1="230" x2="172" y2="230" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#a0-blue)"/>
+
+  <!-- Gate 1-Somatic Card -->
+  <g filter="url(#sh0)">
+    <rect x="176" y="213" width="194" height="34" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+    <rect x="176" y="213" width="3.5" height="34" rx="1.5" fill="#1D4ED8"/>
+    <text x="185" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Gate 1-Somatic (Mo 9–15)</text>
+    <text x="185" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">≥1,000× UMI + NABL Filing</text>
+  </g>
+
+  <!-- Dashed Bypass Arc Skipping Gate 2 -->
+  <path d="M 370 230 L 504 230" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="4,2.5" marker-end="url(#a0-blue)"/>
+  <rect x="382" y="219" width="112" height="22" rx="11" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="438" y="233" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#1D4ED8">SKIPS SHADOW</text>
+
+  <!-- Gate 3 Deep UMI Release -->
+  <g filter="url(#sh0)">
+    <rect x="508" y="213" width="154" height="34" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+    <rect x="508" y="213" width="3.5" height="34" rx="1.5" fill="#047857"/>
+    <text x="517" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Gate 3-UMI Mo 15 (1st 10)</text>
+    <text x="517" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">MD Path / Genetics</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM TRACK (AMBER): GERMLINE WES & PHASE 2 (Y: 262..342)-->
+  <!-- ========================================================= -->
+  <rect x="10" y="262" width="660" height="80" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <rect x="10" y="262" width="4" height="80" rx="2" fill="#B45309"/>
+  <text x="20" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#92400E">GERMLINE HOST WES &amp; PHASE 2 COMPOSITE 5-POINT GO / NO-GO FORK (ANNUAL REVIEW)</text>
+
+  <!-- Day 1 Outsourced WES Card -->
+  <g filter="url(#sh0)">
+    <rect x="20" y="283" width="234" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="20" y="283" width="3.5" height="48" rx="1.5" fill="#475569"/>
+    <text x="29" y="299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">Day 1 Outsourced NABL WES</text>
+    <text x="29" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">508 IUIS + GATA2 int 4 • Raw CRAM</text>
+    <text x="29" y="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">Tier 3 Long-Read • Local Reanalysis</text>
+  </g>
+
+  <line x1="254" y1="307" x2="342" y2="307" stroke="#475569" stroke-width="1.5" marker-end="url(#a0-slate)"/>
+
+  <!-- Phase 2 5-Point Decision Diamond (Annual §5.4) -->
+  <g filter="url(#sh0)">
+    <polygon points="400,278 454,307 400,336 346,307" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+    <text x="400" y="304" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#92400E">All 5 Met?</text>
+    <text x="400" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#64748B">Annual (§5.4)</text>
+  </g>
+
+  <!-- NO-GO & GO Branches -->
+  <path d="M 454 307 L 462 307 Q 466 307 466 292 L 504 292" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a0-slate)"/>
+  <path d="M 454 307 L 462 307 Q 466 307 466 323 L 504 323" fill="none" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#a0-blue)"/>
+
+  <text x="484" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#334155">NO-GO</text>
+  <text x="484" y="335" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#1D4ED8">GO</text>
+
+  <!-- NO-GO Pill -->
+  <g filter="url(#sh0)">
+    <rect x="508" y="280" width="154" height="24" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+    <rect x="508" y="280" width="3.5" height="24" rx="1.5" fill="#475569"/>
+    <text x="517" y="295" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#334155">Steady State: Outsource</text>
+  </g>
+
+  <!-- GO Pill -->
+  <g filter="url(#sh0)">
+    <rect x="508" y="311" width="154" height="24" rx="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+    <rect x="508" y="311" width="3.5" height="24" rx="1.5" fill="#1D4ED8"/>
+    <text x="517" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Internalize WES (§5.4)</text>
+  </g>
+</svg>
+
+    <figcaption class="figure-caption">
+      <strong>Figure 0. Master Swimlane, Milestone &amp; Decision Navigation Flowchart.</strong> End-to-end roadmap across Gate 0 hardware sizing (Rule 144(xi)-gated Scenario 1b &rarr; 1a &rarr; 2 dominance order), Hour 0 BioFire PNplus/ME/Xpert filter, genuinely staggered non-blocking Gate 1 tracks (1A CSF Mo 3–9, 1B BAL Mo 6–12, 1-Somatic Mo 9–15, 1C Pus/Tissue Mo 12–20), Gate 2 shadow service, staged Gate 3 entry (CSF Mo 15, BAL Mo 18, 1C Mo 20+; Deep UMI Mo 15 with 1st 10 dual-confirmed), and the annual Phase 2 5-point WES Go/No-Go review (*Scenario 2 only if MoU + 48–96 h batched mNGS accepted).
+    </figcaption>
+  </figure>
+
+  <h3>Table 0. Four-Gate Departmental Validation, Accreditation &amp; Staged Release Programme</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">Gate &amp; Window</th>
+        <th style="width: 32%;">Core Deliverables &amp; Operational Scope</th>
+        <th style="width: 30%;">Mandatory Exit Criteria (Pass Thresholds)</th>
+        <th style="width: 24%;">Clinical Reporting Rule &amp; Signatory</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gate 0</strong><br>Months 0–3<br><span class="badge badge-slate">Preparation</span></td>
+        <td>12-month local demand audit (including weekday vs. weekend arrival split <span class="placeholder">[AUDIT: __%]</span>, populated by Table 5C) &amp; <strong>Gate 0 MGI India pre-tender checklist (strictly 3 items): (1) DPIIT Rule 144(xi) registration status</strong> (because MGI Tech is a Chinese OEM, <strong>Rule 144(xi) of GFR 2017</strong>, Dept. of Expenditure order dated 23 July 2020, mandates DPIIT Competent Authority registration to bid; <strong>if DPIIT registration is absent, Scenario 1b is legally untenderable and the dominance order collapses to Scenario 1a regardless of FCU pricing</strong>), <strong>(2) dated INR pricing &amp; Indian availability/lead time for <code>FCU</code> (<code>940-002775-00</code>) and <code>FCN</code> (<code>940-003156-00</code>) plus written confirmation of which FCU capacity is supplied in India (160M = 48 Gb, 3 WES/FC, 6 WES/run; or 200M = 60 Gb, 4 WES/FC, 8 WES/run), which determines the Phase 2 WES break-even</strong>, and <strong>(3) contractual written confirmation of PE150 read-pair counts</strong> (contractual specification check; MGI’s published PE150 outputs already confirm read pairs: <code>FCL 80M × 300 bp = 24 Gb</code>, <code>FCU 200M × 300 bp = 60 Gb</code>). Procurement-law verification: <strong>Rule 161(iv), GFR 2017</strong> (Global Tender Enquiry barred up to ₹200 crore without Competent Authority exemption—noting research-equipment exemption for notified educational/research institutes vs. Ministry/Cabinet Secretariat approval for clinical GTEs), <strong>PPP-MII (Make in India) Class-I/II local supplier preference</strong>, and <strong>GeM vs. non-GeM</strong> route. <strong>Supplier inactivation certification requested in Gate 0; where unavailable, adopt published chaotropic-alcohol inactivation data paired with an in-house non-BSL-3 surrogate kill curve (<em>M. smegmatis</em> or BCG) under a written IBSC-approved risk assessment.</strong> Written CDSCO &amp; institutional legal opinion; <strong>IEC approval &amp; Institutional Biosafety Committee (<code>IBSC</code>) sign-off</strong>; <strong>formal institutional scope-clearance &amp; signatory empanelment agreement</strong> authorizing the designated MD Microbiologist and BSL-2+ clinical microbiology scope within the departmental lab (plus MD Pathology / Molecular Genetics / Hematology signatory for Deep <code>UMI</code>); outsourced WES, Tier 3 &amp; weekend/downtime backup SLA signed.</td>
+        <td>Verified local demand &amp; Scenario 1a/1b/2 sizing decision; GFR 2017 Rules 144(xi) &amp; 161(iv), PPP-MII &amp; GeM/non-GeM compliance documented; approved 5-year INR TCO (single-sample weekday-daily base case + batched comparator + BioFire pathway cost); signed CDSCO/legal clearance &amp; signatory empanelment agreement; <strong>IEC &amp; IBSC approvals</strong>; supplier inactivation certificate (or IBSC-approved surrogate kill-curve fallback); instrument awarded.</td>
+        <td>Outsourced WES &amp; Tier 3 SLA active on contract signature. No in-house clinical reporting.<br><em>Owner:</em> Departmental NGS Laboratory</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 1A</strong><br>Months 3–9<br><span class="badge badge-blue">CSF Valid.</span><br>(Staggered)</td>
+        <td><strong>Track B1 (CSF DNA + RNA <code>mNGS</code>):</strong> Enrolls <strong>all-comers CSFs (deliberately including BioFire ME-positive specimens</strong> for true-positive concordance; Table 1A residual gate applies at Gate 2/3 service level only). <strong>7-class contrived fresh panel</strong> (Gram+, Gram−, yeast, mould, commercial heat-inactivated/gamma-irradiated <em>M. tb</em>, DNA virus, RNA virus; ≥3 conc × ≥3 replicates) + <strong>≥20–30 positive &amp; ≥30 negative clinical CSFs</strong> (ICMR 2025<sup class="cite">[14]</sup> &amp; ASM/CAP<sup class="cite">[17]</sup>). Rare-organism sensitivity evidenced by 7-class contrived panel + §7.3.7.3 inter-lab exchange.</td>
+        <td>Validated LoD across all 7 CSF classes, T1/MS2 internal-control limits (min 5–10M PE150 read pairs/lib—a <strong>deliberate 2× read-count depth buffer</strong> over Miller et al.’s 5M single-read/lib minimum [targeting 5–20M single-end reads/lib]<sup class="cite">[4]</sup> to strengthen split DNA + RNA sensitivity), <strong>batch external positive control (multi-organism panel mirroring Miller et al.’s 7-organism positive control<sup class="cite">[4]</sup>)</strong> &amp; NTC <code>RPM-r</code> baseline, weekday 24–48 h timed runs <strong>(or 48–96 h under Scenario 2)</strong>; frozen pipeline.</td>
+        <td>Validation only; no clinical release.<br><em>Owner:</em> Departmental NGS Laboratory</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 1B</strong><br>Months 6–12<br><span class="badge badge-blue">BAL Valid.</span><br>(Staggered)</td>
+        <td><strong>Track B2 (BAL DNA + RNA <code>mNGS</code>):</strong> Enrolls <strong>all-comers BALs (including BioFire PNplus-positive specimens</strong> for concordance; residual gate applies in Gate 2/3). <strong>≥20–30 positive &amp; ≥30–50 negative BALs</strong> + <strong>7-class contrived fresh panel</strong> (Gram+, Gram−, yeast, mould, heat-inactivated <em>M. tb</em>, DNA virus, RNA virus; ≥3 conc × ≥3 replicates—validating the BAL RNA virus arm). Benchmarks post-extraction <strong>MBD2-Fc</strong> CpG depletion vs. 20–50M undepleted read-pair depth on <strong>paired high-MW cellular vs. cfDNA-rich BAL specimens</strong> (explicitly testing NEBNext <code>MBD2-Fc</code>’s requirement for intact host DNA ≥15 kb free of low-MW fragments and failure on short antibiotic-lysed cfDNA) alongside fungal CpG-capture loss.</td>
+        <td>Validated LoD across all 7 BAL classes, microbial read/T1 acceptance criteria, <strong>batch external positive control (multi-organism panel mirroring Miller et al.’s 7-organism positive control<sup class="cite">[4]</sup>)</strong>, NTC &amp; UDI cross-talk ceilings, <strong>BAL QC failure ≤25%</strong>, weekday 24–48 h timed runs <strong>(or 48–96 h under Scenario 2)</strong>; frozen pipeline.</td>
+        <td>Validation only; no clinical release.<br><em>Owner:</em> Departmental NGS Laboratory</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 1-Somatic</strong><br>Months 9–15<br><span class="badge badge-blue">Deep UMI</span><br>(Decoupled)</td>
+        <td><strong>Blood/Marrow Deep <code>UMI</code> (<code>UBA1</code>, <code>NLRP3</code>, <code>NOD2</code>, myeloid co-mutations; MAPK deferred):</strong> Commercial 1–10% VAF somatic reference standards &amp; ≥20–30 orthogonal concordance samples. <strong>NABL ISO 15189:2022 scope application explicitly filed at Month 15 upon Gate 1-Somatic pass</strong> (decoupled from <code>mNGS</code> Gate 2).</td>
+        <td>≥1,000× unique consensus LoD &amp; orthogonal concordance passed; 0.25–0.5 FTE curation / hematopathology co-sign-off active.</td>
+        <td><strong>Bypasses Gate 2 shadow.</strong> Enters Gate 3-Somatic at Mo 15 with <strong>first 10 clinical cases dual-reported with orthogonal confirmation</strong> (<code>ddPCR</code> for <code>p.Met41</code>; Sanger for non-<code>p.Met41</code>). Signatory: <strong>MD Pathology / Molecular Genetics</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 1C</strong><br>Months 12–20<br><span class="badge badge-slate">Matrix Bridge</span></td>
+        <td><strong>Track B3 (Pus &amp; Fresh Tissue Biopsies):</strong> Reuses frozen short-read pipeline; validates inactivate-first liquefaction/sealed-tube BSC homogenization, <strong>5-class bacterial/fungal/mycobacterial contrived-matrix extraction LoD (≥3 conc × ≥3 replicates)</strong> while <strong>viral DNA/RNA pipeline LoD is inherited from Gate 1A/1B—except that 2 viral spikes (1 DNA virus + 1 RNA virus) are MANDATORY for Gate 1C brain and lung tissue validation as matrix extraction suitability verification (unless run at ≥3 conc × ≥3 replicates to establish formal matrix-specific LoD)</strong> (since solid-tissue viral extraction efficiency differs from CSF and CNS/pulmonary residual syndromes are viral-heavy; optional for non-CNS/non-pulmonary matrices), internal-control limits, and <strong>≥15–20 clinical concordance specimens per matrix</strong> (20–50M read pairs/sample).</td>
+        <td>Matrix-specific LoD, viral matrix extraction suitability verification (brain/lung), host-background QC limits, and concordance targets met prior to NABL ISO 15189:2022 scope addition.</td>
+        <td>Validation only; enters <strong>Gate 3C</strong> clinical service <strong>post-Month 20</strong> upon NABL scope addition.</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 2A / 2B</strong><br>Mo 9–15 (CSF)<br>Mo 12–18 (BAL)<br><span class="badge badge-amber">mNGS Shadow</span></td>
+        <td>Prospective shadow service applying the <strong>Table 1A residual eligibility gate</strong> (ME-neg CSF; PNplus-/Xpert-neg BAL) alongside routine microbiology; retrospective Departmental CSB discordance &amp; stewardship audit.</td>
+        <td>Sustained weekday 24–48 h receipt-to-report TAT <strong>(or 48–96 h under Scenario 2)</strong>; <strong>QC failure ≤18%</strong>; NABL ISO 15189:2022 scope application filed (<strong>Mo 15 CSF; Mo 18 BAL</strong>); §7.3.7.3 inter-lab exchange active.</td>
+        <td><strong>Reviewed but NOT acted on</strong>, except named 6 pathogens (<em>M. tb</em>, <em>Cryptococcus</em>, <em>Nocardia</em>, Mucorales, <em>Histoplasma</em>, <em>S. stercoralis</em>) + <strong>any high-consequence pathogen implying immediate isolation or urgent therapy change</strong> (e.g., <em>Legionella</em>, <em>Candida auris</em>): <strong>active duty to phone team &amp; initiate urgent orthogonal test within 24 h</strong>, logged with CSB.</td>
+      </tr>
+      <tr>
+        <td><strong>Staged Gate 3</strong><br>3A CSF: Mo 15<br>3-Som: Mo 15<br>3B BAL: Mo 18<br>3C Tiss: Mo 20+<br><span class="badge badge-teal">Clinical</span></td>
+        <td><strong>Staged clinical release</strong> so BAL never releases before Gate 2B closes: <strong>Gate 3A (CSF)</strong> &amp; <strong>Gate 3-Somatic (Deep UMI, 7–10 d weekly or 2–3 d on-demand per Gate 0 TCO)</strong> filed Mo 15; <strong>Gate 3B (BAL)</strong> filed Mo 18; <strong>Gate 3C (Pus/Tissue)</strong> post-Mo 20 upon scope addition. Weekday <code>mNGS</code> TAT: <strong>24–48 h (Scenario 1a/1b; 48–96 h if Scenario 2 is selected; weekend arrivals &rarr; Monday ~72–96 h or backup send-out)</strong>. 6-monthly KPI &amp; combined-pathway cost audit.</td>
+        <td><strong>NABL ISO 15189:2022 scope grant is realistically expected at Months 21–27</strong> given assessment &amp; CAPA-closure timelines. Where clinical need requires release between filing and grant, the <strong>≤6-month interim transition</strong>—governed by all 4 hard guardrails (max 6-month cap, named institutional authority, explicit patient consent stating pending NABL accreditation, automatic hard stop on expiry)—serves as the <strong>planned bridge across the assessment cycle</strong> (e.g., Mo 15–21 CSF/UMI; Mo 18–24 BAL). <strong>If NABL assessment/CAPA closure extends beyond the 6-month interim cap (e.g., past Mo 21 for CSF/Deep UMI or Mo 24 for BAL), in-house clinical reporting automatically pauses and reverts to the backup NABL send-out SLA until scope grant is issued.</strong></td>
+        <td><strong>mNGS:</strong> Designated NABL MD Microbiologist.<br><strong>Deep UMI:</strong> Designated NABL MD Pathology / Molecular Genetics.<br>Retrospective CSB audit.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 1 -->
+  <h2><span class="sec-num">1.</span>Clinical Rationale, Residual mNGS Eligibility &amp; Target Cohorts</h2>
+  <p>
+    The Department manages four high-acuity adult diagnostic cohorts in which conventional cultures, serology, rapid syndromic panels, and narrow single-gene assays leave a high-consequence diagnostic tail:
+  </p>
+  <ul>
+    <li><strong>1. Undifferentiated Adult Autoinflammatory &amp; Clonal Myeloid Syndromes (<code>VEXAS</code> / <code>UBA1</code> &amp; Somatic Mosaicism):</strong> In established <code>VEXAS</code> cohorts, median <code>UBA1</code> <code>p.Met41</code> VAF is <strong>75%</strong><sup class="cite">[8]</sup>, and a documented <code>WES</code> pitfall is miscalling high-VAF somatic <code>UBA1</code> variants as hemizygous germline<sup class="cite">[9]</sup>. Early-stage or female <code>VEXAS</code> and somatic <code>NLRP3</code>/<code>NOD2</code> mosaicism can present at low VAF (<strong>1–20%</strong>). <strong>Workflow:</strong> targeted peripheral blood <code>UBA1</code> first (marrow only if positive or for cytopenia staging); run <strong>in-house blood/marrow Deep <code>UMI</code> Somatic Panels</strong> (<strong>7–10 d TAT</strong> on a weekly scheduled small-batch PE150 run; urgent blood <code>UBA1</code> <code>p.Met41</code> screening covered in 1–2 d via Tier 1.5 <code>ddPCR</code>; <strong>Gate 0 TCO will explicitly compare weekly-batch [7–10 d] vs. on-demand [2–3 d] per-sample Deep UMI cost—if costs converge at audited volume [~20–30/yr], 2–3 d on-demand becomes the default Deep UMI TAT at no additional cost</strong>) covering <strong>full <code>UBA1</code> coding + canonical splice sites</strong> (retaining <code>c.118-2A&gt;G</code><sup class="cite">[15]</sup>, <code>c.118-1G&gt;C</code>, <code>c.118-2A&gt;C</code>, <code>p.Met41</code>, <code>p.Ser56Phe</code>, <code>Gly477</code>, <code>Ala478</code>, <code>Ser621</code>, <code>c.346-2A&gt;G</code>), verified <strong><code>NLRP3</code>/<code>NOD2</code></strong>, and myeloid co-mutations. <strong>Specimens:</strong> peripheral blood primary; skin fibroblasts/non-blood tissue for germline confirmation (never buccal/saliva as <em>sole</em> specimen); post-HSCT non-hematopoietic rule. <em>Scope note:</em> Tissue MAPK-pathway panels (e.g., <code>BRAF</code>/<code>MAP2K1</code> for histiocytosis) are deferred to a post-Gate 3 scope extension (established orthogonal routes such as VE1 IHC and <code>ddPCR</code> cover <code>BRAF</code> V600E in the interim, avoiding premature Phase 1 FFPE/UDG validation load).</li>
+    <li><strong>2. Adult-Onset Inborn Errors of Immunity (IEI / PID):</strong> Per the <strong>paired IUIS 2024 updates</strong>, the genotypic classification lists <strong>508 genes and 17 phenocopies</strong>, including <strong>67 novel monogenic defects and 2 new phenocopies</strong><sup class="cite">[1]</sup>; the companion phenotypic classification describes <strong>559 IEI</strong><sup class="cite">[2]</sup>. At current volume (~3–4 WES/month), outsourced NABL <code>WES</code> (508-gene virtual panel + <code>GATA2</code> intron 4 baits + mandatory raw <code>CRAM</code> return) enables local <strong>data-only reanalysis</strong> without 4–6 month batching delays.</li>
+    <li><strong>3. HIV-Negative Disseminated Opportunistic Infections:</strong> Severe or recurrent <code>NTM</code>, disseminated <code>TB</code>, invasive moulds, and <em>Cryptococcus</em> in non-HIV adults. Mandatory Tier 1 workup begins with <strong>4th-generation HIV testing plus CD4 count</strong>; acquired phenocopy testing (<code>AIGA</code>, <code>Anti-GM-CSF</code>) and functional screens (<code>DHR 123</code>) <strong>should precede or run in parallel with germline sequencing</strong> where clinically justified.</li>
+    <li><strong>4. Residual Culture- &amp; BioFire-Negative ICU and Deep-Seated Infections (BAL, CSF, Pus &amp; Fresh Tissue):</strong> Empiric antimicrobials <strong>can reduce culture yield within hours</strong>. Table 1A defines strict service-level residual <code>mNGS</code> eligibility (Gate 2/3) after existing Hour 0 <strong>BioFire PNplus</strong><sup class="cite">[19,23]</sup>, <strong>BioFire ME</strong><sup class="cite">[20]</sup>, and <strong><code>Xpert Ultra</code></strong> to prevent reflexive over-ordering. Short-read <code>mNGS</code> detects selected acquired AMR genes when coverage allows, but does not replace phenotypic AST or assess most mutational resistance.</li>
+  </ul>
+
+  <h3>Table 1A. Residual mNGS Service Eligibility Matrix (Applied in Gate 2/3; Gate 1 Enrolls All-Comers)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 17%;">Specimen</th>
+        <th style="width: 38%;">Already Covered at Hour 0 (1–2 h Rapid Tier)</th>
+        <th style="width: 45%;">Residual Targets &amp; Eligibility Surviving for In-House Short-Read mNGS (24–48 h; 48–96 h in Scen. 2)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BAL / Tracheal Aspirate</strong></td>
+        <td><strong>BioFire PNplus (~1 h, 34 targets; 96.2% PPA / 98.1% NPA for bacterial targets on adult inpatient BAL vs. culture<sup class="cite">[23]</sup>; multicenter evaluation: 100% sensitivity for 15/22 BAL targets and specificity ≥87.2% across all targets<sup class="cite">[19]</sup>):</strong> <em>P. aeruginosa</em>, <em>K. pneumoniae</em>, <em>A. baumannii</em>, MRSA, typical/atypical bacteria, common respiratory viruses, and the <strong>7 highest-yield transmissible AMR families</strong> (<em>bla</em><sub>CTX-M</sub>, KPC, NDM, OXA-48-like, VIM, IMP, <em>mecA/C</em>–MREJ). <strong>Off-panel AMR/non-fermenters:</strong> OXA-23/24/58 carbapenemases (dominant in Indian ICU carbapenem-resistant <em>A. baumannii</em>), <em>Stenotrophomonas maltophilia</em>, and <em>Burkholderia</em> spp. (including <em>B. pseudomallei</em>) are off-panel and remain with phenotypic AST and residual <code>mNGS</code>.<br><strong><code>Xpert Ultra</code> (~2 h):</strong> <em>M. tuberculosis</em> + rifampicin resistance.</td>
+        <td><strong>Service Eligibility (Gate 2/3):</strong> PNplus-neg + Xpert-neg + culture-neg <strong>(or clinically discordant — e.g., colonizing bacteria on PNplus in a deteriorating immunocompromised host with suspected invasive mould/PJP/NTM)</strong> + persistent syndrome or immunocompromised.<br><strong>Surviving pathogens:</strong> invasive moulds (<em>Aspergillus</em>, Mucorales), <em>Pneumocystis jirovecii</em> (PJP), NTM, <em>Nocardia</em>, <em>Actinomyces</em>, off-panel non-fermenters (<strong><em>Burkholderia pseudomallei</em> &amp; other <em>Burkholderia</em> spp., <em>Stenotrophomonas maltophilia</em></strong>), anaerobes, off-panel Gram-negatives &amp; off-panel AMR determinants (e.g., OXA-23/24/58 carbapenemases in Indian ICU CRAB, confirmed via phenotypic AST), and off-panel RNA/DNA viruses (enabled by inactivate-first DNA + RNA arm).</td>
+      </tr>
+      <tr>
+        <td><strong>CSF &amp; Sterile CNS Fluids</strong></td>
+        <td><strong>BioFire ME (~1 h, 14 targets)<sup class="cite">[20]</sup>:</strong> <em>S. pneumoniae</em>, <em>N. meningitidis</em>, <em>H. influenzae</em>, <em>L. monocytogenes</em>, <em>E. coli</em> K1, <em>S. agalactiae</em>, HSV-1/2, VZV, CMV, enterovirus, HHV-6, parechovirus, and <em>Cryptococcus neoformans/gattii</em>.<br><strong>CrAg LFA + Xpert Ultra:</strong> higher sensitivity for low-burden <em>Cryptococcus</em> &amp; TBM.</td>
+        <td><strong>Service Eligibility (Gate 2/3):</strong> ME-neg + CrAg/Xpert-neg (or clinically discordant) + persistent/unexplained meningoencephalitis or immunocompromised.<br><strong>Surviving pathogens:</strong> tuberculous meningitis (absent from ME; misdiagnosis risk documented<sup class="cite">[22]</sup>), moulds (<em>Aspergillus</em>, Mucorales, <em>Histoplasma</em>), low-burden <em>Cryptococcus</em> missed by ME (<strong>52% [26/50]</strong> positive percent agreement vs. CrAg vs. <strong>92.3% [12/13]</strong> vs. fungal smear/culture<sup class="cite">[21]</sup>), arboviruses &amp; off-panel viruses (JE, West Nile, Chandipura, dengue, JC virus), <em>Nocardia</em>, <em>B. pseudomallei</em>, <em>Brucella</em>, <em>Leptospira</em>, <em>Rickettsia</em>, and CNS parasites (<em>Toxoplasma</em>, <em>Acanthamoeba</em>, <em>Naegleria</em>).<br><strong>Pre-Analytical Biosafety Hard Stop —</strong> Clinically suspected Nipah virus (NiV), rabies, or viral hemorrhagic fever (VHF) &rarr; HARD STOP: do not open or process in-house (NiV inactivation requires BSL-3/MBSL-3; propagation BSL-4); refer immediately to ICMR-NIV or the designated state reference laboratory and notify.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Variant Classification Governance:</strong> Germline host variants use <strong>ACMG/AMP</strong> criteria; somatic variants (<code>UBA1</code>, <code>NLRP3</code>, <code>NOD2</code>, myeloid co-mutations) use <strong>AMP/ASCO/CAP</strong> tiers.
+  </p>
+
+  <!-- SECTION 2 -->
+  <h2><span class="sec-num">2.</span>Three-Tier Departmental Diagnostic &amp; Platform Triage Architecture</h2>
+  <p>
+    Figure 1 separates departmental sequencing into two parallel tracks: the 1–5 day Tier 1 gate applies strictly to <strong>Host Genomics (Track A)</strong>, whereas <strong>Track B</strong> pairs Hour 0 <strong>BioFire PNplus</strong>, <strong>BioFire ME</strong>, and <strong><code>Xpert Ultra</code></strong> with dedicated aliquot collection for weekday-daily 24–48 h short-read DNA + RNA <code>mNGS</code> (48–96 h in Scenario 2; Table 6A).
+  </p>
+
+  <figure class="figure-box">
+    
+<svg viewBox="0 0 680 436" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-Tier Departmental Diagnostic and Platform Triage Flowchart">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="436" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- TOP LANE: TRACK A HOST GENOMICS (Y: 10..260) -->
+  <rect x="10" y="10" width="660" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="10" y="10" width="660" height="22" rx="6" fill="#EFF6FF"/>
+  <rect x="10" y="24" width="660" height="8" fill="#EFF6FF"/>
+  <text x="18" y="24.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#1D4ED8">TRACK A: DEPARTMENTAL HOST GENOMICS (TIER 1 GATE APPLIES ONLY TO HOST)</text>
+
+  <!-- Box A1: Tier 1 Host Gatekeeper -->
+  <g>
+    <rect x="18" y="38" width="188" height="214" rx="5" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.1"/>
+    <rect x="18" y="38" width="188" height="24" rx="5" fill="#0F172A"/>
+    <rect x="18" y="54" width="188" height="8" fill="#0F172A"/>
+    <text x="112" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">TIER 1: HOST GATE (D1–5)</text>
+
+    <text x="25" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Opportunistic Infections:</text>
+    <text x="25" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• 4th-gen HIV + CD4 FIRST</text>
+    <text x="25" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• AIGA, Anti-GM-CSF, DHR</text>
+    <text x="25" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-style="italic" fill="#475569">(pre-NGS or parallel)</text>
+
+    <text x="25" y="133" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Adult IEI / PID:</text>
+    <text x="25" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• IgG/A/M/E, lymphocyte</text>
+    <text x="31" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">subsets &amp; vaccine titers</text>
+
+    <text x="25" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Suspected VEXAS:</text>
+    <text x="25" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Blood UBA1 FIRST</text>
+    <text x="25" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Marrow if pos / cytopenia</text>
+
+    <text x="25" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Tier 1.5 Bridge (1–2 d):</text>
+    <text x="25" y="237" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">ddPCR UBA1 p.Met41</text>
+  </g>
+
+  <line x1="206" y1="145" x2="219" y2="145" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Box A2: Tier 2A Outsourced WES + In-House Deep UMI -->
+  <g>
+    <rect x="223" y="38" width="218" height="214" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.1"/>
+    <rect x="223" y="38" width="218" height="24" rx="5" fill="#1D4ED8"/>
+    <rect x="223" y="54" width="218" height="8" fill="#1D4ED8"/>
+    <text x="332" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">TIER 2A: WES + IN-HOUSE UMI</text>
+
+    <rect x="230" y="68" width="204" height="82" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+    <text x="237" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Outsourced NABL WES (100–150x)</text>
+    <text x="237" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• 508 IUIS / 559 IEI + GATA2 int 4</text>
+    <text x="237" y="109" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• Raw CRAM + BED + SHA-256</text>
+    <text x="237" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• CNV screen; ACMG/AMP</text>
+    <text x="237" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">• Phase 2 Fork (NO-GO = steady)</text>
+
+    <rect x="230" y="156" width="204" height="90" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+    <text x="237" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">In-House Deep UMI (7–10 d / 2–3 d)</text>
+    <text x="237" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• ≥1,000x consensus (1st 10 dual)</text>
+    <text x="237" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Full UBA1 (c.118-2A&gt;G) +</text>
+    <text x="243" y="211" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">NLRP3, NOD2 (MAPK deferred)</text>
+    <text x="237" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">• Sign-off: MD Path / Genetics</text>
+  </g>
+
+  <line x1="441" y1="145" x2="454" y2="145" stroke="#B45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- Box A3: Tier 3 Second-Line Testing & Local Reanalysis -->
+  <g>
+    <rect x="458" y="38" width="204" height="214" rx="5" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.1"/>
+    <rect x="458" y="38" width="204" height="24" rx="5" fill="#B45309"/>
+    <rect x="458" y="54" width="204" height="8" fill="#B45309"/>
+    <text x="560" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">TIER 3: RESCUE &amp; REANALYSIS</text>
+
+    <rect x="465" y="68" width="190" height="82" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="0.9"/>
+    <text x="472" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">Outsourced Long-Read / WGS</text>
+    <text x="472" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• IKBKG, NCF1 (DHR directs)</text>
+    <text x="472" y="109" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• PacBio HiFi / ONT or LR-PCR</text>
+    <text x="472" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Direct cis/trans phasing &amp; SV</text>
+    <text x="472" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Short-read WGS (non-coding)</text>
+
+    <rect x="465" y="156" width="190" height="90" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="472" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Local Data-Only Reanalysis</text>
+    <text x="472" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Opportunistic Mutect2 UBA1</text>
+    <text x="472" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• TYK2 P1104A: TB risk locus</text>
+    <text x="478" y="211" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">(IL-23/IFN-γ; counseling)</text>
+    <text x="472" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Annual IUIS virtual update</text>
+  </g>
+
+  <!-- BOTTOM LANE: TRACK B SHORT-READ mNGS (Y: 268..426) -->
+  <rect x="10" y="268" width="660" height="158" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="10" y="268" width="660" height="22" rx="6" fill="#ECFDF5"/>
+  <rect x="10" y="282" width="660" height="8" fill="#ECFDF5"/>
+  <text x="18" y="282.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#047857">TRACK B: HOUR 0 BIOFIRE PNplus + ME + XPERT → SHORT-READ mNGS (24–48 h [1a/1b])</text>
+
+  <!-- Box B1: Hour 0 Rapid Tier -->
+  <g>
+    <rect x="18" y="296" width="188" height="122" rx="5" fill="#F8FAFC" stroke="#A7F3D0" stroke-width="1.1"/>
+    <text x="25" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#047857">Hour 0 Rapid Tier</text>
+    <text x="25" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• PNplus (~1 h) + ME (~1 h)</text>
+    <text x="25" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Xpert Ultra (~2 h), CrAg,</text>
+    <text x="31" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">GM, BDG &amp; cultures</text>
+    <text x="25" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Fresh Tissue First split</text>
+    <text x="25" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#065F46">Tier 1.5: tNGS (TB/fungi)</text>
+    <text x="25" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">Wknd: Mon or ref lab SLA</text>
+  </g>
+
+  <line x1="206" y1="357" x2="219" y2="357" stroke="#047857" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Box B2: Single Short-Read Core -->
+  <g>
+    <rect x="223" y="296" width="234" height="122" rx="5" fill="#FFFFFF" stroke="#047857" stroke-width="1.1"/>
+    <rect x="223" y="296" width="234" height="22" rx="5" fill="#047857"/>
+    <rect x="223" y="310" width="234" height="8" fill="#047857"/>
+    <text x="340" y="310.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">TIER 2B: SHORT-READ (24–48 h [1a/1b])</text>
+
+    <text x="230" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">• B1 CSF (1A Mo 3–9): <tspan font-weight="400" fill="#1E293B">10–20M pairs</tspan></text>
+    <text x="237" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">i100+ 25M | G99 FCN ≤16M/FCS (T1/MS2)</text>
+    <text x="230" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">• B2 BAL (1B Mo 6–12): <tspan font-weight="400" fill="#1E293B">20–50M pairs</tspan></text>
+    <text x="237" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">i100+ 50–100M | G99 FCS/FCL + MBD2</text>
+    <text x="230" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">• B3 Pus/Tiss. (1C Mo 12–20):</text>
+    <text x="237" y="403" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">i100+ 50–100M | G99 FCS/FCL/FCU</text>
+  </g>
+
+  <line x1="457" y1="357" x2="470" y2="357" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Box B3: NABL MD Microbiologist & CSB -->
+  <g>
+    <rect x="474" y="296" width="188" height="122" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="481" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">NABL Sign-Off &amp; CSB</text>
+    <text x="481" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Designated NABL MD</text>
+    <text x="487" y="339" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">Microbiologist releases</text>
+    <text x="487" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">mNGS &amp; BSL-2+ SOPs</text>
+    <text x="481" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Retrospective CSB audit</text>
+    <text x="481" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">Negative mNGS never</text>
+    <text x="481" y="401" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">excludes TB/CrAg/AST</text>
+  </g>
+</svg>
+
+    <figcaption class="figure-caption">
+      <strong>Figure 1. Parallel-Track Departmental Three-Tier Diagnostic &amp; Platform Triage Architecture.</strong> Track A combines outsourced NABL Clinical WES (with raw-data return and 5-point Phase 2 Go/No-Go fork) with in-house blood/marrow Deep UMI somatic panels (7–10 d weekly or 2–3 d on-demand per Gate 0 TCO; 1st 10 cases dual-confirmed; MAPK deferred). Track B leverages Hour 0 BioFire PNplus, BioFire ME, and Xpert Ultra triage before routing residual CSF, BAL, pus, and fresh tissue onto weekday-daily short-read <code>mNGS</code>.
+    </figcaption>
+  </figure>
+
+  <h3>Table 2A. Phenotype-Specific Tier 1 Gatekeeper &amp; Tier 1.5 Bridge Matrix</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 21%;">Clinical Cohort</th>
+        <th style="width: 45%;">Mandatory Tier 1 Pre-NGS / Parallel Workup</th>
+        <th style="width: 17%;">Performing Lab</th>
+        <th style="width: 17%;">Local TAT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Adult-Onset IEI / PID</strong></td>
+        <td>Immunoglobulins (IgG/A/M/E), lymphocyte subsets, and vaccine responses; baseline CBC/smear; complement screen if indicated.</td>
+        <td><span class="placeholder">[LOCAL / REF]</span></td>
+        <td><span class="placeholder">[AUDIT: __ d]</span></td>
+      </tr>
+      <tr>
+        <td><strong>HIV-Negative Disseminated OI</strong></td>
+        <td><strong>4th-generation HIV + CD4 count FIRST</strong>; then <code>AIGA</code>, <code>Anti-GM-CSF</code>, <code>DHR 123</code> (precede or parallel with <code>WES</code> if consanguineous, familial, early onset, or slow send-out).</td>
+        <td><span class="placeholder">[LOCAL / REF]</span></td>
+        <td><span class="placeholder">[AUDIT: __ d]</span></td>
+      </tr>
+      <tr>
+        <td><strong>Suspected VEXAS / Autoinflammatory</strong></td>
+        <td><strong>Targeted peripheral blood <code>UBA1</code> testing first</strong> (Tier 1.5 bridge: rapid 1–2 d low-cost <code>ddPCR</code> for <code>UBA1</code> <code>p.Met41</code>); marrow only if positive or cytopenia requires staging. (Interim tissue <code>BRAF</code> V600E covered via VE1 IHC / <code>ddPCR</code>.)</td>
+        <td>Departmental / <span class="placeholder">[REF]</span></td>
+        <td><span class="placeholder">[AUDIT: __ d]</span></td>
+      </tr>
+      <tr>
+        <td><strong>Residual Culture- &amp; BioFire-Neg Infections</strong></td>
+        <td><strong>Hour 0 parallel:</strong> <strong>BioFire PNplus (~1 h; 96.2% PPA / 98.1% NPA for bacterial targets on adult inpatient BAL vs. culture<sup class="cite">[23]</sup>; multicenter 100% sensitivity for 15/22 BAL targets, specificity ≥87.2%<sup class="cite">[19]</sup>)</strong>, <strong>BioFire ME (~1 h)<sup class="cite">[20]</sup></strong>, <strong><code>Xpert Ultra</code> (~2 h)</strong>, cultures, stains, <code>CrAg</code>, galactomannan, <code>BDG</code> + dedicated stabilized <code>mNGS</code> aliquot (<strong>Fresh Tissue First</strong> split before formalin). <em>Tier 1.5 bridge:</em> <code>tNGS</code> for low-biomass <em>M. tb</em> / fungi.</td>
+        <td>Departmental / Routine Lab</td>
+        <td>BioFire: ~1 h<br>Xpert: ~2 h<br>Culture: 2–5 d</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Tier 3 Second-Line Testing, Opportunistic Reanalysis &amp; Binomial Detection Limits</h3>
+  <ul>
+    <li><strong><code>GATA2</code> Intron 4, <code>NCF1</code> &amp; <code>IKBKG</code>:</strong> Require <strong><code>GATA2</code> intron 4 capture baits in the outsourced NABL exome SLA</strong> (or targeted Sanger). For pseudogene-confounded <code>NCF1</code> (directed by abnormal <code>DHR 123</code>) and <code>IKBKG</code>, evaluate copy-number assays and long-range PCR alongside outsourced Tier 3 long-read rescue (<code>PacBio HiFi</code> / ONT WGS).</li>
+    <li><strong>Opportunistic Exome <code>Mutect2</code> Reanalysis (Never Exclusionary):</strong> Somatic calling on archived 100–150× <code>WES</code> can opportunistically identify high/moderate-VAF <code>UBA1</code> variants, but Table 2B proves standard exome depth cannot exclude 1–5% VAF clones. <strong>False-positive gate:</strong> panel of ≥30 normals, ≥5 supporting reads, VAF ≥5%, mandatory IGV review, reported strictly as “suggestive — requires orthogonal confirmation.”</li>
+    <li><strong><code>TYK2</code> P1104A Homozygosity:</strong> Frame as a <strong>tuberculosis susceptibility risk genotype requiring genetic counseling</strong>—not a complete monogenic explanation. Population frequency is ~1 in 600 in Europeans vs. ~1 in 5,000 elsewhere outside East Asia and sub-Saharan Africa<sup class="cite">[10]</sup>; selective impairment of IL-23-dependent IFN-γ underlies TB susceptibility<sup class="cite">[18]</sup>. Verify local Indian MAF before whitelist reporting (gnomAD South Asian ~0.5–1%; <span class="placeholder">[LOCAL AUDIT: Indian MAF check]</span>).</li>
+  </ul>
+
+  <h3>Table 2B. Binomial Probability of Observing ≥5 Variant Reads by Unique Consensus Depth</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Unique Consensus Depth*</th>
+        <th class="num" style="width: 18%;">1% VAF</th>
+        <th class="num" style="width: 18%;">2% VAF</th>
+        <th class="num" style="width: 18%;">5% VAF</th>
+        <th class="num" style="width: 18%;">10% VAF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>100×</strong> (Standard WES lower bound)</td>
+        <td class="num">0.3%</td>
+        <td class="num">5%</td>
+        <td class="num">56%</td>
+        <td class="num">98%</td>
+      </tr>
+      <tr>
+        <td><strong>150×</strong> (Standard WES upper bound)</td>
+        <td class="num">2%</td>
+        <td class="num">18%</td>
+        <td class="num">87%</td>
+        <td class="num">&gt;99%</td>
+      </tr>
+      <tr>
+        <td><strong>300×</strong> (Targeted clinical panel)</td>
+        <td class="num">18%</td>
+        <td class="num">72%</td>
+        <td class="num">&gt;99%</td>
+        <td class="num">&gt;99%</td>
+      </tr>
+      <tr>
+        <td><strong>1,000×</strong> (In-house Deep UMI panel)</td>
+        <td class="num">97%</td>
+        <td class="num">&gt;99%</td>
+        <td class="num">&gt;99%</td>
+        <td class="num">&gt;99%</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-note">*Note: <code>1,000×</code> refers strictly to <strong>unique consensus molecules</strong>, not raw read depth, and requires <strong>≥50–100 ng genomic DNA input</strong> with <code>UMI</code>/duplex deduplication. <strong>The table models sampling only: at 1–2% VAF the binding constraint is background error (~0.1–1% per base without UMI consensus), so the 1% and 2% columns are achievable only with duplex/UMI consensus calling.</strong></p>
+
+  <!-- SECTION 3 -->
+  <h2><span class="sec-num">3.</span>Platform Physics Summary &amp; Published Clinical Performance Benchmarks</h2>
+  <p>
+    <strong>Unit Convention &amp; UCSF Depth Calibration:</strong> <strong>All sequencing depths and flow-cell capacities in this document refer to PE150 read pairs (clusters; 1M read pairs = 2M single reads = ~0.3 Gb at 2×150 bp).</strong> Note that Miller et al. 2019<sup class="cite">[4]</sup> required a minimum of <code>5M single reads/library</code> (targeting <code>5–20M</code> single-end reads/lib); our CSF allocation of <code>5–10M PE150 read pairs/lib</code> (<code>10–20M pairs/pt</code>) is a <strong>deliberate 2× read-count depth buffer</strong> over UCSF’s floor to strengthen split DNA + RNA sensitivity. Short-read flow cells (patterned nanowell or DNA-nanoball arrays) seat each clonal cluster or DNA nanoball at a defined coordinate, delivering Q30–Q40 accuracy across weekday-daily benchtop runs (<code>MiSeq i100 Plus</code>: 5M–100M PE150 read-pair cells, ~7–8 h [4 h is 1×100 bp 5M], max 30 Gb = <strong>2 WES/run</strong> at 100–150×; <code>DNBSEQ-G99</code>: dual independent FCN 20M / FCS 40M / FCL 80M [~12 h PE150; 24 Gb] / <strong>FCU: 160M = 48 Gb (3/FC, 6/run) or 200M = 60 Gb (4/FC, 8/run) at 15 Gb/WES</strong>—published PE150 outputs already confirm read pairs: <code>FCL 80M × 300 bp = 24 Gb</code>, <code>FCU 200M × 300 bp = 60 Gb</code>) or mid-throughput dual-lane runs (<code>AVITI</code> / <code>NextSeq 1000/2000</code> / <code>DNBSEQ-G400</code>). This architecture unifies inactivate-first DNA + RNA <code>mNGS</code> (BAL, CSF, pus, fresh tissue) and weekly blood/marrow Deep <code>UMI</code> somatic panels on one platform. Long-read platforms (<code>PacBio HiFi</code> / ONT) remain best suited for kilobase structural variants and pseudogene phasing (<code>IKBKG</code>, <code>NCF1</code>) via external NABL Tier 3 send-out.
+  </p>
+
+  <h3>Table 3. Published Clinical Performance &amp; Outcome Evidence Benchmarks</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Study &amp; Clinical Setting</th>
+        <th style="width: 24%;">Platform &amp; Operational Scope</th>
+        <th style="width: 28%;">Key Diagnostic &amp; TAT Metrics</th>
+        <th style="width: 24%;">Clinical Outcome &amp; Caveats</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>UCSF CSF mNGS Cohort</strong><br>Benoit et al., <em>Nat Med</em> 2024<sup class="cite">[3]</sup> (4,828 samples, 7 yrs)</td>
+        <td>Short-read DNA + RNA CSF <code>mNGS</code> (undepleted, T1/MS2 spike-ins)</td>
+        <td>14.4% positive; <strong>63.1% sensitivity</strong>, <strong>99.6% specificity</strong>; 21.8% of infectious diagnoses made by <code>mNGS</code> alone (86% vs. CSF direct-detection methods).</td>
+        <td><strong>Year-1 &amp; BioFire ME caveats:</strong> 63.1% sensitivity reflects a mature reference lab after 7 years (Year 1 in-house performance should not be assumed equal), and <strong>14.4% CSF positivity overstates incremental yield in a unit operating BioFire ME<sup class="cite">[20]</sup></strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>London ICU Respiratory mNGS</strong><br>Charalampous et al., <em>AJRCCM</em> 2024<sup class="cite">[5]</sup> (128 samples)</td>
+        <td>Nanopore BAL/tracheal aspirate (Mon–Fri, 08:30 AM cut-off, ≤3/day, excluded RNA viruses)</td>
+        <td><strong>6.7 h median TAT</strong> (IQR 6.1–7.5; max 30.5 h); <strong>93% sensitivity (81–99)</strong>, <strong>81% specificity (68–90)</strong> on 99 samples vs. culture; <strong>12% (15/128) QC failure</strong>.</td>
+        <td><strong>BioFire PNplus caveat:</strong> the 48% prescribing-change rate was measured <em>without</em> a syndromic panel and <strong>overstates incremental yield in a unit operating BioFire PNplus<sup class="cite">[19,23]</sup></strong>; our short-read DNA+RNA workflow also adds a validated RNA virus arm excluded in London.</td>
+      </tr>
+      <tr>
+        <td><strong>CSF mNGS for TB Meningitis</strong><br>Xiang et al., <em>Front Immunol</em> 2023<sup class="cite">[16]</sup> (8 studies, 693 participants)</td>
+        <td>Metagenomic CSF sequencing vs. composite TBM reference</td>
+        <td><strong>Pooled sensitivity 62% (95% CI 46–76), specificity 99% (94–100); I² = 92%</strong> (paucibacillary mycobacterial burden limits untargeted capture).</td>
+        <td>Reinforces mandatory rule: <strong>negative <code>mNGS</code> never excludes pulmonary or CNS TB, <em>Cryptococcus</em>, or invasive moulds</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Sepsis Outcome Study</strong><br>Xu et al., <em>J Transl Med</em> 2025<sup class="cite">[11]</sup></td>
+        <td>Clinical <code>mNGS</code> vs. standard microbiological workup in ICU sepsis</td>
+        <td>Higher pathogen detection rate and fewer 7-day deaths in the <code>mNGS</code> cohort.</td>
+        <td><strong>No 28-day survival benefit</strong> (HR 0.82, 95% CI 0.56–1.20).</td>
+      </tr>
+      <tr>
+        <td><strong>Pneumonia Meta-Review</strong><br>Quarton et al., <em>Infect Dis</em> 2026<sup class="cite">[12]</sup></td>
+        <td>13 comparative clinical mortality studies in severe pneumonia</td>
+        <td>Improved microbiological yield and antimicrobial de-escalation metrics across cohorts.</td>
+        <td>Across 13 overlapping mortality studies, results were <strong>inconsistent and authors judged meta-analysis inappropriate</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Evidence Interpretation:</strong> Overall survival benefit of clinical <code>mNGS</code> remains unsettled, and published yield figures precede routine BioFire PNplus/ME triage. The gated pilot therefore establishes locally audited residual yield, stewardship impact, and combined-pathway cost-effectiveness.
+  </p>
+
+  <!-- SECTION 4 -->
+  <h2><span class="sec-num">4.</span>2026 Vendor-Neutral Platform Landscape &amp; Assay Matrix</h2>
+
+  <h3>Table 4A. 2026 Vendor-Neutral Sequencing Platform Landscape</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 19%;">Platform &amp; Role</th>
+        <th style="width: 39%;">Arguments FOR (Clinical &amp; Operational Strengths)</th>
+        <th style="width: 42%;">Arguments AGAINST (Limitations, Risks &amp; Governance)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Illumina</strong><br><code>MiSeq i100 Plus</code><br><span class="badge badge-teal" style="margin-top:2pt;">Scenario 1a</span></td>
+        <td>Scalable <strong>5M, 25M, 50M, and 100M PE150 read-pair cells</strong> (~7–8 h; 4 h is 1×100 bp 5M; max 30 Gb = <strong>2 WES/run</strong> at 100–150×); room-temperature cartridge storage; mature Q30–Q40 accuracy for weekday-daily UCSF-aligned DNA+RNA <code>mNGS</code><sup class="cite">[3,4]</sup> and weekly blood/marrow Deep <code>UMI</code>.</td>
+        <td>Single flow-cell bay (sequential scheduling); RUO (note <code>MiSeqDx</code>/<code>NextSeq 550Dx</code> exist in broader short-read IVD market); <strong>Phase 2 WES requires a second mid-throughput instrument (N ≈ 300–400 WES/yr)</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>MGI Tech</strong><br><code>DNBSEQ-G99</code><br><span class="badge badge-teal" style="margin-top:2pt;">Scenario 1b</span></td>
+        <td><strong>Dual independent flow cells</strong> across four PE150 read-pair formats: <strong>FCN (20M), FCS (40M), FCL (80M; ~12 h; 24 Gb), and FCU: 160M = 48 Gb (3/FC, 6/run) or 200M = 60 Gb (4/FC, 8/run) at 15 Gb/WES</strong>. Launches an urgent CSF/BAL on Lane A without stranding Lane B; enables <strong>same-box Phase 2 WES with no second CapEx (N ≈ 100–150 WES/yr)</strong>.</td>
+        <td>RUO; <strong>Procurement Law Gate (GFR 2017 Rule 144(xi)):</strong> Because MGI Tech is a Chinese OEM, <strong>Rule 144(xi) of GFR 2017</strong> (Dept. of Expenditure order dated 23 July 2020) mandates <strong>DPIIT Competent Authority registration</strong> for eligibility to bid—<strong>if DPIIT registration is absent, Scenario 1b is legally untenderable and the dominance order collapses to Scenario 1a regardless of FCU pricing</strong>. <strong>Gate 0 MGI India pre-tender checklist (strictly 3 items):</strong> (1) <strong>DPIIT Rule 144(xi) registration status</strong>, (2) <strong>dated INR pricing &amp; Indian availability/lead time for <code>FCU</code> (<code>940-002775-00</code>) and <code>FCN</code> (<code>940-003156-00</code>) plus written confirmation of which FCU capacity is supplied in India (160M = 48 Gb, 3 WES/FC, 6 WES/run; or 200M = 60 Gb, 4 WES/FC, 8 WES/run), which determines the Phase 2 WES break-even</strong> (if FCN is unavailable, single urgent CSFs must run on FCS 40M, requiring re-verification of CSF unit cost), and (3) <strong>contractual written confirmation of PE150 read-pair counts</strong> (contractual specification check; MGI’s published PE150 outputs already confirm read pairs: <code>FCL 80M × 300 bp = 24 Gb</code>, <code>FCU 200M × 300 bp = 60 Gb</code>); verify cold-chain, 48–72 h SLA, and Gate 1A/1B equivalence.</td>
+      </tr>
+      <tr>
+        <td><strong>Mid-Throughput Short-Read</strong><br><code>AVITI</code> | <code>NextSeq 1000/2000</code> | <code>DNBSEQ-G400</code><br><span class="badge badge-blue" style="margin-top:2pt;">Scenario 2 / Phase 2</span></td>
+        <td>Enables <strong>same-box Phase 2 WES activation (N ≈ 100–150 WES/yr)</strong> if MGI DPIIT Rule 144(xi) registration is absent or FCU is unavailable/uncompetitive AND ≥100–150+ committed hospital-wide WES/yr backed by a signed MoU <strong>AND documented clinical acceptance of 48–96 h batched <code>mNGS</code></strong>; <code>AVITI</code> dual independent flow cells separate urgent <code>mNGS</code> from batched WES.</td>
+        <td>Accepts ~70–80% idle Phase 1 capacity; <strong>minimum flow-cell sizes (100M–550M read pairs) force 2–3×/week batching (48–96 h TAT) or steep daily cartridge waste</strong>; if referrals fail to materialize, idle capacity is sunk with no recovery path.</td>
+      </tr>
+      <tr>
+        <td><strong>Oxford Nanopore</strong><br><code>GridION</code> / <code>PromethION P2i</code><br><span class="badge badge-slate" style="margin-top:2pt;">Dropped Phase 1</span></td>
+        <td>Real-time streaming and long reads; <code>GridION Dx</code> is CE/UKCA marked.</td>
+        <td><strong>BioFire PNplus (~1 h) answers the 7 highest-yield transmissible AMR families and <code>Xpert Ultra</code> (~2 h) covers <em>M. tb</em>, sharply narrowing nanopore’s rapid-streaming differentiator (whereas off-panel OXA-23/24/58 carbapenemases—the dominant mechanism in Indian ICU carbapenem-resistant <em>A. baumannii</em>—<em>Stenotrophomonas maltophilia</em>, and <em>Burkholderia</em> spp. remain with phenotypic AST and residual <code>mNGS</code>)</strong>; higher raw-read/homopolymer error; sole-source PAC burden; <code>P2 Solo</code> withdrawal (30 June 2026) lifecycle risk; Dorado re-verification overhead; doubles ISO 15189 governance burden.</td>
+      </tr>
+      <tr>
+        <td><strong>PacBio</strong><br><code>Vega</code> / <code>Revio HiFi</code><br><span class="badge badge-slate" style="margin-top:2pt;">Outsourced Tier 3</span></td>
+        <td>Q30+ HiFi long reads excel at Tier 3 pseudogenes (<code>IKBKG</code>, <code>NCF1</code>), structural variants, and phasing via accredited external NABL partner.</td>
+        <td>High capital outlay and batch-oriented run structure; retained as external NABL Tier 3 send-out.</td>
+      </tr>
+      <tr>
+        <td><strong>Thermo Fisher</strong><br><code>Ion Torrent Genexus</code><br><span class="badge badge-slate" style="margin-top:2pt;">Audit Check</span></td>
+        <td>Automated ~24 h targeted somatic workflow.</td>
+        <td>Homopolymer indel limitations and cannot run hypothesis-free <code>mNGS</code>; audit existing institutional capacity (<span class="placeholder">[LOCAL AUDIT: Genexus check]</span>).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-note"><strong>Horizon Note — Roche AXELIOS 1 (SBX):</strong> Launched <strong>29 June 2026</strong> (RUO, not commercially available in the US, not tenderable clinically). Re-evaluate if commercially cleared when Phase 2 WES criteria are met.</p>
+
+  <h3>Table 4B. Host Genomic Modality Trade-Offs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Host Modality</th>
+        <th style="width: 39%;">Arguments FOR</th>
+        <th style="width: 39%;">Arguments AGAINST &amp; Technical Requirements</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Outsourced NABL Clinical <code>WES</code></strong><br>(100–150× + <code>CNV</code> screen + Virtual 508-Gene IUIS)</td>
+        <td>Optimal at ~3–4 WES/mo (2–4 wk TAT vs. 4–6 mo in-house batching); covers all 508 IUIS 2024 genes<sup class="cite">[1,2]</sup> + <code>GATA2</code> intron 4 baits; returned <code>CRAM</code> enables local data-only reanalysis; <strong>screens for <code>CNV</code>s (confirm orthogonally)</strong>.</td>
+        <td>Cannot exclude low-VAF somatic clones (1–5% VAF; Table 2B); misses homologous pseudogenes (<code>IKBKG</code>, <code>NCF1</code>); high-VAF somatic <code>UBA1</code> can be miscalled as germline<sup class="cite">[9]</sup>.</td>
+      </tr>
+      <tr>
+        <td><strong>Short-Read <code>WGS</code></strong><br>(30–40×, Outsourced)<br><span class="placeholder">[INR QUOTE: ₹__]</span></td>
+        <td>Uniform coding and non-coding coverage, superior structural variant and <code>CNV</code> detection for negative high-suspicion IEI cases.</td>
+        <td>Higher per-case send-out cost and 5–10 yr archival storage than <code>WES</code>; still limited in homologous pseudogenes and low-VAF somatic mosaicism.</td>
+      </tr>
+      <tr>
+        <td><strong>Clinical Exome (<code>CES</code>) / Fixed IEI Panel</strong></td>
+        <td>Narrower VUS burden and slightly lower initial storage footprint.</td>
+        <td>Obsolesces rapidly (67 novel IEI genes added in 2024 alone<sup class="cite">[1]</sup>); cannot reanalyze newly discovered loci without repeat wet-lab sequencing.</td>
+      </tr>
+      <tr>
+        <td><strong>In-House Blood/Marrow Deep <code>UMI</code> Panel</strong><br>(≥1,000× unique consensus; <strong>7–10 d</strong> weekly TAT)</td>
+        <td>Runs natively on the single short-read core (weekly scheduled PE150 small batch; urgent blood <code>UBA1</code> <code>p.Met41</code> covered in 1–2 d via Tier 1.5 <code>ddPCR</code>); detects early/female <code>VEXAS</code>, <code>NLRP3</code>/<code>NOD2</code> mosaicism (1–20% VAF), and myeloid co-mutations; <strong>AMP/ASCO/CAP</strong> tiering.</td>
+        <td>SOP enforces <strong>≥1,000× unique consensus depth, ≥50–100 ng DNA input, commercial somatic standard LoD</strong>, 0.25–0.5 FTE curation, and <strong>first 10 clinical cases dual-confirmed orthogonally</strong>. <strong>Gate 0 TCO compares weekly-batch (7–10 d) vs. on-demand (2–3 d) per-sample cost (e.g., <code>i100 Plus</code> 5M/25M or <code>G99</code> FCN/FCS); if costs converge at ~20–30/yr, 2–3 d on-demand becomes the default TAT at no additional cost</strong> (Table 5B). <em>Tissue MAPK panels deferred post-Gate 3 (VE1 IHC / ddPCR cover BRAF V600E).</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Table 4C. Recommended Departmental NGS Modality by Clinical Patient Profile</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Patient Profile</th>
+        <th style="width: 22%;">Best-Suited Primary Modality</th>
+        <th style="width: 24%;">Clinical Rationale</th>
+        <th style="width: 36%;">Critical Traps, Specimen Rules &amp; Second-Line Escalation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Adult-Onset IEI / PID</strong></td>
+        <td><strong>Outsourced NABL Clinical <code>WES</code> (100–150×) + <code>CNV</code> screen</strong> (Virtual 508-Gene IUIS 2024<sup class="cite">[1,2]</sup>)</td>
+        <td>Delivers 2–4 wk TAT at ~3–4 cases/mo; returned <code>CRAM</code> supports local data-only reanalysis; <strong>ACMG/AMP</strong> germline classification.</td>
+        <td>Complete immunoglobulins, lymphocyte subsets, and vaccine responses upfront. Confirm <code>CNV</code>s orthogonally. Escalate negative cases to outsourced Tier 3 (<code>PacBio HiFi</code> / ONT WGS or <code>CNV</code>/LR-PCR for <code>IKBKG</code>/<code>NCF1</code>; <code>WGS</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>2. HIV-Negative Disseminated OI</strong> (<code>NTM</code>, <code>TB</code>, moulds, <em>Cryptococcus</em>)</td>
+        <td><strong>4th-gen HIV + CD4 FIRST</strong> &rarr; Phenocopy screen (pre-NGS or parallel) &rarr; <strong>Outsourced NABL <code>WES</code></strong> (508 IUIS genes<sup class="cite">[1,2]</sup>)</td>
+        <td>Distinguishes HIV and acquired phenocopies (<code>AIGA</code>, <code>Anti-GM-CSF</code>) from Mendelian defects (<code>GATA2</code>, <code>STAT1</code>, <code>IFNGR1</code>, <code>CYBB</code>, <code>TYK2</code>).</td>
+        <td>Abnormal <code>DHR 123</code> directs <code>NCF1</code> testing. Report homozygous <code>TYK2</code> P1104A as a <strong>TB risk genotype</strong> requiring counseling (IL-23/IFN-γ mechanism<sup class="cite">[18]</sup>; verify Indian MAF<sup class="cite">[10]</sup>). Require <code>GATA2</code> intron 4 baits in SLA.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Adult Autoinflammatory / <code>VEXAS</code> / Clonal Myeloid</strong></td>
+        <td><strong>Targeted blood <code>UBA1</code> FIRST</strong> (1–2 d <code>ddPCR</code> bridge) &rarr; <strong>In-House Blood/Marrow Deep <code>UMI</code> Panel</strong> (≥1,000×; <strong>7–10 d weekly or 2–3 d on-demand per Gate 0 TCO</strong>)</td>
+        <td>Established <code>VEXAS</code> median VAF is 75%<sup class="cite">[8]</sup>; in-house Deep <code>UMI</code> resolves early/female 1–20% VAF &amp; <code>NLRP3</code>/<code>NOD2</code> mosaicism without send-out delay.</td>
+        <td><strong>Panel design:</strong> full <code>UBA1</code> coding + splice (<code>c.118-2A&gt;G</code><sup class="cite">[15]</sup>, <code>c.118-1G&gt;C</code>, <code>c.118-2A&gt;C</code>, <code>p.Met41</code>, <code>p.Ser56Phe</code>, <code>Gly477</code>, <code>Ala478</code>, <code>Ser621</code>, <code>c.346-2A&gt;G</code>) + <strong><code>NLRP3</code>/<code>NOD2</code></strong> + myeloid co-mutations. <strong>Specimens:</strong> blood primary; skin fibroblasts for germline check; <strong>first 10 clinical cases dual-confirmed</strong> (<code>ddPCR</code>/Sanger). <strong>TAT rule:</strong> 7–10 d weekly or 2–3 d on-demand per Gate 0 TCO cost-convergence check at ~20–30 cases/yr (Table 5B). Tissue MAPK deferred post-Gate 3.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Residual BioFire-/Culture-Negative ICU &amp; Deep-Seated Infections</strong></td>
+        <td><strong>Hour 0 BioFire PNplus / ME (~1 h)<sup class="cite">[19,20,23]</sup> + Xpert (~2 h)</strong> &rarr; <strong>Weekday-Daily Short-Read DNA + RNA <code>mNGS</code></strong> (<strong>24–48 h</strong> weekday arrivals; 48–96 h in Scenario 2)</td>
+        <td>Hypothesis-free DNA + RNA detection for residual moulds, PJP, NTM, <em>Nocardia</em>, <em>B. pseudomallei</em>, TBM<sup class="cite">[22]</sup>, low-burden <em>Cryptococcus</em><sup class="cite">[21]</sup>, arboviruses, and deep abscesses/tissues (Table 1A).</td>
+        <td>Negative <code>mNGS</code> never excludes <strong>pulmonary (BAL) or CNS (CSF, ~62% pooled sensitivity<sup class="cite">[16]</sup>) TB</strong>, <em>Cryptococcus</em>, or invasive moulds and never delays <code>Xpert Ultra</code>/<code>CrAg</code>/galactomannan/phenotypic AST. Apply <strong>internal-control failure rule</strong>: flag T1 DNA &lt;100 RPM (MS2 RNA; min 5M read pairs/lib)<sup class="cite">[4]</sup> (flagged CSF averaged 5,896 cells/mm³—correlate, not cut-off).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2><span class="sec-num">5.</span>Strategic Options, Scenario 1a / 1b / 2 Sizing Fork, 5-Year INR TCO &amp; Phase 2 WES Gate</h2>
+  <p>
+    <strong>Weekday-Daily vs. Batching Economic Trade-Off:</strong> <strong>UCSF’s validated precedent batched up to 8 CSF samples/run<sup class="cite">[4]</sup>; our 1-sample weekday-daily run model is a deliberate TAT-driven departure</strong> that purchases 24–48 h TAT at the cost of per-sample flow-cell amortisation (typically ~1 patient per run rather than 2–4, raising per-sample flow-cell cost 2–3× relative to batched runs). Table 5B therefore prices this single-sample weekday-daily departure transparently as the Gate 0 TCO base case alongside a batched (2–3×/week) comparator so the committee sees the exact INR cost of the TAT commitment.
+  </p>
+
+  <h3>5.1 Table 5A. Five-Option Departmental Strategy Comparison</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Strategic Option</th>
+        <th style="width: 19%;">Cost Profile</th>
+        <th style="width: 18%;">Clinical TAT</th>
+        <th style="width: 21%;">Operational &amp; Regulatory Risk</th>
+        <th style="width: 18%;">Governance Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Status Quo</strong> (Routine micro + BioFire + ad hoc send-out)</td>
+        <td>Low upfront; uncoordinated send-out spend</td>
+        <td>Host: 4–8 wks; no in-house residual <code>mNGS</code></td>
+        <td>No raw-data sovereignty; missed somatic <code>UBA1</code>/<code>NLRP3</code>; fragmented billing.</td>
+        <td><span class="badge badge-slate">Inadequate</span></td>
+      </tr>
+      <tr>
+        <td><strong>2. Full External Send-Out</strong> (Host + external <code>mNGS</code>)</td>
+        <td>No upfront CapEx; high recurring per-case fees</td>
+        <td>Host: 2–4 wks; <code>mNGS</code>: 48–96 h same-city; 3–7 d inter-city (<span class="placeholder">[AUDIT: __]</span>)</td>
+        <td>Low regulatory burden, but courier delays blunt residual ICU stewardship impact.</td>
+        <td><span class="badge badge-amber">Downtime / Weekend Backup</span></td>
+      </tr>
+      <tr>
+        <td><strong>3. Tier 1.5 Only</strong> (<code>ddPCR</code> + <code>tNGS</code>)</td>
+        <td>Moderate CapEx; lower per-test reagent cost</td>
+        <td><code>ddPCR</code>: 1–2 d; <code>tNGS</code>: 24–48 h</td>
+        <td>High sensitivity for <em>M. tb</em>/<code>UBA1</code>, but misses unexpected moulds, arboviruses &amp; novel IEI.</td>
+        <td><span class="badge badge-blue">Adopt as Tier 1.5 Bridge</span></td>
+      </tr>
+      <tr>
+        <td><strong>4. Single Short-Read Core (Recommended — Scenario 1a / 1b / 2)</strong> Weekday-Daily 24–48 h DNA+RNA <code>mNGS</code> + Blood/Marrow Deep UMI; Outsourced WES &amp; Tier 3; 5-Point Phase 2 Fork</td>
+        <td><strong>One instrument, one CMC, one ISO 15189 scope</strong>; Scenario 1a/1b/2 sized by Gate 0 audit</td>
+        <td><code>mNGS</code>: <strong>24–48 h weekday</strong> (wknd &rarr; Mon ~72–96 h or send-out; Scen. 2: 48–96 h); Deep UMI: <strong>7–10 d</strong> weekly or 2–3 d on-demand per Gate 0 TCO (1–2 d <code>ddPCR</code>); WES: 2–4 wks</td>
+        <td>Vendor-neutral open tender (GFR 2017 compliant); single-point-of-failure mitigated by 48–72 h loaner SLA, backup send-out, and Hour 0 BioFire/Xpert layer.</td>
+        <td><span class="badge badge-teal">Recommended Strategy</span></td>
+      </tr>
+      <tr>
+        <td><strong>5. Dual-Instrument CapEx</strong> (<code>GridION</code> + Mid-Throughput WES)</td>
+        <td>2× CapEx, 2× 5-yr CMC, and dual-platform FTE load</td>
+        <td>WES batching takes 4–6 mo at 3–4/mo; nanopore streaming advantage sharply narrowed post-PNplus</td>
+        <td><strong>BioFire PNplus (~1 h, answering the 7 highest-yield transmissible AMR families) + <code>Xpert Ultra</code> (~2 h) sharply narrow nanopore’s real-time streaming differentiator (off-panel OXA-23/24/58 carbapenemases in Indian ICU carbapenem-resistant <em>A. baumannii</em>, <em>S. maltophilia</em>, and <em>Burkholderia</em> spp. remain with phenotypic AST and residual <code>mNGS</code>)</strong>; premature WES CapEx; sole-source PAC risk.</td>
+        <td><span class="badge badge-amber">Not Recommended</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.1b Table 5A-bis. Gate 0 Hardware Sizing Fork — Scenario 1a vs. Scenario 1b vs. Scenario 2</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 19%;">Sizing Scenario</th>
+        <th style="width: 28%;">Gate 0 Trigger &amp; Platform Specs (PE150 Read Pairs)</th>
+        <th style="width: 27%;">Phase 1 mNGS Run Model &amp; Utilization</th>
+        <th style="width: 26%;">Phase 2 WES Path &amp; Break-Even</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Scenario 1a</strong><br><code>Illumina MiSeq i100 Plus</code><br><span class="badge badge-teal">Benchtop Default</span></td>
+        <td>Default for &lt;100–150 WES/yr if MGI DPIIT Rule 144(xi) registration is absent or FCU is unavailable/uncompetitive. Benchtop CapEx; 5M–100M PE150 read-pair cells (~7–8 h; max 30 Gb = <strong>2 WES/run</strong> at 100–150×); single flow-cell bay.</td>
+        <td>Supports <strong>weekday-daily 24–48 h <code>mNGS</code></strong> (high per-cell utilization ~60–80% on single-patient small cells) + weekly blood/marrow Deep <code>UMI</code>.</td>
+        <td>Phase 2 WES requires a <strong>second mid-throughput instrument</strong>; higher break-even <strong>N ≈ 300–400 WES/yr</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Scenario 1b</strong><br><code>MGI DNBSEQ-G99</code> (with verified DPIIT &amp; FCU)<br><span class="badge badge-teal">Dominant (#1)</span></td>
+        <td>Benchtop CapEx + <strong>dual independent flow cells</strong>: FCN (20M), FCS (40M), FCL (80M; ~12 h; 24 Gb), and <strong>FCU: 160M = 48 Gb (3/FC, 6/run) or 200M = 60 Gb (4/FC, 8/run) at 15 Gb/WES</strong>. <strong>Procurement Law Gate (GFR 2017 Rule 144(xi)):</strong> Because MGI Tech is a Chinese OEM, <strong>Rule 144(xi) of GFR 2017</strong> (Dept. of Expenditure order dated 23 July 2020) mandates <strong>DPIIT Competent Authority registration</strong> to bid—<strong>if DPIIT registration is absent, Scenario 1b is legally untenderable and the dominance order collapses to Scenario 1a regardless of FCU pricing</strong>. <strong>Gate 0 MGI India pre-tender checklist (strictly 3 items):</strong> (1) <strong>DPIIT Rule 144(xi) registration status</strong>, (2) <strong>dated INR pricing &amp; Indian availability/lead time for <code>FCU</code> (<code>940-002775-00</code>) and <code>FCN</code> (<code>940-003156-00</code>) plus written confirmation of which FCU capacity is supplied in India (160M = 48 Gb, 3 WES/FC, 6 WES/run; or 200M = 60 Gb, 4 WES/FC, 8 WES/run), which determines the Phase 2 WES break-even</strong> (if FCN is unavailable, single urgent CSFs run on FCS 40M, requiring CSF unit-cost re-verification), and (3) <strong>contractual written confirmation of PE150 read-pair counts</strong> (contractual specification check; MGI’s published PE150 outputs already confirm read pairs: <code>FCL 80M × 300 bp = 24 Gb</code>, <code>FCU 200M × 300 bp = 60 Gb</code>).</td>
+        <td>Supports <strong>weekday-daily 24–48 h <code>mNGS</code></strong> on Lane A without stranding Lane B; high per-cell utilization across small cells.</td>
+        <td><strong>Same-box Phase 2 WES activation with no second CapEx</strong>; lower break-even <strong>N ≈ 100–150 WES/yr</strong>. <em>If DPIIT Rule 144(xi) registration and FCU at acceptable INR pricing are verified, Scenario 1b dominates both 1a and Scenario 2; if DPIIT registration is absent, Scenario 1b is legally untenderable and collapses to Scenario 1a.</em></td>
+      </tr>
+      <tr>
+        <td><strong>Scenario 2</strong><br><code>AVITI</code> | <code>NextSeq 1000/2000</code> | <code>DNBSEQ-G400</code><br><span class="badge badge-blue">Last Resort (#3)</span></td>
+        <td>Considered <strong>ONLY if MGI DPIIT registration is absent or FCU is unavailable/uncompetitive</strong> AND requires <strong>both (a) a signed inter-departmental MoU naming referring departments &amp; annual WES floor (≥100–150+/yr) AND (b) documented departmental/clinical acceptance of degrading residual <code>mNGS</code> to a 48–96 h batched service</strong>.</td>
+        <td>Accepts ~70–80% idle Phase 1 capacity. <strong>Minimum flow-cell sizes (100M–550M read pairs) make weekday-daily single-sample runs uneconomical—requires 2–3×/week batching (48–96 h receipt-to-report TAT)</strong> or steep daily cartridge waste.</td>
+        <td><strong>Same-box Phase 2 WES activation</strong> (<strong>N ≈ 100–150 WES/yr</strong>). <em>Explicit risk: if committed referrals fail to materialize, idle mid-throughput capacity is sunk with no recovery path.</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 Table 5B. Five-Year INR Total Cost of Ownership (TCO) Template (Gate 0 Deliverable)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 21%;">Cost Category</th>
+        <th style="width: 51%;">Mandatory Line Items &amp; Operating Model Calibration</th>
+        <th style="width: 28%;">5-Year INR Estimate (Base vs. Comparator)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Capital Expenditure (CapEx)</strong></td>
+        <td><strong>One short-read sequencer</strong> via Gate 0 Scenario 1a / 1b / Scenario 2 (gated by both inter-departmental WES MoU <strong>AND documented clinical acceptance of 48–96 h batched <code>mNGS</code></strong>) open tender; certified Class II BSC &amp; sealed-rotor centrifuge (BSL-2+), aerosol-contained tissue homogenizer/bead-beater, Qubit, TapeStation/Bioanalyzer, thermocyclers, −80°C freezer, on-prem sovereign server, unidirectional room segregation works.</td>
+        <td><span class="placeholder">[INR QUOTE: ₹__]</span></td>
+      </tr>
+      <tr>
+        <td><strong>Hour 0 BioFire Pathway Cartridges</strong></td>
+        <td><strong>Hour 0 BioFire PNplus and BioFire ME cartridge costs</strong> on eligible <code>mNGS</code> pathways (audited explicitly so total diagnostic pathway spend is transparent alongside standalone <code>mNGS</code> reagent cost).</td>
+        <td><span class="placeholder">[INR QUOTE: ₹__/cart.]</span></td>
+      </tr>
+      <tr>
+        <td><strong>In-House Multi-Matrix mNGS Consumables</strong></td>
+        <td><strong>Gate 0 TCO mandates pricing single-sample weekday-daily runs as the base case</strong> (explicitly noting that UCSF’s validated precedent batched up to 8 CSF samples/run<sup class="cite">[4]</sup>, whereas our 1-sample weekday-daily model is a deliberate TAT-driven departure priced transparently here) alongside a <strong>batched (2–3×/week) comparator</strong> using platform-matched PE150 read-pair cells (<code>i100 Plus</code>: 25M CSF, 50M/100M BAL/pus/tissue; <code>G99</code>: FCN [≤14–16M]/FCS CSF, FCS [≤32–35M]/FCL BAL/pus, FCL/FCU tissue; Table 6A). <strong>Single-sample weekday-daily runs carry the full per-run library-prep and sequencing overhead of both the <code>NTC</code> and batch external positive control (unlike UCSF’s 8-sample batching where control costs are amortised across 8 patients).</strong> Includes supplier-certified (or IBSC-approved surrogate-verified) chaotropic-alcohol inactivation &amp; DNA+RNA library kits, rRNA depletion/cDNA, optional MBD2-Fc capture, gasket-sealed homogenizer tubes, T1/MS2 spike-ins, <strong>batch external positive control (multi-organism panel mirroring Miller et al.’s 7-organism positive control<sup class="cite">[4]</sup>)</strong>, UDI barcodes, <code>NTC</code>/controls, commercial inactivated <em>M. tb</em> LoD standards, 12–15% repeat buffer.</td>
+        <td><strong>Base (Weekday-Daily):</strong><br><span class="placeholder">[INR QUOTE: ₹__/test]</span><br><strong>Batched (2–3×/wk):</strong><br><span class="placeholder">[INR QUOTE: ₹__/test]</span></td>
+      </tr>
+      <tr>
+        <td><strong>In-House Blood/Marrow Deep UMI Consumables</strong></td>
+        <td>Targeted Deep <code>UMI</code> capture kits (full <code>UBA1</code> + <code>NLRP3</code>/<code>NOD2</code> + myeloid co-mutations), commercial 1–10% VAF standards, orthogonal confirmation controls (first 10 clinical cases dual-confirmed via <code>ddPCR</code>/Sanger). <strong>Gate 0 TCO explicitly compares weekly-batch (7–10 d) vs. on-demand (2–3 d) per-sample Deep UMI cost (e.g., on <code>i100 Plus</code> 5M/25M or <code>G99</code> FCN/FCS); if costs converge at audited volume (~20–30/yr), 2–3 d on-demand becomes the default Deep UMI TAT at no additional cost.</strong></td>
+        <td><strong>Weekly Batch (7–10 d):</strong><br><span class="placeholder">[INR QUOTE: ₹__/test]</span><br><strong>On-Demand (2–3 d):</strong><br><span class="placeholder">[INR QUOTE: ₹__/pt]</span></td>
+      </tr>
+      <tr>
+        <td><strong>Departmental People (FTEs)</strong></td>
+        <td><strong>2.5–3.0 FTE</strong> cross-trained departmental wet-lab technologists (segregated host-somatic vs. <code>mNGS</code> benches + leave cover), <strong>1.0 FTE</strong> clinical bioinformatician, <strong>0.25–0.5 FTE somatic variant-curation allocation (or formal co-sign-off with existing hematopathology)</strong>, and protected time for split NABL signatories (<strong>MD Microbiologist</strong>; <strong>MD Pathology / Molecular Genetics</strong>).</td>
+        <td><span class="placeholder">[LOCAL HR: ₹__/yr]</span></td>
+      </tr>
+      <tr>
+        <td><strong>Recurring, Downtime SLA &amp; Weekend Backup</strong></td>
+        <td>5-year CMC/AMC for the single sequencer (<strong>≤48–72 h engineer response + loaner SLA</strong>), sovereign archival storage, NABL EQA &amp; §7.3.7.3 inter-lab exchange, post-update re-verification, GST (customs duty embedded in local INR distributor quotes; separate only on direct foreign import), outsourced NABL Clinical WES (~36–48/yr), Tier 3 long-read, and <strong>weekend/downtime backup NABL send-out SLA tied explicitly to the audited <span class="placeholder">[AUDIT: __%]</span> weekend arrival volume (Table 5C)</strong>.</td>
+        <td><span class="placeholder">[INR QUOTE: ₹__/yr]</span><br><strong>Weekend Backup SLA:</strong><br><span class="placeholder">[INR QUOTE: ₹__/yr]</span></td>
+      </tr>
+      <tr>
+        <td><strong>Output Decision Metrics (Calibrated to Base Case)</strong></td>
+        <td><strong>Standalone <code>mNGS</code> cost per reportable result (INR)</strong> and <strong>KPI 5 combined-pathway cost per changed clinical decision (INR: BioFire cartridge + single-sample weekday-daily <code>mNGS</code> + controls)</strong> audited at Gate 2 &amp; 6-monthly Gate 3 reviews alongside the batched comparator.</td>
+        <td><strong>Base Case KPI 5:</strong><br><span class="placeholder">[GATE 2 AUDIT: ₹__]</span><br><strong>Batched Comparator:</strong><br><span class="placeholder">[GATE 2 AUDIT: ₹__]</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.3 Table 5C. 12-Month Local Demand &amp; Arrival-Timing Audit Template (Gate 0 Prerequisite)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Departmental Clinical Cohort / Residual Matrix</th>
+        <th style="width: 17%;">Eligible Patients / Year</th>
+        <th style="width: 19%;">Weekday vs. Weekend / Holiday Split (<span class="placeholder">[AUDIT: __%]</span>)</th>
+        <th style="width: 17%;">Current Send-Out Spend (INR)</th>
+        <th style="width: 17%;">Current Observed TAT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Adult Autoinflammatory / <code>VEXAS</code> / Clonal Myeloid</td>
+        <td><span class="placeholder">[AUDIT: __ /yr]</span></td>
+        <td>N/A (7–10 d weekly or 2–3 d on-demand per Gate 0 TCO)</td>
+        <td><span class="placeholder">[AUDIT: ₹__]</span></td>
+        <td><span class="placeholder">[AUDIT: __ d]</span></td>
+      </tr>
+      <tr>
+        <td>2. Adult-Onset IEI / PID &amp; OI (Committed WES/yr; est. ~36–48)</td>
+        <td><span class="placeholder">[AUDIT: __ /yr]</span></td>
+        <td>N/A (outsourced)</td>
+        <td><span class="placeholder">[AUDIT: ₹__]</span></td>
+        <td><span class="placeholder">[AUDIT: __ d]</span></td>
+      </tr>
+      <tr>
+        <td>3a. Residual <strong>PNplus-neg / culture-neg BALs</strong></td>
+        <td><span class="placeholder">[AUDIT: __ /yr]</span></td>
+        <td><span class="placeholder">[__% Wkday]</span><br><span class="placeholder">[__% Wknd]</span></td>
+        <td><span class="placeholder">[AUDIT: ₹__]</span></td>
+        <td><span class="placeholder">[AUDIT: __ h/d]</span></td>
+      </tr>
+      <tr>
+        <td>3b. Residual <strong>ME-neg unexplained CSFs</strong></td>
+        <td><span class="placeholder">[AUDIT: __ /yr]</span></td>
+        <td><span class="placeholder">[__% Wkday]</span><br><span class="placeholder">[__% Wknd]</span></td>
+        <td><span class="placeholder">[AUDIT: ₹__]</span></td>
+        <td><span class="placeholder">[AUDIT: __ h/d]</span></td>
+      </tr>
+      <tr>
+        <td>3c. Culture-neg <strong>Pus / Abscess &amp; Fresh Tissues</strong></td>
+        <td><span class="placeholder">[AUDIT: __ /yr]</span></td>
+        <td><span class="placeholder">[__% Wkday]</span><br><span class="placeholder">[__% Wknd]</span></td>
+        <td><span class="placeholder">[AUDIT: ₹__]</span></td>
+        <td><span class="placeholder">[AUDIT: __ h/d]</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5.4: 5-POINT COMPOSITE PHASE 2 WES GO/NO-GO GATE -->
+  <div class="callout-panel blue">
+    <h4>5.4 Phase 2 Dedicated WES Internalization — 5-Point Composite Go/No-Go Gate</h4>
+    <p>
+      At ~3–4 WES/month (~36–48/year), filling a 16–24 sample mid-throughput batch takes 4–6 months (worse than 2–4 week NABL send-out TAT) and fails to amortize dedicated variant-curation staffing. Incremental break-even volume is governed explicitly by:
+    </p>
+    <div class="formula-box">N_breakeven = Annual incremental fixed cost &divide; (send-out price &minus; in-house marginal cost)</div>
+    <p>
+      Under <strong>Scenario 1b</strong> (<code>DNBSEQ-G99</code> with verified FCU cells) or <strong>Scenario 2</strong> (instrument CapEx already sunk to <code>mNGS</code>), the dominant incremental fixed cost is a dedicated <strong>Clinical Variant Scientist / Geneticist</strong>, yielding an indicative <strong>N ≈ 100–150 WES/yr</strong> (versus <strong>N ≈ 300–400 WES/yr</strong> under <strong>Scenario 1a</strong>, where WES must fund a second mid-throughput instrument). <strong>ALL FIVE composite criteria must be met simultaneously</strong> before triggering Phase 2 WES internalization:
+    </p>
+    <ol>
+      <li><strong>Audited host volume ≥ N</strong> (computed from actual Gate 0 local INR quotations and sustained over 12 consecutive months).</li>
+      <li><strong>5-year TCO break-even</strong> (plus documented spare instrument capacity under Scenario 1b/2 so batched WES never delays urgent <code>mNGS</code>).</li>
+      <li><strong>Documented send-out TAT harm</strong> (real audited local cases where 2–4 week send-out delay materially altered clinical management—not assertion).</li>
+      <li><strong>Named variant-curation capacity secured</strong> (dedicated Clinical Variant Scientist / Geneticist FTE funded for ACMG/AMP VUS curation).</li>
+      <li><strong>Host NABL genetics signatory competence identified</strong> under ISO 15189:2022 for germline WES.</li>
+    </ol>
+    <p>
+      <strong>NO-GO as a Legitimate Steady State:</strong> Continuing outsourced NABL Clinical WES with mandatory raw-data return and zero-marginal-cost local data-only reanalysis is a <strong>legitimate, successful steady state—not a holding pattern or failure</strong>.
+    </p>
+  </div>
+
+  <!-- SECTION 6 -->
+  <h2><span class="sec-num">6.</span>Unified Inactivate-First Short-Read mNGS Workflow, Biosafety &amp; Governance</h2>
+  <p>
+    Live enzymatic saponin/DNase host depletion of un-inactivated specimens was abandoned because it creates aerosol hazards prior to pathogen inactivation while degrading viral RNA, cell-free microbial DNA, and fragile Gram-negative bacteria<sup class="cite">[6,7]</sup>. Instead, every specimen enters a <strong>weekday-daily inactivate-first chemical protocol inside a certified Class II BSC under BSL-2+ (BSL-2 with TB precautions)</strong>, preserving intact viral RNA and cfDNA across all matrices. Because undepleted BAL carries 99.9–99.99% host DNA, Table 6A allocates <strong>20–50M PE150 read pairs/sample</strong> (acceptance defined by minimum recovered microbial read pairs against T1 internal control) and benchmarks <strong>post-extraction CpG-methylation host DNA depletion (MBD2-Fc capture, e.g., NEBNext Microbiome DNA Enrichment)</strong> as a Gate 1B DNA-arm optimization variable (compatible with chemical inactivation; RNA arm remains undepleted). <strong>Fragment-size constraint:</strong> NEBNext <code>MBD2-Fc</code> requires intact host DNA <strong>≥15 kb and free of low-MW fragments</strong> and therefore fails on short antibiotic-lysed cfDNA; Gate 1B’s benchmark must test <strong>paired high-MW cellular vs. cfDNA-rich BAL specimens</strong> alongside fungal CpG-capture loss. <strong>Specimen rules (Gate 1-validated):</strong> minimum volume <span class="placeholder">[__ mL]</span>; stabiliser <span class="placeholder">[__]</span>; storage <span class="placeholder">[__ °C]</span>; <strong>maximum hold time <span class="placeholder">[__ h]</span></strong>.
+  </p>
+
+  <h3>Table 6A. Specimen Matrix-to-Platform Routing &amp; PE150 Read-Pair Flow-Cell Math</h3>
+  <p class="table-note" style="margin-top:0;"><em>Unit Definition:</em> All sequencing depths and flow-cell capacities below refer strictly to <strong>PE150 read pairs</strong> (clusters; 1M read pairs = 2M single reads = ~0.3 Gb at 2×150 bp).</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 23%;">Specimen Matrix &amp; Gate</th>
+        <th style="width: 21%;">Flow-Cell Allocation (PE150 Read Pairs)</th>
+        <th style="width: 19%;">Target Depth &amp; TAT</th>
+        <th style="width: 37%;">Pre-Analytical Rules &amp; Biological Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CSF &amp; Non-Purulent Sterile Fluids</strong><br><span class="badge badge-blue">Gate 1A (Mo 3–9)</span></td>
+        <td><strong><code>i100 Plus</code>:</strong> 25M (1 urgent pt).<br><strong><code>G99</code>:</strong> FCN (20M; 1 urgent pt capped ≤14–16M pairs + NTC &amp; batch positive control), or <strong>FCS (40M)</strong> when a full 20M pairs is required (or if FCN is unavailable in India; 1–2 pts).</td>
+        <td><strong>10–20M pairs / pt</strong> (≥5–10M/lib)<br><strong>24–48 h weekday</strong><br>(48–96 h Scen. 2)</td>
+        <td>Matches UCSF CSF architecture<sup class="cite">[3,4]</sup> with T1 (DNA) &amp; MS2 (RNA) spike-ins (<strong>5–10M PE150 read pairs/lib [10–20M pairs/pt] is a deliberate 2× read-count depth buffer</strong> over Miller et al. 2019’s minimum of 5M single reads/library [targeting 5–20M single-end reads/lib]<sup class="cite">[4]</sup> to strengthen split DNA + RNA sensitivity); <strong>preserves RNA viruses (e.g., enterovirus, JE, West Nile), enveloped DNA viruses (e.g., HSV, VZV), and cfDNA</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>BAL &amp; Tracheal Aspirate</strong><br><span class="badge badge-teal">Gate 1B (Mo 6–12)</span></td>
+        <td><strong><code>i100 Plus</code>:</strong> 50M (1 urgent pt) or 100M (2 pts).<br><strong><code>G99</code>:</strong> FCS (40M; 1 urgent pt capped ≤32–35M pairs + NTC &amp; batch positive control) or <strong>FCL (80M)</strong> (1 deep 50M pt or 2 standard pts).</td>
+        <td><strong>20–50M pairs / pt</strong><br><strong>24–48 h weekday</strong><br>(48–96 h Scen. 2)</td>
+        <td>Acceptance defined by <strong>minimum recovered microbial read count against T1 internal control</strong> (20–50M PE150 read pairs as operational means at 99.9–99.99% host DNA). Gate 1B benchmarks <strong>MBD2-Fc</strong> DNA-arm enrichment vs. undepleted depth on <strong>paired high-MW cellular vs. cfDNA-rich BAL specimens</strong> (NEBNext <code>MBD2-Fc</code> requires intact host DNA ≥15 kb free of low-MW fragments and fails on short antibiotic-lysed cfDNA) alongside fungal CpG-capture loss; adds validated RNA virus arm.</td>
+      </tr>
+      <tr>
+        <td><strong>Pus / Abscess Aspirates / Empyema / Purulent Synovial</strong><br><span class="badge badge-amber">Gate 1C (Mo 12–20)</span></td>
+        <td><strong><code>i100 Plus</code>:</strong> 50M (1 pus) or 100M (2 pus).<br><strong><code>G99</code>:</strong> FCS (40M; 1 pus capped ≤32–35M pairs + NTC &amp; batch positive control) or <strong>FCL (80M)</strong> (2 pus).</td>
+        <td><strong>20–40M pairs / pt</strong><br><strong>24–48 h weekday</strong><br>(48–96 h Scen. 2)</td>
+        <td>Acceptance defined by <strong>minimum recovered microbial read count / T1 internal-control pass</strong> (20–40M PE150 read pairs as operational means to overcome &gt;99.9% neutrophil DNA and capture antibiotic-lysed cfDNA).</td>
+      </tr>
+      <tr>
+        <td><strong>Fresh / Frozen Sterile Tissue Biopsies</strong> (lymph node, brain, lung, bone, valve, solid organ)<br><span class="badge badge-amber">Gate 1C (Mo 12–20)</span></td>
+        <td><strong><code>i100 Plus</code>:</strong> 100M (1–2 tissues).<br><strong><code>G99</code>:</strong> <strong>FCL (80M)</strong> (1 deep 50M tissue or 2 standard tissues) or <strong>FCU (160–200M)</strong> (multi-tissue batch).</td>
+        <td><strong>20–50M pairs / pt</strong><br><strong>24–48 h weekday</strong><br>(48–96 h Scen. 2)</td>
+        <td>Mandate <strong>“Fresh Tissue First” Hour 0 split</strong> before formalin; homogenized in gasket-sealed tubes loaded/unloaded strictly inside Class II BSC in chemical inactivation buffer. <strong>FFPE last-resort fallback (with blank paraffin-block control) applies strictly to pathogen <code>mNGS</code>.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="figure-box">
+    
+<svg viewBox="0 0 680 296" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unified Inactivate-First Short-Read Clinical mNGS Workflow Across All Specimen Matrices">
+  <defs>
+    <marker id="arr-m2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="296" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top Banner -->
+  <rect x="10" y="8" width="660" height="22" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="0.9"/>
+  <text x="340" y="22.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400E">INACTIVATE-FIRST BSL-2+ (NTEP) · 24–48 h [1a/1b] / 48–96 h [2] (PE150 READ PAIRS)</text>
+
+  <!-- Stage 1 -->
+  <g>
+    <rect x="10" y="38" width="124" height="248" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+    <rect x="10" y="38" width="124" height="24" rx="5" fill="#0F172A"/>
+    <rect x="10" y="54" width="124" height="8" fill="#0F172A"/>
+    <text x="72" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">1. Inactivate First</text>
+
+    <rect x="15" y="67" width="114" height="50" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.8"/>
+    <text x="72" y="79" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#92400E">CLASS II BSC</text>
+    <text x="72" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#78350F">Chaotropic-alcohol</text>
+    <text x="72" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#78350F">≥6-log kill (cert.)</text>
+
+    <text x="16" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Liquids: hold</text>
+    <text x="21" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">before spin/lysis</text>
+    <text x="16" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Tissue: sealed</text>
+    <text x="21" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">tube in BSC</text>
+    <text x="21" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">+ post-hold</text>
+    <text x="16" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• NTC, T1/MS2 &amp;</text>
+    <text x="21" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">Batch Pos. Ctrl</text>
+
+    <rect x="15" y="222" width="114" height="22" rx="4" fill="#FEF2F2" stroke="#F87171" stroke-width="0.8"/>
+    <text x="72" y="236" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#991B1B">Hard Stop: NiV/Rabies</text>
+
+    <text x="16" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">~0.5–1.0 h (Ind.)</text>
+  </g>
+
+  <line x1="134" y1="162" x2="143" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m2)"/>
+
+  <!-- Stage 2 -->
+  <g>
+    <rect x="146" y="38" width="124" height="248" rx="5" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.1"/>
+    <rect x="146" y="38" width="124" height="24" rx="5" fill="#047857"/>
+    <rect x="146" y="54" width="124" height="8" fill="#047857"/>
+    <text x="208" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">2. Lysis &amp; Prep</text>
+
+    <text x="152" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">Post-Inactivation</text>
+    <text x="152" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Bead-beating</text>
+    <text x="157" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">(moulds/PJP/AFB)</text>
+    <text x="152" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">• Split total NA:</text>
+    <text x="157" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">DNA + rRNA-dep.</text>
+    <text x="157" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">cDNA/RNA lib.</text>
+    <text x="152" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">• Gate 1B Opt.:</text>
+    <text x="157" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">MBD2-Fc CpG</text>
+    <text x="157" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">on BAL DNA</text>
+    <text x="152" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• UDI barcodes</text>
+    <text x="152" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">~4.0–6.0 h (Ind.)</text>
+  </g>
+
+  <line x1="270" y1="162" x2="279" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m2)"/>
+
+  <!-- Stage 3 -->
+  <g>
+    <rect x="282" y="38" width="128" height="248" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+    <rect x="282" y="38" width="128" height="24" rx="5" fill="#1D4ED8"/>
+    <rect x="282" y="54" width="128" height="8" fill="#1D4ED8"/>
+    <text x="346" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">3. Short-Read Core</text>
+
+    <text x="288" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Platform-Specific Cells</text>
+    <text x="288" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">• CSF (10–20M pairs):</text>
+    <text x="293" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">i100+ 25M | FCN ≤16M/FCS</text>
+    <text x="288" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">• BAL (20–50M pairs):</text>
+    <text x="293" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">i100+ 50M/100M</text>
+    <text x="293" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">G99 FCS (≤32–35M)/FCL</text>
+    <text x="288" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">• Pus / Fresh Tissue:</text>
+    <text x="293" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">i100+ 50–100M | G99</text>
+    <text x="293" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">FCS / FCL / FCU</text>
+    <text x="288" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">• Deep UMI:</text>
+    <text x="293" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Wkly or 2–3 d (Gate 0)</text>
+    <text x="288" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">~7–12 h PE150</text>
+  </g>
+
+  <line x1="410" y1="162" x2="419" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m2)"/>
+
+  <!-- Stage 4 -->
+  <g>
+    <rect x="422" y="38" width="120" height="248" rx="5" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.1"/>
+    <rect x="422" y="38" width="120" height="24" rx="5" fill="#B45309"/>
+    <rect x="422" y="54" width="120" height="8" fill="#B45309"/>
+    <text x="482" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">4. Filter &amp; Call</text>
+
+    <text x="428" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Frozen On-Prem</text>
+    <text x="428" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• Human scrub</text>
+    <text x="433" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">(GRCh38 / T2T;</text>
+    <text x="433" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">DPDP safeguard)</text>
+    <text x="428" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• T1/MS2 QC gate</text>
+    <text x="428" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• RPM-r vs. NTC</text>
+    <text x="428" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• ≥3 viral regions</text>
+    <text x="428" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• Low-read M. tb</text>
+    <text x="428" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• Cross-talk check</text>
+    <text x="428" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">~1.0–2.0 h (Ind.)</text>
+  </g>
+
+  <line x1="542" y1="162" x2="551" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m2)"/>
+
+  <!-- Stage 5 -->
+  <g>
+    <rect x="554" y="38" width="116" height="248" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1"/>
+    <rect x="554" y="38" width="116" height="24" rx="5" fill="#0F172A"/>
+    <rect x="554" y="54" width="116" height="8" fill="#0F172A"/>
+    <text x="612" y="53.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">5. Sign-Off</text>
+
+    <text x="560" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">NABL Release</text>
+    <text x="560" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• Designated MD</text>
+    <text x="565" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Microbiologist</text>
+    <text x="560" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• Critical phone</text>
+    <text x="565" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">escalation SOP</text>
+    <text x="560" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">• CSB audit log</text>
+    <text x="560" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Auth: ~0.5–1 h</text>
+    <text x="560" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#047857">Weekday TAT:</text>
+    <text x="560" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#1D4ED8">24–48 h [1a/1b]</text>
+    <text x="560" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#64748B">Wknd → 72–96 h/Ref</text>
+  </g>
+</svg>
+
+    <figcaption class="figure-caption">
+      <strong>Figure 2. Unified Inactivate-First Short-Read Clinical <code>mNGS</code> Workflow (BSL-2 with TB Precautions).</strong> Liquid specimens undergo supplier-certified (or IBSC-approved surrogate-verified) chaotropic-alcohol chemical inactivation in a Class II BSC prior to centrifugation/bead-beating; solid tissues are homogenized in gasket-sealed tubes loaded/unloaded strictly inside the BSC in chemical inactivation buffer with post-homogenization hold. Weekday-daily small runs deliver 24–48 h weekday TAT in Scenario 1a/1b (48–96 h if Scenario 2 is selected; Friday-evening/weekend arrivals enter Monday’s run [~72–96 h] or backup send-out).
+    </figcaption>
+  </figure>
+
+  <figure class="figure-box">
+    
+<svg viewBox="0 0 680 268" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative Read Composition and Short-Read Organism-Class Reporting Criteria">
+  <defs>
+    <marker id="arr-f3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="268" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Panel 1 -->
+  <g>
+    <rect x="10" y="10" width="208" height="248" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+    <rect x="10" y="10" width="208" height="26" rx="6" fill="#334155"/>
+    <rect x="10" y="28" width="208" height="8" fill="#334155"/>
+    <text x="114" y="26.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">RAW SPECIMEN (ILLUSTRATIVE)</text>
+
+    <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">Pre-Filter Read Composition</text>
+
+    <rect x="18" y="59" width="192" height="20" rx="4" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8"/>
+    <rect x="18" y="59" width="160" height="20" rx="4" fill="#94A3B8"/>
+    <rect x="178" y="59" width="20" height="20" fill="#F59E0B"/>
+    <rect x="198" y="59" width="12" height="20" rx="2" fill="#047857"/>
+    <text x="98" y="72.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Dominant Human DNA</text>
+
+    <rect x="18" y="90" width="8" height="8" rx="2" fill="#94A3B8"/>
+    <text x="31" y="97.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">Host: ~6.6 pg/cell (99.9%+)</text>
+
+    <rect x="18" y="108" width="8" height="8" rx="2" fill="#F59E0B"/>
+    <text x="31" y="115.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">Kitome &amp; airway flora</text>
+
+    <rect x="18" y="126" width="8" height="8" rx="2" fill="#047857"/>
+    <text x="31" y="133.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">Pathogen: ~0.004 pg/cell</text>
+
+    <rect x="18" y="148" width="192" height="100" rx="4" fill="#FEF3C7" stroke="#FDE68A" stroke-width="0.9"/>
+    <text x="25" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400E">Internal-Control Rule [4]:</text>
+    <text x="25" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#92400E">Flag reduced sensitivity if</text>
+    <text x="25" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#92400E">T1 DNA &lt;100 RPM (MS2</text>
+    <text x="25" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#92400E">RNA; min 5M pairs/lib).</text>
+    <text x="25" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#92400E">Flagged CSF avg. 5,896</text>
+    <text x="25" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#92400E">cells/mm³ (correlate).</text>
+  </g>
+
+  <line x1="218" y1="134" x2="231" y2="134" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-f3)"/>
+
+  <!-- Panel 2 -->
+  <g>
+    <rect x="235" y="10" width="208" height="248" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.1"/>
+    <rect x="235" y="10" width="208" height="26" rx="6" fill="#1D4ED8"/>
+    <rect x="235" y="28" width="208" height="8" fill="#1D4ED8"/>
+    <text x="339" y="26.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">HOST FILTER &amp; RPM-r SCORING</text>
+
+    <rect x="243" y="44" width="192" height="62" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+    <text x="250" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">1. PE150 Depth + MBD2-Fc</text>
+    <text x="250" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">CSF: 10–20M; BAL/pus/tiss:</text>
+    <text x="250" y="87" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">20–50M pairs. Gate 1B tests</text>
+    <text x="250" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">MBD2-Fc CpG on BAL DNA.</text>
+
+    <rect x="243" y="114" width="192" height="62" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+    <text x="250" y="129" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">2. In-Silico Host Scrub</text>
+    <text x="250" y="143" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">Align &amp; purge human reads</text>
+    <text x="250" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">vs. GRCh38 / T2T-CHM13</text>
+    <text x="250" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">on-prem (DPDP safeguard).</text>
+
+    <rect x="243" y="184" width="192" height="64" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="0.9"/>
+    <text x="250" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">3. RPM-r &amp; UDI Guard</text>
+    <text x="250" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">RPM-r = RPM(pt)/RPM(NTC).</text>
+    <text x="250" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">UDI + Gate 1 cross-talk</text>
+    <text x="250" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#1E293B">ceiling (separate from QC).</text>
+  </g>
+
+  <line x1="443" y1="134" x2="456" y2="134" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-f3)"/>
+
+  <!-- Panel 3 -->
+  <g>
+    <rect x="460" y="10" width="210" height="248" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+    <rect x="460" y="10" width="210" height="26" rx="6" fill="#047857"/>
+    <rect x="460" y="28" width="210" height="8" fill="#047857"/>
+    <text x="565" y="26.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">REPORTING RULES</text>
+
+    <text x="468" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">• Bacteria / Fungi / Parasites:</text>
+    <text x="474" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">RPM-r ≥ 10 + dist. coverage</text>
+    <text x="474" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#475569">(BAL ROC cut-offs)</text>
+
+    <text x="468" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">• Viruses (RNA &amp; DNA):</text>
+    <text x="474" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">≥3 non-overlapping regions</text>
+
+    <text x="468" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#B45309">• M. tuberculosis Exception:</text>
+    <text x="474" y="139" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Low-read + orthogonal confirm</text>
+
+    <text x="468" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0F172A">• AMR &amp; MAPQ:</text>
+    <text x="474" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Validation MAPQ; selected</text>
+    <text x="474" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">AMR (OXA-23 off-PNplus;</text>
+    <text x="474" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#334155">no BAL host; AST mandatory)</text>
+
+    <rect x="468" y="206" width="194" height="42" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.9"/>
+    <text x="565" y="223" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#065F46">NABL MD Microbiologist</text>
+    <text x="565" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" fill="#065F46">+ Retrospective CSB Audit</text>
+  </g>
+</svg>
+
+    <figcaption class="figure-caption">
+      <strong>Figure 3. Illustrative Read Composition &amp; Unified Short-Read Reporting Criteria.</strong> Read proportions are illustrative. All in-house <code>mNGS</code> matrices share the frozen short-read pipeline enforcing <code>RPM-r ≥ 10</code> (bacteria/fungi/parasites, with Gate 1B ROC-calibrated colonization cut-offs for BAL), ≥3 non-overlapping viral regions<sup class="cite">[4]</sup>, a low-read <em>M. tuberculosis</em> exception, validation-derived <code>MAPQ</code>, unique dual indices (UDI), and selected acquired AMR genes (noting short reads cannot reliably assign plasmid host in polymicrobial BAL; BioFire PNplus answers the 7 highest-yield transmissible AMR families in ~1 h<sup class="cite">[19,23]</sup>, whereas off-panel OXA-23/24/58 carbapenemases in Indian ICU CRAB, <em>S. maltophilia</em>, and <em>Burkholderia</em> spp. remain with phenotypic AST and residual <code>mNGS</code>).
+    </figcaption>
+  </figure>
+
+  <div class="callout-panel amber">
+    <h4>Mandatory Departmental Biosafety Annex (BSL-2+ = BSL-2 with TB Precautions — Authorized by MD Microbiologist &amp; IBSC)</h4>
+    <ul>
+      <li><strong>Pre-Analytical Biosafety Hard Stop — Nipah, Rabies &amp; VHF:</strong> Clinically suspected Nipah virus (NiV), rabies, or viral hemorrhagic fever (VHF) &rarr; HARD STOP: do not open or process in-house (NiV inactivation requires BSL-3/MBSL-3; propagation BSL-4); refer immediately to ICMR-NIV or the designated state reference laboratory and notify.</li>
+      <li><strong>BSL-2 with TB Precautions &amp; Kill-Curve Basis:</strong> Direct nucleic acid extraction from uncultured clinical specimens operates under <strong>BSL-2+ (formal Indian designation: BSL-2 with TB precautions</strong> per the <strong>NTEP/RNTCP TB Laboratory Biosafety Manual</strong>—certified Class II BSC, sealed-rotor centrifugation, written <code>IBSC</code>-approved institutional risk assessment). Live virulent TB propagation (BSL-3) is never performed; Gate 1 LoD panels use <strong>commercial heat-inactivated or gamma-irradiated <em>M. tuberculosis</em> reference controls</strong>. <strong>≥6-log inactivation of <em>M. tuberculosis</em> and <em>Burkholderia pseudomallei</em>:</strong> <strong>Supplier inactivation certification requested in Gate 0; where unavailable, adopt published chaotropic-alcohol inactivation data paired with an in-house non-BSL-3 surrogate kill curve (<em>M. smegmatis</em> or BCG) under a written IBSC-approved risk assessment</strong> (no in-house live virulent <em>M. tb</em> kill-curve testing).</li>
+      <li><strong>Liquid vs. Solid Tissue Inactivation Sequence:</strong> Liquid specimens (BAL, CSF, liquefied pus) undergo chemical inactivation inside the Class II BSC prior to centrifugation or bead-beating. <strong>Solid tissue biopsies are homogenized inside gasket-sealed aerosol-containment bead-beating tubes loaded and unloaded strictly inside the Class II BSC in chemical inactivation buffer</strong>, followed by the specified post-homogenization chemical hold time before leaving the BSC. Chemical inactivation preserves viral RNA and cfDNA (heat inactivation is permitted only on DNA-only aliquots).</li>
+      <li><strong>Segregation, Run Controls &amp; Contamination Guards:</strong> Gasket-sealed rotors and strict unidirectional room segregation; blood/marrow Deep <code>UMI</code> and clinical <code>mNGS</code> never share pre-PCR benches or pipettes. Every clinical <code>mNGS</code> batch includes a <strong>batch external positive control (multi-organism panel mirroring Miller et al.’s 7-organism positive control<sup class="cite">[4]</sup>)</strong> alongside <code>NTC</code> and <code>T1/MS2</code> internal spike-ins, gated prior to result release.</li>
+    </ul>
+  </div>
+
+  <div class="callout-panel">
+    <h4>Split NABL Signatory Competence, Institutional Scope Clearance &amp; Weekend Route Governance</h4>
+    <ul>
+      <li><strong>Institutional Scope Clearance &amp; Split NABL 112 Signatories:</strong> Gate 0 establishes a <strong>formal institutional scope-clearance and signatory empanelment agreement</strong> authorizing clinical <code>mNGS</code> and BSL-2+ (BSL-2 with TB precautions) microbiology SOPs under a <strong>designated MD Microbiologist</strong> on the departmental NABL Authorized Signatory roster, and Blood/Marrow Deep <code>UMI</code> reports under a <strong>designated MD Pathology / Molecular Genetics / Hematology signatory</strong>.</li>
+      <li><strong>Weekend / After-Hours Send-Out Governance:</strong> <strong>Weekend/after-hours specimens routed to the backup NABL send-out partner are reported under the reference laboratory’s NABL accreditation scope, and the requesting clinician is explicitly notified which assay (in-house vs. reference partner) produced the result.</strong></li>
+      <li><strong>Retrospective Departmental CSB &amp; Safety Policies:</strong> The standing <strong>Departmental Clinical Sequencing Board (<code>CSB</code>)</strong> conducts retrospective audits and enforces written SOPs for <strong>(1) critical-result telephone escalation</strong>, <strong>(2) amended reports</strong>, and <strong>(3) false-positive adjudication</strong>. Negative <code>mNGS</code> never delays <code>Xpert Ultra</code>, <code>CrAg</code>, galactomannan, or empiric therapy.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7 -->
+  <h2><span class="sec-num">7.</span>Indian Regulatory Pathway, Data Sovereignty, Ethics &amp; Pilot KPIs</h2>
+
+  <h3>Indian Regulatory, Procurement Law, Accreditation &amp; Change-Control Pathway</h3>
+  <ul>
+    <li><strong>Indian Public Procurement Law (GFR 2017, PPP-MII &amp; GeM):</strong> Capital acquisition must satisfy three Gate 0 statutory checks before tender drafting: (1) <strong>Rule 144(xi), GFR 2017</strong> (Dept. of Expenditure order dated 23 July 2020) mandates that any bidder or OEM from a country sharing a land border with India (applicable to MGI Tech as a Chinese OEM) hold <strong>DPIIT Competent Authority registration</strong> to be eligible to bid—if DPIIT registration is absent, Scenario 1b is legally untenderable and the dominance order collapses to Scenario 1a regardless of FCU pricing; (2) <strong>Rule 161(iv), GFR 2017</strong> bars Global Tender Enquiry (GTE) for procurements up to ₹200 crore without Competent Authority exemption (noting the distinct <strong>research-equipment exemption route for notified educational/research institutes vs. Ministry/Cabinet Secretariat approval required for clinical GTEs</strong>); and (3) <strong>PPP-MII (Public Procurement [Preference to Make in India]) Class-I/II local supplier preference</strong> plus formal selection of the <strong>GeM vs. non-GeM</strong> procurement pathway.</li>
+    <li><strong>CDSCO Medical Device Rules &amp; Legal Clearance:</strong> Under applicable <strong>CDSCO MDR 2017 provisions and current IVD FAQs</strong> (Doc No. CDSCO/IVD/FAQ/03/2022, Q17 &amp; Q33)<sup class="cite">[13]</sup>, the RUO exemption applies to products not intended for clinical diagnosis; MDR 2017 licenses commercial products placed on the market rather than hospital in-house tests (India has no separate LDT licensing pathway). The operative clinical quality route is <strong>NABL ISO 15189:2022 scope extension</strong>. Gate 0 mandates a <strong>written CDSCO and institutional legal opinion</strong> plus formal institutional scope-clearance and signatory empanelment prior to Gate 3 clinical reporting.</li>
+    <li><strong>NABL (ISO 15189:2022) Assessment Cycle &amp; Validation Benchmarks:</strong> All in-house <code>mNGS</code> and Deep <code>UMI</code> assays operate within <strong>NABL (ISO 15189:2022)</strong> accreditation scope under split NABL 112 signatories (MD Microbiologist for <code>mNGS</code>; MD Pathology/Molecular Genetics/Hematology for Deep <code>UMI</code>, with first 10 clinical Deep <code>UMI</code> cases dual-confirmed orthogonally), with mandatory EQA or documented §7.3.7.3 inter-lab exchange. <strong>NABL ISO 15189:2022 scope grant is realistically expected at Months 21–27 given assessment and CAPA-closure timelines. Where clinical need requires release between filing and grant, the ≤6-month interim transition—governed by all four hard guardrails (max 6-month cap, named institutional approving authority, explicit patient-facing consent stating pending NABL accreditation, and automatic hard stop on expiry)—serves as the planned bridge across the assessment cycle (e.g., Mo 15–21 for CSF/Deep UMI; Mo 18–24 for BAL). If NABL assessment/CAPA closure extends beyond the 6-month interim cap (e.g., past Mo 21 for CSF/Deep UMI or Mo 24 for BAL), in-house clinical reporting automatically pauses and reverts to the backup NABL send-out SLA until scope grant is issued.</strong> Gate 1A–1C validation enrolls all-comers CSF/BAL (residual gate applied in Gate 2/3 service only) and adopts <strong>ICMR 2025</strong><sup class="cite">[14]</sup> and <strong>Schlaberg et al., <em>Arch Pathol Lab Med</em> 2017</strong><sup class="cite">[17]</sup> (<strong>ASM/CAP</strong>) alongside CLSI MM09.</li>
+    <li><strong>IEC &amp; IBSC Approvals &amp; Frozen Pipeline Change-Control:</strong> Both <strong>Institutional Ethics Committee (<code>IEC</code>)</strong> approval and <strong>Institutional Biosafety Committee (<code>IBSC</code>)</strong> sign-off (covering the BSL-2 with TB precautions risk assessment per the <strong>NTEP/RNTCP TB Laboratory Biosafety Manual</strong>, the pre-analytical NiV/rabies/VHF hard stop, and Gate 0 supplier inactivation certification or non-BSL-3 <em>M. smegmatis</em>/BCG surrogate kill-curve fallback) are required before Gate 1–2 pilot/shadow phases. Software, databases, chemistry, and variant callers are <strong>frozen under formal change control</strong>; any update triggers documented re-verification before clinical release.</li>
+  </ul>
+
+  <h3>Data Sovereignty (DPDP Act &amp; Rules 2025), Archival Schedule &amp; Clinical Ethics</h3>
+  <ul>
+    <li><strong>DPDP Act &amp; Notified DPDP Rules, 2025 (G.S.R. 846(E); Core Duties Effective 13 May 2027):</strong> On-premise processing and archival of in-house <code>mNGS</code> and Deep <code>UMI</code> data is <strong>an institutional policy choice that also anticipates Rule 13(4) should the hospital be notified as a Significant Data Fiduciary</strong> (not a general DPDP localization mandate). Statutory duties adopted: 72-hour breach intimation (<strong>Rule 7</strong>); documented retention/erasure schedule (<strong>Rule 8</strong>); DPIA if notified a Significant Data Fiduciary (<strong>Rule 13</strong>); compliance with Central Government cross-border transfer restrictions where notified (<strong>Rule 15</strong>). Outsourced NABL WES, Tier 3, and backup SLAs stipulate Indian data residency, scheduled deletion, prohibition of secondary reuse, and full raw-data return (<code>FASTQ</code> (with UMI tags where applicable), <code>BAM</code>/<code>CRAM</code>, target <code>BED</code>, reference build, <code>SHA-256</code> checksums). All <code>mNGS</code> pipelines perform <strong>automated human-read scrubbing</strong> prior to storage.</li>
+    <li><strong>Retention Schedule &amp; Clinical Ethics:</strong> Retain clinical host <code>CRAM</code>/<code>VCF</code> on-premise for <strong>5–10 years</strong>; govern data-only reanalysis through a formal <strong>clinician-initiated reanalysis and Duty-to-Recontact SOP</strong>. Implement tiered pre-/post-test genomic consent with explicit opt-in/opt-out for <strong>ACMG secondary findings</strong>, cascade family testing, and a strict firewall separating clinical diagnostic consent from IEC-approved research biobanking.</li>
+  </ul>
+
+  <h3>Table 7. Departmental Pilot KPIs &amp; Explicit Stopping Rules (All Active In-House Assays)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Pilot KPI Domain</th>
+        <th style="width: 42%;">Measurement Definition &amp; Target Benchmark</th>
+        <th style="width: 36%;">Explicit Gate 1 / 2 / 3 Stopping Criteria</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Analytical Accuracy</strong></td>
+        <td><strong>CSF / BAL / Pus / Tissue <code>mNGS</code>:</strong> (a) <strong>per-class LoD on the 7-class contrived panel (≥3 conc × ≥3 replicates)</strong>, (b) <strong>aggregate clinical concordance with exact 95% CI</strong> vs. composite reference (ICMR 2025<sup class="cite">[14]</sup> / ASM/CAP<sup class="cite">[17]</sup>; noting exact Clopper–Pearson lower bounds: 20/20 = 83.2%, 30/30 = 88.4%, 15/15 = 78.2%), and (c) <strong>per-class clinical sensitivity is not powered in Gate 1 and is deferred to post-Gate 3 cumulative audit</strong>. <strong>Blood/Marrow Deep <code>UMI</code>:</strong> commercial somatic LoD (1–10% VAF) &amp; orthogonal concordance.</td>
+        <td><strong>Gate 1A/1B/1C Stop:</strong> Fails pre-set per-class contrived LoD target, aggregate clinical concordance floor, batch external positive control, or unresolved cross-contamination in batch <code>NTC</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Operational TAT (Specimen Denominator)</strong></td>
+        <td><strong>All <code>mNGS</code> (CSF, BAL, Gate 1C Pus/Tissue):</strong> <strong>24–48 h receipt-to-authorized-report for eligible weekday specimens received</strong> before daily cut-off in Scenario 1a/1b (weekend arrivals &rarr; Mon ~72–96 h [Friday evening + Monday run + 13–22 h workflow = Monday night/Tuesday report] or ref-lab send-out; <strong>48–96 h if Scenario 2 is selected</strong>). <strong>Deep <code>UMI</code>:</strong> <strong>7–10 d</strong> weekly scheduled PE150 batch (1–2 d <code>ddPCR</code> bridge for urgent <code>UBA1</code> <code>p.Met41</code>; <strong>or 2–3 d on-demand default if Gate 0 TCO converges at ~20–30 cases/yr</strong>).</td>
+        <td><strong>Gate 2/3 Pause:</strong> <strong>&gt;20% of eligible weekday specimens received (subject to a minimum denominator of ≥10 eligible weekday specimens over the 2-month window so small-denominator noise does not halt the service)</strong> miss <strong>48 h receipt-to-authorized-report TAT (or 96 h under Scenario 2)</strong> over 2 consecutive months, or 90th-pct TAT exceeds <span class="placeholder">[GATE 1: __ h]</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Technical QC Failure Rate &amp; Cross-Talk</strong></td>
+        <td><strong>CSF &amp; BAL <code>mNGS</code>:</strong> T1 DNA &lt;100 RPM, MS2 RNA failure (&lt;5M PE150 read pairs/lib)<sup class="cite">[4]</sup>, or failed batch external positive control. Phased ceiling: <strong>Gate 1 ≤25% &rarr; Gate 2 ≤18% &rarr; Gate 3 ≤12%</strong>, framing <strong>12% as the borrowed external nanopore benchmark</strong> (Charalampous et al., 15/128 failures—largely a single defective extraction batch or contamination<sup class="cite">[5]</sup>) that short-read is expected to beat once the Gate 1 short-read baseline is set. <strong>Deep <code>UMI</code>:</strong> ≥1,000× unique consensus depth. <em>Note:</em> high-titer patient index-hopping/cross-talk into co-loaded <code>NTC</code> is governed by the Gate 1 cross-talk ceiling and <strong>not double-counted as a technical QC failure</strong>.</td>
+        <td><strong>Gate 1–3 Hold:</strong> Monitored via <strong><code>np</code>-chart / <code>p</code>-chart control limits computed from the Gate 1 short-read baseline (or a widened 40-run rolling window)</strong>; out-of-control QC failure signal exceeding the stage ceiling (Gate 1 &gt;25%, Gate 2 &gt;18%, Gate 3 &gt;12%), failed batch external positive control, or Deep <code>UMI</code> consensus &lt;1,000× triggers CAPA and temporary revert to backup send-out.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Prescribing Impact &amp; Safety</strong></td>
+        <td><strong>Locally derived stewardship target</strong> (<span class="placeholder">[GATE 2 TARGET: __%]</span> post-BioFire PNplus/ME, rather than inheriting London’s pre-syndromic 48%) + Departmental CSB-adjudicated appropriateness &amp; false-positive harm audit.</td>
+        <td><strong>Gate 3 Stop:</strong> Any serious patient harm linked to false-positive/false-negative <code>mNGS</code> or negligible residual stewardship utility at 6-month review.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Economic Sustainability (Combined Pathway)</strong></td>
+        <td>Audited <strong>standalone <code>mNGS</code> cost per reportable result (INR)</strong> and <strong>combined-pathway cost per changed clinical decision (INR: BioFire cartridge + single-sample weekday-daily <code>mNGS</code> + controls)</strong> benchmarked against the batched comparator (Table 5B).</td>
+        <td><strong>Gate 2/3 Sunset:</strong> Combined-pathway cost per changed decision exceeds institutional ceiling or volume drops below sustainability floor (<span class="placeholder">[THRESHOLD: __]</span>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 8: REFERENCES (ALL 23 CITED INLINE) -->
+  <h2><span class="sec-num">8.</span>References</h2>
+  <ol class="ref-list">
+    <li>Poli MC, et al. Human inborn errors of immunity: 2024 update. <em>J Hum Immun</em> 2025. doi:10.70962/jhi.20250003</li>
+    <li>Bousfiha AA, et al. 2024 update of IUIS phenotypic classification. <em>J Hum Immun</em> 2025. doi:10.70962/jhi.20250002</li>
+    <li>Benoit P, et al. Seven-year performance of clinical CSF mNGS. <em>Nat Med</em> 2024;30:3522–33. doi:10.1038/s41591-024-03275-1</li>
+    <li>Miller S, et al. Laboratory validation of a clinical metagenomic sequencing assay for CSF. <em>Genome Res</em> 2019;29:831–44. PMC6499319</li>
+    <li>Charalampous T, et al. Routine metagenomics service for ICU patients with respiratory infection. <em>Am J Respir Crit Care Med</em> 2024;209:164–74. doi:10.1164/rccm.202305-0901OC</li>
+    <li>Oechslin CP, et al. Shotgun metagenomics following host depletion. <em>Front Cell Infect Microbiol</em> 2018;8:375. doi:10.3389/fcimb.2018.00375</li>
+    <li>Longhi G, Argentini C, Fontana F, et al. Saponin treatment for eukaryotic DNA depletion alters the microbial DNA profiles by reducing the abundance of Gram-negative bacteria in metagenomics analyses. <em>Microbiome Res Rep</em> 2024;3(1):4. doi:10.20517/mrr.2023.02 (PMC10917613; PMID 38455080)</li>
+    <li>Gutierrez-Rodrigues F, Kusne Y, Fernandez J, et al. Spectrum of clonal hematopoiesis in VEXAS syndrome. <em>Blood</em> 2023;142(3):244–59. doi:10.1182/blood.2022018774 (PMID 37084382)</li>
+    <li>Wilke MVMB, et al. Exome sequencing can misread high-VAF <em>UBA1</em> variants as hemizygous. <em>BMC Rheumatol</em> 2022;6:54. doi:10.1186/s41927-022-00281-z</li>
+    <li>Kerner G, et al. Homozygosity for <em>TYK2</em> P1104A underlies tuberculosis in ~1% of patients of European ancestry. <em>PNAS</em> 2019;116:10430–4. doi:10.1073/pnas.1903561116</li>
+    <li>Xu F, Chen C, Lu S, et al. Impact of metagenomics next-generation sequencing on etiological diagnosis and early outcomes in sepsis. <em>J Transl Med</em> 2025;23:394. doi:10.1186/s12967-025-06332-6</li>
+    <li>Quarton S, Livesey A, Jeff C, et al. Metagenomics in the diagnosis of pneumonia: a systematic review. <em>Infect Dis (Lond)</em> 2026;58(1):1–25. doi:10.1080/23744235.2025.2580954</li>
+    <li>CDSCO. <em>Medical Devices Rules, 2017</em> and <em>In-Vitro Diagnostic (IVD) Medical Devices: Frequently Asked Questions</em> (Doc No. CDSCO/IVD/FAQ/03/2022, Q17 &amp; Q33).</li>
+    <li>ICMR. <em>Guidance Document: Validation of Rapid Diagnostics for Pathogen Identification and Antimicrobial Susceptibility Testing</em>, 2025.</li>
+    <li>Beck DB, Ferrada MA, Sikora KA, et al. Estimated prevalence and clinical manifestations of <em>UBA1</em> variants associated with VEXAS syndrome in a clinical population. <em>JAMA</em> 2023;329(4):318–24. doi:10.1001/jama.2022.24836 (PMC10408261)</li>
+    <li>Xiang Z-B, Leng E-L, Cao W-F, et al. A systematic review and meta-analysis of the diagnostic accuracy of metagenomic next-generation sequencing for diagnosing tuberculous meningitis. <em>Front Immunol</em> 2023;14:1223675. doi:10.3389/fimmu.2023.1223675</li>
+    <li>Schlaberg R, Chiu CY, Miller S, et al. Validation of metagenomic next-generation sequencing tests for universal pathogen detection. <em>Arch Pathol Lab Med</em> 2017;141:776–86. doi:10.5858/arpa.2016-0539-RA</li>
+    <li>Boisson-Dupuis S, Ramirez-Alejo N, Li Z, et al. Tuberculosis and impaired IL-23-dependent IFN-γ immunity in humans homozygous for a common <em>TYK2</em> missense variant. <em>Sci Immunol</em> 2018;3(30):eaau8714. doi:10.1126/sciimmunol.aau8714</li>
+    <li>Murphy CN, Fowler R, Balada-Llasat JM, et al. Multicenter evaluation of the BioFire FilmArray Pneumonia/Pneumonia Plus Panel. <em>J Clin Microbiol</em> 2020;58(7):e00128-20. doi:10.1128/JCM.00128-20</li>
+    <li>Leber AL, Everhart K, Balada-Llasat JM, et al. Multicenter evaluation of BioFire FilmArray Meningitis/Encephalitis Panel. <em>J Clin Microbiol</em> 2016;54(9):2251–61. doi:10.1128/JCM.00730-16</li>
+    <li>Liesman RM, Strasburg AP, Heitman AK, et al. Evaluation of a commercial multiplex molecular panel for diagnosis of infectious meningitis and encephalitis. <em>J Clin Microbiol</em> 2018;56(4):e01927-17. doi:10.1128/JCM.01927-17</li>
+    <li>Gomez CA, Pinsky BA, Liu A, Banaei N. Delayed diagnosis of tuberculous meningitis misdiagnosed as herpes simplex virus-1 encephalitis with the FilmArray syndromic polymerase chain reaction panel. <em>Open Forum Infect Dis</em> 2017;4(1):ofw245. doi:10.1093/ofid/ofw245</li>
+    <li>Buchan BW, Windham S, Balada-Llasat JM, et al. Practical comparison of the BioFire FilmArray Pneumonia Panel to routine diagnostic methods and potential impact on antimicrobial stewardship in adult hospitalized patients with lower respiratory tract infections. <em>J Clin Microbiol</em> 2020;58(7):e00135-20. doi:10.1128/JCM.00135-20</li>
+  </ol>
+
+  <!-- FINAL-PAGE COMPACT DOCUMENT CONTROL & COI DISCLOSURE BOX -->
+  <footer class="doc-control-footer">
+    <div><strong>Document Control:</strong> <strong>Version 2.9</strong> &bull; Institution: <span class="placeholder">[INSTITUTION]</span> &bull; Sign-Off: <span class="placeholder">[AUTHOR / DEPARTMENT HEAD SIGN-OFF]</span> &bull; Date: <span class="placeholder">[DATE: DD-MMM-YYYY]</span></div>
+    <div><strong>Conflict-of-Interest &amp; Vendor-Contact Disclosure:</strong> <span class="placeholder">[COI &amp; VENDOR-CONTACT DISCLOSURE: DECLARE ANY CONTACT, DEMO LOANS, OR HONORARIA; ELSE "NONE"]</span></div>
+    <div><strong>Scope:</strong> Single-department procurement and operational core governed under Departmental NABL ISO 15189:2022 scope (split NABL 112 signatories + institutional scope-clearance agreement), IEC &amp; IBSC oversight, and Departmental CSB review.</div>
+  </footer>
+
+</main>
+</body>
+</html>

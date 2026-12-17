@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EUCAST vs. CLSI AST Discordance &amp; Pitfall Resolution Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Dedicated Print / PDF Dossier Header (hidden on screen, revealed in @media print) -->
+  <div class="print-only-header" id="printHeader" aria-hidden="true">
+    <div>
+      <h1>EUCAST vs. CLSI AST Discordance &amp; Pitfall Resolution Studio</h1>
+      <div class="print-subtitle">Clinical Microbiology &amp; Infectious Diseases Decision Dossier · EUCAST v16.0/v16.1 (2026) · CLSI M100 Ed36 (2026) · CLSI M24S (2nd ed.) · IDSA AMR &amp; ICMR AMRSN Guidance</div>
+    </div>
+    <div class="print-meta num" id="printTimestamp"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="top-utility-bar" role="banner">
+    <div class="bar-left">
+      <button type="button" class="brand-lockup" id="brandHomeBtn" title="Reset to Flowchart Overview">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M12 12L3 7"/>
+            <path d="M12 12l9-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">AST Discordance Studio</span>
+          <span class="brand-edition num">EUCAST v16.1 · CLSI Ed36 · ICMR AMRSN</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Desktop 5-Mode Navigation Tabs -->
+    <nav class="desktop-nav-tabs" role="tablist" aria-label="Studio Modules">
+      <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="flowchart">
+        <span>Flowchart</span>
+        <span class="tab-count num">30</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="tracks">
+        <span>Controversy Tracks</span>
+        <span class="tab-count num">7</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="pitfalls">
+        <span>Method Pitfalls</span>
+        <span class="tab-count num">6</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="matrix">
+        <span>Genotype–Phenotype</span>
+        <span class="tab-count num">8</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="ledger">
+        <span>Breakpoint Ledger</span>
+        <span class="tab-count num">33</span>
+      </button>
+    </nav>
+
+    <!-- Right Utility Cluster -->
+    <div class="bar-right">
+      <div class="search-trigger-wrap">
+        <button type="button" class="btn-icon-text search-open-btn" id="openSearchBtn" aria-label="Search studio (shortcut /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-placeholder">Search drug, bug, MIC, trap…</span>
+          <kbd class="kbd-hint num">/</kbd>
+        </button>
+      </div>
+
+      <div class="preset-quick-wrap desktop-only">
+        <select id="topPresetSelect" class="top-preset-select" aria-label="Quick-Load Master Trap Preset">
+          <option value="">⚡ Master Trap Presets (13)…</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-icon" id="copyShareLinkBtn" title="Copy shareable link to current case/node" aria-label="Copy shareable link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+
+      <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Daylight / Reading-Room Dark Mode" aria-label="Toggle color theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <button type="button" class="btn-icon-text print-btn" id="printBtn" title="Print / Export Clinical Dossier PDF (Shortcut P)" aria-label="Print or export PDF">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="desktop-only-inline">Print / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Startup Graph & Cross-Reference Integrity Diagnostic Banner (hidden unless error detected) -->
+  <div class="integrity-banner no-print" id="integrityBanner" role="alert" hidden></div>
+
+  <!-- Tablet Portrait Segmented Switcher (768px–1023px) -->
+  <div class="tablet-segment-bar" role="tablist" aria-label="Bedside View Switcher">
+    <button type="button" class="seg-btn is-active" data-mobile-tab="triage">
+      <span>Triage Simulator</span>
+      <span class="seg-badge num" id="tabletAlertBadge">0</span>
+    </button>
+    <button type="button" class="seg-btn" data-mobile-tab="flow">
+      <span>Flowchart &amp; Tracks</span>
+    </button>
+    <button type="button" class="seg-btn" data-mobile-tab="reference">
+      <span>Pitfalls, Matrix &amp; Ledger</span>
+    </button>
+  </div>
+
+  <!-- Main Workbench Shell -->
+  <div class="workbench-shell" id="workbenchShell">
+    <!-- LEFT COLLAPSIBLE TRIAGE & FILTER RAIL (Desktop) / TRIAGE SEGMENT (Mobile) -->
+    <aside class="triage-rail" id="triageRail" aria-label="Live Bedside Triage Simulator">
+      <div class="rail-collapsed-strip" id="railCollapsedStrip">
+        <button type="button" class="btn-icon" id="expandLeftRailBtn" title="Expand Triage Simulator" aria-label="Expand Triage Simulator">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <span class="collapsed-label">TRIAGE</span>
+        <span class="collapsed-alert-dot num" id="collapsedAlertCount">0</span>
+      </div>
+
+      <div class="rail-inner">
+        <div class="rail-header">
+          <div>
+            <div class="eyebrow">LIVE BEDSIDE SIMULATOR</div>
+            <h2 class="rail-title">Bug–Drug–MIC Triage</h2>
+          </div>
+          <div class="rail-header-actions">
+            <button type="button" class="btn-xs" id="resetTriageBtn" title="Reset triage inputs">Reset</button>
+            <button type="button" class="btn-icon rail-collapse-btn desktop-only" id="collapseLeftRailBtn" title="Collapse Triage Rail" aria-label="Collapse Triage Rail">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Load Master Trap Presets Strip -->
+        <section class="triage-section triage-presets-section">
+          <div class="section-row">
+            <span class="eyebrow">MASTER TRAP PRESETS</span>
+            <span class="meta-hint num">13 high-yield cases</span>
+          </div>
+          <div class="preset-scroller" id="presetChipsContainer" role="list" aria-label="Master trap presets"></div>
+        </section>
+
+        <!-- 7 Triage Controls -->
+        <section class="triage-section triage-form-grid">
+          <div class="form-field">
+            <label for="triageOrganism">Organism / Phenotype Group</label>
+            <select id="triageOrganism"></select>
+          </div>
+
+          <div class="form-field">
+            <div class="label-row">
+              <label for="triageDrug">Antimicrobial Agent</label>
+              <label class="inline-check">
+                <input type="checkbox" id="showAllDrugsToggle" />
+                <span id="showAllDrugsLabel">Show all</span>
+              </label>
+            </div>
+            <select id="triageDrug"></select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="triageMic">Measured MIC</label>
+              <select id="triageMic" class="num"></select>
+            </div>
+            <div class="form-field">
+              <label for="triageMethod">AST Method</label>
+              <select id="triageMethod"></select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="triageMarker">Molecular / Resistance Marker</label>
+            <select id="triageMarker"></select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="triageSite">Clinical Site</label>
+              <select id="triageSite"></select>
+            </div>
+            <div class="form-field">
+              <label for="triageHost">Host / PK-PD State</label>
+              <select id="triageHost"></select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Triage Verdict Card -->
+        <section class="triage-verdict-card" id="triageVerdictCard" aria-live="polite"></section>
+
+        <!-- Desktop Stage Jump Pills & Semantic Filters -->
+        <section class="triage-section desktop-only filter-controls">
+          <div class="section-row">
+            <span class="eyebrow">STAGE JUMP (S0–S5)</span>
+            <button type="button" class="btn-link-xs" id="clearFiltersBtn">Clear filters</button>
+          </div>
+          <div class="stage-jump-pills" id="stageJumpPills"></div>
+
+          <div class="eyebrow mt-12">SEMANTIC NODE FILTERS</div>
+          <div class="semantic-filter-chips" id="semanticFilterChips"></div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE (Flowchart Canvas + Companion Views) -->
+    <main class="center-workspace" id="centerWorkspace" role="main">
+      <!-- Breadcrumb & Navigation History Strip -->
+      <div class="wayfinding-bar no-print" id="wayfindingBar">
+        <div class="history-controls">
+          <button type="button" class="btn-icon-xs" id="historyBackBtn" title="Back (Alt+←)" aria-label="Navigate back" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="btn-icon-xs" id="historyForwardBtn" title="Forward (Alt+→)" aria-label="Navigate forward" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div class="breadcrumb-trail" id="breadcrumbTrail" aria-label="Navigation path"></div>
+        <div class="wayfinding-right">
+          <button type="button" class="btn-xs btn-accent-outline" id="stepPathToggleBtn" title="Step node-by-node through the active triage pathway">
+            <span>Step Path</span>
+            <span class="num" id="stepPathCountPill"></span>
+          </button>
+          <button type="button" class="btn-xs desktop-only" id="toggleInspectorBtn" title="Toggle Inspector Panel">Inspector</button>
+        </div>
+      </div>
+
+      <!-- Mobile Sub-Toggle inside Flow & Tracks / Reference -->
+      <div class="mobile-subbar" id="mobileSubbar"></div>
+
+      <!-- VIEW 1: INTERACTIVE FLOWCHART -->
+      <section class="workspace-view is-active" id="view-flowchart" data-view-panel="flowchart">
+        <!-- Desktop Interactive SVG + Node Canvas -->
+        <div class="flowchart-svg-viewport" id="flowchartViewport" tabindex="0" aria-label="Interactive AST Decision Flowchart Canvas">
+          <div class="canvas-world" id="canvasWorld">
+            <div class="stage-headers-layer" id="stageHeadersLayer"></div>
+            <svg class="edges-svg-layer" id="edgesSvgLayer" aria-hidden="true"></svg>
+            <div class="nodes-layer" id="nodesLayer"></div>
+          </div>
+
+          <!-- Floating Canvas Toolbar -->
+          <div class="canvas-toolbar no-print" role="toolbar" aria-label="Flowchart viewport controls">
+            <button type="button" class="tb-btn" id="zoomOutBtn" title="Zoom Out (-)" aria-label="Zoom out">−</button>
+            <button type="button" class="tb-btn tb-zoom-readout num" id="zoomReset100Btn" title="Reset to 100%">100%</button>
+            <button type="button" class="tb-btn" id="zoomInBtn" title="Zoom In (+)" aria-label="Zoom in">+</button>
+            <span class="tb-divider"></span>
+            <button type="button" class="tb-btn" id="fitCanvasBtn" title="Fit all stages (0)">Fit</button>
+            <button type="button" class="tb-btn" id="fitActivePathBtn" title="Fit active triage path">Fit Path</button>
+            <span class="tb-divider"></span>
+            <button type="button" class="tb-btn tb-focus-btn" id="focusActivePathBtn" title="Dim non-active nodes (F)" aria-pressed="false">
+              <span class="focus-dot"></span>
+              <span>Focus Active Path</span>
+            </button>
+          </div>
+
+          <!-- Floating Step-Through Path Dock -->
+          <div class="step-dock no-print" id="stepDock" hidden>
+            <button type="button" class="btn-xs" id="stepPrevBtn">← Prev</button>
+            <div class="step-dock-info">
+              <span class="step-dock-counter num" id="stepDockCounter">Step 1 / 6</span>
+              <span class="step-dock-label" id="stepDockLabel"></span>
+            </div>
+            <button type="button" class="btn-xs" id="stepNextBtn">Next →</button>
+            <button type="button" class="btn-icon-xs" id="stepExitBtn" title="Exit Step Mode (Esc)" aria-label="Exit step mode">×</button>
+          </div>
+
+          <!-- Semantic Legend Pill (bottom-right) -->
+          <div class="canvas-legend no-print" id="canvasLegend" aria-label="Semantic color legend"></div>
+        </div>
+
+        <!-- Mobile / Tablet Zero-Squish Stacked Stage Flow (<1024px) -->
+        <div class="mobile-flow-stack" id="mobileFlowStack"></div>
+
+        <!-- Dedicated Print-Only Linear Stage 0-5 Pathway Outline -->
+        <div class="flowchart-print-outline" id="flowchartPrintOutline"></div>
+      </section>
+
+      <!-- VIEW 2: CONTROVERSY TRACKS (T1–T7) -->
+      <section class="workspace-view" id="view-tracks" data-view-panel="tracks">
+        <div class="panel-scroll-inner" id="tracksContainer"></div>
+      </section>
+
+      <!-- VIEW 3: METHODOLOGICAL & PRE-ANALYTICAL PITFALLS (P1–P6) -->
+      <section class="workspace-view" id="view-pitfalls" data-view-panel="pitfalls">
+        <div class="panel-scroll-inner" id="pitfallsContainer"></div>
+      </section>
+
+      <!-- VIEW 4: GENOTYPE–PHENOTYPE RECONCILIATION MATRIX (M1–M8) -->
+      <section class="workspace-view" id="view-matrix" data-view-panel="matrix">
+        <div class="panel-scroll-inner" id="matrixContainer"></div>
+      </section>
+
+      <!-- VIEW 5: EUCAST vs. CLSI BREAKPOINT & DISCREPANCY LEDGER (33 ROWS) -->
+      <section class="workspace-view" id="view-ledger" data-view-panel="ledger">
+        <div class="panel-scroll-inner" id="ledgerContainer"></div>
+      </section>
+    </main>
+
+    <!-- RIGHT PERSISTENT SIDE-DRAWER INSPECTOR (Desktop) -->
+    <aside class="inspector-drawer" id="inspectorDrawer" aria-label="Clinical Deep-Dive Inspector">
+      <div class="inspector-resize-handle no-print" id="inspectorResizeHandle" title="Drag to resize inspector"></div>
+      <div class="inspector-inner" id="desktopInspectorContent"></div>
+    </aside>
+  </div>
+
+  <!-- MOBILE SLIDE-UP BOTTOM-SHEET INSPECTOR (<1024px) -->
+  <div class="sheet-backdrop no-print" id="sheetBackdrop" hidden></div>
+  <div class="bottom-sheet-inspector no-print" id="bottomSheetInspector" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-drag-header" id="sheetDragHeader">
+      <div class="sheet-grab-bar" aria-hidden="true"></div>
+      <div class="sheet-header-row">
+        <button type="button" class="btn-icon-touch" id="sheetBackBtn" aria-label="Previous inspected item" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="sheet-header-meta" id="sheetHeaderMeta"></div>
+        <button type="button" class="btn-icon-touch" id="sheetCloseBtn" aria-label="Close inspector">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body" id="mobileSheetContent"></div>
+  </div>
+
+  <!-- MOBILE BOTTOM 3-SEGMENT NAVIGATION (<768px) -->
+  <nav class="mobile-bottom-nav no-print" role="tablist" aria-label="Bedside Navigation">
+    <button type="button" class="mnav-btn is-active" data-mobile-tab="triage">
+      <span class="mnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+        <span class="mnav-badge num" id="mobileAlertBadge">0</span>
+      </span>
+      <span class="mnav-label">Triage</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mobile-tab="flow">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4"/><path d="M17.5 10v4"/></svg>
+      <span class="mnav-label">Flow &amp; Tracks</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mobile-tab="reference">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span class="mnav-label">Reference</span>
+    </button>
+  </nav>
+
+  <!-- GLOBAL SEARCH MODAL PALETTE -->
+  <div class="search-modal-backdrop no-print" id="searchModalBackdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search AST Discordance Studio">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="globalSearchInput" placeholder="Search organism, drug, gene (KPC-31, mecC, erm41), MIC, ATU, SDD, trap…" autocomplete="off" />
+        <button type="button" class="btn-xs" id="closeSearchBtn">Esc</button>
+      </div>
+      <div class="search-results-list" id="searchResultsList"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Jump &amp; Inspect</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner no-print" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <!-- Classic Deferred Scripts (Works cleanly on both file:// and HTTP with zero build step) -->
+  <script defer src="js/data-clinical.js"></script>
+  <script defer src="js/data-flow.js"></script>
+  <script defer src="js/triage-engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

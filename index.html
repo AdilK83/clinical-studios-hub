@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Studios Hub — Interactive Bedside Workbenches &amp; Educational Simulators</title>
+  <meta name="description" content="Interactive Bedside Workbenches &amp; Educational Simulators for Internal Medicine, Infectious Diseases, Critical Care Physiology, and Biostatistics." />
+  <meta property="og:title" content="Clinical Studios Hub" />
+  <meta property="og:description" content="Interactive Bedside Workbenches &amp; Educational Simulators for Internal Medicine, Infectious Diseases, Critical Care Physiology, and Biostatistics." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #F8FAFC;
+      --bg-surface-hover: #F1F5F9;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent: #0F4C81;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+
+      --status-ref-bg: #F0F6FC;
+      --status-ref-border: #D2E3F3;
+      --status-ref-text: #0F4C81;
+
+      --status-edu-bg: #F1F5F9;
+      --status-edu-border: #DCE3EC;
+      --status-edu-text: #334155;
+
+      --status-audit-bg: #FEF9EC;
+      --status-audit-border: #EFE0B9;
+      --status-audit-text: #854D0E;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --container-max: 1220px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Accessibility: Skip Link & Focus Rings */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: top 140ms var(--ease-out);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-top: 24px;
+      padding-bottom: 22px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-identity {
+      min-width: 0;
+    }
+
+    .header-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .site-tagline {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .site-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      align-self: flex-start;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .privacy-note svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1 0 auto;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    /* Controls: Search & Filter Bar */
+    .controls-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 auto;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 72px 0 40px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.4;
+      transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:hover {
+      border-color: #94A3B8;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+    }
+
+    /* Hide native WebKit search clear button so our custom button is consistent */
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-suffix {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd-hint {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .search-box.has-value .search-clear-btn {
+      display: inline-flex;
+    }
+
+    .search-box.has-value .kbd-hint {
+      display: none !important;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count-indicator {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .reset-inline-btn {
+      display: none;
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reset-inline-btn:hover {
+      color: var(--accent-hover);
+    }
+
+    .reset-inline-btn.visible {
+      display: inline-block;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .filter-bar::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .filter-chip[aria-pressed="true"]:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .filter-chip-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.72;
+    }
+
+    .filter-chip[aria-pressed="true"] .filter-chip-count {
+      opacity: 0.88;
+    }
+
+    /* Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Studio Card */
+    .studio-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 16px;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .studio-card:hover {
+      background-color: var(--bg-canvas);
+      border-color: var(--border-strong);
+    }
+
+    .card-specialty {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.065em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.32;
+      color: var(--text-primary);
+    }
+
+    .card-title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-title-link:hover {
+      color: var(--accent);
+    }
+
+    .card-scope {
+      margin: 0 0 18px;
+      font-size: 13.75px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      flex: 1 0 auto;
+    }
+
+    /* Metadata Row (Monospace + Subtle Status Pill) */
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-version {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .meta-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .status-reference {
+      background-color: var(--status-ref-bg);
+      border-color: var(--status-ref-border);
+      color: var(--status-ref-text);
+    }
+
+    .status-educational {
+      background-color: var(--status-edu-bg);
+      border-color: var(--status-edu-border);
+      color: var(--status-edu-text);
+    }
+
+    .status-audit {
+      background-color: var(--status-audit-bg);
+      border-color: var(--status-audit-border);
+      color: var(--status-audit-text);
+    }
+
+    /* Bottom Action Row */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .action-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 4px 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 140ms var(--ease-out);
+    }
+
+    .action-open:hover {
+      color: var(--accent-hover);
+    }
+
+    .action-open .arrow {
+      display: inline-block;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .action-open:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .action-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 4px 8px;
+      margin-right: -8px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .action-download:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .action-download svg {
+      flex-shrink: 0;
+    }
+
+    .print-url {
+      display: none;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      padding: 48px 24px;
+      text-align: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .empty-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .empty-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .empty-reset-btn:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-disclaimer {
+      margin: 0;
+      max-width: 72ch;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .footer-attribution {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .studio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .search-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .kbd-hint {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .privacy-note {
+        align-self: flex-end;
+        padding-bottom: 2px;
+      }
+
+      .filter-bar {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .footer-attribution {
+        text-align: right;
+        padding-top: 2px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .site-header {
+        padding-top: 28px;
+        padding-bottom: 24px;
+      }
+
+      .main-content {
+        padding-top: 28px;
+        padding-bottom: 56px;
+      }
+
+      .studio-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .filter-chip {
+        min-height: 44px;
+      }
+
+      .action-open,
+      .action-download {
+        min-height: 44px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* Crisp Print Stylesheet */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+
+      body {
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      .skip-link,
+      .controls-section,
+      .action-download,
+      .action-open {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .site-header {
+        padding: 0 0 12pt;
+        border-bottom: 1pt solid #94A3B8;
+      }
+
+      .header-inner {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .main-content {
+        padding: 14pt 0 16pt;
+      }
+
+      .studio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10pt;
+      }
+
+      .studio-card {
+        background: #FFFFFF;
+        border: 0.75pt solid #CBD5E1;
+        border-radius: 4pt;
+        padding: 10pt 12pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .card-scope {
+        font-size: 9.5pt;
+        margin-bottom: 8pt;
+      }
+
+      .card-meta {
+        margin-bottom: 6pt;
+      }
+
+      .card-actions {
+        padding-top: 6pt;
+        border-top: 0.5pt solid #E2E8F0;
+      }
+
+      .print-url {
+        display: inline;
+        font-family: var(--font-mono);
+        font-size: 8.5pt;
+        color: #334155;
+      }
+
+      .status-pill {
+        border: 0.5pt solid #94A3B8;
+        background: transparent;
+        color: #0F172A;
+      }
+
+      .site-footer {
+        padding-top: 10pt;
+        border-top: 1pt solid #94A3B8;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#studio-grid" class="skip-link">Skip to studios</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-identity">
+        <div class="header-title-row">
+          <h1 class="site-title">Clinical Studios Hub</h1>
+          <p class="site-tagline">Interactive Bedside Workbenches &amp; Educational Simulators</p>
+        </div>
+        <p class="site-subtitle">Internal Medicine &middot; Infectious Diseases &middot; Critical Care Physiology &middot; Biostatistics</p>
+      </div>
+      <p class="privacy-note" aria-label="Privacy guarantee: Client-side only, zero protected health information transmitted">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Client-side only &middot; Zero PHI transmitted</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="controls-section" aria-label="Search and filter clinical studios">
+        <div class="search-row">
+          <div class="search-box" id="search-box">
+            <label for="studio-search" class="sr-only">Search studios by title, clinical scope, or keyword</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              id="studio-search"
+              class="search-input"
+              type="search"
+              placeholder="Search studios, calculators, breakpoints, physiology..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-keyshortcuts="/"
+            />
+            <span class="search-suffix">
+              <kbd class="kbd-hint" aria-hidden="true" title="Press / to search">/</kbd>
+              <button type="button" id="search-clear" class="search-clear-btn" aria-label="Clear search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <div class="results-meta">
+            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 12 studios</p>
+            <button type="button" id="reset-inline" class="reset-inline-btn">Reset filters</button>
+          </div>
+        </div>
+
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by clinical specialty"></div>
+      </section>
+
+      <ul id="studio-grid" class="studio-grid" aria-label="Available clinical studios"></ul>
+
+      <div id="empty-state" class="empty-state" role="region" aria-live="polite">
+        <p class="empty-title">No matching studios found</p>
+        <p class="empty-desc" id="empty-desc">Try a broader clinical term or switch back to all specialties.</p>
+        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 12 studios</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        For educational and clinical decision-support reference only. All calculations run locally in your browser; no patient identifiers or clinical values leave your device. Verify high-stakes dosing and breakpoint decisions against current institutional and primary guideline sources.
+      </p>
+      <p class="footer-attribution">Maintained by Department of Medicine &middot; Updated Dec 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * CLINICAL STUDIOS REGISTRY
+     * Edit titles, versions, audit dates, statuses, relative paths, offline
+     * filenames, or search keywords in this single array.
+     * =========================================================================
+     */
+    const STUDIOS = [
+      {
+        id: "stewart",
+        title: "Stewart Acid-Base Physicochemical Studio",
+        specialty: "Critical Care & Physiology",
+        scope: "Blood gas validity checks, Henderson-Hasselbalch & Fencl-Stewart partitioning, vertical Gamblegrams, Davenport nomograms, triple disorders, and EMR consult notes.",
+        version: "v1.2",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./stewart/",
+        offlineFile: "stewart-acid-base-studio.html",
+        keywords: ["abg", "vbg", "acid-base", "sid", "strong ion difference", "atots", "sig", "anion gap", "albumin", "gamblegram", "davenport", "fencl-stewart", "henderson-hasselbalch", "metabolic acidosis", "alkalosis", "icu"]
+      },
+      {
+        id: "resp",
+        title: "Bedside Respiratory Physiology Workbench",
+        specialty: "Critical Care & Physiology",
+        scope: "Bohr & Enghoff dead space, volumetric capnography, mechanical power, Chatburn ventilator taxonomy, and live asynchrony waveforms.",
+        version: "v1.6.1",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./resp/",
+        offlineFile: "bedside-respiratory-physiology-workbench.html",
+        keywords: ["ventilator", "mechanical ventilation", "ards", "bohr", "enghoff", "dead space", "vd/vt", "capnography", "mechanical power", "driving pressure", "chatburn", "asynchrony", "waveforms", "peep", "compliance", "icu"]
+      },
+      {
+        id: "att-tdm",
+        title: "ATT TDM & MIC Workbench",
+        specialty: "ID & Microbiology",
+        scope: "Bayesian PK modeling, limited-sampling strategies, MIC breakpoints, DILI/QTcF rules, paediatric maturation scaling, and renal/CRRT adjustments.",
+        version: "v1.4",
+        audited: "Audited Dec 2026",
+        status: "In Audit",
+        path: "./att-tdm/",
+        offlineFile: "att-tdm-mic-workbench.html",
+        keywords: ["tuberculosis", "tb", "att", "tdm", "therapeutic drug monitoring", "rifampicin", "isoniazid", "linezolid", "bedaquiline", "levofloxacin", "moxifloxacin", "bayesian", "pk", "auc", "mic", "dili", "qtcf", "crrt", "renal", "paediatric", "pediatric"]
+      },
+      {
+        id: "ampc",
+        title: "AmpC Beta-Lactamase Workbench",
+        specialty: "ID & Microbiology",
+        scope: "Interactive 3Dmol.js active-site presets (apo, ceftazidime, imipenem complexes), induction risk, and cefepime/carbapenem decision logic.",
+        version: "v1.1",
+        audited: "Audited Dec 2026",
+        status: "Educational",
+        path: "./ampc/",
+        offlineFile: "ampc-beta-lactamase-workbench.html",
+        keywords: ["ampc", "beta-lactamase", "enterobacter", "citrobacter", "klebsiella aerogenes", "heckyes", "3dmol", "ceftazidime", "imipenem", "cefepime", "carbapenem", "meropenem", "derepression", "induction", "stewardship"]
+      },
+      {
+        id: "eucast-clsi",
+        title: "EUCAST vs. CLSI AST Discordance Studio",
+        specialty: "ID & Microbiology",
+        scope: "Breakpoint comparison, screening pitfalls, VITEK 2 interpretation caveats, and discrepancy resolution workflows.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./eucast-clsi/",
+        offlineFile: "eucast-clsi-ast-discordance-studio.html",
+        keywords: ["eucast", "clsi", "ast", "antimicrobial susceptibility", "breakpoints", "atu", "sdd", "vitek", "vitek 2", "mic", "disk diffusion", "discordance", "microbiology", "lab"]
+      },
+      {
+        id: "ntmdst",
+        title: "NTM DST Diagnostic & Treatment Studio",
+        specialty: "ID & Microbiology",
+        scope: "Species-specific susceptibility testing flowcharts, macrolide resistance rules, and guideline-aligned regimen construction.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./ntmdst/",
+        offlineFile: "ntm-dst-diagnostic-treatment-studio.html",
+        keywords: ["ntm", "nontuberculous mycobacteria", "dst", "mac", "m avium", "m abscessus", "m kansasii", "erm41", "rrl", "macrolide", "clarithromycin", "azithromycin", "amikacin", "regimen", "ats", "idsa"]
+      },
+      {
+        id: "msmd",
+        title: "MSMD Studio",
+        specialty: "ID & Microbiology",
+        scope: "Mendelian susceptibility to mycobacterial disease diagnostic pathways, immunologic profiling, and targeted workup guidance.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Educational",
+        path: "./msmd/",
+        offlineFile: "msmd-studio.html",
+        keywords: ["msmd", "mendelian susceptibility", "mycobacterial", "ifn-gamma", "il-12", "il12rb1", "ifngr1", "stat1", "primary immunodeficiency", "iei", "inborn errors of immunity", "bcgosis", "immunology"]
+      },
+      {
+        id: "hiv-salvage",
+        title: "HIV Drug Resistance Salvage Studio",
+        specialty: "ID & Microbiology",
+        scope: "Mutation-driven salvage ART planning, cross-resistance interpretation, and drug-drug interaction considerations.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./hiv-salvage/",
+        offlineFile: "hiv-drug-resistance-salvage-studio.html",
+        keywords: ["hiv", "art", "antiretroviral", "salvage", "resistance", "mutations", "stanford", "insti", "dolutegravir", "darunavir", "nrti", "nnrti", "ddi", "drug interactions", "virologic failure"]
+      },
+      {
+        id: "immunization",
+        title: "Adult Immunization Studio",
+        specialty: "ID & Microbiology",
+        scope: "Risk-stratified adult vaccine schedules, immunocompromised host pathways, and catch-up spacing rules.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./immunization/",
+        offlineFile: "adult-immunization-studio.html",
+        keywords: ["vaccine", "vaccination", "immunization", "adult", "pneumococcal", "pcv20", "zoster", "shingrix", "hbv", "hepatitis b", "rsv", "tdap", "asplenia", "transplant", "immunocompromised", "catch-up"]
+      },
+      {
+        id: "ngs",
+        title: "NGS Clinical & Metagenomic Studio",
+        specialty: "ID & Microbiology",
+        scope: "Illumina vs. Oxford Nanopore platform trade-offs, mNGS/WES strategy, TAT vs. run-calendar modeling, and NABL/QC checkpoints.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./ngs/",
+        offlineFile: "ngs-clinical-metagenomic-studio.html",
+        keywords: ["ngs", "sequencing", "metagenomics", "mngs", "wes", "wgs", "illumina", "oxford nanopore", "ont", "turnaround time", "tat", "nabl", "qc", "diagnostics", "molecular"]
+      },
+      {
+        id: "osteoporosis",
+        title: "Osteoporosis Diagnosis & Management Studio",
+        specialty: "Internal Medicine & Endocrinology",
+        scope: "DXA interpretation rules, FRAX/FRAXplus, glucocorticoid-induced osteoporosis, sequential pharmacotherapy, and metabolic bone mimics.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Clinical Reference",
+        path: "./osteoporosis/",
+        offlineFile: "osteoporosis-diagnosis-management-studio.html",
+        keywords: ["osteoporosis", "dxa", "dexa", "bmd", "t-score", "z-score", "frax", "fraxplus", "tbs", "giop", "glucocorticoid", "bisphosphonate", "denosumab", "teriparatide", "romosozumab", "osteomalacia", "endocrinology"]
+      },
+      {
+        id: "biostats",
+        title: "Biostatistics & Trial Simulation Suite",
+        specialty: "Biostatistics & Trial Labs",
+        scope: "Interactive Selection Bias Lab, Compatibility & S-Value Lab, Precision & Type M Exaggeration Lab, and VERDICT Trial Audit Explorer.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Educational",
+        path: "./biostats/",
+        offlineFile: "biostatistics-trial-simulation-suite.html",
+        keywords: ["biostatistics", "statistics", "rct", "clinical trial", "selection bias", "collider", "s-value", "p-value", "compatibility interval", "confidence interval", "type m", "exaggeration", "power", "verdict", "epidemiology"]
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Critical Care & Physiology",
+      "ID & Microbiology",
+      "Internal Medicine & Endocrinology",
+      "Biostatistics & Trial Labs"
+    ];
+
+    (function () {
+      "use strict";
+
+      const state = {
+        category: "All",
+        query: ""
+      };
+
+      const searchBoxEl = document.getElementById("search-box");
+      const searchInputEl = document.getElementById("studio-search");
+      const searchClearEl = document.getElementById("search-clear");
+      const filterBarEl = document.getElementById("filter-bar");
+      const countEl = document.getElementById("studio-count");
+      const resetInlineEl = document.getElementById("reset-inline");
+      const gridEl = document.getElementById("studio-grid");
+      const emptyStateEl = document.getElementById("empty-state");
+      const emptyDescEl = document.getElementById("empty-desc");
+      const emptyResetEl = document.getElementById("empty-reset");
+
+      function getStatusClass(status) {
+        if (status === "Clinical Reference") return "status-reference";
+        if (status === "In Audit") return "status-audit";
+        return "status-educational";
+      }
+
+      function getCategoryCount(category) {
+        if (category === "All") return STUDIOS.length;
+        return STUDIOS.filter(function (studio) {
+          return studio.specialty === category;
+        }).length;
+      }
+
+      function normalize(text) {
+        return String(text || "").toLowerCase().trim();
+      }
+
+      function matchesStudio(studio, normalizedQuery, activeCategory) {
+        if (activeCategory !== "All" && studio.specialty !== activeCategory) {
+          return false;
+        }
+        if (!normalizedQuery) {
+          return true;
+        }
+        const haystack = [
+          studio.title,
+          studio.specialty,
+          studio.scope,
+          studio.status,
+          studio.version,
+          studio.audited,
+          (studio.keywords || []).join(" ")
+        ].join(" ").toLowerCase();
+
+        const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+        return terms.every(function (term) {
+          return haystack.indexOf(term) !== -1;
+        });
+      }
+
+      function createDownloadIcon() {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "14");
+        svg.setAttribute("height", "14");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4");
+        svg.appendChild(path);
+
+        const polyline = document.createElementNS(svgNS, "polyline");
+        polyline.setAttribute("points", "7 10 12 15 17 10");
+        svg.appendChild(polyline);
+
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", "12");
+        line.setAttribute("y1", "15");
+        line.setAttribute("x2", "12");
+        line.setAttribute("y2", "3");
+        svg.appendChild(line);
+
+        return svg;
+      }
+
+      function buildStudioCard(studio) {
+        const li = document.createElement("li");
+        li.className = "studio-card";
+
+        const specialtyEl = document.createElement("p");
+        specialtyEl.className = "card-specialty";
+        specialtyEl.textContent = studio.specialty;
+        li.appendChild(specialtyEl);
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "card-title";
+        const titleLink = document.createElement("a");
+        titleLink.className = "card-title-link";
+        titleLink.href = studio.path;
+        titleLink.textContent = studio.title;
+        titleEl.appendChild(titleLink);
+        li.appendChild(titleEl);
+
+        const scopeEl = document.createElement("p");
+        scopeEl.className = "card-scope";
+        scopeEl.textContent = studio.scope;
+        li.appendChild(scopeEl);
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "card-meta";
+
+        const versionEl = document.createElement("span");
+        versionEl.className = "meta-version";
+        versionEl.textContent = studio.version;
+        metaEl.appendChild(versionEl);
+
+        const sepEl = document.createElement("span");
+        sepEl.className = "meta-sep";
+        sepEl.setAttribute("aria-hidden", "true");
+        sepEl.textContent = "\u00B7";
+        metaEl.appendChild(sepEl);
+
+        const auditedEl = document.createElement("span");
+        auditedEl.textContent = studio.audited;
+        metaEl.appendChild(auditedEl);
+
+        const statusEl = document.createElement("span");
+        statusEl.className = "status-pill " + getStatusClass(studio.status);
+        statusEl.textContent = studio.status;
+        metaEl.appendChild(statusEl);
+
+        li.appendChild(metaEl);
+
+        const actionsEl = document.createElement("div");
+        actionsEl.className = "card-actions";
+
+        const openLink = document.createElement("a");
+        openLink.className = "action-open";
+        openLink.href = studio.path;
+        openLink.setAttribute("aria-label", "Open " + studio.title);
+
+        const openText = document.createElement("span");
+        openText.textContent = "Open Studio";
+        openLink.appendChild(openText);
+
+        const arrowEl = document.createElement("span");
+        arrowEl.className = "arrow";
+        arrowEl.setAttribute("aria-hidden", "true");
+        arrowEl.textContent = "\u2192";
+        openLink.appendChild(arrowEl);
+
+        actionsEl.appendChild(openLink);
+
+        const downloadLink = document.createElement("a");
+        downloadLink.className = "action-download";
+        downloadLink.href = studio.path.replace(/\/?$/, "/") + "index.html";
+        downloadLink.setAttribute("download", studio.offlineFile || (studio.id + ".html"));
+        downloadLink.setAttribute("title", "Download standalone HTML file for offline ward use");
+        downloadLink.setAttribute("aria-label", "Save " + studio.title + " for offline use");
+        downloadLink.appendChild(createDownloadIcon());
+
+        const dlText = document.createElement("span");
+        dlText.textContent = "Save Offline";
+        downloadLink.appendChild(dlText);
+
+        actionsEl.appendChild(downloadLink);
+
+        const printUrl = document.createElement("span");
+        printUrl.className = "print-url";
+        printUrl.textContent = "Path: " + studio.path;
+        actionsEl.appendChild(printUrl);
+
+        li.appendChild(actionsEl);
+        return li;
+      }
+
+      function renderFilters() {
+        filterBarEl.textContent = "";
+        CATEGORIES.forEach(function (category) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-chip";
+          btn.dataset.category = category;
+          btn.setAttribute("aria-pressed", String(state.category === category));
+
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = category;
+          btn.appendChild(labelSpan);
+
+          const countSpan = document.createElement("span");
+          countSpan.className = "filter-chip-count";
+          countSpan.textContent = String(getCategoryCount(category));
+          btn.appendChild(countSpan);
+
+          btn.addEventListener("click", function () {
+            state.category = category;
+            updateFilterStates();
+            renderGrid();
+          });
+
+          filterBarEl.appendChild(btn);
+        });
+      }
+
+      function updateFilterStates() {
+        const buttons = filterBarEl.querySelectorAll(".filter-chip");
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.category === state.category));
+        });
+      }
+
+      function renderGrid() {
+        const normalizedQuery = normalize(state.query);
+        const filtered = STUDIOS.filter(function (studio) {
+          return matchesStudio(studio, normalizedQuery, state.category);
+        });
+
+        const total = STUDIOS.length;
+        const shown = filtered.length;
+        const isFiltered = state.category !== "All" || normalizedQuery.length > 0;
+
+        if (!isFiltered) {
+          countEl.textContent = "Showing " + shown + (shown === 1 ? " studio" : " studios");
+        } else {
+          countEl.textContent = "Showing " + shown + " of " + total + " studios";
+        }
+
+        resetInlineEl.classList.toggle("visible", isFiltered && shown > 0);
+        searchBoxEl.classList.toggle("has-value", state.query.length > 0);
+
+        gridEl.textContent = "";
+
+        if (shown === 0) {
+          emptyStateEl.classList.add("visible");
+          if (normalizedQuery && state.category !== "All") {
+            emptyDescEl.textContent = 'No studios in "' + state.category + '" matched "' + state.query.trim() + '".';
+          } else if (normalizedQuery) {
+            emptyDescEl.textContent = 'No studios matched "' + state.query.trim() + '". Try searching by clinical topic, drug, or method.';
+          } else {
+            emptyDescEl.textContent = 'No studios are currently listed under "' + state.category + '".';
+          }
+          return;
+        }
+
+        emptyStateEl.classList.remove("visible");
+        const fragment = document.createDocumentFragment();
+        filtered.forEach(function (studio) {
+          fragment.appendChild(buildStudioCard(studio));
+        });
+        gridEl.appendChild(fragment);
+      }
+
+      function resetAllFilters() {
+        state.category = "All";
+        state.query = "";
+        searchInputEl.value = "";
+        updateFilterStates();
+        renderGrid();
+        searchInputEl.focus();
+      }
+
+      searchInputEl.addEventListener("input", function (event) {
+        state.query = event.target.value;
+        renderGrid();
+      });
+
+      searchClearEl.addEventListener("click", function () {
+        state.query = "";
+        searchInputEl.value = "";
+        renderGrid();
+        searchInputEl.focus();
+      });
+
+      resetInlineEl.addEventListener("click", resetAllFilters);
+      emptyResetEl.addEventListener("click", resetAllFilters);
+
+      // Keyboard navigation: "/" focuses search, "Escape" clears or blurs search
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          const target = event.target;
+          const isTypingField =
+            target &&
+            (target.tagName === "INPUT" ||
+              target.tagName === "TEXTAREA" ||
+              target.tagName === "SELECT" ||
+              target.isContentEditable);
+
+          if (!isTypingField) {
+            event.preventDefault();
+            searchInputEl.focus();
+            searchInputEl.select();
+          }
+        } else if (event.key === "Escape" && document.activeElement === searchInputEl) {
+          if (searchInputEl.value.length > 0) {
+            event.preventDefault();
+            state.query = "";
+            searchInputEl.value = "";
+            renderGrid();
+          } else {
+            searchInputEl.blur();
+          }
+        }
+      });
+
+      // Initialize portal
+      emptyResetEl.textContent = "Show all " + STUDIOS.length + " studios";
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

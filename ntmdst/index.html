@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTM - Diagnostic &amp; Treatment algorithms</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 7mm;
+  }
+
+  :root {
+    --slate-dark: #1E293B;
+    --slate-mid: #475569;
+    --slate-soft: #F1F5F9;
+    --slate-border: #CBD5E1;
+
+    --teal-dark: #0F766E;
+    --teal-soft: #F0FDFA;
+    --teal-border: #99F6E4;
+
+    --amber-dark: #B45309;
+    --amber-soft: #FFFBEB;
+    --amber-border: #FDE68A;
+
+    --crimson-dark: #BE123C;
+    --crimson-soft: #FFF1F2;
+    --crimson-border: #FECDD3;
+
+    --indigo-dark: #3730A3;
+    --indigo-soft: #EEF2FF;
+    --indigo-border: #C7D2FE;
+
+    --ink: #0F172A;
+    --muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [id] {
+    scroll-margin-top: 52px;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    font-size: 8.2pt;
+    line-height: 1.24;
+    background: #E2E8F0;
+  }
+
+  /* ─── STICKY QUICK-JUMP BAR (SCREEN ONLY) ─── */
+  .screen-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(30, 41, 59, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #334155;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+  }
+
+  .screen-nav a {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .screen-nav a:hover {
+    background: #0F766E;
+    color: #FFFFFF;
+    border-color: #14B8A6;
+  }
+
+  .screen-nav .print-btn {
+    margin-left: 4px;
+    background: #3730A3;
+    color: #FFFFFF;
+    border: 1px solid #6366F1;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .screen-nav .print-btn:hover {
+    background: #4338CA;
+  }
+
+  /* ─── 5-PAGE A4 LANDSCAPE SHEETS (ZERO OVERFLOW:HIDDEN CLIPPING TRAPS) ─── */
+  .page {
+    width: 283mm;
+    min-height: 193mm;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    background: #FFFFFF;
+    margin: 7mm auto;
+    padding: 5mm 6mm;
+    border-radius: 4px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @media print {
+    .screen-nav {
+      display: none !important;
+    }
+    html, body {
+      background: #FFFFFF !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .page {
+      width: 283mm !important;
+      min-height: 192mm !important;
+      margin: 0 !important;
+      padding: 0.7mm 1.4mm !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+
+  /* ─── HEADERS ─── */
+  .doc-header {
+    text-align: center;
+    border-bottom: 1.6pt solid var(--slate-dark);
+    padding-bottom: 1.1mm;
+  }
+
+  .doc-header h1 {
+    margin: 0;
+    font-size: 13.6pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--slate-dark);
+    line-height: 1.12;
+  }
+
+  .doc-subhead {
+    margin: 0.45mm 0 0 0;
+    font-size: 8.3pt;
+    font-weight: 600;
+    color: var(--slate-mid);
+    letter-spacing: 0.01em;
+    line-height: 1.14;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5pt solid var(--slate-dark);
+    padding-bottom: 1mm;
+    gap: 3mm;
+  }
+
+  .page-header h2 {
+    margin: 0;
+    font-size: 10.6pt;
+    font-weight: 800;
+    color: var(--slate-dark);
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+  }
+
+  /* ─── PAGE 1 STRIPS & FLOWCHART ─── */
+  .guardrails-strip {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 2mm;
+    margin-top: 1.1mm;
+  }
+
+  .guard-card {
+    border-radius: 3.5pt;
+    padding: 1mm 1.9mm;
+    font-size: 7.9pt;
+    line-height: 1.19;
+    border-left: 3pt solid;
+  }
+
+  .guard-organ {
+    background: var(--amber-soft);
+    border-top: 0.7pt solid var(--amber-border);
+    border-right: 0.7pt solid var(--amber-border);
+    border-bottom: 0.7pt solid var(--amber-border);
+    border-left-color: var(--amber-dark);
+  }
+
+  .guard-host {
+    background: var(--indigo-soft);
+    border-top: 0.7pt solid var(--indigo-border);
+    border-right: 0.7pt solid var(--indigo-border);
+    border-bottom: 0.7pt solid var(--indigo-border);
+    border-left-color: var(--indigo-dark);
+  }
+
+  .guard-title {
+    font-weight: 800;
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 0.2mm;
+  }
+  .guard-organ .guard-title { color: var(--amber-dark); }
+  .guard-host .guard-title { color: var(--indigo-dark); }
+
+  .svg-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.7mm 0;
+  }
+
+  .svg-stage svg {
+    width: 100%;
+    height: auto;
+    max-height: 128.5mm;
+    display: block;
+  }
+
+  .monitoring-clock {
+    background: var(--slate-soft);
+    border: 1pt solid var(--slate-dark);
+    border-radius: 4pt;
+    padding: 1mm 1.5mm;
+    display: grid;
+    grid-template-columns: 30mm 0.96fr 2.8mm 0.96fr 2.8mm 1.32fr 2.8mm 0.86fr;
+    align-items: stretch;
+    gap: 0.8mm;
+  }
+
+  .clock-badge {
+    background: var(--slate-dark);
+    color: #FFFFFF;
+    font-size: 7.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 1.1mm 1.3mm;
+    border-radius: 3pt;
+    text-align: center;
+    line-height: 1.16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clock-step {
+    background: #FFFFFF;
+    border: 0.7pt solid var(--slate-border);
+    border-radius: 3pt;
+    padding: 0.85mm 1.35mm;
+    font-size: 7.7pt;
+    line-height: 1.16;
+  }
+
+  .clock-step .step-title {
+    display: block;
+    font-weight: 800;
+    font-size: 7.8pt;
+    color: var(--slate-dark);
+    margin-bottom: 0.15mm;
+  }
+  .clock-step.warn .step-title { color: var(--amber-dark); }
+  .clock-step.goal .step-title { color: var(--teal-dark); }
+  .clock-step.surg .step-title { color: var(--indigo-dark); }
+
+  .clock-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.8pt;
+    font-weight: 900;
+    color: var(--slate-dark);
+    line-height: 1;
+  }
+
+  /* ─── PAGE 2: 4x2 SPECIES FLOWCARDS (8 CARDS) & SALVAGE BAR ─── */
+  .species-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.6mm;
+    flex: 1;
+    margin: 1.0mm 0;
+  }
+
+  .flowcard {
+    border-radius: 4pt;
+    border: 1pt solid var(--slate-border);
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+  }
+
+  .fc-head {
+    padding: 0.95mm 1.8mm;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 8.2pt;
+    border-radius: 3pt 3pt 0 0;
+    gap: 1mm;
+  }
+
+  .fc-tag {
+    font-size: 6.7pt;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 0.2mm 1.1mm;
+    border-radius: 2pt;
+    white-space: nowrap;
+  }
+
+  .fc-teal { border-color: var(--teal-dark); }
+  .fc-teal .fc-head { background: var(--teal-dark); }
+  .fc-amber { border-color: var(--amber-dark); }
+  .fc-amber .fc-head { background: var(--amber-dark); }
+  .fc-crimson { border-color: var(--crimson-dark); }
+  .fc-crimson .fc-head { background: var(--crimson-dark); }
+  .fc-indigo { border-color: var(--indigo-dark); }
+  .fc-indigo .fc-head { background: var(--indigo-dark); }
+  .fc-slate { border-color: var(--slate-dark); }
+  .fc-slate .fc-head { background: var(--slate-dark); }
+
+  .fc-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.05mm 1.5mm;
+    gap: 0.7mm;
+    font-size: 7.75pt;
+    line-height: 1.18;
+  }
+
+  .fc-zone {
+    border-radius: 2.8pt;
+    padding: 0.85mm 1.35mm;
+  }
+
+  .zone-lab { background: var(--slate-soft); border: 0.6pt solid var(--slate-border); }
+  .zone-rx-teal { background: var(--teal-soft); border: 0.7pt solid var(--teal-border); }
+  .zone-rx-amber { background: var(--amber-soft); border: 0.7pt solid var(--amber-border); }
+  .zone-rx-crimson { background: var(--crimson-soft); border: 0.7pt solid var(--crimson-border); }
+  .zone-rx-indigo { background: var(--indigo-soft); border: 0.7pt solid var(--indigo-border); }
+  .zone-trap { background: #FFFDF7; border: 0.65pt solid var(--slate-border); border-left: 2.2pt solid var(--slate-mid); }
+
+  .fc-list {
+    margin: 0;
+    padding-left: 2.7mm;
+  }
+
+  .fc-list li {
+    margin-bottom: 0.28mm;
+  }
+  .fc-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .xdr-bar {
+    border: 1.2pt solid var(--crimson-dark);
+    border-radius: 4pt;
+    background: #FFFFFF;
+  }
+
+  .xdr-head {
+    background: linear-gradient(90deg, var(--crimson-dark) 0%, var(--indigo-dark) 100%);
+    color: #FFFFFF;
+    padding: 0.9mm 2.1mm;
+    font-size: 8.1pt;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 2.8pt 2.8pt 0 0;
+  }
+
+  .xdr-content {
+    display: grid;
+    grid-template-columns: 1.45fr 1.08fr 0.82fr;
+    gap: 1.6mm;
+    padding: 0.9mm 1.5mm;
+    background: #FFFDFD;
+    font-size: 7.5pt;
+    line-height: 1.15;
+    border-radius: 0 0 3pt 3pt;
+  }
+
+  .xdr-box {
+    border-radius: 2.8pt;
+    padding: 0.8mm 1.35mm;
+    border: 0.7pt solid;
+  }
+  .xdr-salvage { background: var(--crimson-soft); border-color: var(--crimson-border); }
+  .xdr-synergy { background: var(--amber-soft); border-color: var(--amber-border); }
+  .xdr-wgs { background: var(--indigo-soft); border-color: var(--indigo-border); }
+
+  .xdr-box-title {
+    font-weight: 800;
+    font-size: 7.65pt;
+    margin-bottom: 0.3mm;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .xdr-salvage .xdr-box-title { color: var(--crimson-dark); }
+  .xdr-synergy .xdr-box-title { color: var(--amber-dark); }
+  .xdr-wgs .xdr-box-title { color: var(--indigo-dark); }
+
+  /* ─── PAGE 3: 4x2 EXTRAPULMONARY GRID ─── */
+  .extrapulm-banner {
+    background: var(--slate-soft);
+    border: 0.8pt solid var(--slate-dark);
+    border-left: 3.5pt solid var(--indigo-dark);
+    border-radius: 3.5pt;
+    padding: 1.1mm 2.2mm;
+    margin-top: 1.3mm;
+    font-size: 8pt;
+    line-height: 1.2;
+  }
+
+  .extrapulm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 2.2mm;
+    flex: 1;
+    margin: 1.5mm 0 0.5mm 0;
+  }
+
+  .ep-card {
+    border-radius: 4pt;
+    border: 1pt solid;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+  }
+
+  .ep-head {
+    padding: 1.15mm 1.9mm;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 8.25pt;
+    line-height: 1.14;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1mm;
+    border-radius: 3pt 3pt 0 0;
+  }
+
+  .ep-num {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    border-radius: 2pt;
+    padding: 0.15mm 1.15mm;
+    font-size: 7.3pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .ep-body {
+    flex: 1;
+    padding: 1.3mm 1.7mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85mm;
+    font-size: 7.85pt;
+    line-height: 1.2;
+  }
+
+  .ep-meta {
+    background: var(--slate-soft);
+    border: 0.6pt solid var(--slate-border);
+    border-radius: 2.8pt;
+    padding: 0.95mm 1.45mm;
+  }
+
+  .ep-action {
+    border-radius: 2.8pt;
+    padding: 1.05mm 1.45mm;
+    border: 0.7pt solid;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ep-crimson { border-color: var(--crimson-dark); }
+  .ep-crimson .ep-head { background: var(--crimson-dark); }
+  .ep-crimson .ep-action { background: var(--crimson-soft); border-color: var(--crimson-border); }
+
+  .ep-amber { border-color: var(--amber-dark); }
+  .ep-amber .ep-head { background: var(--amber-dark); }
+  .ep-amber .ep-action { background: var(--amber-soft); border-color: var(--amber-border); }
+
+  .ep-teal { border-color: var(--teal-dark); }
+  .ep-teal .ep-head { background: var(--teal-dark); }
+  .ep-teal .ep-action { background: var(--teal-soft); border-color: var(--teal-border); }
+
+  .ep-arrow {
+    text-align: center;
+    font-size: 7.4pt;
+    font-weight: 900;
+    color: var(--slate-mid);
+    line-height: 0.7;
+  }
+
+  .ep-dur {
+    margin-top: 0.75mm;
+    padding-top: 0.6mm;
+    border-top: 0.6pt dashed rgba(15, 23, 42, 0.22);
+    font-weight: 700;
+    font-size: 7.7pt;
+    color: var(--slate-dark);
+  }
+
+  /* ─── PAGE 4: 10-COMPARTMENT PK/PD MATRIX ─── */
+  .matrix-wrap {
+    margin: 1.2mm 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  table.pkpd-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 8.0pt;
+    line-height: 1.22;
+    border: 1pt solid var(--slate-dark);
+  }
+
+  .pkpd-table thead th {
+    background: var(--slate-dark);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 8.0pt;
+    text-align: left;
+    padding: 1.05mm 1.35mm;
+    border-right: 0.6pt solid #475569;
+    vertical-align: middle;
+  }
+  .pkpd-table thead th:last-child { border-right: none; }
+
+  .pkpd-table tbody td {
+    padding: 1.05mm 1.35mm;
+    border-bottom: 0.6pt solid var(--slate-border);
+    border-right: 0.6pt solid var(--slate-border);
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  .pkpd-table tbody td:last-child { border-right: none; }
+  .pkpd-table tbody tr:last-child td { border-bottom: none; }
+  .pkpd-table tbody tr:nth-child(even) { background: #F8FAFC; }
+  .pkpd-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+
+  .comp-name {
+    font-weight: 800;
+    color: var(--slate-dark);
+    display: block;
+    margin-bottom: 0.2mm;
+  }
+
+  .badge-inline {
+    display: inline-block;
+    font-size: 6.7pt;
+    font-weight: 800;
+    padding: 0.15mm 1.0mm;
+    border-radius: 2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .b-teal { background: var(--teal-soft); color: var(--teal-dark); border: 0.6pt solid var(--teal-border); }
+  .b-amber { background: var(--amber-soft); color: var(--amber-dark); border: 0.6pt solid var(--amber-border); }
+  .b-crimson { background: var(--crimson-soft); color: var(--crimson-dark); border: 0.6pt solid var(--crimson-border); }
+
+  .td-pref { background: rgba(240, 253, 250, 0.55); }
+  .td-avoid { background: rgba(255, 241, 242, 0.55); }
+
+  .avoid-emph { color: var(--crimson-dark); font-weight: 700; }
+  .pref-emph { color: var(--teal-dark); font-weight: 700; }
+  .warn-emph { color: var(--amber-dark); font-weight: 700; }
+  .mol-emph { color: var(--indigo-dark); font-weight: 700; }
+
+  .refs-box {
+    background: var(--slate-soft);
+    border: 0.7pt solid var(--slate-border);
+    border-left: 3pt solid var(--slate-dark);
+    border-radius: 3pt;
+    padding: 0.75mm 1.5mm;
+    color: #334155;
+  }
+
+  .refs-title {
+    font-weight: 800;
+    color: var(--slate-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    font-size: 7.0pt;
+    margin-bottom: 0.3mm;
+  }
+
+  .refs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2.3mm;
+    row-gap: 0.2mm;
+    font-size: 6.7pt;
+    line-height: 1.14;
+  }
+
+  .ref-item a {
+    color: var(--indigo-dark);
+    text-decoration: none;
+    font-weight: 800;
+    margin-right: 0.45mm;
+  }
+  .ref-item a:hover {
+    text-decoration: underline;
+  }
+
+  /* ─── PAGE 5: SAFETY MONITORING, TDM, DDI, SPECIAL POPULATIONS & REFERENCES ─── */
+  #page5-safety {
+    gap: 1.4mm;
+  }
+
+  .p5-top-grid {
+    display: grid;
+    grid-template-columns: 1.54fr 0.86fr;
+    gap: 1.8mm;
+  }
+
+  .p5-panel {
+    border: 1pt solid var(--slate-dark);
+    border-radius: 4pt;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .p5-panel-head {
+    background: var(--slate-dark);
+    color: #FFFFFF;
+    padding: 0.7mm 1.6mm;
+    font-size: 7.45pt;
+    font-weight: 800;
+    border-radius: 3pt 3pt 0 0;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+
+  .p5-panel-head.crimson { background: var(--crimson-dark); }
+
+  table.safety-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 7.15pt;
+    line-height: 1.14;
+  }
+
+  .safety-tbl th {
+    background: var(--slate-soft);
+    color: var(--slate-dark);
+    font-weight: 800;
+    text-align: left;
+    padding: 0.45mm 1.05mm;
+    border-bottom: 0.8pt solid var(--slate-border);
+    border-right: 0.6pt solid var(--slate-border);
+    font-size: 7.15pt;
+  }
+  .safety-tbl th:last-child { border-right: none; }
+
+  .safety-tbl td {
+    padding: 0.42mm 1.05mm;
+    border-bottom: 0.6pt solid var(--slate-border);
+    border-right: 0.6pt solid var(--slate-border);
+    vertical-align: top;
+  }
+  .safety-tbl td:last-child { border-right: none; }
+  .safety-tbl tr:last-child td { border-bottom: none; }
+  .safety-tbl tbody tr:nth-child(even) { background: #FAFBFD; }
+
+  .p5-mid-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6mm;
+  }
+
+  .sp-card {
+    border-radius: 4pt;
+    border: 1pt solid;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sp-head {
+    padding: 0.65mm 1.4mm;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 7.4pt;
+    border-radius: 3pt 3pt 0 0;
+  }
+
+  .sp-body {
+    padding: 0.7mm 1.25mm;
+    font-size: 7.15pt;
+    line-height: 1.14;
+    flex: 1;
+  }
+
+  .sp-body ul {
+    margin: 0;
+    padding-left: 2.4mm;
+  }
+  .sp-body li {
+    margin-bottom: 0.25mm;
+  }
+  .sp-body li:last-child { margin-bottom: 0; }
+
+  .sp-amber { border-color: var(--amber-dark); }
+  .sp-amber .sp-head { background: var(--amber-dark); }
+  .sp-amber .sp-body { background: #FFFDF7; }
+
+  .sp-teal { border-color: var(--teal-dark); }
+  .sp-teal .sp-head { background: var(--teal-dark); }
+  .sp-teal .sp-body { background: #F7FEFC; }
+
+  .sp-crimson { border-color: var(--crimson-dark); }
+  .sp-crimson .sp-head { background: var(--crimson-dark); }
+  .sp-crimson .sp-body { background: #FFF9FA; }
+
+  .sp-indigo { border-color: var(--indigo-dark); }
+  .sp-indigo .sp-head { background: var(--indigo-dark); }
+  .sp-indigo .sp-body { background: #F8F9FF; }
+
+  .p5-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6mm;
+  }
+
+  .p5-strip {
+    border-radius: 3.5pt;
+    padding: 0.65mm 1.4mm;
+    font-size: 7.1pt;
+    line-height: 1.14;
+    border: 0.8pt solid;
+    border-left-width: 3pt;
+  }
+
+  .p5-tax {
+    background: var(--indigo-soft);
+    border-color: var(--indigo-border);
+    border-left-color: var(--indigo-dark);
+  }
+
+  .p5-nonpharm {
+    background: var(--teal-soft);
+    border-color: var(--teal-border);
+    border-left-color: var(--teal-dark);
+  }
+
+  .p5-strip-title {
+    font-weight: 800;
+    font-size: 7.35pt;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.22mm;
+  }
+  .p5-tax .p5-strip-title { color: var(--indigo-dark); }
+  .p5-nonpharm .p5-strip-title { color: var(--teal-dark); }
+
+  /* ─── FOOTER ─── */
+  .page-footer {
+    border-top: 0.8pt solid var(--slate-border);
+    padding-top: 0.7mm;
+    margin-top: 0.75mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.25pt;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .page-num {
+    font-weight: 800;
+    color: var(--slate-dark);
+  }
+
+  code.gene {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--indigo-dark);
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN-ONLY STICKY QUICK-JUMP NAVIGATION BAR (HIDDEN ON PRINT) -->
+<nav class="screen-nav" aria-label="Quick navigation">
+  <a href="#page1-core">1. Core DST Engine</a>
+  <a href="#branch-mac">MAC Branch</a>
+  <a href="#step5-amk">Step 5: Amikacin / ALIS</a>
+  <a href="#branch-abscessus">M. abscessus</a>
+  <a href="#page2-species">2. Species (8 Cards)</a>
+  <a href="#tier4-salvage">Salvage / Synergy / WGS</a>
+  <a href="#page3-extrapulm">3. Extrapulmonary (8)</a>
+  <a href="#page4-pkpd">4. PK/PD Matrix</a>
+  <a href="#page5-safety">5. Safety, TDM, DDIs &amp; Special Pops</a>
+  <a href="#references">References</a>
+  <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 1: CORE DST ENGINE, MOLECULAR GATEWAYS & PULMONARY CLOCK
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="page" id="page1-core">
+  <div>
+    <header class="doc-header">
+      <h1>NTM - Diagnostic &amp; Treatment algorithms</h1>
+      <p class="doc-subhead">Pulmonary &amp; Extrapulmonary DST, Regimen Selection, PK/PD, Safety &amp; Special Populations</p>
+    </header>
+
+    <div class="guardrails-strip">
+      <div class="guard-card guard-organ">
+        <div class="guard-title">Pre-Treatment Organ Safety &amp; Bidirectional DDI Check (Full Rules &rarr; Pg 5)</div>
+        <strong>Baseline:</strong> <strong>ECG (QTc) + K<sup>+</sup>/Mg<sup>2+</sup></strong>, <strong>LFTs</strong>, <strong>Ishihara color/acuity</strong> (EMB), <strong>8&ndash;12 kHz audiometry + vestibular screen + Cr/eGFR</strong> (AMK/TOB), <strong>CBC</strong> (LZD/FOX). <strong>DDI Traps:</strong> RIF crushes CLA, BDQ, MXF, LZD, CNIs, ART, Trikafta/ETI &amp; DOACs; CLA boosts RFB (uveitis/neutropenia), CNIs, BDQ &amp; ETI (prefer AZM).
+      </div>
+      <div class="guard-card guard-host">
+        <div class="guard-title">Host Immunogenetic, CF &amp; Airway Context (Special Pops &rarr; Pg 5)</div>
+        Screen <strong>HIV</strong>, <strong>anti-IFN-&gamma; autoAb</strong>, <strong><em>GATA2</em></strong>, <strong>MSMD</strong> (genotype-dependent rIFN-&gamma;), <strong>pregnancy</strong>, &amp; <strong>anti-TNF-&alpha;</strong> (hold if active NTM). In <strong>CF:</strong> annual sputum (no OP swabs); hold chronic AZM during NTM workup/infection; avoid RIF w/ Trikafta.
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-WIDTH VECTOR SVG FLOWCHART (viewBox="0 0 1120 594") — ZERO DEAD ENDS -->
+  <div class="svg-stage">
+    <svg viewBox="0 0 1120 594" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core NTM DST Decision Flowchart for MAC and M. abscessus complex">
+      <defs>
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#1E293B"/>
+        </marker>
+        <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#3730A3"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#0F766E"/>
+        </marker>
+        <marker id="arr-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#BE123C"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#B45309"/>
+        </marker>
+      </defs>
+
+      <!-- Subtle column frames with anchor IDs -->
+      <rect id="branch-mac" x="2" y="114" width="554" height="466" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+      <rect id="branch-abscessus" x="564" y="114" width="554" height="466" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- ─── STEP 1: SPECIMEN & DIAGNOSTIC THRESHOLD ─── -->
+      <g>
+        <rect x="6" y="3" width="530" height="86" rx="6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/>
+        <path d="M 6 9 Q 6 3 12 3 L 530 3 Q 536 3 536 9 L 536 24 L 6 24 Z" fill="#1E293B"/>
+        <text x="15" y="17.5" fill="#FFFFFF" font-size="11.6" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 1: Specimen &amp; Diagnostic Threshold (ATS/ERS/ESCMID/IDSA)</text>
+        <text x="15" y="38.5" fill="#0F172A" font-size="10.3" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#1E293B">&bull; Pulmonary (all 3):</tspan>
+          <tspan> &ge;2 </tspan><tspan font-weight="700">separate sputa (same species)</tspan><tspan>, &ge;1 BAL/wash, or biopsy (granulomas/AFB + &ge;1 Cx);</tspan>
+        </text>
+        <text x="23" y="52" fill="#0F172A" font-size="10.3" font-family="Inter, -apple-system, sans-serif">
+          <tspan>PLUS NB/cavitary CXR or HRCT, clinical symptoms &amp; </tspan><tspan font-weight="800" fill="#BE123C">exclusion of other diagnoses</tspan><tspan> (TB, fungi, malignancy).</tspan>
+        </text>
+        <text x="15" y="66.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#1E293B">&bull; Sterile site/blood:</tspan>
+          <tspan> 1 Cx supports disease w/ clinical/histopathologic correlation &amp; contamination exclusion.</tspan>
+        </text>
+        <text x="15" y="81" fill="#334155" font-size="9.8" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="700" fill="#0F766E">&bull; Watchful waiting + airway clearance + serial HRCT/sputa</tspan>
+          <tspan> acceptable in mild, non-cavitary, smear-neg NB MAC.</tspan>
+        </text>
+      </g>
+
+      <!-- Arrow Step 1 -> Step 2 -->
+      <line x1="536" y1="46" x2="564" y2="46" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+
+      <!-- ─── STEP 2: SPECIES/SUBSPECIES ID & STANDARDIZED DST ─── -->
+      <g>
+        <rect x="568" y="3" width="546" height="86" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.6"/>
+        <path d="M 568 9 Q 568 3 574 3 L 1108 3 Q 1114 3 1114 9 L 1114 24 L 568 24 Z" fill="#3730A3"/>
+        <text x="578" y="17.5" fill="#FFFFFF" font-size="11.6" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 2: Species / Subspecies ID &amp; Standardized BMD + Molecular Genotyping</text>
+        <text x="578" y="40" fill="#0F172A" font-size="10.9" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#3730A3">&bull; Identification:</tspan>
+          <tspan> MALDI-TOF MS + </tspan><tspan font-style="italic" font-weight="700">rpoB, hsp65, 16S&ndash;23S ITS</tspan><tspan> (MALDI misses </tspan><tspan font-style="italic">chimaera</tspan><tspan> vs </tspan><tspan font-style="italic">intracellulare</tspan><tspan>).</tspan>
+        </text>
+        <text x="578" y="58" fill="#0F172A" font-size="10.9" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#3730A3">&bull; Phenotypic DST:</tspan>
+          <tspan> CLSI M24 / M24S BMD (Sensititre SLOMYCO2/SLOMYCOI; RAPMYCO2/RAPMYCOI).</tspan>
+        </text>
+        <text x="578" y="76" fill="#0F172A" font-size="10.9" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#3730A3">&bull; Molecular Targets:</tspan>
+          <tspan> Targeted sequencing of </tspan><tspan font-style="italic" font-weight="700" fill="#3730A3">rrl, rrs, erm(41), erm(55), rpoB</tspan><tspan> (other NTM &rarr; Pg 2).</tspan>
+        </text>
+      </g>
+
+      <!-- ─── STEP 2 VERTICAL STEM -> HORIZONTAL TRUNK -> STEP 3A & STEP 3B ─── -->
+      <path d="M 833 89 L 833 102" stroke="#3730A3" stroke-width="2.4" fill="none"/>
+      <path d="M 279 102 L 833 102" stroke="#3730A3" stroke-width="2.4" fill="none"/>
+      <circle cx="833" cy="102" r="3" fill="#3730A3"/>
+      <path d="M 279 102 L 279 119" stroke="#3730A3" stroke-width="2.4" fill="none" marker-end="url(#arr-indigo)"/>
+      <path d="M 833 102 L 833 119" stroke="#3730A3" stroke-width="2.4" fill="none" marker-end="url(#arr-indigo)"/>
+      <rect x="444" y="93.5" width="232" height="16.5" rx="8" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.1"/>
+      <text x="560" y="105" text-anchor="middle" fill="#3730A3" font-size="10.5" font-weight="800" font-family="Inter, -apple-system, sans-serif">&larr; MAC Branch  |  M. abscessus Branch &rarr;</text>
+
+      <!-- ════════════════════ LEFT COLUMN: MAC ════════════════════ -->
+      <!-- STEP 3A -->
+      <g>
+        <rect x="10" y="123" width="538" height="72" rx="6" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+        <path d="M 10 129 Q 10 123 16 123 L 542 123 Q 548 123 548 129 L 548 144 L 10 144 Z" fill="#1E293B"/>
+        <text x="20" y="137" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 3A: Mycobacterium avium Complex (MAC) &mdash; Macrolide Gateway</text>
+        <text x="20" y="157.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#3730A3">&bull; BMD (ambient air, pH 7.3&ndash;7.4, D7&ndash;14):</tspan>
+          <tspan> Test </tspan><tspan font-weight="800">CLA (class rep; do NOT test AZM)</tspan><tspan> &amp; AMK + </tspan><tspan font-style="italic" font-weight="700" fill="#3730A3">rrl</tspan><tspan> (A2058/A2059).</tspan>
+        </text>
+        <!-- Dedicated Amber band for Intermediate MIC 16 / Discordant + EUCAST ECOFF -->
+        <rect x="16" y="164" width="526" height="26" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.9"/>
+        <text x="22" y="175" fill="#B45309" font-size="9.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">Intermediate (CLA MIC 16; EUCAST M. avium ECOFF=16) / Discordant:</text>
+        <text x="355" y="175" fill="#0F172A" font-size="9.8" font-family="Inter, -apple-system, sans-serif">Repeat BMD (ambient air, pH 7.3&ndash;7.4),</text>
+        <text x="22" y="186.5" fill="#0F172A" font-size="9.8" font-family="Inter, -apple-system, sans-serif">verify smooth/rough morphotypes &amp; <tspan font-style="italic" font-weight="700">rrl</tspan>; treat as 4B if <tspan font-style="italic">rrl</tspan> mut or &ge;32; intensify (specialist) if WT <tspan font-style="italic">rrl</tspan> w/ persistent 16.</text>
+      </g>
+
+      <!-- Arrows Step 3A -> Step 4A & Step 4B -->
+      <path d="M 279 195 L 279 204 L 148 204 L 148 213" stroke="#0F766E" stroke-width="2.1" fill="none" marker-end="url(#arr-teal)"/>
+      <path d="M 279 204 L 424 204 L 424 213" stroke="#BE123C" stroke-width="2.1" fill="none" marker-end="url(#arr-crimson)"/>
+
+      <!-- STEP 4A: MACROLIDE-SUSCEPTIBLE -->
+      <g>
+        <rect x="10" y="217" width="276" height="170" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+        <path d="M 10 223 Q 10 217 16 217 L 280 217 Q 286 217 286 223 L 286 239 L 10 239 Z" fill="#0F766E"/>
+        <text x="19" y="231.5" fill="#FFFFFF" font-size="11.2" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 4A: Macrolide-S (CLA &le;8, WT rrl)</text>
+
+        <text x="19" y="250.5" fill="#0F766E" font-size="10.3" font-weight="800" font-family="Inter, -apple-system, sans-serif">First-Line Non-Cavitary NB (3-drug):</text>
+        <text x="19" y="262.5" fill="#0F172A" font-size="10.1" font-family="Inter, -apple-system, sans-serif">&bull; 3&times;/wk AZM 500 + EMB 25 mg/kg + RIF 600</text>
+        <text x="19" y="274" fill="#475569" font-size="9.35" font-style="italic" font-family="Inter, -apple-system, sans-serif">&bull; Investigational non-cavitary: ALIS+AZM+EMB (ARISE)</text>
+
+        <text x="19" y="287" fill="#3730A3" font-size="10.0" font-weight="800" font-family="Inter, -apple-system, sans-serif">RIF-Intolerant / Severe DDI NB (2-drug):</text>
+        <text x="19" y="298.5" fill="#0F172A" font-size="9.8" font-family="Inter, -apple-system, sans-serif">&bull; 3&times;/wk AZM + EMB (MAC2v3: non-inferiority not met)</text>
+
+        <line x1="19" y1="305" x2="276" y2="305" stroke="#99F6E4" stroke-width="1"/>
+
+        <text x="19" y="317" fill="#0F766E" font-size="10.3" font-weight="800" font-family="Inter, -apple-system, sans-serif">Initial Fibrocavitary / Severe (Daily):</text>
+        <text x="19" y="329" fill="#0F172A" font-size="10.0" font-family="Inter, -apple-system, sans-serif">&bull; Daily AZM 250&ndash;500 + EMB 15 mg/kg + RIF</text>
+        <text x="26" y="340.5" fill="#0F172A" font-size="9.6" font-family="Inter, -apple-system, sans-serif">450 (&lt;50 kg)/600 + IV AMK (10&ndash;15 qd or 15&ndash;25 3&times;/wk)</text>
+        <text x="19" y="353.5" fill="#B45309" font-size="9.45" font-weight="700" font-family="Inter, -apple-system, sans-serif">&bull; Refractory (&ge;6 mo GBT): add ALIS (Step 5; CONVERT).</text>
+
+        <rect x="19" y="367.5" width="258" height="14" rx="3" fill="#CCFBF1"/>
+        <text x="148" y="377.5" text-anchor="middle" fill="#0F766E" font-size="9.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">&larr; Oral NB to Clock  |  If AMK / ALIS &rarr; Step 5 &darr;</text>
+      </g>
+
+      <!-- Clean Teal exit arrow for Oral NB MAC directly to bottom Pulmonary Clock -->
+      <path d="M 27 387 L 27 586" stroke="#0F766E" stroke-width="2.4" fill="none" marker-end="url(#arr-teal)"/>
+      <text x="19.5" y="488" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="800" font-family="Inter, -apple-system, sans-serif" transform="rotate(-90 19.5 488)">Oral NB MAC &rarr; Pulmonary Clock</text>
+
+      <!-- Dashed Amber arrow from Step 4A (Fibrocavitary / Refractory AMK or ALIS) into Step 5 -->
+      <path d="M 228 387 L 228 411" stroke="#B45309" stroke-width="2.2" stroke-dasharray="4,2.5" fill="none" marker-end="url(#arr-amber)"/>
+      <rect x="152" y="391" width="152" height="13.5" rx="6.5" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/>
+      <text x="228" y="400.8" text-anchor="middle" fill="#B45309" font-size="9.4" font-weight="800" font-family="Inter, -apple-system, sans-serif">If IV AMK / ALIS needed</text>
+
+      <!-- STEP 4B: MACROLIDE-RESISTANT (ROUTES TO STEP 5) -->
+      <g>
+        <rect x="298" y="217" width="250" height="170" rx="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+        <path d="M 298 223 Q 298 217 304 217 L 542 217 Q 548 217 548 223 L 548 239 L 298 239 Z" fill="#BE123C"/>
+        <text x="307" y="231.5" fill="#FFFFFF" font-size="11.2" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 4B: Macrolide-R (&ge;32 / rrl mut)</text>
+
+        <text x="307" y="255.5" fill="#BE123C" font-size="10.8" font-weight="800" font-family="Inter, -apple-system, sans-serif">&bull; Do NOT count macrolide as active.</text>
+        <text x="307" y="271" fill="#0F172A" font-size="10.7" font-family="Inter, -apple-system, sans-serif">&bull; Build &ge;3&ndash;4 active drugs (specialist):</text>
+        <text x="315" y="286" fill="#0F172A" font-size="10.8" font-weight="700" font-family="Inter, -apple-system, sans-serif">Ethambutol + Rifabutin (150&ndash;300)</text>
+        <text x="315" y="301" fill="#0F172A" font-size="10.8" font-weight="700" font-family="Inter, -apple-system, sans-serif">+ Clofazimine / Bedaquiline /</text>
+        <text x="315" y="316" fill="#0F172A" font-size="10.8" font-weight="700" font-family="Inter, -apple-system, sans-serif">Moxifloxacin + Amikacin</text>
+        <text x="307" y="332" fill="#3730A3" font-size="9.9" font-weight="700" font-family="Inter, -apple-system, sans-serif">&bull; Note: mmpR5 mut confers BDQ+CFZ cross-R;</text>
+        <text x="315" y="344" fill="#334155" font-size="9.9" font-family="Inter, -apple-system, sans-serif">check QTc (Pg 5); RFB preferred over RIF w/ BDQ.</text>
+        <text x="307" y="357.5" fill="#334155" font-size="10.1" font-family="Inter, -apple-system, sans-serif">&bull; Route IV AMK / ALIS via Step 5 below.</text>
+        <rect x="307" y="367.5" width="232" height="14" rx="3" fill="#FFE4E6"/>
+        <text x="423" y="377.5" text-anchor="middle" fill="#BE123C" font-size="9.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">&darr; Mandatory Step 5 AMK / rrs Gate</text>
+      </g>
+
+      <!-- SOLID CRIMSON ARROW FROM STEP 4B INTO STEP 5 -->
+      <line x1="423" y1="387" x2="423" y2="411" stroke="#BE123C" stroke-width="2.6" marker-end="url(#arr-crimson)"/>
+
+      <!-- STEP 5: MAC AMIKACIN & rrs GATE (#step5-amk) -->
+      <g id="step5-amk">
+        <rect x="44" y="415" width="504" height="154" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+        <path d="M 44 421 Q 44 415 50 415 L 542 415 Q 548 415 548 421 L 548 437 L 44 437 Z" fill="#1E293B"/>
+        <text x="53" y="430" fill="#FFFFFF" font-size="11.2" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 5: MAC Amikacin &amp; 16S rrs Gate &mdash; BMD (CLSI M24S; ALIS Breakpoints MAC-Only)</text>
+
+        <!-- Band 1: IV AMK S <= 16 -->
+        <rect x="52" y="442" width="488" height="34" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1"/>
+        <rect x="56" y="445.5" width="128" height="27" rx="3" fill="#0F766E"/>
+        <text x="120" y="457.5" text-anchor="middle" fill="#FFFFFF" font-size="10.1" font-weight="800" font-family="Inter, -apple-system, sans-serif">IV AMK: S &le;16 &mu;g/mL</text>
+        <text x="120" y="468.5" text-anchor="middle" fill="#CCFBF1" font-size="9.3" font-weight="700" font-family="Inter, -apple-system, sans-serif">(WT rrs)</text>
+        <text x="191" y="455.5" fill="#0F172A" font-size="10.4" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#0F766E">IV Amikacin susceptible:</tspan><tspan> 10&ndash;15 mg/kg qd or 15&ndash;25 3&times;/wk w/ TDM;</tspan>
+        </text>
+        <text x="191" y="469" fill="#334155" font-size="10.2" font-family="Inter, -apple-system, sans-serif">also ALIS-S for refractory MAC; 8&ndash;12 kHz audio + vestibular check (Pg 5).</text>
+
+        <!-- Band 2: CLSI M24S IV I=32 / R >= 64 vs ALIS S <= 64 -->
+        <rect x="52" y="480" width="488" height="49" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/>
+        <rect x="56" y="483.5" width="128" height="42" rx="3" fill="#B45309"/>
+        <text x="120" y="495.5" text-anchor="middle" fill="#FFFFFF" font-size="9.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">IV: I=32 / R &ge;64</text>
+        <text x="120" y="507.5" text-anchor="middle" fill="#FEF3C7" font-size="9.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">ALIS: S &le;64 &mu;g/mL</text>
+        <text x="120" y="519.5" text-anchor="middle" fill="#FFFBEB" font-size="8.6" font-weight="600" font-family="Inter, -apple-system, sans-serif">(CLSI M24S MAC; WT rrs)</text>
+        <text x="191" y="492" fill="#0F172A" font-size="9.3" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#B45309">MIC 32&ndash;64 &mu;g/mL:</tspan><tspan> IV AMK is I (32) or R (&ge;64); ALIS stays S (&le;64).</tspan>
+        </text>
+        <text x="191" y="504.5" fill="#0F172A" font-size="9.3" font-family="Inter, -apple-system, sans-serif">Repeat BMD + confirm <tspan font-style="italic" font-weight="700">rrs</tspan> before relying on IV AMK alone (cavitary: intensify).</text>
+        <text x="191" y="517" fill="#BE123C" font-size="8.95" font-weight="700" font-family="Inter, -apple-system, sans-serif">Refractory MAC (&ge;6 mo): add ALIS 590 mg qd (Lamira; lung only; 6-mo check).</text>
+
+        <!-- Band 3: R >= 128 or rrs mut (ALL VALIDATED LOCI) -->
+        <rect x="52" y="533" width="488" height="31" rx="4" fill="#FFF1F2" stroke="#BE123C" stroke-width="1"/>
+        <rect x="56" y="536" width="128" height="25" rx="3" fill="#BE123C"/>
+        <text x="120" y="547" text-anchor="middle" fill="#FFFFFF" font-size="9.6" font-weight="800" font-family="Inter, -apple-system, sans-serif">R &ge;128 or rrs mut</text>
+        <text x="120" y="557.5" text-anchor="middle" fill="#FFE4E6" font-size="8.3" font-weight="700" font-family="Inter, -apple-system, sans-serif">A1408G/C1409T/G1491/T1406A</text>
+        <text x="191" y="546.5" fill="#0F172A" font-size="10.3" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#BE123C">Resistant to IV AMK &amp; ALIS (rrs mut overrides MIC &le;64):</tspan><tspan> Omit all</tspan>
+        </text>
+        <text x="191" y="559" fill="#334155" font-size="10.2" font-family="Inter, -apple-system, sans-serif">aminoglycosides &rarr; <tspan font-weight="800" fill="#3730A3">Tier-4 Specialist Salvage (Page 2)</tspan>.</text>
+      </g>
+
+      <!-- STEP 5 CLEAN EXIT ARROW TO PULMONARY MONITORING CLOCK (ZERO DEAD END!) -->
+      <line x1="296" y1="569" x2="296" y2="588" stroke="#1E293B" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+
+      <!-- ════════════════════ RIGHT COLUMN: M. ABSCESSUS COMPLEX ════════════════════ -->
+      <!-- STEP 3B (WIDTH 522 -> DEDICATED RIGHT CHANNEL AT x=1105 FOR ZERO-OVERLAP CLOCK ROUTING) -->
+      <g>
+        <rect x="572" y="123" width="522" height="72" rx="6" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+        <path d="M 572 129 Q 572 123 578 123 L 1088 123 Q 1094 123 1094 129 L 1094 144 L 572 144 Z" fill="#1E293B"/>
+        <text x="582" y="137" fill="#FFFFFF" font-size="11.4" font-weight="800" font-family="Inter, -apple-system, sans-serif">STEP 3B: M. abscessus Complex (subsp. abscessus, bolletii, massiliense)</text>
+        <text x="582" y="158.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#3730A3">&bull; Subspecies &amp; Genes:</tspan>
+          <tspan> T28 (</tspan><tspan font-style="italic">abscessus</tspan><tspan> ~80%, </tspan><tspan font-style="italic">bolletii</tspan><tspan>) vs C28 (~20%) vs 274-bp del (</tspan><tspan font-style="italic">massiliense</tspan><tspan>) + </tspan><tspan font-style="italic" font-weight="700" fill="#3730A3">rrl, rrs</tspan><tspan>.</tspan>
+        </text>
+        <text x="582" y="173.5" fill="#0F172A" font-size="10.1" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#B45309">&bull; RAPMYCO2 (30&deg;C):</tspan>
+          <tspan> CLA D3&ndash;5 &amp; D14 (</tspan><tspan font-weight="700">S &le;2, I=4 [repeat/check erm], R &ge;8</tspan><tspan>); IV AMK </tspan><tspan font-weight="700">S &le;16, I=32, R &ge;64</tspan><tspan>.</tspan>
+        </text>
+        <text x="582" y="187.5" fill="#475569" font-size="9.7" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="700" fill="#BE123C">&bull; Intrinsic mab_tetX:</tspan><tspan> Destroys doxycycline/minocycline (tigecycline &amp; omadacycline evade MabTetX).</tspan>
+        </text>
+      </g>
+
+      <!-- Arrows Step 3B -> Branch 3B-1 & Branch 3B-2 -->
+      <path d="M 833 195 L 833 204 L 700 204 L 700 213" stroke="#0F766E" stroke-width="2.1" fill="none" marker-end="url(#arr-teal)"/>
+      <path d="M 833 204 L 966 204 L 966 213" stroke="#B45309" stroke-width="2.1" fill="none" marker-end="url(#arr-amber)"/>
+
+      <!-- BRANCH 3B-1: FUNCTIONAL MACROLIDE ACTIVITY -->
+      <g>
+        <rect x="572" y="217" width="256" height="226" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+        <path d="M 572 223 Q 572 217 578 217 L 822 217 Q 828 217 828 223 L 828 239 L 572 239 Z" fill="#0F766E"/>
+        <text x="580" y="231.5" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, -apple-system, sans-serif">BRANCH 3B-1: Functional Macrolide</text>
+
+        <rect x="579" y="244" width="242" height="39" rx="4" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+        <text x="585" y="256.5" fill="#0F766E" font-size="10.2" font-weight="700" font-family="Inter, -apple-system, sans-serif">massiliense 274-bp del OR C28 + WT rrl</text>
+        <text x="585" y="268.5" fill="#0F172A" font-size="9.8" font-family="Inter, -apple-system, sans-serif">(D14 CLA &le;2; confirm via erm(41)/D14 &mdash;</text>
+        <text x="585" y="279" fill="#475569" font-size="9.4" font-style="italic" font-family="Inter, -apple-system, sans-serif">rare functional T28 massiliense exists)</text>
+
+        <text x="580" y="299" fill="#0F766E" font-size="10.6" font-weight="800" font-family="Inter, -apple-system, sans-serif">Intensive (1&ndash;3 mo; &ge;3 active):</text>
+        <text x="580" y="313" fill="#0F172A" font-size="10.3" font-family="Inter, -apple-system, sans-serif">&bull; Azithromycin + IV Amikacin (WT rrs)</text>
+        <text x="587" y="326.5" fill="#0F172A" font-size="10.3" font-family="Inter, -apple-system, sans-serif">+ IV Imipenem (or Cefoxitin) &plusmn; TGC</text>
+        <text x="587" y="339.5" fill="#3730A3" font-size="10.2" font-weight="600" font-family="Inter, -apple-system, sans-serif">or oral Omadacycline.</text>
+
+        <line x1="580" y1="347" x2="820" y2="347" stroke="#99F6E4" stroke-width="1"/>
+
+        <text x="580" y="361" fill="#0F766E" font-size="10.6" font-weight="800" font-family="Inter, -apple-system, sans-serif">Continuation (&ge;2&ndash;3 active):</text>
+        <text x="580" y="375" fill="#0F172A" font-size="10.3" font-family="Inter, -apple-system, sans-serif">&bull; AZM + Clofazimine + LZD/TZD or OMC</text>
+
+        <rect x="579" y="385" width="242" height="50" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+        <text x="585" y="398" fill="#B45309" font-size="10" font-weight="800" font-family="Inter, -apple-system, sans-serif">&bull; Inhaled AMK / ALIS Caveat:</text>
+        <text x="585" y="410.5" fill="#334155" font-size="9.8" font-family="Inter, -apple-system, sans-serif">Verify BMD &amp; rrs (omit if rrs mut); ALIS is</text>
+        <text x="585" y="422.5" fill="#334155" font-size="9.8" font-family="Inter, -apple-system, sans-serif">off-label in M. abscessus (no CLSI ALIS</text>
+        <text x="585" y="432.5" fill="#334155" font-size="9.6" font-family="Inter, -apple-system, sans-serif">breakpoint; neb IV AMK used in cont.).</text>
+      </g>
+
+      <!-- BRANCH 3B-2: MACROLIDE-RESISTANT (BDQ REMOVED FROM BETA-LACTAM INTENSIVE PHASE!) -->
+      <g>
+        <rect x="838" y="217" width="256" height="226" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+        <path d="M 838 223 Q 838 217 844 217 L 1088 217 Q 1094 217 1094 223 L 1094 239 L 838 239 Z" fill="#B45309"/>
+        <text x="846" y="231.5" fill="#FFFFFF" font-size="10.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">BRANCH 3B-2: Macrolide-R (T28 / rrl)</text>
+
+        <rect x="845" y="244" width="242" height="42" rx="4" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+        <text x="851" y="256.5" fill="#BE123C" font-size="10.1" font-weight="800" font-family="Inter, -apple-system, sans-serif">Inactive macrolide does NOT count as</text>
+        <text x="851" y="268.5" fill="#BE123C" font-size="10.1" font-weight="800" font-family="Inter, -apple-system, sans-serif">active (T28 erm(41) or rrl; CLA R &ge;8)</text>
+        <text x="851" y="280.5" fill="#475569" font-size="9.4" font-style="italic" font-family="Inter, -apple-system, sans-serif">If retained: solely immunomodulatory.</text>
+
+        <text x="846" y="301" fill="#B45309" font-size="10.4" font-weight="800" font-family="Inter, -apple-system, sans-serif">Intensive (target &ge;4 active when feasible):</text>
+        <text x="846" y="314.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">&bull; IV AMK (WT rrs) + IV IPM or FOX</text>
+        <text x="853" y="327.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">+ IV Tigecycline + Omadacycline,</text>
+        <text x="853" y="340.5" fill="#3730A3" font-size="10.1" font-weight="600" font-family="Inter, -apple-system, sans-serif">Clofazimine, or Tedizolid / Linezolid.</text>
+
+        <line x1="846" y1="347.5" x2="1086" y2="347.5" stroke="#FDE68A" stroke-width="1"/>
+
+        <text x="846" y="361" fill="#B45309" font-size="10.3" font-weight="800" font-family="Inter, -apple-system, sans-serif">Continuation (&ge;2&ndash;3 active; specialist):</text>
+        <text x="846" y="374.5" fill="#0F172A" font-size="10" font-family="Inter, -apple-system, sans-serif">&bull; CFZ, OMC, TZD/LZD, or <tspan font-weight="700" fill="#BE123C">BDQ (ONLY</tspan></text>
+        <text x="853" y="386.5" fill="#BE123C" font-size="9.8" font-weight="700" font-family="Inter, -apple-system, sans-serif">&beta;-lactam-free: avoids ATP antagonism)</text>
+
+        <rect x="845" y="395" width="242" height="40" rx="4" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+        <text x="851" y="408" fill="#3730A3" font-size="9.9" font-weight="800" font-family="Inter, -apple-system, sans-serif">&bull; If rrs mut / XDR: Dual &beta;-lactam + DBO</text>
+        <text x="851" y="420" fill="#334155" font-size="9.7" font-family="Inter, -apple-system, sans-serif">(avibactam/relebactam) + surgery + phage</text>
+        <text x="851" y="430.5" fill="#334155" font-size="9.5" font-family="Inter, -apple-system, sans-serif">(Pg 2; watch mmpR5 BDQ+CFZ cross-R).</text>
+      </g>
+
+      <!-- CONNECTED COLLECTOR FROM BRANCH 3B-1 & 3B-2 -> RIGHT CHANNEL -> PULMONARY CLOCK -->
+      <path d="M 700 443 L 700 455 L 1106 455 L 1106 586" stroke="#0F766E" stroke-width="2.2" fill="none" marker-end="url(#arr-teal)"/>
+      <path d="M 966 443 L 966 455" stroke="#B45309" stroke-width="2.2" fill="none"/>
+      <circle cx="966" cy="455" r="2.6" fill="#B45309"/>
+      <text x="1113" y="520" text-anchor="middle" fill="#0F766E" font-size="9.4" font-weight="800" font-family="Inter, -apple-system, sans-serif" transform="rotate(-90 1113 520)">M. abscessus &rarr; Clock</text>
+
+      <!-- DASHED CRIMSON AUDIT TRIGGER FROM BRANCH 3B-2 -> NAIVE-HOST QC GATE -->
+      <path d="M 884 443 L 884 467" stroke="#BE123C" stroke-width="1.9" stroke-dasharray="3.5,2.2" fill="none" marker-end="url(#arr-crimson)"/>
+
+      <!-- NAIVE-HOST PAN-RESISTANCE QC GATE (CONNECTED IN + OUT -> ZERO ORPHAN!) -->
+      <g>
+        <rect x="572" y="470" width="522" height="101" rx="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6" stroke-dasharray="5,3"/>
+        <path d="M 572 476 Q 572 470 578 470 L 1088 470 Q 1094 470 1094 476 L 1094 491 L 572 491 Z" fill="#BE123C"/>
+        <text x="582" y="484.5" fill="#FFFFFF" font-size="11.1" font-weight="800" font-family="Inter, -apple-system, sans-serif">NAIVE-HOST PAN-RESISTANCE QC GATE &mdash; Audit Artifacts Before Accepting XDR</text>
+
+        <text x="582" y="506.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#BE123C">1. Endpoints:</tspan>
+          <tspan> TMP-SMX = </tspan><tspan font-weight="700">80% inhibition</tspan><tspan>; adjudicate trailing LZD/DOX/OMC (no CLSI OMC breakpoint).</tspan>
+        </text>
+        <text x="582" y="522" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#BE123C">2. CO&#x2082; / pH &amp; Inoculum:</tspan>
+          <tspan> Macrolides require </tspan><tspan font-weight="700">ambient air, pH 7.3&ndash;7.4</tspan><tspan>; check &le;5&times;10&#x2075; CFU/mL purity.</tspan>
+        </text>
+        <text x="582" y="537.5" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#BE123C">3. Broth Thermal Decay:</tspan>
+          <tspan> Imipenem, cefoxitin, tigecycline &amp; omadacycline degrade over 3&ndash;5+ d incubation.</tspan>
+        </text>
+        <text x="582" y="553" fill="#0F172A" font-size="10.2" font-family="Inter, -apple-system, sans-serif">
+          <tspan font-weight="800" fill="#BE123C">4. Species Mis-ID:</tspan>
+          <tspan> Confirm unexpected pan-R via </tspan><tspan font-style="italic" font-weight="700">rpoB/hsp65</tspan><tspan> (exclude mimics e.g., </tspan><tspan font-style="italic" font-weight="700">M. simiae</tspan><tspan>).</tspan>
+        </text>
+        <text x="582" y="566" fill="#BE123C" font-size="9.5" font-weight="700" font-family="Inter, -apple-system, sans-serif">If artifact confirmed: repeat BMD before escalating; if true XDR &rarr; Tier-4 Salvage (Pg 2) &amp; Clock below.</text>
+      </g>
+
+      <!-- QC GATE CLEAN EXIT TO PULMONARY MONITORING CLOCK -->
+      <line x1="833" y1="571" x2="833" y2="588" stroke="#BE123C" stroke-width="2" stroke-dasharray="3.5,2.2" marker-end="url(#arr-crimson)"/>
+    </svg>
+  </div>
+
+  <!-- BOTTOM STRIP: PULMONARY MONITORING & SURGICAL CLOCK -->
+  <div>
+    <div class="monitoring-clock">
+      <div class="clock-badge">Pulmonary Monitoring &amp; Surgical Clock</div>
+      <div class="clock-step">
+        <span class="step-title">1. Every 4&ndash;8 Weeks</span>
+        Sputum AFB smear &amp; culture + drug-stratified toxicity surveillance (weekly CBC/LZD, Wk-2 QTc, monthly 8&ndash;12 kHz audio/vision &rarr; Pg 5).
+      </div>
+      <div class="clock-arrow">&rarr;</div>
+      <div class="clock-step warn">
+        <span class="step-title">2. Month 6 Checkpoint</span>
+        If culture-positive: audit adherence, TDM, repeat DST (<em>rrl/rrs</em>), add ALIS (MAC; stop/reassess if no conv. by 6 mo of ALIS) or intensify.
+      </div>
+      <div class="clock-arrow">&rarr;</div>
+      <div class="clock-step goal">
+        <span class="step-title">3. Pulmonary Duration Benchmarks</span>
+        <strong>MAC &amp; <em>M. xenopi</em>:</strong> &ge;12 mo post-conversion. <strong><em>M. kansasii</em>:</strong> &ge;12 mo total. <strong><em>M. abscessus</em>:</strong> expert-guided (&ge;12 mo post-conv. if macrolide-S; individualized if T28).
+      </div>
+      <div class="clock-arrow">&rarr;</div>
+      <div class="clock-step surg">
+        <span class="step-title">4. Adjunctive Surgery</span>
+        Evaluate <strong>lobectomy / segmentectomy</strong> in localized cavitary or refractory disease post-debulking.
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>NTM - Diagnostic &amp; Treatment algorithms &bull; Core DST Engine &amp; Pulmonary Clock</span>
+      <span class="page-num">Page 1 of 5</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 2: 4x2 SPECIES FLOWCARDS (8 CARDS) & TIER-4 SALVAGE / MECHANISMS / WGS
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="page" id="page2-species">
+  <header class="page-header">
+    <h2>2. Species-Specific Flowcards (Non-MAC / Non-<em>M. abscessus</em>) &amp; Salvage / Resistance Mechanisms / WGS</h2>
+  </header>
+
+  <div class="species-grid">
+    <!-- 1. M. kansasii -->
+    <article class="flowcard fc-teal">
+      <div class="fc-head">
+        <span>1. <em>M. kansasii</em></span>
+        <span class="fc-tag">Photochromogen</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / AST (35&deg;C):</strong> Test primary <strong>RIF (S &le;1, R &ge;2)</strong> + <strong>CLA (S &le;8, I 16, R &ge;32)</strong>; expand BMD only if RIF-R.
+        </div>
+        <div class="fc-zone zone-rx-teal">
+          <span class="pref-emph">Preferred (RIF-S &le;1):</span> <strong>RIF (450/600) + EMB + Macrolide</strong> (<strong>3&times;/wk</strong> non-cavitary; <strong>daily</strong> cavitary) <strong>or daily INH 300 + B6</strong>. Avoid 1st-line FQ.
+        </div>
+        <div class="fc-zone zone-rx-crimson">
+          <span class="avoid-emph">Trap &amp; Duration:</span> RIF-R (<code class="gene">rpoB</code>): <strong>D516V low-RFB-MIC trap</strong> (no RFB mono) &rarr; &ge;3-drug 2nd-line incl. <strong>MXF</strong>. <strong>&ge;12 mo total</strong>.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. M. xenopi -->
+    <article class="flowcard fc-amber">
+      <div class="fc-head">
+        <span>2. <em>M. xenopi</em></span>
+        <span class="fc-tag">42&deg;C Primary Cx</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / AST:</strong> Primary Cx at <strong>35&ndash;37&deg;C + supplemental 42&deg;C</strong>; run <strong>BMD at 35&ndash;37&deg;C</strong>. Poor <em>in vitro</em> RIF/EMB correlation.
+        </div>
+        <div class="fc-zone zone-rx-amber">
+          <span class="warn-emph">Preferred (&ge;3 Daily):</span> <strong>RIF + EMB + Macrolide and/or MXF</strong> (&plusmn; initial <strong>IV AMK 2&ndash;3 mo</strong> if severe/cavitary).
+        </div>
+        <div class="fc-zone zone-trap">
+          <strong>Surgery &amp; Duration:</strong> High-mortality cavitary COPD disease &rarr; <strong>early thoracic surgery</strong> consult if localized. <strong>&ge;12 mo post-conv.</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. M. malmoense -->
+    <article class="flowcard fc-indigo">
+      <div class="fc-head">
+        <span>3. <em>M. malmoense</em></span>
+        <span class="fc-tag">8&ndash;12 wk Culture</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / AST:</strong> Slow grower (<strong>8&ndash;12 wk incubation</strong>); key N/W European cavitary NTM-PD pathogen.
+        </div>
+        <div class="fc-zone zone-rx-indigo">
+          <span class="mol-emph">Preferred (Daily):</span> <strong>RIF + EMB + Macrolide (AZM/CLA)</strong> (&plusmn; initial <strong>IV AMK</strong> in severe/cavitary disease).
+        </div>
+        <div class="fc-zone zone-trap">
+          <strong>Trap &amp; Duration:</strong> <em>In vitro</em> RIF/EMB MICs correlate poorly w/ clinical outcome (treat per core daily backbone). <strong>&ge;12 mo post-conv.</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. M. simiae -->
+    <article class="flowcard fc-crimson">
+      <div class="fc-head">
+        <span>4. <em>M. simiae</em></span>
+        <span class="fc-tag">Niacin+ / Nitrate&minus;</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / ID:</strong> <strong>Niacin+ / nitrate&minus;</strong> MTB mimic &rarr; confirm via <code class="gene">hsp65/rpoB</code>; exclude airway colonization first.
+        </div>
+        <div class="fc-zone zone-rx-crimson">
+          <span class="avoid-emph">Preferred (&ge;3 BMD-Active):</span> <strong>Macrolide + MXF (if BMD-S) + TMP-SMX + CFZ &plusmn; IV AMK</strong>.
+        </div>
+        <div class="fc-zone zone-trap">
+          <strong>Trap &amp; Duration:</strong> Intrinsic <strong>RIF/EMB/INH-R</strong> (variable FQ/TMP-SMX MICs); consider <strong>localized resection</strong>. <strong>&ge;12 mo post-conv.</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. M. haemophilum -->
+    <article class="flowcard fc-indigo">
+      <div class="fc-head">
+        <span>5. <em>M. haemophilum</em></span>
+        <span class="fc-tag">Hemin + 28&ndash;30&deg;C</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / AST:</strong> Needs <strong>hemin/ferric ammonium citrate + 28&ndash;30&deg;C</strong>; no CLSI BMD breakpoints (specialized iron AST).
+        </div>
+        <div class="fc-zone zone-rx-indigo">
+          <span class="mol-emph">Preferred (3-Drug Core):</span> <strong>AZM/CLA + RIF (or RFB) + CIP/MXF</strong> (&plusmn; DOX); <strong>no monotherapy</strong> (intrinsic EMB-R).
+        </div>
+        <div class="fc-zone zone-trap">
+          <strong>Syndromes &amp; Duration:</strong> Violaceous nodules, septic arthritis/OM (SOT/HIV), pediatric nodes; <strong>6&ndash;12 mo</strong> skin, <strong>12&ndash;24 mo</strong> bone/dissem. + <strong>IS taper</strong>.
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. M. fortuitum -->
+    <article class="flowcard fc-amber">
+      <div class="fc-head">
+        <span>6. <em>M. fortuitum</em></span>
+        <span class="fc-tag">Inducible erm(39)</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / AST:</strong> Inducible <strong><code class="gene">erm(39)</code></strong> on <strong>Day-14 BMD</strong> (contrast <em>M. peregrinum</em>); TMP-SMX = <strong>80% inhibition</strong>.
+        </div>
+        <div class="fc-zone zone-rx-amber">
+          <span class="warn-emph">Preferred (&ge;2&ndash;3 Non-Macrolide):</span> <strong>MXF/LVX + TMP-SMX or DOX/MINO</strong> (&plusmn; LZD; initial <strong>IV AMK/IPM</strong> if severe).
+        </div>
+        <div class="fc-zone zone-trap">
+          <span class="avoid-emph">Trap &amp; Duration:</span> Do NOT count macrolides unless D14-S. Work up <strong>GERD/aspiration</strong> in lung disease. <strong>4&ndash;6 mo</strong> SSTI; <strong>&ge;12 mo post-conv.</strong> pulm.
+        </div>
+      </div>
+    </article>
+
+    <!-- 7. M. chelonae -->
+    <article class="flowcard fc-teal">
+      <div class="fc-head">
+        <span>7. <em>M. chelonae</em></span>
+        <span class="fc-tag">TOB / erm(55)</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-lab">
+          <strong>Lab / AST:</strong> Lacks <em>erm(41)</em>; test plasmid/transposon/chrom. <strong><code class="gene">erm(55)</code> + 23S <code class="gene">rrl</code></strong> on D14 CLA. CLSI: <strong>TOB &amp; CLA S &le;2, I 4, R &ge;8</strong>; cefoxitin-R.
+        </div>
+        <div class="fc-zone zone-rx-teal">
+          <span class="pref-emph">Preferred Regimen:</span> <strong>AZM/CLA + TOB or AMK</strong> (per BMD/site) + <strong>LZD/TZD, CFZ, OMC, or IPM</strong> (drop macrolide if <em>rrl/erm(55)</em>).
+        </div>
+        <div class="fc-zone zone-trap">
+          <strong>PK Trap &amp; Duration:</strong> <strong>TOB 4&ndash;8&times; lower MIC than AMK</strong> (balance BMD/site/tox); intrinsic cefoxitin-R. Pulm.: <strong>&ge;12 mo post-conv.</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8. M. szulgai, M. marinum & M. ulcerans -->
+    <article class="flowcard fc-slate">
+      <div class="fc-head">
+        <span>8. <em>szulgai / marinum / ulcerans</em></span>
+        <span class="fc-tag">Trio</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-zone zone-rx-teal">
+          <strong><em>M. szulgai</em>:</strong> High pathogenicity (rarely colonizer) &rarr; <strong>RIF + EMB + Macrolide (or INH)</strong> &times; <strong>&ge;12 mo post-conv.</strong>
+        </div>
+        <div class="fc-zone zone-rx-amber">
+          <strong><em>M. marinum</em> (28&ndash;30&deg;C):</strong> Aquatic trauma; <strong>no routine DST</strong> unless failing &ge;3 mo &rarr; <strong>CLA/RIF + EMB</strong> &times; <strong>3&ndash;4 mo</strong> superf. / <strong>&ge;6 mo</strong> deep.
+        </div>
+        <div class="fc-zone zone-rx-crimson">
+          <strong><em>M. ulcerans</em> (29&ndash;33&deg;C, Buruli):</strong> <strong>IS2404 PCR</strong> &rarr; WHO all-oral <strong>RIF + CLA &times; 8 wk</strong> + monitor <strong>paradoxical reactions</strong>.
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- BOTTOM FULL-WIDTH BAR: TIER-4 SALVAGE, RESISTANCE MECHANISMS, SYNERGY & WGS -->
+  <div class="xdr-bar" id="tier4-salvage">
+    <div class="xdr-head">
+      <span>TIER-4 SPECIALIST SALVAGE, MOLECULAR CROSS-RESISTANCE, &beta;-LACTAM/DBO SYNERGY, LYTIC PHAGE &amp; WGS</span>
+      <span style="font-size: 7.3pt; font-weight: 700; opacity: 0.94; white-space: nowrap;">Escalate for rrl + rrs dual R, refractory M. abscessus, or treatment failure</span>
+    </div>
+    <div class="xdr-content">
+      <div class="xdr-box xdr-salvage">
+        <div class="xdr-box-title">Salvage Agents &amp; Key Molecular Mechanisms</div>
+        <strong>Bedaquiline &amp; Clofazimine:</strong> <code class="gene">mmpR5</code> (<em>MAB_4384/MAB_2299c</em>) mutations upregulate MmpS5&ndash;MmpL5 efflux causing <strong>dual BDQ+CFZ cross-resistance</strong> (<code class="gene">atpE</code> = BDQ-only) &bull; <strong>Omadacycline</strong> (multicenter NTM cohorts; evades <code class="gene">mab_tetX</code>; broth decay/trailing QC) &bull; <strong>Tedizolid</strong> (lower cytopenia/neuropathy &gt;4 wk).
+      </div>
+      <div class="xdr-box xdr-synergy">
+        <div class="xdr-box-title">Dual &beta;-Lactam / DBO Synergy &amp; Lytic Phage</div>
+        <strong>Synergy:</strong> <strong>Imipenem + Cefoxitin</strong> or <strong>Ceftaroline</strong> (L,D-transpeptidase saturation) and <strong>DBO inhibitors</strong> (<strong>avibactam</strong> e.g. CAZ-AVI + CPT/IPM; <strong>IPM-relebactam</strong>) neutralize <em>M. abscessus</em> <code class="gene">Bla_Mab</code>. <strong>Avoid early BDQ + &beta;-lactam</strong> (ATP-surge antagonism).<br>
+        <strong>Lytic Phage:</strong> Compassionate 20-patient series in refractory CF / disseminated <em>M. abscessus</em>.
+      </div>
+      <div class="xdr-box xdr-wgs">
+        <div class="xdr-box-title">Qualified WGS Outbreak Thresholds</div>
+        Core-genome SNP cutoffs (often ~<strong>&le;10&ndash;15 SNPs</strong> <em>M. chimaera</em>/MAC; ~<strong>&le;20&ndash;30 SNPs</strong> <em>M. abscessus</em>) are <strong>pipeline- &amp; study-dependent</strong> and must be paired with <strong>epidemiologic &amp; environmental investigation</strong>.
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>NTM - Diagnostic &amp; Treatment algorithms &bull; Species Flowcards &amp; Salvage</span>
+    <span class="page-num">Page 2 of 5</span>
+  </footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 3: EXTRAPULMONARY NTM SYNDROMES (8 CLINICAL DECISION CARDS)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="page" id="page3-extrapulm">
+  <div>
+    <header class="page-header">
+      <h2>3. Extrapulmonary NTM Syndromes: Diagnostic Qualification, Site PK/PD &amp; Source Control</h2>
+    </header>
+
+    <div class="extrapulm-banner">
+      <strong>STERILE-SITE ISOLATION VS. DISEASE:</strong> A single sterile-site, tissue, or blood isolate strongly supports disease <strong>only when integrated with compatible clinical/histopathologic findings, species pathogenicity &amp; exclusion of water/specimen contamination</strong>. Obtain deep tissue/aspirate/blood (no swabs); request dual-temp culture (<strong class="mol-emph">28&ndash;30&deg;C + 35&deg;C + hemin</strong>) for skin, bone, eye &amp; nodes.
+    </div>
+  </div>
+
+  <div class="extrapulm-grid">
+    <!-- 1. Disseminated NTM -->
+    <article class="ep-card ep-crimson">
+      <div class="ep-head">
+        <span>Disseminated NTM Disease</span>
+        <span class="ep-num">1</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Host:</strong> HIV (<span class="mol-emph">CD4 &lt;50</span>), neutralizing <strong>anti-IFN-&gamma; autoAb</strong>, <em>GATA2</em>, monogenic MSMD, transplant.
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>HIV MAC Rx:</strong> <strong>CLA 500 BID</strong> (preferred) or <strong>AZM 500&ndash;600 QD</strong> + <strong>EMB 15 mg/kg QD</strong> (&plusmn; RFB). Start ART &le;2 wk (no primary prophylaxis if immediate ART).<br>
+            <span class="avoid-emph">&bull; Inhaled ALIS lacks reliable systemic exposure.</span><br>
+            <strong>Host &amp; IRIS:</strong> Rituximab (anti-IFN-&gamma; autoAb); genotype-dependent rIFN-&gamma; in MSMD (partial IFN-&gamma;R / IL-12 only); severe IRIS &rarr; steroids (continue ART/MAC drugs).
+          </div>
+          <div class="ep-dur">HIV stop: &ge;12 mo + asympt. + CD4 &gt;100 &times; &ge;6 mo</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. SSTI -->
+    <article class="ep-card ep-amber">
+      <div class="ep-head">
+        <span>Skin &amp; Soft-Tissue (SSTI)</span>
+        <span class="ep-num">2</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> Post-surgical / liposuction / mesotherapy / tattoo RGM (<em>abscessus, chelonae, fortuitum</em>) or aquatic trauma (<em>marinum, haemophilum</em>).
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>Dx:</strong> <strong>Deep tissue biopsy</strong> (no swabs; histopathology + contamination check); <strong>28&ndash;30&deg;C + 35&deg;C</strong> (+ hemin).<br>
+            <strong>Rx:</strong> <strong>Surgical debridement</strong> of necrotic/abscess foci + &ge;2&ndash;3 active BMD-guided drugs (avoid DOX for <em>M. abscessus</em> [<code class="gene">mab_tetX</code>]).<br>
+            <strong><em>M. marinum</em>:</strong> No routine DST unless failing &ge;3 mo; CLA + EMB or RIF + EMB (1&ndash;2 mo post-resolution).
+          </div>
+          <div class="ep-dur">RGM: 4&ndash;6 mo | marinum: 3&ndash;4 mo (&ge;6 mo deep)</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Osteomyelitis & Septic Arthritis -->
+    <article class="ep-card ep-amber">
+      <div class="ep-head">
+        <span>Osteomyelitis &amp; Septic Arthritis</span>
+        <span class="ep-num">3</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> Trauma / intra-articular injection (RGM, <em>M. marinum</em>) vs. multifocal bone disease (MAC, <em>M. abscessus</em> &rarr; screen <strong>AD <em>IFNGR1</em> 818del4</strong> / anti-IFN-&gamma; autoAb).
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>Dx:</strong> Intraoperative <strong>bone/synovial tissue Cx + histopathology</strong> (30&deg;C + 35&deg;C + hemin; exclude contamination).<br>
+            <strong>Rx:</strong> <strong>Radical surgical debridement</strong> + bone-penetrating regimen (macrolide + EMB/rifamycin or FQ/LZD/TZD/CFZ &plusmn; initial IV AMK/TOB).
+          </div>
+          <div class="ep-dur">Duration: 6&ndash;12 mo (12&ndash;24 mo M. haemophilum)</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Prosthetic Valve, Implant & Joint Infection -->
+    <article class="ep-card ep-crimson">
+      <div class="ep-head">
+        <span>Prosthetic Valve, Implant &amp; Joint Infection</span>
+        <span class="ep-num">4</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> Post-cardiopulmonary-bypass <strong><em>M. chimaera</em></strong> causes <strong>prosthetic valve/vascular graft endocarditis &amp; disseminated/osseous disease</strong> (3 mo to &gt;5 yr), alongside RGM breast implant &amp; prosthetic joint infections.
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>Dx:</strong> Tissue + hardware sonication Cx; confirm <em>M. chimaera</em> via <em>ITS/rpoB</em> (MALDI misses vs <em>intracellulare</em>); WGS + epidemiologic audit.<br>
+            <strong>Source Control:</strong> <span class="avoid-emph">Favor surgical explantation / debridement</span> for biofilm clearance; <strong>when extensive reoperation carries prohibitive risk</strong>, individualize MDT &plusmn; chronic suppressive therapy.
+          </div>
+          <div class="ep-dur">6&ndash;12+ mo (&ge;12 mo valve / suppressive)</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. PD Peritonitis and CVC BSI -->
+    <article class="ep-card ep-teal">
+      <div class="ep-head">
+        <span>PD Peritonitis and CVC BSI</span>
+        <span class="ep-num">5</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> <em>M. mucogenicum, fortuitum, chelonae, abscessus</em>. <strong>Lab Trap:</strong> RGM mimic <strong>diphtheroids</strong> on Gram stain (order AFB/extended Cx in culture-neg PD!).
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>NTM PD Peritonitis:</strong> <strong>PD catheter removal</strong> + transition to HD + &ge;2 active systemic BMD drugs (<strong>&ge;6 wk&ndash;6 mo</strong>; typically 3&ndash;6 mo).<br>
+            <strong>CVC BSI:</strong> <strong>Prompt CVC removal strongly advised</strong> + &ge;2 active systemic drugs (high relapse if retained): <strong>4&ndash;6 wk</strong> uncomplicated vs. <strong>&ge;3&ndash;6 mo</strong> persistent / endovascular.
+          </div>
+          <div class="ep-dur">CVC: 4&ndash;6 wk / &ge;3&ndash;6 mo | PD: &ge;6 wk&ndash;6 mo</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. CNS Meningitis & Brain Abscess (H3 FIXED!) -->
+    <article class="ep-card ep-crimson">
+      <div class="ep-head">
+        <span>CNS Meningitis &amp; Brain Abscess</span>
+        <span class="ep-num">6</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> <em>M. avium, abscessus, kansasii, fortuitum</em> (HIV, neurosurgical shunts, immunosuppressed).
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>True High-CSF Agents:</strong> <span class="pref-emph">Linezolid/Tedizolid, Moxifloxacin, TMP-SMX, Rifampin, Meropenem/Imipenem</span> (<strong class="avoid-emph">Imipenem: high seizure risk</strong> in CNS/CKD/&lt;50 kg&mdash;consider meropenem).<br>
+            <strong>Parenchymal Adjuncts:</strong> AZM/CLA (&lt;5% free CSF; never rely on alone for meningitis).<br>
+            <span class="avoid-emph">Avoid: IV/inhaled AMK, CFZ, TGC</span> (poor CSF PK).
+          </div>
+          <div class="ep-dur">Drain abscess / remove shunt | 12&ndash;18+ mo</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7. Ocular NTM -->
+    <article class="ep-card ep-amber">
+      <div class="ep-head">
+        <span>Ocular NTM (Keratitis / Endoph.)</span>
+        <span class="ep-num">7</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> Post-LASIK / cataract surgery, contact lens, corneal trauma (<em>M. chelonae, abscessus, fortuitum</em>).
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>Dx:</strong> Deep corneal scraping (<strong>28&ndash;30&deg;C</strong> + 35&deg;C Cx).<br>
+            <strong>Rx:</strong> <strong>Fortified topical AMK (20&ndash;40 mg/mL) or CLA (10 mg/mL) + topical MXF</strong> + systemic oral therapy (tailor to BMD).<br>
+            <span class="avoid-emph">&bull; Stop topical corticosteroids immediately.</span><br>
+            <strong>Surgery:</strong> Flap lift / therapeutic keratoplasty if refractory.
+          </div>
+          <div class="ep-dur">Duration: 6&ndash;12 wk post-resolution</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8. Pediatric Cervicofacial Lymphadenitis (M3 FIXED!) -->
+    <article class="ep-card ep-teal">
+      <div class="ep-head">
+        <span>Pediatric Cervicofacial Nodes</span>
+        <span class="ep-num">8</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-meta">
+          <strong>Etiology:</strong> Immunocompetent toddlers (1&ndash;5 yr), unilateral violaceous non-tender submandibular/preauricular node (<em>M. avium, haemophilum, malmoense</em>).
+        </div>
+        <div class="ep-arrow">&darr;</div>
+        <div class="ep-action">
+          <div>
+            <strong>Primary Treatment:</strong> <span class="pref-emph">Complete surgical excision</span> (~96% cure; exclude MTB) OR <strong>conservative watchful waiting</strong> if facial-nerve risk is high/declined.<br>
+            <span class="avoid-emph">&bull; Avoid incision &amp; drainage</span> (chronic fistulae).<br>
+            <strong>Medical Reserve:</strong> <strong>CLA + RFB</strong> (RCT 12 wk) or AZM + RIF; <strong class="warn-emph">caution w/ EMB in &lt;5 yr</strong> (unreliable vision checks).
+          </div>
+          <div class="ep-dur">Excision / Observation | Medical: 3&ndash;6 mo</div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="page-footer">
+    <span>NTM - Diagnostic &amp; Treatment algorithms &bull; Extrapulmonary Syndromes</span>
+    <span class="page-num">Page 3 of 5</span>
+  </footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 4: 10-COMPARTMENT PK/PD MATRIX
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="page" id="page4-pkpd">
+  <header class="page-header">
+    <h2>4. Compartment PK/PD Penetration, Source Control &amp; Duration Matrix</h2>
+  </header>
+
+  <div class="matrix-wrap">
+    <table class="pkpd-table">
+      <thead>
+        <tr>
+          <th style="width: 12.5%;">Compartment</th>
+          <th style="width: 16%;">Primary Species &amp; Host</th>
+          <th style="width: 17.5%;">Lab &amp; Pre-Analytical Rules</th>
+          <th style="width: 21.5%;">Preferred High-Penetrance Regimen</th>
+          <th style="width: 17.5%;">Drugs / Practices to Avoid</th>
+          <th style="width: 15%;">Source Control &amp; Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="comp-name">Pulmonary Non-Cavitary</span><span class="badge-inline b-teal">Airway / NB</span></td>
+          <td>MAC, <em>M. abscessus</em>, <em>M. kansasii</em>, <em>M. malmoense</em>; bronchiectasis, CF.</td>
+          <td>&ge;2 separate sputa or &ge;1 BAL; SLOMYCO2 CLA (not AZM) + <em>rrl/erm(41)</em>.</td>
+          <td class="td-pref"><span class="pref-emph">3&times;/wk AZM + EMB + RIF</span> (MAC; 2-drug only if RIF-intol./DDI [MAC2v3]; investigational non-cavitary ALIS+AZM+EMB: ARISE); <em>kansasii</em>: 3&times;/wk RIF+EMB+macrolide or daily INH.</td>
+          <td class="td-avoid"><span class="avoid-emph">Macrolide/ALIS monotherapy</span>; RIF w/ Trikafta (CF); chronic AZM before CF NTM screen.</td>
+          <td>Airway clearance + GERD/nutrition (Pg 5); <strong>MAC/<em>xenopi/malmoense</em>: &ge;12 mo post-conv.</strong>; <strong><em>kansasii</em>: &ge;12 mo total</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Pulmonary Fibrocavitary</span><span class="badge-inline b-amber">High Burden</span></td>
+          <td>MAC, <em>M. abscessus</em>, <em>M. xenopi</em>, <em>M. malmoense</em>, <em>M. kansasii</em>, <em>M. simiae</em>.</td>
+          <td>q4&ndash;8 wk sputa; <strong>35&ndash;37&deg;C</strong> (+ <strong>42&deg;C</strong> if <em>xenopi</em>); D14 CLA + BMD AMK &amp; <em>rrs</em>.</td>
+          <td class="td-pref"><span class="pref-emph">Daily AZM + EMB + RIF (450/600) + IV AMK (2&ndash;3 mo)</span>; refractory MAC (&ge;6 mo, AMK &le;64): add <strong>ALIS</strong>; <em>abscessus</em> R: &ge;4 active (IV + OMC/CFZ/TZD; no early BDQ+IPM).</td>
+          <td class="td-avoid"><span class="avoid-emph">3&times;/wk dosing</span>; IV AMK alone at MIC 32&ndash;64; any AMK/ALIS if &ge;128 or <em>rrs</em> mut; BDQ+IPM/FOX; RIF+BDQ/CLA.</td>
+          <td><strong>Lobectomy / resection</strong> if localized/refractory; <strong>MAC/<em>xenopi/malmoense</em>: &ge;12 mo post-conv.</strong>; <strong><em>kansasii</em>: &ge;12 mo total</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Disseminated NTM</span><span class="badge-inline b-crimson">Systemic</span></td>
+          <td>MAC (&gt;80%), <em>M. abscessus</em>, <em>M. haemophilum</em>; HIV CD4 &lt;50, anti-IFN-&gamma; autoAb, <em>GATA2</em>, MSMD.</td>
+          <td>Blood/marrow Cx (exclude contamination); screen HIV, anti-IFN-&gamma; autoAb, monocytes.</td>
+          <td class="td-pref"><span class="pref-emph">HIV: CLA or AZM + EMB (&plusmn;RFB); start ART &le;2 wk</span>; CFZ/IV AMK for severe/RGM.</td>
+          <td class="td-avoid"><span class="avoid-emph">Inhaled ALIS</span> (lacks reliable systemic exposure); RIF w/ ART/CNIs; CLA+RFB uveitis (cap RFB 150 or use AZM).</td>
+          <td>Immune restoration (ART; rituximab; genotype-dependent rIFN-&gamma;); HIV stop: <strong>&ge;12 mo + CD4 &gt;100 &times; &ge;6 mo</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Skin &amp; Soft-Tissue (SSTI)</span><span class="badge-inline b-amber">Tissue</span></td>
+          <td><em>M. abscessus, chelonae, fortuitum</em>; <em>marinum, haemophilum, ulcerans</em>.</td>
+          <td><strong>Deep biopsy</strong> (no swabs); <strong>28&ndash;30&deg;C + 35&deg;C + hemin</strong>; <em>marinum</em>: no routine DST; <em>ulcerans</em>: IS2404 PCR.</td>
+          <td class="td-pref"><span class="pref-emph">RGM: &ge;2&ndash;3 active BMD drugs</span> (TOB/AMK per MIC/site, FQ, OMC, CFZ, LZD); <em>marinum</em>: CLA+EMB; <em>ulcerans</em>: <strong>RIF+CLA &times; 8 wk</strong>.</td>
+          <td class="td-avoid"><span class="avoid-emph">Macrolides in <em>M. fortuitum</em></span> unless D14-S (<em>erm(39)</em>); DOX in <em>M. abscessus</em> (<em>mab_tetX</em>); FOX in <em>chelonae</em>.</td>
+          <td><strong>Surgical debridement</strong>; RGM <strong>4&ndash;6 mo</strong> (&ge;6 mo deep); <em>marinum</em> <strong>3&ndash;4 mo</strong>; <em>ulcerans</em> <strong>8 wk</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Bone &amp; Joint</span><span class="badge-inline b-amber">OM / Arthritis</span></td>
+          <td>RGM, <em>M. marinum, M. haemophilum</em>; MAC, <em>M. abscessus</em> (multifocal &rarr; AD <em>IFNGR1</em> / autoAb).</td>
+          <td>Bone/synovial tissue Cx + histopathology (30&deg;C + 35&deg;C + hemin); contrast MRI.</td>
+          <td class="td-pref"><span class="pref-emph">Bone-penetrating &ge;3 drugs:</span> Macrolide + EMB/RIF or FQ + LZD/TZD + CFZ (&plusmn; initial IV AMK/TOB/IPM).</td>
+          <td class="td-avoid"><span class="avoid-emph">Linezolid w/o weekly CBC / SSRI check</span> (consider TZD); oral &beta;-lactams for RGM.</td>
+          <td><strong>Radical bone / synovial debridement</strong>; <strong>6&ndash;12 mo</strong> (<strong>12&ndash;24 mo</strong> <em>M. haemophilum</em>).</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Valves, Implants &amp; <em>M. chimaera</em></span><span class="badge-inline b-crimson">Biofilm</span></td>
+          <td>Post-bypass <em>M. chimaera</em> (prosthetic valve/graft endocarditis &amp; dissem./osseous, 3 mo&ndash;&gt;5 yr); RGM breast &amp; joint implants.</td>
+          <td>Tissue + hardware sonication Cx; <em>ITS/rpoB</em> ID (MALDI misses <em>chimaera</em>); qualified WGS + epi audit.</td>
+          <td class="td-pref"><span class="pref-emph">BMD-guided &ge;3 systemic drugs:</span> <em>chimaera</em>: AZM + EMB + RIF/RFB + IV AMK; RGM: IV + OMC/LZD/CFZ/BDQ.</td>
+          <td class="td-avoid"><span class="avoid-emph">Unmonitored hardware retention</span>; RIF + warfarin/DOAC/BDQ clashes; CLA + CNI toxicity.</td>
+          <td><strong>Favor explantation</strong>; individualized MDT &plusmn; suppression if reop risk prohibitive; <strong>6&ndash;12+ mo</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">PD Peritonitis and CVC BSI</span><span class="badge-inline b-teal">Line &amp; PD</span></td>
+          <td><em>M. mucogenicum, fortuitum, chelonae, abscessus</em> (water/exit-site).</td>
+          <td>Paired line + peripheral blood Cx; PD effluent sediment (RGM mimic <strong>diphtheroids</strong> on Gram stain).</td>
+          <td class="td-pref"><span class="pref-emph">&ge;2 active systemic BMD drugs:</span> FQ + AZM/CLA or DOX / TMP-SMX / IV AMK / IPM.</td>
+          <td class="td-avoid"><span class="avoid-emph">Retaining PD catheter or CVC</span> (high relapse risk despite active systemic drugs).</td>
+          <td><strong>PD:</strong> removal + HD (<strong>&ge;6 wk&ndash;6 mo</strong>). <strong>CVC:</strong> prompt removal; <strong>4&ndash;6 wk</strong> uncompl. vs <strong>&ge;3&ndash;6 mo</strong> persistent/endovasc.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">CNS - Meningitis/Abscess</span><span class="badge-inline b-crimson">BBB Critical</span></td>
+          <td><em>M. avium, abscessus, kansasii, fortuitum</em>; HIV, neurosurgical shunts, IS.</td>
+          <td>High-volume CSF AFB Cx + PCR; contrast brain/spine MRI; baseline CBC/LFTs/QTc/eGFR.</td>
+          <td class="td-pref"><span class="pref-emph">True High-CSF: LZD/TZD + MXF + TMP-SMX + RIF + Meropenem/IPM</span> (seizure caveat); AZM/CLA = parenchymal adjunct only.</td>
+          <td class="td-avoid"><span class="avoid-emph">IV/Inhaled AMK, CFZ, TGC</span> (poor CSF PK); <span class="avoid-emph">Imipenem seizure risk</span> in CNS/CKD/&lt;50 kg; relying on AZM/CLA alone (&lt;5% CSF).</td>
+          <td><strong>Shunt removal + abscess drainage</strong>; <strong>12&ndash;18+ mo</strong> (clinical + MRI resolution).</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Ocular NTM</span><span class="badge-inline b-amber">Cornea / Eye</span></td>
+          <td><em>M. chelonae, abscessus, fortuitum</em>; post-LASIK/cataract, contact lens, trauma.</td>
+          <td>Deep corneal scraping / vitreous tap plated directly for <strong>28&ndash;30&deg;C</strong> + 35&deg;C Cx.</td>
+          <td class="td-pref"><span class="pref-emph">Fortified topical AMK (20&ndash;40 mg/mL) or CLA (10 mg/mL) + topical MXF</span> + systemic oral drug.</td>
+          <td class="td-avoid"><span class="avoid-emph">Topical corticosteroids</span> (accelerate corneal perforation&mdash;stop immediately); topical monotherapy.</td>
+          <td>Stop steroids; flap lift / <strong>keratoplasty</strong> if refractory; <strong>6&ndash;12 wk post-clear</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Pediatric Lymphadenitis</span><span class="badge-inline b-teal">Cervicofacial</span></td>
+          <td><em>M. avium, haemophilum, malmoense</em>; healthy toddlers (1&ndash;5 yr), violaceous node.</td>
+          <td>Excisional node Cx (<strong>30&deg;C + hemin</strong> &amp; 35&deg;C) + PCR + histopathology; exclude MTB.</td>
+          <td class="td-pref"><span class="pref-emph">Excision (~96%) or watchful waiting</span>; medical reserve: <strong>CLA + RFB</strong> (12 wk) or AZM + RIF.</td>
+          <td class="td-avoid"><span class="avoid-emph">Incision &amp; drainage (I&amp;D)</span> (fistulae); <span class="avoid-emph">EMB in &lt;5 yr</span> (unreliable visual acuity/color checks).</td>
+          <td><strong>Complete surgical excision</strong> or observation; medical reserve <strong>3&ndash;6 mo</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="page-footer">
+    <span>NTM - Diagnostic &amp; Treatment algorithms &bull; Compartment PK/PD Penetration, Source Control &amp; Duration Matrix</span>
+    <span class="page-num">Page 4 of 5</span>
+  </footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PAGE 5: LONGITUDINAL TOXICITY MONITORING, TDM, DDIS & SPECIAL POPULATIONS
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="page" id="page5-safety">
+  <header class="page-header">
+    <h2>5. Longitudinal Toxicity Monitoring, TDM, Bidirectional DDIs &amp; Special Populations</h2>
+  </header>
+
+  <!-- TOP ROW: STRATIFIED TOXICITY MONITORING TABLE + BIDIRECTIONAL DDI MATRIX -->
+  <div class="p5-top-grid">
+    <!-- LEFT: STRATIFIED TOXICITY MONITORING & HOLD/STOP THRESHOLDS -->
+    <div class="p5-panel">
+      <div class="p5-panel-head">Stratified Longitudinal Toxicity Monitoring, TDM Targets &amp; Stop Thresholds</div>
+      <table class="safety-tbl">
+        <thead>
+          <tr>
+            <th style="width: 19%;">Agent / Class</th>
+            <th style="width: 23%;">Baseline &amp; Serial Cadence</th>
+            <th style="width: 31%;">TDM &amp; Targeted Organ Checks</th>
+            <th style="width: 27%;">Hold / Stop &amp; Mitigation Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>QTc Agents</strong><br>(Macrolide+FQ, CFZ, BDQ)</td>
+            <td>ECG + <strong>K<sup>+</sup>/Mg<sup>2+</sup></strong>: BL &rarr; <strong>Wk 2</strong> &rarr; Monthly (q3m non-BDQ).</td>
+            <td>Replete K<sup>+</sup>/Mg<sup>2+</sup>; repeat ECG whenever adding QT drug.</td>
+            <td><span class="avoid-emph">Hold/stop if QTcF &gt;500 ms or &Delta;QTc &gt;60 ms.</span></td>
+          </tr>
+          <tr>
+            <td><strong>Hepatotoxins</strong><br>(RIF/RFB, INH, BDQ, TGC/OMC)</td>
+            <td>LFTs: <strong>BL</strong> &rarr; <strong>Wk 2&ndash;4</strong> &rarr; Monthly (q1&ndash;3m stable oral).</td>
+            <td>Screen hepatitis sx (nausea, RUQ pain, jaundice), alcohol &amp; co-hepatotoxins.</td>
+            <td><span class="avoid-emph">Hold if ALT/AST &gt;3&times; ULN w/ sx or &gt;5&times; asympt.</span> (bili &gt;2&times;).</td>
+          </tr>
+          <tr>
+            <td><strong>IV Amikacin / Tobramycin</strong></td>
+            <td>BMP (Cr/K<sup>+</sup>/Mg<sup>2+</sup>/Ca<sup>2+</sup>) <strong>q1&ndash;2 wk</strong>; audio <strong>monthly</strong>.</td>
+            <td><strong>8&ndash;12 kHz audio</strong> + <strong>every-visit vestibular</strong>. Daily: pk 25&ndash;45, tr &lt;5 (&lt;1&ndash;2 ideal); 3&times;/wk: pk 45&ndash;65 (to 80), tr &lt;1&ndash;2 &mu;g/mL.</td>
+            <td><span class="avoid-emph">Stop/switch</span> for high-freq shift, tinnitus, ataxia/oscillopsia, or &uarr;Cr.</td>
+          </tr>
+          <tr>
+            <td><strong>Inhaled ALIS</strong><br>(590 mg qd, Lamira)</td>
+            <td>BL &amp; periodic resp., audio/vestibular &amp; renal.</td>
+            <td><strong>FDA Boxed Warning:</strong> HP, hemoptysis, bronchospasm, exacerbation.</td>
+            <td>Pre-dose <strong>bronchodilator</strong> + rinse; <span class="avoid-emph">stop if HP</span>; <strong>reassess at 6 mo</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Ethambutol</strong></td>
+            <td>Acuity + <strong>Ishihara</strong>: BL &rarr; <strong>Monthly</strong> (daily/CKD/&gt;12 mo).</td>
+            <td>Counsel to <strong>stop immediately</strong> for any blur or red-green loss.</td>
+            <td><span class="warn-emph">&lt;5 yr:</span> unreliable vision checks (prefer macrolide+RIF; ophtho if used).</td>
+          </tr>
+          <tr>
+            <td><strong>Linezolid / TZD &amp; Rifabutin</strong></td>
+            <td>LZD: <strong>Weekly CBC &times; 4&ndash;8 wk</strong> &rarr; q2&ndash;4 wk; monthly neuro.</td>
+            <td>LZD trough <strong>&lt;2 &mu;g/mL</strong> (600&rarr;300 qd if &ge;2); periph.+optic neuro. RFB: uveitis/CBC.</td>
+            <td><span class="avoid-emph">LZD+SSRI/SNRI/tramadol: serotonin synd.</span> RFB+CLA uveitis &rarr; stop/reduce.</td>
+          </tr>
+          <tr>
+            <td><strong>Drug Pearls</strong><br>(TGC, FOX, CFZ, OMC, IPM)</td>
+            <td>FOX: <strong>weekly CBC</strong>. TGC: q1&ndash;2 wk LFTs, lipase, fib/INR.</td>
+            <td><strong>TGC:</strong> antiemetic premed; watch <strong>pancreatitis/hypofib</strong>. <strong>FOX:</strong> neutropenia/rash.</td>
+            <td><strong>CFZ:</strong> ichthyosis/enteropathy. <strong>OMC:</strong> fast/4 h cations. <strong>IPM:</strong> <span class="avoid-emph">seizures</span> (CNS/CKD/&lt;50 kg).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT: BIDIRECTIONAL DDI MATRIX -->
+    <div class="p5-panel">
+      <div class="p5-panel-head crimson">Bidirectional CYP3A4 / P-gp &amp; PD Interaction Matrix</div>
+      <table class="safety-tbl">
+        <thead>
+          <tr>
+            <th style="width: 26%;">Perpetrator</th>
+            <th style="width: 37%;">Affected Drugs &amp; Magnitude</th>
+            <th style="width: 37%;">Clinical Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Rifampin</strong><br>(Strong CYP3A4 / P-gp / UGT inducer)</td>
+            <td><span class="avoid-emph">&darr; CLA 50&ndash;80%+ &bull; &darr; BDQ 45&ndash;79%<br>&darr; Trikafta / ETI (severe)</span><br>&darr; MXF/LZD ~30% &bull; &darr; CNIs/mTORi, ART, azoles, DOACs, warfarin</td>
+            <td><strong>Prefer AZM</strong>. <strong>Contraindicated</strong> w/ BDQ &amp; ETI (RFB w/ BDQ [&darr;10&ndash;20%]; RIF-sparing CF/SOT). Monitor INR/CNI TDM.</td>
+          </tr>
+          <tr>
+            <td><strong>Clarithromycin</strong><br>(Strong CYP3A4 / P-gp inhibitor)</td>
+            <td><span class="avoid-emph">&uarr; RFB &ge;75%</span> (uveitis/neutropenia)<br><span class="avoid-emph">&uarr; CNIs / mTORi</span> (nephro-/neurotox)<br>&uarr; BDQ (QTc), ETI, LZD, statins, DOACs</td>
+            <td><strong>Prefer AZM</strong> (minimal CYP3A4). If CLA+RFB needed: <strong>cap RFB 150 mg QD</strong> (or 300 3&times;/wk). Reduce ETI if CLA used.</td>
+          </tr>
+          <tr>
+            <td><strong>Linezolid</strong><br>(Reversible MAOI)</td>
+            <td><span class="avoid-emph">SSRIs, SNRIs, TCAs, tramadol, triptans</span> &rarr; <strong>Serotonin syndrome</strong>.</td>
+            <td>Taper/avoid serotonergics or switch to <strong>tedizolid</strong> (lower MAOI risk) w/ monitoring.</td>
+          </tr>
+          <tr>
+            <td><strong>Bedaquiline</strong><br>(ATP synthase inhib.)</td>
+            <td><span class="avoid-emph">IPM / FOX</span> in <em>M. abscessus</em> &rarr; blocks &beta;-lactam killing.</td>
+            <td><strong>Avoid early BDQ+&beta;-lactam</strong>; reserve BDQ for &beta;-lactam-free continuation/salvage.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MIDDLE ROW: 4-COLUMN SPECIAL POPULATIONS GRID -->
+  <div class="p5-mid-grid">
+    <!-- A. Weight <50 kg & Renal eGFR <30 -->
+    <article class="sp-card sp-amber">
+      <div class="sp-head">Weight (&lt;50 kg) &amp; Renal (eGFR &lt;30)</div>
+      <div class="sp-body">
+        <ul>
+          <li><strong>&lt;50 kg:</strong> Daily <strong>RIF 450 mg</strong> (600 if &ge;50 kg); CLA 500 mg/d; mg/kg EMB, AMK &amp; IPM.</li>
+          <li><strong>eGFR &lt;30:</strong> <strong>EMB 15&ndash;25 mg/kg 3&times;/wk</strong> (NEVER daily; extreme optic neuritis risk).</li>
+          <li><strong>CLA:</strong> 50% dose if CrCl &lt;30 (<strong>prefer AZM</strong>&mdash;no renal adj.).</li>
+          <li><strong>IPM/FOX/FQ/TMP-SMX:</strong> Strict CrCl adj. (IPM seizures). <strong>AMK/TOB:</strong> avoid severe CKD or trough <strong>&lt;1&ndash;2 &mu;g/mL</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- B. Cystic Fibrosis & Lung Transplant -->
+    <article class="sp-card sp-teal">
+      <div class="sp-head">Cystic Fibrosis &amp; Lung Transplant</div>
+      <div class="sp-body">
+        <ul>
+          <li><strong>Screening:</strong> Annual AFB sputum in expectorating CF (<strong>no OP/throat swabs</strong>).</li>
+          <li><strong>AZM Hold:</strong> <span class="avoid-emph">Stop chronic AZM monotherapy</span> upon NTM isolation (prevents <em>rrl</em> selection).</li>
+          <li><strong>Trikafta / ETI:</strong> <span class="avoid-emph">Avoid RIF</span> (wipes out ETI &rarr; lung decline); reduce ETI w/ CLA &rarr; <strong>prefer AZM</strong> + RIF-sparing.</li>
+          <li><strong>ISHLT Listing:</strong> Active <em>M. abscessus</em> is a relative contraindication at many centers &rarr; early subsp. ID &amp; eradication.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- C. Pregnancy & Lactation -->
+    <article class="sp-card sp-crimson">
+      <div class="sp-head">Pregnancy &amp; Lactation Guardrails</div>
+      <div class="sp-body">
+        <ul>
+          <li><strong>Defer non-urgent NB MAC</strong> until postpartum when clinically safe.</li>
+          <li><strong class="avoid-emph">Avoid / High Fetal Risk:</strong> <strong>AMK/ALIS/TOB</strong> (fetal deafness), <strong>TGC/OMC/TCN</strong> (tooth/bone), <strong>CLA</strong> (teratogenic &rarr; use <strong>AZM</strong>), <strong>FQs</strong>, <strong>CFZ</strong> (placental transfer).</li>
+          <li><strong>Preferred Backbone:</strong> <strong>AZM + EMB + RIF</strong> (vit K near delivery; monthly vision).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- D. Anti-TNF-a Biologics, SOT & HIV -->
+    <article class="sp-card sp-indigo">
+      <div class="sp-head">Anti-TNF-&alpha;, SOT &amp; HIV Disseminated</div>
+      <div class="sp-body">
+        <ul>
+          <li><strong>Anti-TNF-&alpha; / JAKi:</strong> IGRA/TST screens <strong>TB, not NTM</strong>. <strong>Hold anti-TNF-&alpha;</strong>; restart only after clinical/CT improvement + conversion.</li>
+          <li><strong>SOT:</strong> Avoid <strong>RIF</strong> (rejection) &amp; <strong>CLA</strong> (CNI tox) &rarr; <strong>prefer AZM</strong> + RIF-sparing or TDM RFB; taper IS gradually (IRIS).</li>
+          <li><strong>HIV MAC:</strong> CLA 500 BID or AZM 500&ndash;600 QD + EMB; ART &le;2 wk; no 1&deg; ppx w/ immediate ART; stop <strong>&ge;12 mo + asympt. + CD4 &gt;100 &times; &ge;6 mo</strong>; steroids severe IRIS.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <!-- BOTTOM ROW: TAXONOMY / MALDI-TOF PITFALLS + NON-PHARMACOLOGIC / GERD / WATER -->
+  <div class="p5-bottom-grid">
+    <div class="p5-strip p5-tax">
+      <div class="p5-strip-title">Taxonomy &amp; MALDI-TOF Clinical Pitfalls</div>
+      <strong>Unified Genus:</strong> Retain <em>Mycobacterium</em> (labs may report <em>Mycobacteroides abscessus/chelonae</em>, <em>Mycolicibacterium fortuitum</em>). &bull; <strong>MAC MALDI Trap:</strong> Misses <em>M. chimaera</em> vs <em>intracellulare</em> (confirm via <em>ITS/rpoB/hsp65</em> in cardiac/prosthetic hosts). &bull; <strong><em>M. kansasii</em> Split:</strong> <em>kansasii</em> s.s. pathogenic vs low-virulence <em>pseudokansasii/innocens/attenuatum</em>.
+    </div>
+    <div class="p5-strip p5-nonpharm">
+      <div class="p5-strip-title">Non-Pharmacologic Airway, GERD &amp; Environmental Mitigation</div>
+      <strong>Airway &amp; Vaccines:</strong> Hypertonic saline + OPEP/HFCWO + pulmonary rehab + flu/pneumococcal/COVID/RSV vaccines. &bull; <strong>GERD &amp; Nutrition:</strong> Elevate HOB, no meals 3&ndash;4 h pre-sleep, cautious PPIs; high-cal/protein support. &bull; <strong>Water:</strong> Heater <strong>&ge;55&deg;C (130&deg;F)</strong> (scald caution), avoid hot tubs/misters, ventilate showers.
+    </div>
+  </div>
+
+  <div class="refs-box" id="references">
+    <div class="refs-title">References</div>
+    <div class="refs-grid">
+      <div class="ref-item"><a href="https://doi.org/10.1093/cid/ciaa241" target="_blank" rel="noopener noreferrer">[1]</a>Daley CL et al. <em>CID</em> 2020;71:e1 (ATS/ERS/ESCMID/IDSA).</div>
+      <div class="ref-item"><a href="https://clsi.org/standards/products/microbiology/documents/m24s/" target="_blank" rel="noopener noreferrer">[2]</a>CLSI M24S (2nd ed., 2023) &amp; M24 Standards.</div>
+      <div class="ref-item"><a href="https://doi.org/10.1016/S1473-3099(21)00586-7" target="_blank" rel="noopener noreferrer">[3]</a>Lange C et al. <em>Lancet Infect Dis</em> 2022;22:e178.</div>
+      <div class="ref-item"><a href="https://doi.org/10.1164/rccm.201807-1318OC" target="_blank" rel="noopener noreferrer">[4]</a>Griffith DE et al. <em>AJRCCM</em> 2018;198:1559 (CONVERT).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1093/annalsats/aaoaf064" target="_blank" rel="noopener noreferrer">[5]</a>Daley CL et al. <em>Ann Am Thorac Soc</em> 2026;23:536 (ARISE).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1128/JCM.01612-13" target="_blank" rel="noopener noreferrer">[6]</a>Brown-Elliott BA et al. <em>JCM</em> 2013;51:3389 (AMK/<em>rrs</em>).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1128/aac.00824-23" target="_blank" rel="noopener noreferrer">[7]</a>El Ghali A et al. <em>AAC</em> 2023;67:e00824-23 (OMC).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1128/AAC.01947-20" target="_blank" rel="noopener noreferrer">[8]</a>Brown-Elliott BA, Wallace RJ. <em>AAC</em> 2021;65:e01947-20.</div>
+      <div class="ref-item"><a href="https://doi.org/10.1093/cid/ciac453" target="_blank" rel="noopener noreferrer">[9]</a>Dedrick RM et al. <em>CID</em> 2023;76:103 (Lytic Phage).</div>
+      <div class="ref-item"><a href="https://clinicalinfo.hiv.gov/en/guidelines/adult-and-adolescent-opportunistic-infection/disseminated-mycobacterium-avium-complex" target="_blank" rel="noopener noreferrer">[10]</a>NIH/CDC/HIVMA HIV OI Guidelines: Dissem. MAC.</div>
+      <div class="ref-item"><a href="https://doi.org/10.1016/S1473-3099(17)30324-9" target="_blank" rel="noopener noreferrer">[11]</a>van Ingen J et al. <em>Lancet Infect Dis</em> 2017;17:1033.</div>
+      <div class="ref-item"><a href="https://doi.org/10.1016/j.jhin.2019.10.009" target="_blank" rel="noopener noreferrer">[12]</a>Hasse B et al. <em>J Hosp Infect</em> 2020;104:S1 (ISCVI).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1177/08968608221080586" target="_blank" rel="noopener noreferrer">[13]</a>Li PK-T et al. <em>Perit Dial Int</em> 2022;42:110 (ISPD).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1086/599376" target="_blank" rel="noopener noreferrer">[14]</a>Mermel LA et al. <em>CID</em> 2009;49:1 (IDSA CRBSI).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1128/AAC.00827-19" target="_blank" rel="noopener noreferrer">[15]</a>Lindman M, Dick T. <em>AAC</em> 2019;63:e00827-19 (BDQ).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1128/aac.00027-23" target="_blank" rel="noopener noreferrer">[16]</a>Brown-Elliott BA et al. <em>AAC</em> 2023;67:e00027-23 (<em>erm(55)</em>).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1099/ijsem.0.004922" target="_blank" rel="noopener noreferrer">[17]</a>Meehan CJ et al. <em>IJSEM</em> 2021;71:004922 (Taxonomy).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1016/S0140-6736(20)30047-7" target="_blank" rel="noopener noreferrer">[18]</a>Phillips RO et al. <em>Lancet</em> 2020;395:1259 (Buruli).</div>
+      <div class="ref-item"><a href="https://doi.org/10.1086/512675" target="_blank" rel="noopener noreferrer">[19]</a>Lindeboom JA et al. <em>CID</em> 2007;44:1057 &amp; 2011;52:180.</div>
+      <div class="ref-item"><a href="https://doi.org/10.1136/thoraxjnl-2015-207360" target="_blank" rel="noopener noreferrer">[20]</a>Floto RA et al. <em>Thorax</em> 2016 (CFF/ECFS) &amp; BTS 2017.</div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>NTM - Diagnostic &amp; Treatment algorithms &bull; Toxicity Monitoring, TDM, DDIs, Special Populations &amp; References</span>
+    <span class="page-num">Page 5 of 5</span>
+  </footer>
+</section>
+
+</body>
+</html>

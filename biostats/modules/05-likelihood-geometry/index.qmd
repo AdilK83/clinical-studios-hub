@@ -1,0 +1,1055 @@
+---
+title: "Module 05: Geometry of Likelihood, Information & Misspecification"
+subtitle: "Score, Fisher Information, Wald vs. Score vs. LRT, Hauck–Donner Collapse, KL Projection & Huber–White Sandwich Variance"
+engine: markdown
+resources:
+  - ../../shared/dgp/mod05_likelihood.csv
+---
+
+[← Back to Course Hub](../../index.qmd){.btn .btn-outline-secondary .btn-sm .mb-3}
+
+::: {.callout-note appearance="minimal"}
+**Module Overview & Reproducibility Contract**  
+All empirical quantities quoted in prose and summary tables are computed from the frozen 300-patient dataset [`mod05_likelihood.csv`](../../shared/dgp/mod05_likelihood.csv) (seed `2026`, $n = 300$) and cross-verified across **R** and **Python** via `check_parity.py` (`66/66` checks `PASS`, maximum absolute difference `0.000050`). A standalone Stata 17+ verification script is provided in [`code/mod05.do`](code/mod05.do).
+:::
+
+---
+
+## Stage 1: Clinical Hook & Paradox {#sec-stage1}
+
+### Two Silent Failure Modes of Standard Likelihood Inference
+
+Likelihood theory underpins almost every regression coefficient, standard error, and $p$-value in clinical research. Yet two routine clinical data patterns cause standard Wald inference and model-based standard errors to fail in opposite, equally hazardous directions.
+
+1. **The Hauck–Donner Paradox (Strong Effect, Vanishing Wald Test):** Suppose an intensive-care research team evaluates whether severe septic shock predicts 28-day ICU mortality in a small cohort ($n = 40$: 20 unexposed patients with 1 death and 20 exposed patients with 19 deaths, from the `small_sample_flag == 1` subcohort of `mod05_likelihood.csv`). The maximum likelihood log-odds ratio is $\hat{\beta}_1 = 5.8889$ ($\widehat{\text{OR}} = 361.0$). Because the logistic log-likelihood flattens rapidly as predicted probabilities approach $0$ or $1$, the local curvature $I_{\text{obs}}(\hat{\beta}_1)$ shrinks faster than $\hat{\beta}_1^2$ grows. Consequently, the **Wald statistic** drops to `16.4725`—less than half of the **Likelihood Ratio Test** (`39.5706`) and far below the **Rao Score Test** (`32.4000`). If the single surviving exposed patient instead dies (`20/20` complete separation), $\hat{\beta}_1 \to \infty$, the Wald standard error explodes exponentially faster than $\hat{\beta}_1$, and the **Wald test statistic collapses toward $0$ ($p \to 0.99$)** even while the LRT exceeds `45` ($p < 10^{-10}$).
+2. **Variance Misspecification (Bartlett's Identity Fails):** Now consider a 300-patient randomized bundle trial (`count_nb_misspec` in `mod05_likelihood.csv`) where hospital complication counts share the exact conditional mean $\mu_i = \exp(\beta_0 + \beta_1\,\text{tx}_i + \beta_2\,\text{severity}_i)$ of a Poisson model, but exhibit patient-level frailty (Negative Binomial overdispersion). Fitting a working Poisson MLE still consistently estimates the treatment log-rate ratio ($\hat{\beta}_1 = -0.5526$), but the curvature matrix $A = -\sum H_i$ (`189.0000`) no longer equals the outer product of individual scores $B = \sum U_i U_i^\top$ (`484.5515`). The information ratio $B/A = 2.5638$ breaks Bartlett's identity, causing the naive model-based standard error (`0.0925`) to understate true uncertainty by a factor of `1.5624` compared to the Huber–White sandwich standard error (`0.1445`), and artificially inflating the Wald $\chi^2$ statistic from `14.6349` to `35.7241`.
+
+| Frozen-Cohort Scenario (`mod05_likelihood.csv`, seed `2026`) | Point Estimate | Naive Model SE / Test | Geometry-Aware / Robust Metric | Clinical Consequence |
+| :--- | :---: | :---: | :---: | :--- |
+| **Well-Specified Poisson** ($n=300$, `tx_arm`) | $\hat{\beta}_1 = -0.4476$ | Model SE `0.0869` · Wald `26.5327` | Sandwich SE `0.0900` · $B/A = 1.0363$ | Bartlett's identity holds; naive and robust SEs agree (`1.035x`) |
+| **Overdispersed NegBin under Working Poisson** ($n=300$, `tx_arm`) | $\hat{\beta}_1 = -0.5526$ | Model SE `0.0925` · Wald `35.7241` | Sandwich SE `0.1445` · $B/A = 2.5638$ | Naive variance understates uncertainty `2.44x`; robust Wald drops to `14.6349` |
+| **Skewed Log-Normal Biomarker under Working Exponential** ($n=300$) | $\hat{\lambda} = 0.3730$ ($\lambda^* = 0.3863$) | Model SE `0.0215` · $A = 2156.05$ | Sandwich SE `0.0244` · $B/A = 1.2876$ | MLE targets KL pseudo-true $\lambda^*$; naive SE is `13.5%` too narrow |
+| **Small-Sample ICU Near-Separation** ($n=40$, `shock_severe`) | $\hat{\beta}_1 = 5.8889$ ($\text{OR} = 361.0$) | Wald $\chi^2 = 16.4725$ · CI `[3.045, 8.733]` | LRT $\chi^2 = 39.5706$ · Profile CI `[3.524, 9.520]` | Wald loses more than half of LRT evidence; symmetric CI distorts right tail |
+
+::: {.callout-warning}
+### The Dual Paradox of Likelihood Geometry
+Every standard regression table silently assumes two geometric properties: (1) that the log-likelihood surface is well approximated by a symmetric parabola around $\hat{\theta}$, and (2) that the negative Hessian curvature $A$ equals the score covariance $B$. When data approach boundary separation, the log-likelihood becomes flat and skewed, breaking the Wald parabola (Hauck–Donner effect). When the working probability family misspecifies the true variance structure, $A \neq B$, breaking model-based standard errors even when the point estimator remains consistent for the KL-projected target $\theta^*$.
+:::
+
+---
+
+## Stage 2: Visual Apparatus & Interactive Labs {#sec-stage2}
+
+Before writing a single Taylor expansion, we build geometric intuition directly on the log-likelihood curve and the Kullback–Leibler divergence surface.
+
+```{ojs}
+//| echo: false
+// Shared mathematical utilities for Module 05 interactive geometry labs
+geoMath = {
+  const expit = (x) => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp(x) / (1 + Math.exp(x)));
+  const logit = (p) => Math.log(p / (1 - p));
+  const log1pexp = (x) => (x > 0 ? x + Math.log(1 + Math.exp(-x)) : Math.log(1 + Math.exp(x)));
+
+  // Complementary error function for exact Chi2(df=1) p-values
+  const erfc = (x) => {
+    const z = Math.abs(x);
+    const t = 1 / (1 + 0.5 * z);
+    const ans = t * Math.exp(
+      -z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+      t * (-0.82215223 + t * 0.17087277))))))))
+    );
+    return x >= 0 ? ans : 2 - ans;
+  };
+  const chi2Pval1 = (stat) => (stat <= 0 ? 1 : erfc(Math.sqrt(stat / 2)));
+
+  // Log-Normal PDF
+  const dlnorm = (y, mu, sigma) => {
+    if (y <= 0) return 0;
+    const z = (Math.log(y) - mu) / sigma;
+    return Math.exp(-0.5 * z * z) / (y * sigma * Math.sqrt(2 * Math.PI));
+  };
+
+  // Exponential PDF
+  const dexp = (y, lam) => (y < 0 ? 0 : lam * Math.exp(-lam * y));
+
+  return { expit, logit, log1pexp, chi2Pval1, dlnorm, dexp };
+}
+```
+
+### Interactive Lab 1: Log-Likelihood Curve Sandbox (Wald vs. Score vs. LRT & Hauck–Donner) {#sec-lab-trinity}
+
+Consider observing $k$ events out of $n$ independent Bernoulli trials parameterized by the canonical **log-odds** $\theta = \log\frac{p}{1 - p}$, with log-likelihood $\ell(\theta) = k\theta - n\log(1 + e^\theta)$. Use the sliders below to inspect how the three classical test statistics read three distinct geometric features of the same curve:
+
+- **Likelihood Ratio Test (LRT, Purple):** Vertical height drop $2[\ell(\hat{\theta}) - \ell(\theta_0)]$.
+- **Wald Test (Vermilion):** Horizontal squared distance $(\hat{\theta} - \theta_0)^2$ weighted by the local curvature $I_{\text{obs}}(\hat{\theta})$ of the quadratic parabola fitted at the peak $\hat{\theta}$.
+- **Rao Score Test (Green):** Squared tangent slope $U(\theta_0)^2$ evaluated at the null $\theta_0$, normalized by the curvature $I(\theta_0)$ at the null.
+
+Push the observed event rate $\hat{p} = k/n$ toward `0.95` or `0.98` (with small $n = 20$) to observe the **Hauck–Donner effect** directly: the quadratic parabola at $\hat{\theta}$ flattens dramatically, shrinking the Wald $\chi^2$ while the LRT vertical drop continues to climb.
+
+::: {.apparatus-card}
+
+```{ojs}
+//| echo: false
+viewof llControls = {
+  const form = html`<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin-bottom: 0.6rem;">
+    <label style="font-size:0.86rem; font-weight:600; color:#1A202C;">
+      Sample size <em>n</em>: <span id="val-n" style="color:#0072B2;">40</span>
+      <input type="range" name="n" min="15" max="150" step="5" value="40" style="width:100%; accent-color:#0072B2;">
+    </label>
+    <label style="font-size:0.86rem; font-weight:600; color:#1A202C;">
+      Observed rate <em>p̂ = k/n</em>: <span id="val-p" style="color:#D55E00;">0.90</span>
+      <input type="range" name="phat" min="0.10" max="0.98" step="0.02" value="0.90" style="width:100%; accent-color:#D55E00;">
+    </label>
+    <label style="font-size:0.86rem; font-weight:600; color:#1A202C;">
+      Null log-odds <em>θ₀</em>: <span id="val-t0" style="color:#009E73;">0.00</span>
+      <input type="range" name="theta0" min="-2.5" max="2.5" step="0.1" value="0.0" style="width:100%; accent-color:#009E73;">
+    </label>
+  </div>`;
+  const update = () => {
+    form.querySelector("#val-n").textContent = form.n.value;
+    form.querySelector("#val-p").textContent = Number(form.phat.value).toFixed(2);
+    form.querySelector("#val-t0").textContent = Number(form.theta0.value).toFixed(2);
+    form.value = {
+      n: Number(form.n.value),
+      phat: Number(form.phat.value),
+      theta0: Number(form.theta0.value)
+    };
+  };
+  form.addEventListener("input", update);
+  update();
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
+llState = {
+  const { n, phat, theta0 } = llControls;
+  const k = Math.max(0.5, Math.min(n - 0.5, Math.round(n * phat)));
+  const pEff = k / n;
+  const thetaHat = geoMath.logit(pEff);
+  const p0 = geoMath.expit(theta0);
+
+  const ll = (th) => k * th - n * geoMath.log1pexp(th);
+  const llHat = ll(thetaHat);
+  const ll0 = ll(theta0);
+
+  const score0 = k - n * p0;
+  const infoHat = n * pEff * (1 - pEff);
+  const info0 = n * p0 * (1 - p0);
+
+  const wald = Math.pow(thetaHat - theta0, 2) * infoHat;
+  const score = Math.pow(score0, 2) / info0;
+  const lrt = Math.max(0, 2 * (llHat - ll0));
+
+  return {
+    n, k, pEff, thetaHat, theta0, ll, llHat, ll0,
+    score0, infoHat, info0, wald, score, lrt,
+    pWald: geoMath.chi2Pval1(wald),
+    pScore: geoMath.chi2Pval1(score),
+    pLrt: geoMath.chi2Pval1(lrt),
+    waldToLrt: lrt > 1e-6 ? wald / lrt : 1.0
+  };
+}
+```
+
+```{ojs}
+//| echo: false
+html`<div class="metric-strip">
+  <div class="metric-box">
+    <div class="metric-label">MLE θ̂ (Curvature I<sub>obs</sub>)</div>
+    <div class="metric-val">${llState.thetaHat.toFixed(2)} <span style="font-size:0.82rem; font-weight:500; color:#475569;">(${llState.infoHat.toFixed(2)})</span></div>
+  </div>
+  <div class="metric-box accent-orange">
+    <div class="metric-label">Wald χ² (p-value)</div>
+    <div class="metric-val" style="color:#D55E00;">${llState.wald.toFixed(2)} <span style="font-size:0.82rem; font-weight:500; color:#475569;">(${llState.pWald < 0.0001 ? "<0.0001" : llState.pWald.toFixed(4)})</span></div>
+  </div>
+  <div class="metric-box accent-green">
+    <div class="metric-label">Score χ² (Slope U(θ₀))</div>
+    <div class="metric-val" style="color:#009E73;">${llState.score.toFixed(2)} <span style="font-size:0.82rem; font-weight:500; color:#475569;">(${llState.score0.toFixed(1)})</span></div>
+  </div>
+  <div class="metric-box accent-purple">
+    <div class="metric-label">LRT χ² (Wald / LRT)</div>
+    <div class="metric-val" style="color:#CC79A7;">${llState.lrt.toFixed(2)} <span style="font-size:0.82rem; font-weight:500; color:#475569;">(${llState.waldToLrt.toFixed(2)}×)</span></div>
+  </div>
+</div>`
+```
+
+```{ojs}
+//| echo: false
+llChart = {
+  const W = 760, H = 340;
+  const pad = { top: 26, right: 24, bottom: 44, left: 58 };
+  const iw = W - pad.left - pad.right;
+  const ih = H - pad.top - pad.bottom;
+
+  const { thetaHat, theta0, ll, llHat, ll0, score0, infoHat } = llState;
+  const xMin = Math.min(-3.5, theta0 - 1.5, thetaHat - 2.0);
+  const xMax = Math.max(5.5, theta0 + 1.5, thetaHat + 2.2);
+
+  // Relative log-likelihood r(theta) = l(theta) - l(thetaHat) <= 0
+  const relLL = (th) => ll(th) - llHat;
+  const relQuad = (th) => -0.5 * infoHat * Math.pow(th - thetaHat, 2);
+
+  const yMin = Math.max(-45, Math.min(-12, relLL(theta0) * 1.45));
+  const yMax = 2.5;
+
+  const sx = (x) => pad.left + ((x - xMin) / (xMax - xMin)) * iw;
+  const sy = (y) => pad.top + ((yMax - Math.max(yMin, Math.min(yMax, y))) / (yMax - yMin)) * ih;
+
+  const Npts = 200;
+  const xs = Array.from({ length: Npts }, (_, i) => xMin + (i / (Npts - 1)) * (xMax - xMin));
+
+  const pathFrom = (fn) => xs
+    .map((x, i) => {
+      const y = fn(x);
+      return `${i === 0 ? "M" : "L"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`;
+    })
+    .join(" ");
+
+  const exactPath = pathFrom(relLL);
+  const quadPath = pathFrom(relQuad);
+
+  // Tangent line at theta0: r(theta0) + score0 * (th - theta0)
+  const r0 = relLL(theta0);
+  const tSpan = Math.min(1.2, (xMax - xMin) * 0.16);
+  const tX1 = theta0 - tSpan;
+  const tX2 = theta0 + tSpan;
+  const tY1 = r0 + score0 * (tX1 - theta0);
+  const tY2 = r0 + score0 * (tX2 - theta0);
+
+  // Grid ticks
+  const xTicks = [];
+  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x += 1) xTicks.push(x);
+  const yStep = yMin < -25 ? 10 : 5;
+  const yTicks = [0];
+  for (let y = -yStep; y >= yMin; y -= yStep) yTicks.push(y);
+
+  // 95% profile cutoff line at -1.9207
+  const yCut = -1.9207;
+
+  return html`<svg viewBox="0 0 ${W} ${H}" style="width:100%; max-width:780px; height:auto; background:#FFFFFF; display:block; margin:0 auto;">
+    <!-- Gridlines -->
+    ${yTicks.map(y => html`<line x1="${pad.left}" x2="${W - pad.right}" y1="${sy(y)}" y2="${sy(y)}" stroke="#E2E8F0" stroke-width="1"/>`)}
+    ${xTicks.map(x => html`<line x1="${sx(x)}" x2="${sx(x)}" y1="${pad.top}" y2="${H - pad.bottom}" stroke="#F1F5F9" stroke-width="1"/>`)}
+
+    <!-- 95% likelihood-ratio cutoff (-1.92) -->
+    <line x1="${pad.left}" x2="${W - pad.right}" y1="${sy(yCut)}" y2="${sy(yCut)}" stroke="#94A3B8" stroke-dasharray="4,4" stroke-width="1.2"/>
+    <text x="${W - pad.right - 4}" y="${sy(yCut) - 5}" text-anchor="end" font-size="10.5" fill="#475569">95% Profile Cutoff (−1.92)</text>
+
+    <!-- Wald Quadratic Approximation -->
+    <path d="${quadPath}" fill="none" stroke="#D55E00" stroke-width="2.2" stroke-dasharray="6,4"/>
+
+    <!-- Exact Relative Log-Likelihood Curve -->
+    <path d="${exactPath}" fill="none" stroke="#0072B2" stroke-width="2.8"/>
+
+    <!-- LRT Vertical Drop at theta0 -->
+    <line x1="${sx(theta0)}" x2="${sx(theta0)}" y1="${sy(0)}" y2="${sy(r0)}" stroke="#CC79A7" stroke-width="2.6"/>
+    <line x1="${sx(thetaHat)}" x2="${sx(theta0)}" y1="${sy(0)}" y2="${sy(0)}" stroke="#94A3B8" stroke-dasharray="3,3" stroke-width="1.2"/>
+
+    <!-- Score Tangent Line at theta0 -->
+    <line x1="${sx(tX1)}" x2="${sx(tX2)}" y1="${sy(tY1)}" y2="${sy(tY2)}" stroke="#009E73" stroke-width="2.4"/>
+
+    <!-- Key Markers: MLE and Null -->
+    <circle cx="${sx(thetaHat)}" cy="${sy(0)}" r="5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="${sx(theta0)}" cy="${sy(r0)}" r="5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.5"/>
+
+    <!-- Annotations -->
+    <text x="${sx(thetaHat)}" y="${sy(0) - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#0072B2">MLE θ̂ = ${thetaHat.toFixed(2)}</text>
+    <text x="${sx(theta0) + (theta0 < thetaHat ? -8 : 8)}" y="${sy(r0 / 2)}" text-anchor="${theta0 < thetaHat ? "end" : "start"}" font-size="11" font-weight="600" fill="#CC79A7">LRT drop = ${(-r0).toFixed(2)}</text>
+
+    <!-- Axes -->
+    <line x1="${pad.left}" x2="${W - pad.right}" y1="${H - pad.bottom}" y2="${H - pad.bottom}" stroke="#1A202C" stroke-width="1.2"/>
+    <line x1="${pad.left}" x2="${pad.left}" y1="${pad.top}" y2="${H - pad.bottom}" stroke="#1A202C" stroke-width="1.2"/>
+
+    ${xTicks.map(x => html`<text x="${sx(x)}" y="${H - pad.bottom + 17}" text-anchor="middle" font-size="11" fill="#334155">${x}</text>`)}
+    ${yTicks.map(y => html`<text x="${pad.left - 8}" y="${sy(y) + 4}" text-anchor="end" font-size="11" fill="#334155">${y}</text>`)}
+
+    <text x="${pad.left + iw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C">Log-Odds Parameter θ = log(p / (1 − p))</text>
+    <text x="16" y="${pad.top + ih / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#1A202C" transform="rotate(-90, 16, ${pad.top + ih / 2})">Relative Log-Likelihood ℓ(θ) − ℓ(θ̂)</text>
+
+    <!-- Legend -->
+    <g transform="translate(${pad.left + 10}, ${pad.top + 8})" font-size="11" fill="#1A202C">
+      <line x1="0" x2="18" y1="0" y2="0" stroke="#0072B2" stroke-width="2.8"/><text x="23" y="4">Exact ℓ(θ)</text>
+      <line x1="92" x2="110" y1="0" y2="0" stroke="#D55E00" stroke-width="2.2" stroke-dasharray="5,3"/><text x="115" y="4">Wald Quadratic</text>
+      <line x1="212" x2="230" y1="0" y2="0" stroke="#009E73" stroke-width="2.4"/><text x="235" y="4">Score Tangent U(θ₀)</text>
+      <line x1="358" x2="376" y1="0" y2="0" stroke="#CC79A7" stroke-width="2.6"/><text x="381" y="4">LRT Drop</text>
+    </g>
+  </svg>`;
+}
+```
+:::
+
+### Interactive Lab 2: KL-Divergence Projection & Misspecified Working Likelihood {#sec-lab-kl}
+
+When a clinical investigator fits a working **Exponential($\lambda$)** model to a truly **Log-Normal($\mu_{\log} = 0.40, \sigma_{\log}$)** serum biomarker, no value of $\lambda$ recovers the true density. Instead, as $n \to \infty$, the MLE $\hat{\lambda}_n$ converges to the **pseudo-true parameter** $\lambda^* = \arg\min_\lambda D_{\text{KL}}(f_{\text{true}} \parallel f_{\text{Exp}}(\lambda)) = 1/\mathbb{E}_f[Y]$. Adjust $\sigma_{\log}$ (true right-skewness) and the candidate rate $\lambda$ below to see both the density mismatch and the resulting divergence between the score variance $B(\lambda^*)$ and curvature $A(\lambda^*)$.
+
+::: {.apparatus-card}
+
+```{ojs}
+//| echo: false
+viewof klControls = {
+  const form = html`<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-bottom: 0.6rem;">
+    <label style="font-size:0.86rem; font-weight:600; color:#1A202C;">
+      True Log-Normal spread <em>σ<sub>log</sub></em>: <span id="val-sig" style="color:#0072B2;">1.05</span>
+      <input type="range" name="sigma" min="0.40" max="1.35" step="0.05" value="1.05" style="width:100%; accent-color:#0072B2;">
+    </label>
+    <label style="font-size:0.86rem; font-weight:600; color:#1A202C;">
+      Candidate Exponential rate <em>λ</em>: <span id="val-lam" style="color:#D55E00;">0.50</span>
+      <input type="range" name="lam" min="0.15" max="0.90" step="0.01" value="0.50" style="width:100%; accent-color:#D55E00;">
+    </label>
+  </div>`;
+  const update = () => {
+    form.querySelector("#val-sig").textContent = Number(form.sigma.value).toFixed(2);
+    form.querySelector("#val-lam").textContent = Number(form.lam.value).toFixed(2);
+    form.value = { sigma: Number(form.sigma.value), lam: Number(form.lam.value) };
+  };
+  form.addEventListener("input", update);
+  update();
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
+klState = {
+  const muLog = 0.40;
+  const { sigma, lam } = klControls;
+  const trueMean = Math.exp(muLog + 0.5 * sigma * sigma);
+  const trueVar = (Math.exp(sigma * sigma) - 1) * trueMean * trueMean;
+  const lamStar = 1 / trueMean;
+
+  // Differential entropy of LogNormal: mu + 0.5*ln(2*pi*e*sigma^2)
+  const negEntropy = -(muLog + 0.5 * Math.log(2 * Math.PI * Math.E * sigma * sigma));
+  // Cross-entropy E_f[-log(lam * exp(-lam * Y))] = -log(lam) + lam * E_f[Y]
+  const dkl = (l) => negEntropy + (-Math.log(l) + l * trueMean);
+
+  // At pseudo-true lambda*: A = 1/lamStar^2 = trueMean^2; B = Var_f(Y) = (exp(sigma^2)-1)*trueMean^2
+  const infoRatio = Math.exp(sigma * sigma) - 1;
+  const seInflation = Math.sqrt(infoRatio);
+
+  return {
+    muLog, sigma, lam, trueMean, trueVar, lamStar,
+    dklAtLam: dkl(lam),
+    dklMin: dkl(lamStar),
+    infoRatio, seInflation, dkl
+  };
+}
+```
+
+```{ojs}
+//| echo: false
+html`<div class="metric-strip">
+  <div class="metric-box">
+    <div class="metric-label">KL Pseudo-True λ* = 1/E[Y]</div>
+    <div class="metric-val">${klState.lamStar.toFixed(4)}</div>
+  </div>
+  <div class="metric-box accent-orange">
+    <div class="metric-label">D<sub>KL</sub>(f<sub>true</sub> ‖ f<sub>Exp</sub>(λ))</div>
+    <div class="metric-val" style="color:#D55E00;">${klState.dklAtLam.toFixed(4)} <span style="font-size:0.80rem; font-weight:500; color:#475569;">(min ${klState.dklMin.toFixed(4)})</span></div>
+  </div>
+  <div class="metric-box accent-green">
+    <div class="metric-label">Asymptotic Info Ratio B / A</div>
+    <div class="metric-val" style="color:#009E73;">${klState.infoRatio.toFixed(3)}</div>
+  </div>
+  <div class="metric-box accent-purple">
+    <div class="metric-label">Sandwich / Model SE Ratio</div>
+    <div class="metric-val" style="color:#CC79A7;">${klState.seInflation.toFixed(3)}×</div>
+  </div>
+</div>`
+```
+
+```{ojs}
+//| echo: false
+klChart = {
+  const W = 760, H = 290;
+  const { muLog, sigma, lam, lamStar, dkl } = klState;
+
+  // Panel 1: Density overlay (left half)
+  const p1 = { x0: 50, x1: 365, y0: 28, y1: 242 };
+  const yMaxPlot = 8.0;
+  const dMax = 0.72;
+  const sx1 = (y) => p1.x0 + (y / yMaxPlot) * (p1.x1 - p1.x0);
+  const sy1 = (d) => p1.y1 - (Math.min(d, dMax) / dMax) * (p1.y1 - p1.y0);
+
+  const ys = Array.from({ length: 160 }, (_, i) => 0.04 + (i / 159) * (yMaxPlot - 0.04));
+  const path1 = (fn) => ys.map((y, i) => `${i === 0 ? "M" : "L"}${sx1(y).toFixed(1)},${sy1(fn(y)).toFixed(1)}`).join(" ");
+
+  const truePath = path1((y) => geoMath.dlnorm(y, muLog, sigma));
+  const starPath = path1((y) => geoMath.dexp(y, lamStar));
+  const candPath = path1((y) => geoMath.dexp(y, lam));
+
+  // Panel 2: KL Divergence curve D_KL(lambda) (right half)
+  const p2 = { x0: 430, x1: 735, y0: 28, y1: 242 };
+  const lMin = 0.12, lMax = 0.95;
+  const kMin = 0, kMax = Math.max(0.8, dkl(0.90) * 1.1, dkl(0.15) * 1.1);
+  const sx2 = (l) => p2.x0 + ((l - lMin) / (lMax - lMin)) * (p2.x1 - p2.x0);
+  const sy2 = (k) => p2.y1 - (Math.min(k, kMax) / kMax) * (p2.y1 - p2.y0);
+
+  const ls = Array.from({ length: 120 }, (_, i) => lMin + (i / 119) * (lMax - lMin));
+  const klPath = ls.map((l, i) => `${i === 0 ? "M" : "L"}${sx2(l).toFixed(1)},${sy2(dkl(l)).toFixed(1)}`).join(" ");
+
+  return html`<svg viewBox="0 0 ${W} ${H}" style="width:100%; max-width:780px; height:auto; background:#FFFFFF; display:block; margin:0 auto;">
+    <!-- Panel 1: Densities -->
+    <text x="${(p1.x0 + p1.x1) / 2}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1A202C">True Density vs. Working Exponential</text>
+    <line x1="${p1.x0}" x2="${p1.x1}" y1="${p1.y1}" y2="${p1.y1}" stroke="#1A202C" stroke-width="1.2"/>
+    <line x1="${p1.x0}" x2="${p1.x0}" y1="${p1.y0}" y2="${p1.y1}" stroke="#1A202C" stroke-width="1.2"/>
+    <path d="${truePath}" fill="none" stroke="#0072B2" stroke-width="2.6"/>
+    <path d="${starPath}" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <path d="${candPath}" fill="none" stroke="#D55E00" stroke-width="2.0"/>
+    ${[0, 2, 4, 6, 8].map(v => html`<text x="${sx1(v)}" y="${p1.y1 + 16}" text-anchor="middle" font-size="10.5" fill="#334155">${v}</text>`)}
+    <text x="${(p1.x0 + p1.x1) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A202C">Biomarker Value y</text>
+    <g transform="translate(${p1.x0 + 135}, ${p1.y0 + 12})" font-size="10.5" fill="#1A202C">
+      <line x1="0" x2="15" y1="0" y2="0" stroke="#0072B2" stroke-width="2.6"/><text x="20" y="3.5">True Log-Normal</text>
+      <line x1="0" x2="15" y1="16" y2="16" stroke="#009E73" stroke-width="2.2" stroke-dasharray="4,2"/><text x="20" y="19.5">KL Projection λ*</text>
+      <line x1="0" x2="15" y1="32" y2="32" stroke="#D55E00" stroke-width="2.0"/><text x="20" y="35.5">Candidate λ</text>
+    </g>
+
+    <!-- Panel 2: KL Divergence -->
+    <text x="${(p2.x0 + p2.x1) / 2}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1A202C">KL Divergence Objective D_KL(f_true ‖ f_Exp(λ))</text>
+    <line x1="${p2.x0}" x2="${p2.x1}" y1="${p2.y1}" y2="${p2.y1}" stroke="#1A202C" stroke-width="1.2"/>
+    <line x1="${p2.x0}" x2="${p2.x0}" y1="${p2.y0}" y2="${p2.y1}" stroke="#1A202C" stroke-width="1.2"/>
+    <path d="${klPath}" fill="none" stroke="#CC79A7" stroke-width="2.6"/>
+    <line x1="${sx2(lamStar)}" x2="${sx2(lamStar)}" y1="${sy2(dkl(lamStar))}" y2="${p2.y1}" stroke="#009E73" stroke-dasharray="4,3" stroke-width="1.5"/>
+    <circle cx="${sx2(lamStar)}" cy="${sy2(dkl(lamStar))}" r="5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="${sx2(lam)}" cy="${sy2(dkl(lam))}" r="5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="${sx2(lamStar)}" y="${sy2(dkl(lamStar)) - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#009E73">λ* = ${lamStar.toFixed(3)}</text>
+    ${[0.2, 0.4, 0.6, 0.8].map(v => html`<text x="${sx2(v)}" y="${p2.y1 + 16}" text-anchor="middle" font-size="10.5" fill="#334155">${v.toFixed(1)}</text>`)}
+    <text x="${(p2.x0 + p2.x1) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A202C">Working Exponential Rate λ</text>
+  </svg>`;
+}
+```
+:::
+
+---
+
+## Stage 3: Ground-Up Mathematical Proofs {#sec-stage3}
+
+Throughout this section, let $Y_1, \dots, Y_n$ be independent observations with true density $g(y)$ and working parametric density $f(y; \theta)$ for $\theta \in \Theta \subseteq \mathbb{R}^p$. Define the individual log-likelihood $\ell_i(\theta) = \log f(Y_i; \theta)$, total log-likelihood $\ell(\theta) = \sum_{i=1}^n \ell_i(\theta)$, **score vector** $U(\theta) = \nabla_\theta \ell(\theta) = \sum_{i=1}^n U_i(\theta)$, and **Hessian matrix** $H(\theta) = \nabla_\theta^2 \ell(\theta) = \sum_{i=1}^n H_i(\theta)$.
+
+### 3.1 Score Identity and Bartlett's Second Identity {#sec-proof-bartlett}
+
+First, assume the model is **correctly specified**, meaning $g(y) = f(y; \theta_0)$ for some interior point $\theta_0 \in \Theta$, and standard regularity conditions allow exchanging differentiation and integration (the support of $f(y; \theta)$ does not depend on $\theta$).
+
+To show that the score has mean zero at the truth, we differentiate the normalization identity $\int f(y; \theta)\,dy = 1$ under the integral sign and rewrite $\nabla_\theta f$ using the logarithmic derivative $\nabla_\theta \log f = (\nabla_\theta f)/f$:
+
+$$
+\begin{aligned}
+0 &= \nabla_\theta \int f(y; \theta)\,dy \\
+  &= \int \nabla_\theta f(y; \theta)\,dy \\
+  &= \int \left[\nabla_\theta \log f(y; \theta)\right] f(y; \theta)\,dy \\
+  &= \mathbb{E}_{\theta}\!\left[U_i(\theta)\right].
+\end{aligned}
+$$
+
+Summing over $n$ independent observations yields **Bartlett's First Identity**: $\mathbb{E}_{\theta_0}[U(\theta_0)] = 0$.
+
+To relate the covariance of the score to the curvature of the log-likelihood, we differentiate the score identity $\int U_i(\theta) f(y; \theta)\,dy = 0$ a second time using the product rule:
+
+$$
+\begin{aligned}
+0 &= \nabla_\theta \int U_i(\theta)\, f(y; \theta)\,dy \\
+  &= \int \left[\nabla_\theta U_i(\theta)^\top\right] f(y; \theta)\,dy + \int U_i(\theta)\, \left[\nabla_\theta f(y; \theta)\right]^\top dy \\
+  &= \int H_i(\theta)\, f(y; \theta)\,dy + \int U_i(\theta)\, U_i(\theta)^\top f(y; \theta)\,dy \\
+  &= \mathbb{E}_{\theta}\!\left[H_i(\theta)\right] + \mathbb{E}_{\theta}\!\left[U_i(\theta) U_i(\theta)^\top\right].
+\end{aligned}
+$$
+
+Since $\mathbb{E}_{\theta}[U_i(\theta)] = 0$, the outer-product expectation $\mathbb{E}_{\theta}[U_i(\theta) U_i(\theta)^\top]$ is identically $\text{Var}_{\theta}(U_i(\theta))$, yielding **Bartlett's Second Identity** (defining the expected Fisher information $\mathcal{I}(\theta)$):
+
+$$
+\begin{aligned}
+\mathcal{I}(\theta) &= \text{Var}_{\theta}\!\left(U(\theta)\right) \\
+                    &= \mathbb{E}_{\theta}\!\left[U(\theta) U(\theta)^\top\right] \\
+                    &= -\mathbb{E}_{\theta}\!\left[H(\theta)\right].
+\end{aligned}
+$$
+
+#### Real-World Clinical Applications
+
+| Clinical Setting | Score Vector $U(\theta)$ | Curvature / Information $\mathcal{I}(\theta)$ |
+| :--- | :--- | :--- |
+| **Binomial Vaccine Efficacy Trial** | $U(\theta) = k - np(\theta)$ (observed minus expected events) | $I(\theta) = np(1 - p)$ (peaks at $p = 0.5$, vanishes at $p \to 0, 1$) |
+| **Poisson Hospital Infection Rate** | $U(\beta) = X^\top(y - \mu)$ (covariate-weighted residuals) | $I(\beta) = X^\top \text{diag}(\mu) X$ (scales with total expected events) |
+| **Exponential Time-to-Event Hazard** | $U(\lambda) = D/\lambda - \sum t_i$ (deaths over rate minus person-time) | $I(\lambda) = D/\lambda^2$ (governed by event count $D$, not total $n$) |
+
+#### Assumptions, Breakdown & Clinical Navigation
+
+| Core Assumption | Mathematical Reason | Symptom When Violated | Clinical Navigation & Fix |
+| :--- | :--- | :--- | :--- |
+| **Support independent of $\theta$** | Needed to pass $\nabla_\theta$ inside $\int$ | $\mathbb{E}[U(\theta_0)] \neq 0$ (e.g., $\text{Uniform}(0, \theta)$ threshold models) | Use exact order-statistic inference rather than Fisher-information asymptotics |
+| **Correct parametric family $g = f(\cdot; \theta_0)$** | Required so $\int \nabla f\,dy$ integrates against the true density $g$ | $\text{Var}_g(U_i) \neq -\mathbb{E}_g[H_i]$ (e.g., overdispersed counts: $B/A = 2.56$) | Compute Huber–White sandwich variance $A^{-1} B A^{-1}$ or upgrade to Negative Binomial |
+| **Interior parameter $\theta_0 \in \text{int}(\Theta)$** | Required for $U(\hat{\theta}) = 0$ to characterize the maximum | Boundary MLE (e.g., zero events or variance component $\tau^2 = 0$) | Use mixture-$\chi^2$ boundary tests (Self & Liang) or exact / penalized likelihood |
+
+---
+
+### 3.2 Cramér–Rao Lower Bound via Cauchy–Schwarz {#sec-proof-crlb}
+
+For any unbiased estimator $T(Y)$ of a scalar function $\psi(\theta)$ (so $\mathbb{E}_\theta[T(Y)] = \psi(\theta)$), the Cramér–Rao Lower Bound proves that no unbiased estimator can achieve a smaller variance than $[\psi'(\theta)]^2 / \mathcal{I}(\theta)$.
+
+To express the derivative $\psi'(\theta)$ as a covariance between the estimator $T(Y)$ and the score $U(\theta)$, we differentiate $\mathbb{E}_\theta[T(Y)] = \int T(y) f(y; \theta)\,dy$ and use $\mathbb{E}_\theta[U(\theta)] = 0$:
+
+$$
+\begin{aligned}
+\psi'(\theta) &= \frac{\partial}{\partial \theta} \int T(y) f(y; \theta)\,dy \\
+              &= \int T(y) \left[\frac{\partial}{\partial \theta} \log f(y; \theta)\right] f(y; \theta)\,dy \\
+              &= \mathbb{E}_\theta\!\left[T(Y)\, U(\theta)\right] - \mathbb{E}_\theta[T(Y)]\,\underbrace{\mathbb{E}_\theta[U(\theta)]}_{=\,0} \\
+              &= \text{Cov}_\theta\!\left(T(Y),\, U(\theta)\right).
+\end{aligned}
+$$
+
+Applying the Cauchy–Schwarz inequality $[\text{Cov}(A, B)]^2 \le \text{Var}(A)\,\text{Var}(B)$ to $A = T(Y)$ and $B = U(\theta)$ immediately bounds $\text{Var}_\theta(T(Y))$ from below:
+
+$$
+\begin{aligned}
+\left[\psi'(\theta)\right]^2 &= \left[\text{Cov}_\theta\!\left(T(Y),\, U(\theta)\right)\right]^2 \\
+                              &\le \text{Var}_\theta\!\left(T(Y)\right)\cdot \text{Var}_\theta\!\left(U(\theta)\right) \\
+                              &= \text{Var}_\theta\!\left(T(Y)\right)\cdot \mathcal{I}(\theta),
+\end{aligned}
+$$
+
+which rearranges (for $\psi(\theta) = \theta$, $\psi'(\theta) = 1$) to the **Cramér–Rao Lower Bound**:
+
+$$
+\begin{aligned}
+\text{Var}_\theta\!\left(T(Y)\right) &\ge \frac{1}{\mathcal{I}(\theta)}.
+\end{aligned}
+$$
+
+Equality holds if and only if $T(Y) - \psi(\theta)$ is an exact linear multiple of $U(\theta)$, which occurs in finite samples only for canonical exponential-family sufficient statistics and asymptotically for regular MLEs.
+
+::: {.callout-tip}
+### Clinical & Statistical Pearl
+Fisher information is additive across independent patients: $\mathcal{I}_n(\theta) = n\,\mathcal{I}_1(\theta)$. Consequently, the Cramér–Rao efficiency bound on standard errors shrinks strictly at rate $O(n^{-1/2})$, which explains why cutting a clinical trial's confidence interval width in half always requires quadrupling the sample size (or quadrupling the number of events in survival studies).
+:::
+
+---
+
+### 3.3 Quadratic Taylor Expansion Unifying Wald, Score & LRT (and Hauck–Donner Collapse) {#sec-proof-trinity}
+
+Under correct specification and $H_0: \theta = \theta_0$, the MLE $\hat{\theta}$ satisfies $U(\hat{\theta}) = 0$ and $\sqrt{n}(\hat{\theta} - \theta_0) \xrightarrow{d} \mathcal{N}(0, \mathcal{I}_1(\theta_0)^{-1})$.
+
+To connect the score $U(\theta_0)$ linearly to the estimation error $(\hat{\theta} - \theta_0)$, we take a first-order Taylor expansion of $U(\hat{\theta}) = 0$ around $\theta_0$ and replace $-H(\tilde{\theta})$ with $\mathcal{I}(\theta_0)$ via the Law of Large Numbers:
+
+$$
+\begin{aligned}
+0 = U(\hat{\theta}) &= U(\theta_0) + H(\tilde{\theta})(\hat{\theta} - \theta_0) \\
+&\approx U(\theta_0) - \mathcal{I}(\theta_0)(\hat{\theta} - \theta_0) \\
+\implies \quad \hat{\theta} - \theta_0 &\approx \mathcal{I}(\theta_0)^{-1} U(\theta_0).
+\end{aligned}
+$$
+
+Next, to connect the vertical log-likelihood drop $\ell(\hat{\theta}) - \ell(\theta_0)$ to the same quadratic form, we take a second-order Taylor expansion of $\ell(\theta_0)$ around the peak $\hat{\theta}$ where the first derivative $U(\hat{\theta}) = 0$ vanishes:
+
+$$
+\begin{aligned}
+\ell(\theta_0) &= \ell(\hat{\theta}) + \underbrace{U(\hat{\theta})^\top}_{=\,0}(\theta_0 - \hat{\theta}) + \frac{1}{2}(\theta_0 - \hat{\theta})^\top H(\bar{\theta})(\theta_0 - \hat{\theta}) \\
+\implies \quad 2\left[\ell(\hat{\theta}) - \ell(\theta_0)\right] &\approx (\hat{\theta} - \theta_0)^\top \mathcal{I}(\hat{\theta})(\hat{\theta} - \theta_0).
+\end{aligned}
+$$
+
+Combining both expansions reveals the **asymptotic equivalence of the Likelihood Trinity** under $H_0$:
+
+$$
+\begin{aligned}
+W &= (\hat{\theta} - \theta_0)^\top \mathcal{I}(\hat{\theta})(\hat{\theta} - \theta_0) \quad &&\text{(Wald: horizontal distance weighted by curvature at } \hat{\theta}\text{)} \\
+S &= U(\theta_0)^\top \mathcal{I}(\theta_0)^{-1} U(\theta_0) \quad &&\text{(Rao Score: slope squared normalized by curvature at } \theta_0\text{)} \\
+\text{LRT} &= 2\left[\ell(\hat{\theta}) - \ell(\theta_0)\right] \quad &&\text{(Likelihood Ratio: exact vertical drop)} \\
+W &= S + o_p(1) = \text{LRT} + o_p(1) \xrightarrow{d} \chi^2_p.
+\end{aligned}
+$$
+
+**Why the Hauck–Donner Effect Breaks the Wald Test:** In logistic regression, the Fisher information weight for patient $i$ is $w_i(\hat{\beta}) = \hat{p}_i(1 - \hat{p}_i)$. As an exposure becomes an extremely strong predictor ($\hat{\beta}_1 \to \infty$), $\hat{p}_i \to 1$ for exposed patients, so $w_i(\hat{\beta}) \approx e^{-\hat{\beta}_1}$ decays **exponentially** while the numerator $\hat{\beta}_1^2$ grows only **polynomially**:
+
+$$
+\begin{aligned}
+W(\hat{\beta}_1) &= \hat{\beta}_1^2 \, I_{\text{obs}}(\hat{\beta}_1) \propto \hat{\beta}_1^2 \, e^{-\hat{\beta}_1} \longrightarrow 0 \quad \text{as } \hat{\beta}_1 \to \infty.
+\end{aligned}
+$$
+
+By contrast, the LRT compares $\ell(\hat{\beta})$ to $\ell(\tilde{\beta}_0)$ directly without relying on the local quadratic approximation at $\hat{\beta}$, and the Score test evaluates curvature at the well-behaved null $\theta_0$ where $p_0$ is bounded away from $0$ and $1$. Both remain strictly monotone in the strength of evidence even under complete separation.
+
+::: {.callout-tip}
+### Clinical & Statistical Pearl: Exact Wald–Score Identity in the Exponential Family
+In our frozen biomarker cohort (`biomarker_skewed`), testing $H_0: \lambda = 0.50$ under the Exponential model gives `bio_wald_stat = 34.7646` and `bio_score_stat = 34.7646` to six decimal places. This is not a numerical coincidence: because $I(\lambda) = n/\lambda^2$, both $W = (\hat{\lambda} - \lambda_0)^2 (n/\hat{\lambda}^2)$ and $S = (n/\lambda_0 - n/\hat{\lambda})^2 / (n/\lambda_0^2)$ simplify algebraically to $n(1 - \lambda_0/\hat{\lambda})^2$, whereas the parameter-invariant LRT equals `28.4614`.
+:::
+
+::: {.callout-warning}
+### Pitfall: Reparameterization Non-Invariance of the Wald Test
+Unlike the LRT—which depends only on the likelihood ratio $\ell(\hat{\theta}) - \ell(\theta_0)$ and is strictly invariant to any smooth one-to-one reparameterization—the Wald statistic changes when you transform $\theta$ (for example, testing $\text{OR} = 1$ on the odds-ratio scale versus $\beta = 0$ on the log-odds scale). Always prefer LRT or profile-likelihood confidence intervals when sample sizes are small or effects are large.
+:::
+
+---
+
+### 3.4 KL-Divergence Projection and M-Estimation Proof of the Huber–White Sandwich Variance {#sec-proof-sandwich}
+
+Now drop the assumption that the working family $f(y; \theta)$ contains the true data-generating density $g(y)$. What does the MLE $\hat{\theta}_n = \arg\max_\theta \frac{1}{n}\sum_{i=1}^n \log f(Y_i; \theta)$ converge to, and what is its true asymptotic variance?
+
+First, by the Law of Large Numbers, maximizing the average working log-likelihood is equivalent to minimizing the **Kullback–Leibler divergence** from $g$ to $f(\cdot; \theta)$, because the true entropy term $\mathbb{E}_g[\log g(Y)]$ does not depend on $\theta$:
+
+$$
+\begin{aligned}
+D_{\text{KL}}\!\left(g \parallel f(\cdot; \theta)\right) &= \mathbb{E}_g\!\left[\log \frac{g(Y)}{f(Y; \theta)}\right] \\
+&= \underbrace{\mathbb{E}_g\!\left[\log g(Y)\right]}_{\text{constant in } \theta} - \mathbb{E}_g\!\left[\log f(Y; \theta)\right].
+\end{aligned}
+$$
+
+Thus, $\hat{\theta}_n \xrightarrow{p} \theta^*$, the unique **KL-projected pseudo-true parameter** solving the population estimating equation $\mathbb{E}_g[U_i(\theta^*)] = 0$. For a working Poisson GLM with canonical log link, $\mathbb{E}_g[(Y_i - e^{X_i^\top \beta^*}) X_i] = 0$ is satisfied by the **exact true mean parameter** $\beta^* = \beta_{\text{true}}$ whenever the conditional mean $\mathbb{E}_g[Y_i \mid X_i] = e^{X_i^\top \beta_{\text{true}}}$ is correctly specified—even if the true distribution is Negative Binomial.
+
+Second, to derive the asymptotic variance of $\hat{\theta}_n$ around $\theta^*$ without invoking Bartlett's identity, we expand the sample score equation $\frac{1}{n}\sum_{i=1}^n U_i(\hat{\theta}_n) = 0$ around $\theta^*$:
+
+$$
+\begin{aligned}
+0 &= \frac{1}{n}\sum_{i=1}^n U_i(\hat{\theta}_n) \\
+  &= \frac{1}{n}\sum_{i=1}^n U_i(\theta^*) + \left[\frac{1}{n}\sum_{i=1}^n H_i(\tilde{\theta})\right] (\hat{\theta}_n - \theta^*).
+\end{aligned}
+$$
+
+Define the population **Bread matrix** $A(\theta^*) = -\mathbb{E}_g[H_i(\theta^*)]$ and **Meat matrix** $B(\theta^*) = \mathbb{E}_g[U_i(\theta^*) U_i(\theta^*)^\top] = \text{Var}_g(U_i(\theta^*))$. Rearranging and multiplying by $\sqrt{n}$ gives:
+
+$$
+\begin{aligned}
+\sqrt{n}(\hat{\theta}_n - \theta^*) &= \left[-\frac{1}{n}\sum_{i=1}^n H_i(\tilde{\theta})\right]^{-1} \left(\frac{1}{\sqrt{n}}\sum_{i=1}^n U_i(\theta^*)\right).
+\end{aligned}
+$$
+
+By the Law of Large Numbers, $-\frac{1}{n}\sum H_i(\tilde{\theta}) \xrightarrow{p} A(\theta^*)$, and by the Central Limit Theorem, $\frac{1}{\sqrt{n}}\sum U_i(\theta^*) \xrightarrow{d} \mathcal{N}(0, B(\theta^*))$. Applying Slutsky's Theorem yields the **Huber–White Sandwich Covariance Matrix**:
+
+$$
+\begin{aligned}
+\sqrt{n}(\hat{\theta}_n - \theta^*) &\xrightarrow{d} \mathcal{N}\!\left(0,\; A(\theta^*)^{-1}\, B(\theta^*)\, A(\theta^*)^{-1}\right), \\
+\widehat{\text{Var}}_{\text{SW}}(\hat{\theta}_n) &= \hat{A}^{-1}\, \hat{B}\, \hat{A}^{-1},
+\end{aligned}
+$$
+
+where $\hat{A} = -\sum_{i=1}^n H_i(\hat{\theta}_n)$ and $\hat{B} = \sum_{i=1}^n U_i(\hat{\theta}_n) U_i(\hat{\theta}_n)^\top$. When the working model is correctly specified, Bartlett's identity gives $B = A$, and the sandwich collapses cleanly to the classical Fisher inverse $A^{-1} A A^{-1} = A^{-1}$. When the variance is misspecified ($B \neq A$), the sandwich retains valid asymptotic coverage of $\theta^*$ without requiring the full true likelihood.
+
+#### Real-World Clinical Applications
+
+| Clinical Setting | Working Likelihood | True Misspecification Mechanism | Role of Huber–White Sandwich |
+| :--- | :--- | :--- | :--- |
+| **Modified Poisson for Binary Outcomes (Zou 2004)** | Working Poisson GLM on $Y_i \in \{0, 1\}$ | Binary variance $p(1-p) < p$ (underdispersion: $B/A < 1$) | Corrects overly conservative Poisson SEs to yield valid Risk Ratios |
+| **Overdispersed Readmission / Flare Counts** | Working Poisson GLM on hospital counts | Unmeasured patient frailty (Negative Binomial: $B/A > 1$) | Inflates anti-conservative Poisson SEs to prevent false-positive $p$-values |
+| **Clustered Multicenter Trials (Liang & Zeger GEE)** | Independence working correlation | Within-hospital patient correlation | Cluster-level meat $\hat{B} = \sum_c (\sum_{i \in c} U_i)(\sum_{i \in c} U_i)^\top$ accounts for ICC |
+| **Weighted / IPW Marginal Structural Models** | Weighted logistic or Cox working model | Inverse-probability weights break i.i.d. Fisher variance | Robust sandwich SEs remain valid under weighting (Module 10) |
+
+#### Assumptions, Breakdown & Clinical Navigation
+
+| Core Assumption | Mathematical Reason | Symptom When Violated | Clinical Navigation & Fix |
+| :--- | :--- | :--- | :--- |
+| **Correct mean / estimand target $\theta^*$** | Sandwich gives valid SE for $\theta^*$, not for a misspecified mean | Biased effect estimate with valid CI around the wrong target | Check functional form (splines, interactions); sandwich fixes SEs, not mean bias |
+| **Independent observations (or clusters)** | Meat $\hat{B} = \sum U_i U_i^\top$ assumes zero cross-unit covariance | Understated SEs in longitudinal or hospital-clustered data | Sum scores within clusters first (cluster-robust / GEE sandwich) |
+| **Adequate sample size / cluster count** | Empirical meat $\hat{B}$ is noisy when $n$ or cluster count $G < 30$ | HC0 sandwich SEs can be downward-biased in small samples | Use HC2/HC3 leverage-adjusted sandwich or CR2 bias-reduced cluster variance |
+
+---
+
+## Stage 4: Tri-Language Simulation Proof & "Break It" Lab {#sec-stage4}
+
+All three engines read the exact same frozen dataset `shared/dgp/mod05_likelihood.csv` ($n = 300$, seed `2026`). Inside the browser WebAssembly VFS, `quarto-live` mounts the resource at `shared/dgp/mod05_likelihood.csv`; both live cells below resolve that exact VFS path first and include a deterministic seed-`2026` fallback.
+
+::: {.panel-tabset}
+
+### R (Live `webr`)
+
+```{webr-r}
+options(width = 95)
+library(ggplot2)
+
+# Browser-VFS-safe loader (quarto-live collapsePath mounts at shared/dgp/...)
+candidates <- c(
+  "shared/dgp/mod05_likelihood.csv",
+  "mod05_likelihood.csv",
+  "../../shared/dgp/mod05_likelihood.csv"
+)
+found <- candidates[file.exists(candidates)]
+
+if (length(found) > 0) {
+  df <- read.csv(found[1])
+  cat("Loaded frozen DGP CSV from VFS:", found[1], "(n =", nrow(df), ")\n")
+} else {
+  cat("VFS CSV not found; using deterministic seed-2026 fallback.\n")
+  set.seed(2026)
+  n_fb <- 300
+  tx <- rbinom(n_fb, 1, 0.5)
+  sev <- rnorm(n_fb, 0, 1)
+  mu <- exp(0.60 - 0.35 * tx + 0.40 * sev)
+  fr <- rgamma(n_fb, shape = 1.2, rate = 1.2)
+  df <- data.frame(
+    patient_id = seq_len(n_fb),
+    tx_arm = tx,
+    severity_z = round(sev, 6),
+    count_pois_wellspec = rpois(n_fb, mu),
+    count_nb_misspec = rpois(n_fb, mu * fr),
+    biomarker_skewed = round(exp(rnorm(n_fb, 0.40, 1.05)), 6),
+    small_sample_flag = c(rep(1L, 40), rep(0L, n_fb - 40)),
+    shock_severe = c(rep(0L, 20), rep(1L, 20), rbinom(n_fb - 40, 1, 0.35)),
+    icu_death_hd = c(1L, rep(0L, 19), rep(1L, 19), 0L, rbinom(n_fb - 40, 1, 0.35))
+  )
+}
+
+# Helper: Working Poisson Bread (A), Meat (B), Sandwich SE, Wald / Score / LRT
+analyze_pois <- function(y, tx, sev, label) {
+  fit_full <- glm(y ~ tx + sev, family = poisson(link = "log"))
+  fit_null <- glm(y ~ sev, family = poisson(link = "log"))
+  X <- model.matrix(fit_full)
+  mu <- as.numeric(fitted(fit_full))
+  A <- t(X) %*% (X * mu)
+  A_inv <- solve(A)
+  U_mat <- X * (y - mu)
+  B <- t(U_mat) %*% U_mat
+  V_sw <- A_inv %*% B %*% A_inv
+
+  b1 <- as.numeric(coef(fit_full)[2])
+  se_m <- sqrt(A_inv[2, 2])
+  se_r <- sqrt(V_sw[2, 2])
+
+  mu0 <- as.numeric(fitted(fit_null))
+  U0 <- as.numeric(t(X) %*% (y - mu0))
+  I0 <- t(X) %*% (X * mu0)
+  score_stat <- as.numeric(t(U0) %*% solve(I0) %*% U0)
+  lrt_stat <- 2.0 * (as.numeric(logLik(fit_full)) - as.numeric(logLik(fit_null)))
+
+  data.frame(
+    Cohort = label,
+    Beta1 = round(b1, 4),
+    B_over_A = round(B[2, 2] / A[2, 2], 4),
+    SE_Model = round(se_m, 4),
+    SE_Sandw = round(se_r, 4),
+    Wald_Mod = round((b1 / se_m)^2, 2),
+    Wald_Rob = round((b1 / se_r)^2, 2),
+    Score = round(score_stat, 2),
+    LRT = round(lrt_stat, 2)
+  )
+}
+
+tbl_pois <- rbind(
+  analyze_pois(df$count_pois_wellspec, df$tx_arm, df$severity_z, "Well-Spec Poisson"),
+  analyze_pois(df$count_nb_misspec, df$tx_arm, df$severity_z, "Misspec NegBin")
+)
+print(tbl_pois, row.names = FALSE)
+
+# Small-sample ICU Near-Separation Logistic Model (n = 40)
+df_hd <- df[df$small_sample_flag == 1, ]
+fit_hd <- glm(icu_death_hd ~ shock_severe, data = df_hd, family = binomial())
+fit_hd0 <- glm(icu_death_hd ~ 1, data = df_hd, family = binomial())
+b1_hd <- as.numeric(coef(fit_hd)[2])
+se_hd <- sqrt(vcov(fit_hd)[2, 2])
+wald_hd <- (b1_hd / se_hd)^2
+lrt_hd <- 2.0 * (as.numeric(logLik(fit_hd)) - as.numeric(logLik(fit_hd0)))
+
+X_hd <- model.matrix(fit_hd)
+p0_hd <- as.numeric(fitted(fit_hd0))
+U0_hd <- as.numeric(t(X_hd) %*% (df_hd$icu_death_hd - p0_hd))
+I0_hd <- t(X_hd) %*% (X_hd * (p0_hd * (1 - p0_hd)))
+score_hd <- as.numeric(t(U0_hd) %*% solve(I0_hd) %*% U0_hd)
+
+cat(sprintf("\nSmall-Sample ICU Near-Separation (n = %d): beta1 = %.4f (OR = %.1f)\n",
+            nrow(df_hd), b1_hd, exp(b1_hd)))
+cat(sprintf("  Wald chi2 = %.2f | Score chi2 = %.2f | LRT chi2 = %.2f\n",
+            wald_hd, score_hd, lrt_hd))
+
+# Plot: Profile Log-Likelihood vs Symmetric Wald Quadratic for Small-Sample ICU beta1
+prof_ll <- function(b1) {
+  y <- df_hd$icu_death_hd; x <- df_hd$shock_severe; b0 <- -2.0
+  for (it in 1:40) {
+    pr <- 1 / (1 + exp(-(b0 + b1 * x)))
+    step <- sum(y - pr) / (-sum(pr * (1 - pr)))
+    b0 <- b0 - step
+    if (abs(step) < 1e-11) break
+  }
+  eta <- b0 + b1 * x
+  sum(y * eta - log1p(exp(eta)))
+}
+
+grid_b1 <- seq(1.5, 11.0, length.out = 160)
+ll_max <- as.numeric(logLik(fit_hd))
+rel_prof <- vapply(grid_b1, function(b) prof_ll(b) - ll_max, numeric(1))
+rel_wald <- -0.5 * ((grid_b1 - b1_hd) / se_hd)^2
+
+plot_df <- rbind(
+  data.frame(beta1 = grid_b1, rel_ll = rel_prof, Curve = "Exact Profile Log-Likelihood"),
+  data.frame(beta1 = grid_b1, rel_ll = pmax(rel_wald, -12), Curve = "Wald Quadratic Approximation")
+)
+ann_txt <- sprintf("Wald chi2 = %.2f\nLRT  chi2 = %.2f", wald_hd, lrt_hd)
+
+ggplot(plot_df, aes(x = beta1, y = rel_ll, color = Curve, linetype = Curve)) +
+  geom_line(linewidth = 1.1) +
+  geom_hline(yintercept = -qchisq(0.95, 1) / 2, linetype = "dotted", color = "#475569") +
+  geom_vline(xintercept = b1_hd, linetype = "dashed", color = "#009E73", linewidth = 0.7) +
+  scale_color_manual(values = c("Exact Profile Log-Likelihood" = "#0072B2",
+                                "Wald Quadratic Approximation" = "#D55E00")) +
+  scale_linetype_manual(values = c("Exact Profile Log-Likelihood" = "solid",
+                                   "Wald Quadratic Approximation" = "dashed")) +
+  coord_cartesian(ylim = c(-10, 0.5)) +
+  annotate("text", x = 9.3, y = -7.5, label = ann_txt, size = 3.4, color = "#1A202C") +
+  labs(title = "Asymmetric Profile Log-Likelihood vs. Symmetric Wald Parabola (n = 40 ICU)",
+       x = "Log-Odds Ratio Parameter (beta_1)", y = "Relative Profile Log-Likelihood") +
+  theme_minimal(base_size = 12) +
+  theme(panel.background = element_rect(fill = "#FFFFFF", color = NA),
+        plot.background = element_rect(fill = "#FFFFFF", color = NA),
+        legend.position = "top")
+```
+
+### Python (Live `pyodide`)
+
+```{pyodide-python}
+import os
+import math
+import numpy as np
+import pandas as pd
+from scipy import special, stats
+import matplotlib.pyplot as plt
+
+# Browser-VFS-safe loader (quarto-live collapsePath mounts at shared/dgp/...)
+candidates = [
+    "shared/dgp/mod05_likelihood.csv",
+    "mod05_likelihood.csv",
+    "../../shared/dgp/mod05_likelihood.csv",
+]
+found = next((p for p in candidates if os.path.exists(p)), None)
+
+if found is not None:
+    df = pd.read_csv(found)
+    print(f"Loaded frozen DGP CSV from VFS: {found} (n = {len(df)})")
+else:
+    print("VFS CSV not found; using deterministic seed-2026 fallback.")
+    rng = np.random.default_rng(2026)
+    n_fb = 300
+    tx = rng.binomial(1, 0.5, size=n_fb)
+    sev = rng.normal(0, 1, size=n_fb)
+    mu = np.exp(0.60 - 0.35 * tx + 0.40 * sev)
+    fr = rng.gamma(1.2, 1.0 / 1.2, size=n_fb)
+    df = pd.DataFrame({
+        "patient_id": np.arange(1, n_fb + 1),
+        "tx_arm": tx,
+        "severity_z": np.round(sev, 6),
+        "count_pois_wellspec": rng.poisson(mu),
+        "count_nb_misspec": rng.poisson(mu * fr),
+        "biomarker_skewed": np.round(np.exp(rng.normal(0.40, 1.05, size=n_fb)), 6),
+        "small_sample_flag": np.r_[np.ones(40, dtype=int), np.zeros(n_fb - 40, dtype=int)],
+        "shock_severe": np.r_[np.zeros(20, dtype=int), np.ones(20, dtype=int), rng.binomial(1, 0.35, n_fb - 40)],
+        "icu_death_hd": np.r_[1, np.zeros(19, dtype=int), np.ones(19, dtype=int), 0, rng.binomial(1, 0.35, n_fb - 40)],
+    })
+
+def fit_pois(X, y):
+    b = np.zeros(X.shape[1])
+    b[0] = math.log(max(float(np.mean(y)), 1e-6))
+    for _ in range(50):
+        mu = np.exp(X @ b)
+        step = np.linalg.solve(X.T @ (X * mu[:, None]), X.T @ (y - mu))
+        b += step
+        if np.max(np.abs(step)) < 1e-12:
+            break
+    mu = np.exp(X @ b)
+    ll = float(np.sum(y * np.log(mu) - mu - special.gammaln(y + 1.0)))
+    return b, mu, ll
+
+tx = df["tx_arm"].to_numpy(float)
+sev = df["severity_z"].to_numpy(float)
+X_full = np.column_stack([np.ones(len(df)), tx, sev])
+X_null = np.column_stack([np.ones(len(df)), sev])
+
+records = []
+for col, lbl in [("count_pois_wellspec", "Well-Spec Poisson"), ("count_nb_misspec", "Misspec NegBin")]:
+    y = df[col].to_numpy(float)
+    b, mu, ll_f = fit_pois(X_full, y)
+    _, mu0, ll_0 = fit_pois(X_null, y)
+    A = X_full.T @ (X_full * mu[:, None])
+    A_inv = np.linalg.inv(A)
+    U = X_full * (y - mu)[:, None]
+    B = U.T @ U
+    V_sw = A_inv @ B @ A_inv
+    se_m, se_r = math.sqrt(A_inv[1, 1]), math.sqrt(V_sw[1, 1])
+    U0 = X_full.T @ (y - mu0)
+    I0 = X_full.T @ (X_full * mu0[:, None])
+    records.append({
+        "Cohort": lbl, "Beta1": b[1], "B/A": B[1, 1] / A[1, 1],
+        "SE_Model": se_m, "SE_Sandw": se_r,
+        "Wald_Mod": (b[1] / se_m) ** 2, "Wald_Rob": (b[1] / se_r) ** 2,
+        "Score": float(U0.T @ np.linalg.solve(I0, U0)), "LRT": 2 * (ll_f - ll_0),
+    })
+
+res_df = pd.DataFrame(records)
+print(res_df.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+
+# Bar chart comparing Model vs Sandwich SE across well-specified and overdispersed cohorts
+fig, ax = plt.subplots(figsize=(7.2, 3.6), facecolor="#FFFFFF")
+ax.set_facecolor("#FFFFFF")
+x_pos = np.arange(len(res_df))
+w = 0.34
+ax.bar(x_pos - w / 2, res_df["SE_Model"], width=w, color="#0072B2", edgecolor="#1A202C", label="Naive Model SE")
+ax.bar(x_pos + w / 2, res_df["SE_Sandw"], width=w, color="#D55E00", edgecolor="#1A202C", label="Huber-White Sandwich SE")
+for i, row in res_df.iterrows():
+    ax.text(i, max(row["SE_Model"], row["SE_Sandw"]) + 0.008,
+            f"B/A = {row['B/A']:.2f} ({row['SE_Sandw']/row['SE_Model']:.2f}x)",
+            ha="center", fontsize=9.5, color="#1A202C", fontweight="bold")
+ax.set_xticks(x_pos)
+ax.set_xticklabels(res_df["Cohort"])
+ax.set_ylabel("Standard Error of Treatment Log-Rate Ratio")
+ax.set_title("Model-Based vs. Huber-White Sandwich Standard Errors (n = 300)")
+ax.set_ylim(0, 0.18)
+ax.legend(frameon=False)
+ax.grid(axis="y", alpha=0.25)
+plt.tight_layout()
+plt.show()
+```
+
+### Stata (Verified `.do` & Log)
+
+Download the standalone Stata 17/18 verification script: [code/mod05.do](code/mod05.do)
+
+```stata
+* Key verification commands from code/mod05.do (reads ../../shared/dgp/mod05_likelihood.csv)
+import delimited "../../shared/dgp/mod05_likelihood.csv", clear
+
+* 1. Custom ML working Exponential on skewed biomarker (model-based vs Huber-White robust)
+ml model lf exp_ll (lnlam: biomarker_skewed =)
+ml maximize, nolog
+ml model lf exp_ll (lnlam: biomarker_skewed =), vce(robust)
+ml maximize, nolog
+
+* 2. Overdispersed Negative Binomial counts under working Poisson (naive vs vce(robust) + lrtest)
+poisson count_nb_misspec tx_arm severity_z, nolog
+estimates store nb_full
+poisson count_nb_misspec severity_z, nolog
+estimates store nb_null
+lrtest nb_full nb_null
+poisson count_nb_misspec tx_arm severity_z, vce(robust) nolog
+
+* 3. Small-sample ICU near-separation logistic regression (Wald vs LRT vs Score)
+preserve
+keep if small_sample_flag == 1
+logit icu_death_hd shock_severe, nolog
+estimates store hd_full
+logit icu_death_hd, nolog
+estimates store hd_null
+lrtest hd_full hd_null
+tabulate shock_severe icu_death_hd, chi2
+restore
+```
+
+**Local Stata Execution Status (`outputs/stata_log.txt`):**
+
+```text
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/05-likelihood-geometry/`:
+
+    stata-mp -b do code/mod05.do
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/05-likelihood-geometry
+```
+
+:::
+
+### "Break It" — Hauck–Donner Collapse & Misspecified Variance {#sec-break-it}
+
+We now intentionally push both failure modes past the breaking point in live R:
+
+1. **Breaking the Wald Parabola (Hauck–Donner Collapse):** Starting from our frozen $n = 40$ ICU near-separation cohort (`1/20` unexposed deaths vs. `19/20` exposed deaths, where Wald = `16.47` vs. LRT = `39.57`), we flip the single surviving exposed patient to a death (`20/20` exposed deaths, quasi-complete separation). As IRLS pushes $\hat{\beta}_1$ toward $+\infty$, the Wald $z$-statistic collapses toward `0` and the Wald $p$-value shoots to `0.99+`, while the exact LRT rises to `46.5+` ($p < 10^{-10}$).
+2. **Breaking Bartlett's Identity (Overdispersion):** Fitting a working Poisson model to our overdispersed Negative Binomial cohort (`count_nb_misspec`) yields $B/A = 2.5638$, inflating the true standard error by `1.5624×` and collapsing the naive Wald $\chi^2$ from `35.7241` to the valid Huber–White robust Wald `14.6349`.
+
+```{webr-r}
+options(width = 95)
+# Live "Break It" Verification: Hauck-Donner Separation Sweep (n = 40 ICU)
+# Unexposed (n=20): 1 death. Exposed (n=20): sweep k1 from 16 to 20 deaths.
+run_hd_case <- function(k1) {
+  x <- c(rep(0, 20), rep(1, 20))
+  y <- c(1, rep(0, 19), rep(1, k1), rep(0, 20 - k1))
+  fit1 <- suppressWarnings(glm(y ~ x, family = binomial()))
+  fit0 <- glm(y ~ 1, family = binomial())
+  b1 <- as.numeric(coef(fit1)[2])
+  se <- sqrt(vcov(fit1)[2, 2])
+  wald <- (b1 / se)^2
+  lrt <- 2.0 * (as.numeric(logLik(fit1)) - as.numeric(logLik(fit0)))
+  data.frame(
+    Exposed_Deaths = sprintf("%d / 20", k1),
+    Beta1_Hat = round(b1, 2),
+    Wald_SE = round(se, 2),
+    Wald_Chi2 = round(wald, 2),
+    Wald_P = signif(pchisq(wald, 1, lower.tail = FALSE), 3),
+    LRT_Chi2 = round(lrt, 2),
+    LRT_P = signif(pchisq(lrt, 1, lower.tail = FALSE), 3)
+  )
+}
+
+hd_sweep <- do.call(rbind, lapply(16:20, run_hd_case))
+print(hd_sweep, row.names = FALSE)
+```
+
+### Cross-Engine Parity Summary (`outputs/parity_report.json`)
+
+Every numeric figure cited in this module is locked against `outputs/parity_report.json` (`r` vs. `py`, `66/66` checks `PASS`, max abs diff `0.000050`):
+
+| Cohort / Model (`mod05_likelihood.csv`) | Parameter Estimate | Bread $A$ | Meat $B$ | Ratio $B/A$ | Model SE | Sandwich SE | Wald / Score / LRT ($\chi^2_1$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Biomarker Working Exponential** ($n=300$) | $\hat{\lambda} = 0.3730$ | `2156.0533` | `2776.0564` | `1.2876` | `0.0215` | `0.0244` | `34.7646` / `34.7646` / `28.4614` |
+| **Well-Spec Poisson** ($n=300$, `tx_arm`) | $\hat{\beta}_1 = -0.4476$ | `223.0000` | `231.0858` | `1.0363` | `0.0869` | `0.0900` | `26.5327` (rob `24.7667`) / `26.9786` / `27.0657` |
+| **Overdispersed NegBin** ($n=300$, `tx_arm`) | $\hat{\beta}_1 = -0.5526$ | `189.0000` | `484.5515` | `2.5638` | `0.0925` | `0.1445` | `35.7241` (rob `14.6349`) / `36.6425` / `36.8751` |
+| **ICU Near-Separation Logit** ($n=40$) | $\hat{\beta}_1 = 5.8889$ | — | — | — | `1.4510` | — | `16.4725` / `32.4000` / `39.5706` |
+
+---
+
+## Stage 5: Diagnostic Stress-Test {#sec-stage5}
+
+Before accepting any regression table's standard errors, $p$-values, or confidence intervals in trial or EHR data, execute this four-step geometric stress-test:
+
+1. **White's Information Matrix Ratio ($B / A$ Check):** Compare the diagonal of the score outer product $\hat{B} = \sum U_i U_i^\top$ against the negative Hessian $\hat{A} = -\sum H_i$. Under correct specification, $B_{jj}/A_{jj} \approx 1$ (e.g., `1.0363` in our well-specified Poisson cohort). Values outside $[0.75, 1.30]$—such as `2.5638` in our overdispersed count cohort—signal that Bartlett's identity has failed and model-based SEs are invalid.
+2. **Pearson Dispersion Audit:** For count and grouped-binomial GLMs, verify $\hat{\phi} = \frac{1}{n - p}\sum (y_i - \hat{\mu}_i)^2 / V(\hat{\mu}_i)$. In our frozen cohorts, $\hat{\phi} = 1.0357$ (well-specified) versus $\hat{\phi} = 2.3291$ (misspecified Negative Binomial), directly mirroring the $B/A$ ratio.
+3. **Profile-Likelihood vs. Wald CI Asymmetry Check:** Compute the asymmetry ratio of the 95% profile-likelihood confidence interval around $\hat{\theta}$,
+   $$
+   \begin{aligned}
+   R_{\text{asym}} &= \frac{\theta_{\text{prof,hi}} - \hat{\theta}}{\hat{\theta} - \theta_{\text{prof,lo}}}.
+   \end{aligned}
+   $$
+   For a symmetric Wald interval, $R_{\text{asym}} \equiv 1.00$. In our $n = 40$ ICU near-separation model, the profile CI `[3.5245, 9.5202]` around $\hat{\beta}_1 = 5.8889$ yields left distance `2.3644` and right distance `3.6313` ($R_{\text{asym}} = 1.54$), exposing severe non-quadratic skew.
+4. **Wald-to-LRT Divergence Check:** Whenever $W / \text{LRT} < 0.80$ in a logistic or Cox model (in our ICU subcohort, $W / \text{LRT} = 16.47 / 39.57 = 0.42$), suspect extreme log-odds curvature or quasi-complete separation and immediately switch to **LRT / profile-likelihood CIs** or **Firth penalized likelihood**.
+
+| Diagnostic Signal | Broken Geometric Property | Recommended Upgrade Path |
+| :--- | :--- | :--- |
+| $B/A > 1.30$ or $\hat{\phi} > 1.25$ | Bartlett's identity ($A \neq B$, overdispersion) | Huber–White sandwich SEs (`vce(robust)`) or Negative Binomial / Gamma–Poisson MLE |
+| $B/A < 0.75$ (e.g., binary Poisson) | Underdispersion relative to working variance | Huber–White sandwich SEs (Zou's modified Poisson) or Log-Binomial MLE |
+| $W / \text{LRT} < 0.80$ or $\text{SE}_{\text{Wald}} > 5$ | Hauck–Donner curvature collapse / separation | Profile-likelihood CIs, exact LRT, or Firth penalized logistic regression |
+| Profile CI $R_{\text{asym}} > 1.25$ or $< 0.80$ | Non-quadratic log-likelihood skewness | Report profile-likelihood CIs rather than $\hat{\theta} \pm 1.96\,\text{SE}$ |
+
+---
+
+## Stage 6: Peer-Review Audit Lab {#sec-stage6}
+
+Read the following excerpt from a submitted critical-care manuscript and formulate a rigorous methodological critique before expanding the target rebuttal.
+
+::: {.callout-important}
+### Manuscript Excerpt Under Review
+> **Methods & Results (Excerpt):** *"In a prospective single-center cohort of $n = 42$ septic ICU patients, we fitted a multivariable logistic regression for 28-day mortality. Refractory vasoplegia (present in 14 patients, all 14 of whom died, compared with 4 deaths among 28 non-vasoplegic patients) yielded an odds ratio of $\widehat{\text{OR}} = 25.4$ (reported after software stopped at iteration 20 with $\hat{\beta} = 18.2, \text{SE} = 735.1$, Wald $z = 0.025$, $p = 0.98$). We therefore concluded that refractory vasoplegia is not a statistically significant predictor of mortality and removed it from the clinical risk score. In a secondary analysis of 90-day hospital readmission counts ($n = 300$, Pearson dispersion $\hat{\phi} = 2.45$), we fitted a standard Poisson regression using model-based standard errors and reported a highly significant reduction in readmissions ($p = 0.0002$)."*
+:::
+
+::: {.callout-tip collapse="true"}
+### Target Methodological Rebuttal (Statistical Reviewer Report)
+
+1. **Classic Hauck–Donner Collapse Under Quasi-Complete Separation:** Every single patient with refractory vasoplegia died (`14/14` vs. `4/28`). This is **quasi-complete separation**: the true unconstrained MLE is $\hat{\beta}_1 = +\infty$, so the software terminated at an arbitrary iteration limit ($\hat{\beta} = 18.2$ with an exploding curvature-derived $\text{SE} = 735.1$). Reporting a Wald $p = 0.98$ and discarding the strongest clinical predictor in the dataset is a catastrophic misreading of the **Hauck–Donner effect**. A Likelihood Ratio Test or Fisher exact test on the $14/14$ vs. $4/28$ table yields $p < 10^{-7}$. The authors must re-analyze this endpoint using **Firth penalized likelihood** (`logistf` / `firthlogit`), exact logistic regression, or profile-likelihood confidence intervals—never Wald $p$-values under separation.
+2. **Internal Arithmetic Inconsistency:** The excerpt simultaneously quotes $\widehat{\text{OR}} = 25.4$ and $\hat{\beta} = 18.2$, whereas $\exp(18.2) \approx 8.0 \times 10^7$. This indicates either a reporting error or an unacknowledged ad-hoc continuity correction mixed with raw GLM Wald output.
+3. **Invalid Model-Based Standard Errors Under Severe Overdispersion:** In the readmission count analysis, Pearson dispersion is $\hat{\phi} = 2.45$, proving that Bartlett's identity ($A = B$) is severely violated. Standard Poisson model-based standard errors understate uncertainty by roughly $\sqrt{2.45} \approx 1.57\times$, inflating the reported Wald $\chi^2$ test statistic by $2.45\times$ and rendering $p = 0.0002$ anti-conservative. The authors must either apply **Huber–White sandwich standard errors** (`vce(robust)` / `sandwich::vcovHC`) or fit an explicit **Negative Binomial** likelihood, and report both the $B/A$ information ratio and robust confidence intervals.
+:::
+
+---
+
+## Consolidated References {#sec-references}
+
+### Foundational Likelihood, Asymptotic Theory & Misspecification
+1. **Pawitan, Y.** (2001). *In All Likelihood: Statistical Modelling and Inference Using Likelihood*. Oxford University Press. (Definitive geometric treatment of likelihood surfaces, score, curvature, profile likelihood, and misspecification.)
+2. **White, H.** (1982). Maximum likelihood estimation of misspecified models. *Econometrica*, 50(1), 1–25. (KL-divergence projection to $\theta^*$, sandwich covariance $A^{-1} B A^{-1}$, and the Information Matrix Test.)
+3. **Huber, P. J.** (1967). The behavior of maximum likelihood estimates under nonstandard conditions. *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability*, 1, 221–233. (Foundational M-estimation proof of consistency and sandwich asymptotics under misspecification.)
+4. **Casella, G., & Berger, R. L.** (2002). *Statistical Inference* (2nd ed.). Duxbury. (Score identities, Cramér–Rao lower bound, Fisher information, and asymptotic efficiency.)
+5. **van der Vaart, A. W.** (1998). *Asymptotic Statistics*. Cambridge University Press. (Rigorous M-estimation, contiguity, and asymptotic equivalence of Wald, Score, and LRT.)
+6. **Hauck, W. W., & Donner, A.** (1977). Wald's test as applied to hypotheses in logit analysis. *Journal of the American Statistical Association*, 72(360a), 851–853. (Original proof that logistic Wald statistics collapse to zero as $|\hat{\beta}| \to \infty$.)
+
+### Applied Biostatistics & Clinical Methodology
+7. **Firth, D.** (1993). Bias reduction of maximum likelihood estimates. *Biometrika*, 80(1), 27–38. (Jeffreys-invariant penalized likelihood resolving separation and Hauck–Donner collapse in logistic regression.)
+8. **McCullagh, P., & Nelder, J. A.** (1989). *Generalized Linear Models* (2nd ed.). Chapman & Hall. (Canonical links, IRWLS Fisher scoring, Pearson dispersion, and quasi-likelihood.)
+9. **Liang, K.-Y., & Zeger, S. L.** (1986). Longitudinal data analysis using generalized linear models. *Biometrika*, 73(1), 13–22. (Cluster-robust sandwich variance for correlated clinical data.)
+10. **Zou, G.** (2004). A modified Poisson regression approach to prospective studies with binary data. *American Journal of Epidemiology*, 159(7), 702–706. (Working Poisson MLE paired with Huber–White sandwich SEs for direct Risk Ratio estimation.)

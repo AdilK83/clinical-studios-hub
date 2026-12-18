@@ -1,0 +1,20 @@
+================================================================================
+Module 03 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/03-normal-geometry-sampling/`:
+
+    stata-mp -b do code/mod03.do
+
+Expected outputs produced by `code/mod03.do`:
+  1. outputs/stata_log.txt                        (full Stata session log)
+  2. outputs/out_stata.json                       (parity-checked JSON metrics)
+  3. outputs/stata_figs/mod03_t_vs_z_icu.svg      (ICU n = 8 Student t vs Z)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/03-normal-geometry-sampling
+================================================================================

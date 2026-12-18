@@ -1,0 +1,3309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mNGS Clinical Adjudication Studio</title>
+  <style>
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-panel: #F8FAFC;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --blue: #1D4ED8;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --green: #047857;
+      --green-bg: #ECFDF5;
+      --green-border: #A7F3D0;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red: #B91C1C;
+      --red-bg: #FEF2F2;
+      --red-border: #FECACA;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 8px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px 0 24px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .header-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 13px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    /* Main Container */
+    .studio-main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 48px 24px;
+    }
+
+    .module-panel {
+      display: none;
+    }
+
+    .module-panel.active {
+      display: block;
+    }
+
+    .module-header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .module-title {
+      margin: 0 0 4px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .module-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 820px;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid-2-sidebar {
+      display: grid;
+      grid-template-columns: minmax(340px, 0.78fr) minmax(0, 1.22fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-2, .grid-2-equal, .grid-2-sidebar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .card-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .card-title {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Lists */
+    .clinical-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .clinical-list li {
+      margin-bottom: 6px;
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    .clinical-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .clinical-list strong {
+      color: var(--text-primary);
+    }
+
+    /* Semantic Alerts */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .alert-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: #1E3A8A;
+    }
+
+    .alert-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: #065F46;
+    }
+
+    .alert-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: #92400E;
+    }
+
+    .alert-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: #991B1B;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-panel);
+      border-color: #94A3B8;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1E40AF;
+      border-color: #1E40AF;
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    /* Form Controls & Sliders */
+    .control-group {
+      margin-bottom: 14px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-value {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+      margin: 2px 0;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 7px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: 2px solid var(--blue-border);
+      border-color: var(--blue);
+    }
+
+    /* Metric Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .kpi-grid, .kpi-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-tile {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .text-blue { color: var(--blue); }
+    .text-green { color: var(--green); }
+    .text-amber { color: var(--amber); }
+    .text-red { color: var(--red); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+    .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .badge-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .badge-slate { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); }
+
+    /* Module 1 Pipeline */
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .pipeline-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .stage-node {
+      text-align: left;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .stage-node:hover {
+      border-color: var(--blue);
+      background: var(--bg-canvas);
+    }
+
+    .stage-node.active {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px var(--blue);
+    }
+
+    .stage-phase {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stage-node.active .stage-phase {
+      color: var(--blue);
+    }
+
+    .stage-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .svg-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      width: 100%;
+    }
+
+    .canvas-wrap {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      width: 100%;
+    }
+
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--bg-canvas);
+    }
+
+    table.clinical-table th {
+      text-align: left;
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.clinical-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    table.clinical-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Mock Clinical Report Styling (Module 5) */
+    .report-sheet {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .report-banner {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .report-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 16px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .report-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .report-body {
+      padding: 14px 16px;
+    }
+
+    .adjudication-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-panel);
+    }
+
+    .adjudication-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .adjudication-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .choice-btn.selected {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.correct {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.incorrect {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    /* Checklist (Module 6) */
+    .checklist-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--blue-border);
+      background: var(--bg-panel);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .note-preview {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      color: var(--text-primary);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    /* References */
+    .ref-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .ref-list li {
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .ref-meta {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <h1 class="brand-title">mNGS Clinical Adjudication Studio</h1>
+          <span class="brand-subtitle">Metagenomic &amp; Targeted NGS Bedside Teaching Workbench for Internal Medicine, Infectious Diseases &amp; Clinical Microbiology</span>
+        </div>
+        <span class="header-badge">Single-File Clinical Workbench</span>
+      </div>
+      <nav class="tab-bar" role="tablist" aria-label="Studio Modules">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="mod1">1. 6-Stage Workflow</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mod2">2. Host DNA Haystack</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mod3">3. Normalization &amp; ONT Lab</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mod4">4. Platforms &amp; Coverage Map</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mod5">5. Bedside Report Lab (4 Cases)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mod6">6. Modality &amp; Checklist</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="refs">References</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio-main">
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: END-TO-END 6-STAGE mNGS WORKFLOW EXPLORER                 -->
+    <!-- =================================================================== -->
+    <section id="mod1" class="module-panel active">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Module 1 — End-to-End 6-Stage mNGS Workflow Explorer</h2>
+          <p class="module-desc">Select any wet-lab or bioinformatic stage to inspect its mechanism, clinical pearls, and diagnostic failure modes from specimen collection to bedside adjudication.</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="m1PrevBtn">Previous Stage</button>
+          <button class="btn btn-sm btn-primary" id="m1NextBtn">Next Stage</button>
+        </div>
+      </div>
+
+      <div class="pipeline-bar" id="m1PipelineBar" role="list"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span id="m1DiagramTitle">Stage Schematic</span>
+            <span class="badge badge-blue" id="m1PhaseBadge">Wet Lab</span>
+          </div>
+          <div class="svg-box" id="m1SvgContainer"></div>
+          <div class="alert alert-blue" id="m1KeyTakeaway" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card-panel">
+          <div class="section-label" id="m1StageLabel">Stage 1 of 6</div>
+          <h3 id="m1DetailTitle" style="margin:0 0 10px 0; font-size:16px;"></h3>
+
+          <div class="section-label" style="margin-top:12px;">Technical Pearls &amp; Mechanism</div>
+          <ul class="clinical-list" id="m1PearlsList"></ul>
+
+          <div class="divider"></div>
+
+          <div class="section-label" style="color:var(--red);">High-Yield Failure Modes &amp; Traps</div>
+          <ul class="clinical-list" id="m1FailuresList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: HOST DNA HAYSTACK & PLEOCYTOSIS SIMULATOR                 -->
+    <!-- =================================================================== -->
+    <section id="mod2" class="module-panel">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Module 2 — The "Host DNA Haystack" &amp; Pleocytosis Simulator</h2>
+          <p class="module-desc">Model how human leukocyte DNA (6.6 pg/cell) swamps microbial genomes, producing the Pleocytosis Paradox, and evaluate wet-lab host depletion trade-offs.</p>
+        </div>
+        <div class="pill-group" id="m2Presets">
+          <button class="pill-btn" data-preset="normal_csf">Normal CSF (2 WBC)</button>
+          <button class="pill-btn" data-preset="tb_meningitis">TB Meningitis (180 WBC)</button>
+          <button class="pill-btn" data-preset="bacterial_pleo">Purulent CSF (3,000 WBC)</button>
+          <button class="pill-btn" data-preset="depleted_bal">Host-Depleted BAL (98%)</button>
+        </div>
+      </div>
+
+      <div class="grid-2-sidebar">
+        <div class="card-panel">
+          <div class="card-title">Simulation Parameters</div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="m2WbcSlider">Host WBC Count (6.6 pg DNA/cell)</label>
+              <span class="control-value" id="m2WbcVal">250 cells/uL</span>
+            </div>
+            <input type="range" id="m2WbcSlider" min="0" max="5000" step="10" value="250">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+              <span>0 (Acellular)</span><span>1,000</span><span>2,500</span><span>5,000 cells/uL</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="m2OrganismSelect">Pathogen Class &amp; Genome Mass</label>
+              <span class="control-value" id="m2MassVal">0.0040 pg</span>
+            </div>
+            <select id="m2OrganismSelect">
+              <option value="bacteria">Bacteria (e.g., S. pneumoniae / E. coli — 0.004 pg)</option>
+              <option value="mycobacteria">Mycobacteria (e.g., M. tuberculosis — 0.0045 pg)</option>
+              <option value="fungi">Fungi (e.g., Aspergillus / Candida — 0.04 pg)</option>
+              <option value="dna_virus">DNA Virus (e.g., HSV-1 / CMV — 0.0002 pg)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="m2LoadSlider">Pathogen Load (Log Scale)</label>
+              <span class="control-value" id="m2LoadVal">100 CFU/uL</span>
+            </div>
+            <input type="range" id="m2LoadSlider" min="0" max="4" step="0.02" value="2">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+              <span>1</span><span>10</span><span>100</span><span>1,000</span><span>10,000 CFU/uL</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="m2DepletionSlider">Wet-Lab Host Depletion (Saponin/DNase)</label>
+              <span class="control-value" id="m2DepletionVal">0.0%</span>
+            </div>
+            <input type="range" id="m2DepletionSlider" min="0" max="99.5" step="0.5" value="0">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+              <span>0% (None)</span><span>50%</span><span>90%</span><span>99.5%</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label">Sequencing Platform Budget</label>
+              <span class="control-value" id="m2ReadsVal">10.0M reads</span>
+            </div>
+            <div class="pill-group" style="margin-bottom:8px;">
+              <button class="pill-btn active" id="m2ModeIllumina" data-seq="illumina">Illumina (1M–30M)</button>
+              <button class="pill-btn" id="m2ModeOnt" data-seq="ont">Rapid ONT (50K–500K)</button>
+            </div>
+            <input type="range" id="m2ReadsSlider" min="1000000" max="30000000" step="500000" value="10000000">
+          </div>
+
+          <div id="m2DepletionWarning" class="alert alert-amber" style="display:none;"></div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-label">Host : Pathogen Mass</div>
+              <div class="kpi-val" id="m2KpiRatio">4,125 : 1</div>
+              <div class="kpi-sub" id="m2KpiMasses">1,650 pg vs 0.40 pg</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Pathogen RPM</div>
+              <div class="kpi-val text-blue" id="m2KpiRpm">242.4</div>
+              <div class="kpi-sub">Reads per million total</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Expected Pathogen Reads</div>
+              <div class="kpi-val" id="m2KpiReads">2,424</div>
+              <div class="kpi-sub" id="m2KpiBudgetSub">Out of 10.0M reads</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Detection Status</div>
+              <div class="kpi-val" id="m2KpiStatus">Detected</div>
+              <div class="kpi-sub" id="m2KpiStatusSub">Above 10-read floor</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-title">
+              <span>Pleocytosis Paradox Curve (Constant Pathogen Load vs. Rising Host WBC)</span>
+              <span class="badge badge-slate">Log10 RPM Scale</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="m2ParadoxCanvas" height="240"></canvas>
+            </div>
+            <p style="margin:8px 0 0 0; font-size:12px; color:var(--text-secondary);">
+              Holding pathogen load constant, increasing CSF pleocytosis from 10 to 3,000 WBC/uL causes a 300-fold collapse in pathogen RPM unless host DNA is depleted or sequencing depth is increased.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Sequencing Library Composition</span>
+              <span class="badge badge-slate" id="m2HostPctBadge">99.98% Host</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="m2BarCanvas" height="92"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 3: NORMALIZATION LAB & ONT PHYSICS                           -->
+    <!-- =================================================================== -->
+    <section id="mod3" class="module-panel">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Module 3 — Normalization Lab: RPM, Proportional Reads &amp; Oxford Nanopore Physics</h2>
+          <p class="module-desc">Compare how compositional percentages mislead at opposite biomass extremes, and examine why read-length physics makes Aligned Bases (Yield %) superior to raw read counts on Oxford Nanopore reports.</p>
+        </div>
+      </div>
+
+      <!-- LAB A -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title">
+          <span>Lab A — The Compositional "Proportional Reads (%)" Trap</span>
+          <div class="pill-group">
+            <button class="pill-btn active" id="m3LabACsfBtn">Scenario 1: Low-Biomass Sterile CSF</button>
+            <button class="pill-btn" id="m3LabABalBtn">Scenario 2: High-Biomass Colonized BAL</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <div class="canvas-wrap">
+              <canvas id="m3LabACanvas" height="230"></canvas>
+            </div>
+          </div>
+          <div>
+            <div class="table-scroll" style="margin-bottom:12px;">
+              <table class="clinical-table" id="m3LabATable">
+                <thead>
+                  <tr>
+                    <th>Taxon</th>
+                    <th>Reads</th>
+                    <th>Proportional %</th>
+                    <th>Absolute RPM</th>
+                    <th>NTC RPM</th>
+                    <th>RPM-r</th>
+                  </tr>
+                </thead>
+                <tbody id="m3LabATbody"></tbody>
+              </table>
+            </div>
+            <div id="m3LabAAlert" class="alert alert-red"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB B -->
+      <div class="card">
+        <div class="card-title">
+          <span>Lab B — Illumina Short Reads vs. Oxford Nanopore Variable-Length Yield Physics</span>
+          <span class="badge badge-blue">Read Count vs. Aligned Bases</span>
+        </div>
+
+        <div class="grid-2-sidebar" style="margin-top:12px;">
+          <div class="card-panel">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="m3OntBactReads">ONT Bacterial Pathogen Reads</label>
+                <span class="control-value" id="m3OntBactReadsVal">5 reads</span>
+              </div>
+              <input type="range" id="m3OntBactReads" min="1" max="50" step="1" value="5">
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="m3OntBactLen">ONT Bacterial Mean Read Length</label>
+                <span class="control-value" id="m3OntBactLenVal">6,000 bp</span>
+              </div>
+              <input type="range" id="m3OntBactLen" min="1000" max="15000" step="250" value="6000">
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="m3OntShortReads">ONT Short Viral / Background Reads</label>
+                <span class="control-value" id="m3OntShortReadsVal">45 reads</span>
+              </div>
+              <input type="range" id="m3OntShortReads" min="5" max="200" step="5" value="45">
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="m3OntShortLen">ONT Short Read Mean Length</label>
+                <span class="control-value" id="m3OntShortLenVal">300 bp</span>
+              </div>
+              <input type="range" id="m3OntShortLen" min="150" max="1000" step="50" value="300">
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="m3IlluminaLen">Reference Illumina Fixed Read Length</label>
+                <span class="control-value" id="m3IlluminaLenVal">150 bp</span>
+              </div>
+              <select id="m3IlluminaLen">
+                <option value="150" selected>150 bp (Standard Illumina SBS)</option>
+                <option value="75">75 bp (Short Single-End)</option>
+                <option value="300">300 bp (MiSeq 2x300)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-grid-3">
+              <div class="kpi-tile">
+                <div class="kpi-label">ONT Bacterial Yield</div>
+                <div class="kpi-val text-blue" id="m3KpiBases">30.0 kb</div>
+                <div class="kpi-sub" id="m3KpiEquiv">Equivalent to 200 Illumina 150 bp reads</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Proportional Read Count</div>
+                <div class="kpi-val text-amber" id="m3KpiReadPct">10.0%</div>
+                <div class="kpi-sub">Misleadingly low on long reads</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Proportional Aligned Bases</div>
+                <div class="kpi-val text-green" id="m3KpiBasePct">69.0%</div>
+                <div class="kpi-sub">Reflects true genomic sequence yield</div>
+              </div>
+            </div>
+
+            <div class="canvas-wrap" style="margin-bottom:14px;">
+              <canvas id="m3OntCanvas" height="175"></canvas>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-title" style="margin-bottom:8px;">
+                <span>Physical AMR-to-Host Linkage: ONT Long Reads vs. Illumina Short Reads</span>
+                <span class="badge badge-green">Structural Linkage</span>
+              </div>
+              <div id="m3AmrSvgWrap"></div>
+              <ul class="clinical-list" style="margin-top:8px;">
+                <li><strong>ONT Long Read (10 kb):</strong> A single continuous DNA molecule spans species-specific <em>Klebsiella pneumoniae</em> flanking sequence and the <code>blaCTX-M-15</code> gene, proving which host carries the resistance determinant.</li>
+                <li><strong>Illumina Short Reads (150 bp):</strong> Reads landing inside mobile <code>blaCTX-M-15</code> cassettes detach from host-specific flanking regions, creating host-attribution ambiguity in polymicrobial BAL or abscess samples.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 4: CROSS-PLATFORM MATRIX & COVERAGE-MAP INSPECTOR            -->
+    <!-- =================================================================== -->
+    <section id="mod4" class="module-panel">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Module 4 — Cross-Platform Matrix &amp; Genome Coverage-Map Inspector</h2>
+          <p class="module-desc">Compare major clinical and public-health sequencing platforms across reporting metrics, hidden filtering rules, and AMR guardrails, then inspect true distributed genome breadth versus conserved rRNA pileup artifacts.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title">
+          <span>Clinical mNGS &amp; tNGS Platform Matrix</span>
+          <div class="pill-group" id="m4FilterGroup">
+            <button class="pill-btn active" data-filter="all">All Platforms (6)</button>
+            <button class="pill-btn" data-filter="rna">DNA + RNA Capable</button>
+            <button class="pill-btn" data-filter="csf">CSF Validated</button>
+            <button class="pill-btn" data-filter="plasma">Plasma mcfDNA</button>
+            <button class="pill-btn" data-filter="rapid">Rapid TAT (&le; 24 h)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Specimens</th>
+                <th>DNA / RNA</th>
+                <th>Core Quantitative Metrics</th>
+                <th>Hidden Reporting Rules &amp; Guardrails</th>
+                <th>Typical TAT</th>
+                <th>AMR Capability</th>
+              </tr>
+            </thead>
+            <tbody id="m4PlatformTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Interactive Genome Coverage Breadth Inspector (4.4 Mb Reference Genome)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="pill-btn active" id="m4CovTrueBtn">True Pathogen Hit (Distributed)</button>
+            <button class="pill-btn" id="m4CovArtifactBtn">Conserved rRNA Cross-Mapping Artifact</button>
+            <button class="btn btn-sm" id="m4ResampleBtn">Resample Reads</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="canvas-wrap">
+            <canvas id="m4CoverageCanvas" height="260"></canvas>
+          </div>
+          <div class="card-panel">
+            <div class="kpi-grid-3" style="margin-bottom:10px;">
+              <div class="kpi-tile">
+                <div class="kpi-label">Total Reads</div>
+                <div class="kpi-val" id="m4CovReads">24</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Distinct Loci Hit</div>
+                <div class="kpi-val" id="m4CovLoci">22</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Median MAPQ</div>
+                <div class="kpi-val" id="m4CovMapq">60</div>
+              </div>
+            </div>
+            <div id="m4CovExplanation"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 5: BEDSIDE REPORT ADJUDICATION LAB (4 MOCK CASES)            -->
+    <!-- =================================================================== -->
+    <section id="mod5" class="module-panel">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Module 5 — Interactive Bedside Report Adjudication Lab</h2>
+          <p class="module-desc">Adjudicate four realistic platform reports. Classify each detected organism or negative workflow result and review step-by-step clinical microbiology reasoning.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="badge badge-blue" id="m5ScoreBadge">Score: 0 / 10 Items Adjudicated</span>
+          <button class="btn btn-sm" id="m5ResetAllBtn">Reset All Cases</button>
+        </div>
+      </div>
+
+      <div class="pill-group" id="m5CaseTabs" style="margin-bottom:14px;">
+        <button class="pill-btn active" data-case="0">Case 1: ONT CSF Meningitis</button>
+        <button class="pill-btn" data-case="1">Case 2: BGI PMseq BAL Pneumonia</button>
+        <button class="pill-btn" data-case="2">Case 3: Karius Plasma Neutropenia</button>
+        <button class="pill-btn" data-case="3">Case 4: DNA-Only CSF Encephalopathy</button>
+      </div>
+
+      <div id="m5CaseContainer"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 6: SYNDROME MODALITY SELECTOR & WARD-ROUND CHECKLIST         -->
+    <!-- =================================================================== -->
+    <section id="mod6" class="module-panel">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Module 6 — Syndrome-Based Modality Selector &amp; Ward-Round Checklist</h2>
+          <p class="module-desc">Select the clinical syndrome to identify the optimal sequencing modality, mandatory companion conventional assays, and blind spots, then generate a structured ID consult adjudication note.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Syndrome Modality Selector -->
+        <div class="card">
+          <div class="card-title">Syndrome-Based Modality Triage</div>
+          <div class="pill-group" id="m6SyndromePills" style="margin-bottom:14px;"></div>
+
+          <div class="card-panel" id="m6SyndromeDetail"></div>
+
+          <div class="alert alert-red" style="margin-top:14px;">
+            <span class="alert-title">Universal Clinical Safety Guardrails</span>
+            <ul class="clinical-list" style="margin-top:4px;">
+              <li>A negative mNGS report never rules out tuberculosis (paucibacillary CSF/tissue) or invasive mould infection.</li>
+              <li>Absence of AMR genes on mNGS never confirms phenotypic antimicrobial susceptibility and must not be used alone to de-escalate empiric therapy.</li>
+              <li>DNA-only workflows (including plasma mcfDNA and DNA-only CSF assays) cannot detect RNA viruses.</li>
+              <li>Severe mucositis or gut barrier injury generates high-MPM commensal translocation noise on plasma mcfDNA.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: 6-Point Ward-Round Checklist + Export -->
+        <div class="card">
+          <div class="card-title">
+            <span>6-Point Ward-Round Adjudication Checklist</span>
+            <span class="badge badge-blue" id="m6CheckProgress">0 / 6 Verified</span>
+          </div>
+
+          <div class="grid-2-equal" style="gap:10px; margin-bottom:12px;">
+            <div>
+              <label class="control-label" for="m6InputSpecimen" style="display:block; margin-bottom:3px;">Specimen &amp; Platform (Optional)</label>
+              <input type="text" id="m6InputSpecimen" placeholder="e.g., CSF — UCSF/Delve DNA+RNA">
+            </div>
+            <div>
+              <label class="control-label" for="m6InputOrganism" style="display:block; margin-bottom:3px;">Candidate Taxon &amp; Metric (Optional)</label>
+              <input type="text" id="m6InputOrganism" placeholder="e.g., M. tuberculosis (3 ONT reads, MAPQ 60)">
+            </div>
+          </div>
+
+          <div id="m6ChecklistContainer"></div>
+
+          <div class="divider"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+            <span class="section-label" style="margin:0;">Serialized Clinical Adjudication Note</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" id="m6ResetCheckBtn">Clear Checklist</button>
+              <button class="btn btn-sm btn-primary" id="m6CopyNoteBtn">Copy Clinical Adjudication Note</button>
+            </div>
+          </div>
+          <div id="m6CopyStatus" style="font-size:12px; color:var(--green); min-height:18px; margin-bottom:4px;"></div>
+          <pre class="note-preview" id="m6NotePreview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CENTRALIZED REFERENCES TAB                                          -->
+    <!-- =================================================================== -->
+    <section id="refs" class="module-panel">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">Centralized Clinical &amp; Bioinformatic References</h2>
+          <p class="module-desc">Primary peer-reviewed studies and diagnostic consensus frameworks supporting the quantitative models, platform specifications, and adjudication rules in this workbench.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <ol class="ref-list">
+          <li>
+            <strong>Chiu CY, Miller SA.</strong> Clinical metagenomics. <em>Nature Reviews Genetics.</em> 2019;20(6):341-355.
+            <div class="ref-meta">Foundational review of wet-lab lysis, host DNA depletion, k-mer vs. alignment classification, NTC kitome subtraction, and clinical validation frameworks.</div>
+          </li>
+          <li>
+            <strong>Wilson MR, Sample HA, Zorn KC, et al.</strong> Clinical metagenomic sequencing for diagnosis of meningitis and encephalitis. <em>New England Journal of Medicine.</em> 2019;380(24):2327-2340.
+            <div class="ref-meta">Prospective multicenter UCSF CSF DNA+RNA mNGS study establishing RPM-r, Z-score thresholds, pleocytosis sensitivity effects, and comparison with conventional diagnostics.</div>
+          </li>
+          <li>
+            <strong>Benoit P, Brazer N, de Lorenzi-Tognon M, et al.</strong> Seven-year performance of a clinical metagenomic next-generation sequencing test for diagnosis of central nervous system infections. <em>Nature Medicine.</em> 2024;30:3522-3533.
+            <div class="ref-meta">Longitudinal real-world performance of clinical CSF mNGS across 4,828 samples, highlighting sensitivity limits for TB meningitis and flaviviruses requiring serology.</div>
+          </li>
+          <li>
+            <strong>Gu W, Deng X, Lee M, et al.</strong> Rapid pathogen detection by metagenomic next-generation sequencing of infected body fluids. <em>Nature Medicine.</em> 2021;27(1):115-124.
+            <div class="ref-meta">Head-to-head comparison of Illumina short-read mNGS and rapid Oxford Nanopore sequencing across body fluids, demonstrating 6-hour turnaround and long-read yield metrics.</div>
+          </li>
+          <li>
+            <strong>Blauwkamp TA, Thair S, Rosen MJ, et al.</strong> Analytical and clinical validation of a microbial cell-free DNA sequencing test for infectious disease. <em>Nature Microbiology.</em> 2019;4(4):663-674.
+            <div class="ref-meta">Validation of plasma mcfDNA (Karius Spectrum) MPM quantification, reporting heuristics, mucosal translocation background, and DNA-only scope.</div>
+          </li>
+          <li>
+            <strong>Charalampous T, Kay GL, Richardson H, et al.</strong> Nanopore metagenomics enables rapid clinical diagnosis of bacterial lower respiratory infection. <em>Nature Biotechnology.</em> 2019;37(7):783-792.
+            <div class="ref-meta">Saponin-based differential host DNA depletion (>99.9% human depletion) coupled with rapid ONT sequencing and physical AMR-to-host linkage.</div>
+          </li>
+          <li>
+            <strong>Gaston DC, Miller HB, Fissel JA, et al.</strong> Evaluation of metagenomic and targeted next-generation sequencing workflows for detection of respiratory pathogens from bronchoalveolar lavage fluid specimens. <em>Journal of Clinical Microbiology.</em> 2022;60(7):e00526-22.
+            <div class="ref-meta">Comparative performance of hybrid-capture/targeted NGS (Illumina Explify RPIP) versus shotgun mNGS in high-host-background BAL specimens.</div>
+          </li>
+          <li>
+            <strong>Kalantar KL, Carvalho T, de Bourcy CFA, et al.</strong> IDseq (CZ ID): an open source cloud-based pipeline and analysis service for metagenomic pathogen detection and monitoring. <em>GigaScience.</em> 2020;9(10):giaa111.
+            <div class="ref-meta">Architecture of NT nucleotide and NR translated-protein alignment for divergent virus detection and user-defined NTC background modeling.</div>
+          </li>
+          <li>
+            <strong>Nurk S, Koren S, Rhie A, et al.</strong> The complete sequence of a human genome (T2T-CHM13). <em>Science.</em> 2022;376(6588):44-53.
+            <div class="ref-meta">Complete telomere-to-telomere human reference assembly reducing false bacterial classifications caused by unmasked human centromeric and rDNA repeats in GRCh38.</div>
+          </li>
+          <li>
+            <strong>Simner PJ, Miller S, Carroll KC.</strong> Understanding the promises and hurdles of metagenomic next-generation sequencing as a diagnostic tool for infectious diseases. <em>Clinical Infectious Diseases.</em> 2018;66(5):778-788.
+            <div class="ref-meta">Pre-analytical EDTA plasma spin rules, kitome contamination mitigation, and diagnostic stewardship principles for bedside ID consultation.</div>
+          </li>
+          <li>
+            <strong>Browne SK, Burbelo PD, Chetchotisakd P, et al.</strong> Adult-onset immunodeficiency in Thailand and Taiwan (Anti-IFN-gamma autoantibodies). <em>New England Journal of Medicine.</em> 2012;367(8):725-734.
+            <div class="ref-meta">Clinical mandate to screen HIV-negative adults with disseminated NTM or dimorphic/mould infections for neutralizing anti-interferon-gamma autoantibodies (AIGA).</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         CORE MATHEMATICAL & CLINICAL ENGINE (Deterministic, No Silent Coercion)
+         ===================================================================== */
+      const ORGANISM_CATALOG = {
+        bacteria: { label: 'Bacteria (e.g., S. pneumoniae)', massPg: 0.004, genomeMb: '3.7 Mb' },
+        mycobacteria: { label: 'Mycobacteria (e.g., M. tuberculosis)', massPg: 0.0045, genomeMb: '4.4 Mb' },
+        fungi: { label: 'Fungi (e.g., Aspergillus spp.)', massPg: 0.04, genomeMb: '37 Mb' },
+        dna_virus: { label: 'DNA Virus (e.g., HSV-1 / CMV)', massPg: 0.0002, genomeMb: '0.18 Mb' }
+      };
+
+      const HUMAN_WBC_DNA_PG = 6.6;
+
+      const ClinicalEngine = {
+        computeHaystack(params) {
+          const wbc = Number(params.wbcPerUl);
+          const load = Number(params.pathogenLoad);
+          const org = ORGANISM_CATALOG[params.organismKey];
+          const depletionPct = Number(params.depletionPct);
+          const totalReads = Number(params.totalReads);
+
+          if (!Number.isFinite(wbc) || !Number.isFinite(load) || !org || !Number.isFinite(depletionPct) || !Number.isFinite(totalReads) || totalReads <= 0) {
+            return null;
+          }
+
+          const retainedHostFraction = Math.max(0, 1 - depletionPct / 100);
+          const hostMassPg = wbc * HUMAN_WBC_DNA_PG * retainedHostFraction;
+          const pathogenMassPg = load * org.massPg;
+          const totalMassPg = hostMassPg + pathogenMassPg;
+
+          const pathogenFraction = totalMassPg > 0 ? (pathogenMassPg / totalMassPg) : 0;
+          const hostFraction = totalMassPg > 0 ? (hostMassPg / totalMassPg) : 0;
+          const hostToPathogenRatio = pathogenMassPg > 0 ? (hostMassPg / pathogenMassPg) : 0;
+          const expectedPathogenReads = totalReads * pathogenFraction;
+          const pathogenRPM = (expectedPathogenReads / totalReads) * 1e6;
+
+          return {
+            wbc,
+            load,
+            org,
+            depletionPct,
+            totalReads,
+            hostMassPg,
+            pathogenMassPg,
+            totalMassPg,
+            hostFraction,
+            pathogenFraction,
+            hostToPathogenRatio,
+            expectedPathogenReads,
+            pathogenRPM
+          };
+        },
+
+        computeRPM(taxonReads, totalReads) {
+          if (!Number.isFinite(taxonReads) || !Number.isFinite(totalReads) || totalReads <= 0) {
+            return NaN;
+          }
+          return (taxonReads / totalReads) * 1e6;
+        },
+
+        computeRPMr(rpmPatient, rpmNtc) {
+          if (!Number.isFinite(rpmPatient) || !Number.isFinite(rpmNtc)) {
+            return NaN;
+          }
+          if (rpmNtc === 0) {
+            return rpmPatient > 0 ? Infinity : 0;
+          }
+          return rpmPatient / rpmNtc;
+        },
+
+        computeOntPhysics(params) {
+          const bactReads = Number(params.bactReads);
+          const bactLen = Number(params.bactLen);
+          const shortReads = Number(params.shortReads);
+          const shortLen = Number(params.shortLen);
+          const illuminaLen = Number(params.illuminaLen);
+
+          const bactBases = bactReads * bactLen;
+          const shortBases = shortReads * shortLen;
+          const totalReads = bactReads + shortReads;
+          const totalBases = bactBases + shortBases;
+
+          const bactReadPct = totalReads > 0 ? (bactReads / totalReads) * 100 : 0;
+          const shortReadPct = totalReads > 0 ? (shortReads / totalReads) * 100 : 0;
+          const bactBasePct = totalBases > 0 ? (bactBases / totalBases) * 100 : 0;
+          const shortBasePct = totalBases > 0 ? (shortBases / totalBases) * 100 : 0;
+          const illuminaEquivalentReads = illuminaLen > 0 ? (bactBases / illuminaLen) : 0;
+
+          return {
+            bactReads,
+            bactLen,
+            shortReads,
+            shortLen,
+            illuminaLen,
+            bactBases,
+            shortBases,
+            totalReads,
+            totalBases,
+            bactReadPct,
+            shortReadPct,
+            bactBasePct,
+            shortBasePct,
+            illuminaEquivalentReads
+          };
+        },
+
+        serializeConsultNote(state) {
+          const syn = SYNDROME_CATALOG[state.syndromeKey];
+          const specimenText = state.specimenText && state.specimenText.trim() !== '' ? state.specimenText.trim() : 'Not specified';
+          const organismText = state.organismText && state.organismText.trim() !== '' ? state.organismText.trim() : 'Not specified';
+          const completedCount = state.checks.filter(Boolean).length;
+
+          const lines = [
+            'INFECTIOUS DISEASES / CLINICAL MICROBIOLOGY mNGS ADJUDICATION NOTE',
+            '==================================================================',
+            'Clinical Syndrome: ' + syn.title,
+            'Specimen / Platform: ' + specimenText,
+            'Candidate Taxon / Metric: ' + organismText,
+            'Recommended Modality: ' + syn.modality,
+            'Mandatory Companion Tests: ' + syn.companions.join('; '),
+            'Key Modality Blind Spots: ' + syn.blindSpots.join('; '),
+            '',
+            '6-POINT WARD-ROUND ADJUDICATION CHECKLIST (' + completedCount + '/6 Verified):'
+          ];
+
+          CHECKLIST_ITEMS.forEach(function (item, idx) {
+            const mark = state.checks[idx] ? '[X]' : '[ ]';
+            lines.push('  ' + mark + ' ' + item.title + ' — ' + item.noteLine);
+          });
+
+          lines.push('');
+          lines.push('SAFETY GUARDRAILS:');
+          lines.push('  - Negative mNGS does not exclude paucibacillary TB or invasive mould disease.');
+          lines.push('  - Absence of AMR markers on mNGS does not confirm phenotypic susceptibility.');
+          lines.push('  - DNA-only mNGS workflows cannot detect RNA viruses.');
+
+          return lines.join('\n');
+        }
+      };
+
+      /* =====================================================================
+         CANVAS HiDPI UTILITY
+         ===================================================================== */
+      function setupHiDPICanvas(canvas, logicalHeight) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const logicalWidth = Math.max(320, Math.floor(rect.width - 20));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(logicalWidth * dpr);
+        canvas.height = Math.floor(logicalHeight * dpr);
+        canvas.style.width = logicalWidth + 'px';
+        canvas.style.height = logicalHeight + 'px';
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, logicalWidth, logicalHeight);
+        return { ctx: ctx, w: logicalWidth, h: logicalHeight };
+      }
+
+      function formatNumber(n, decimals) {
+        if (!Number.isFinite(n)) return 'N/A';
+        if (decimals === undefined) decimals = 0;
+        return n.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      /* =====================================================================
+         TAB NAVIGATION
+         ===================================================================== */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const modulePanels = document.querySelectorAll('.module-panel');
+
+      function activateTab(tabId) {
+        tabButtons.forEach(function (btn) {
+          const isTarget = btn.getAttribute('data-tab') === tabId;
+          btn.classList.toggle('active', isTarget);
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        });
+        modulePanels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === tabId);
+        });
+        // Redraw canvases when switching to a tab so HiDPI dimensions are exact
+        if (tabId === 'mod2') updateModule2();
+        if (tabId === 'mod3') {
+          renderModule3LabA();
+          updateModule3LabB();
+        }
+        if (tabId === 'mod4') drawModule4Coverage();
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* =====================================================================
+         MODULE 1: 6-STAGE mNGS WORKFLOW EXPLORER
+         ===================================================================== */
+      const WORKFLOW_STAGES = [
+        {
+          id: 1,
+          phase: 'Wet Lab — Stage 1',
+          shortTitle: 'Specimen & Pre-Analytical',
+          fullTitle: '1. Specimen Selection & Pre-Analytical Handling',
+          takeaway: 'Sterile body fluids provide the cleanest signal-to-noise ratio, while immediate EDTA centrifugation prevents leukocyte lysis from flooding plasma with human DNA.',
+          pearls: [
+            '<strong>Sterile vs. Colonized Sites:</strong> CSF, plasma, synovial fluid, and deep biopsy tissue have low endogenous flora, whereas BAL and sputum contain dense oral commensals that dilute pathogen signal.',
+            '<strong>EDTA / Streck Immediate Spin Rule:</strong> Whole blood in EDTA tubes must be centrifuged promptly (typically within 1 to 6 hours) to separate plasma before fragile neutrophils lyse and release 6.6 pg of human genomic DNA per cell; Streck cell-free DNA BCT tubes stabilize leukocytes for shipping.',
+            '<strong>Dedicated Aliquots:</strong> Reserve an untouched nuclease-free aliquot at collection to prevent laboratory carryover from high-titer culture plates or shared PCR racks.'
+          ],
+          failures: [
+            '<strong>Delayed Plasma Separation:</strong> Overnight refrigeration of unspun EDTA blood causes massive leukocyte lysis and collapses microbial cfDNA sensitivity.',
+            '<strong>Heparin Tube Interference:</strong> Heparin inhibits downstream library polymerases and causes sequencing library failure.',
+            '<strong>Skin Flora Carryover:</strong> Inadequate skin antisepsis introduces <em>Cutibacterium acnes</em> and coagulase-negative staphylococci that mimic true reads in low-biomass CSF.'
+          ],
+          svg: function () {
+            return (
+              '<svg viewBox="0 0 540 200" width="100%" height="200" role="img" aria-label="Specimen handling schematic">' +
+              '<rect x="10" y="14" width="155" height="172" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+              '<text x="87" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Sterile Compartments</text>' +
+              '<text x="87" y="54" text-anchor="middle" font-size="10.5" fill="#047857">CSF / Plasma / Deep Tissue</text>' +
+              '<rect x="28" y="68" width="119" height="44" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>' +
+              '<text x="87" y="87" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">Low Commensal Noise</text>' +
+              '<text x="87" y="102" text-anchor="middle" font-size="10" fill="#475569">High positive predictive value</text>' +
+              '<rect x="28" y="122" width="119" height="50" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>' +
+              '<text x="87" y="141" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B45309">Colonized BAL / Swab</text>' +
+              '<text x="87" y="156" text-anchor="middle" font-size="10" fill="#475569">High oral flora background</text>' +
+
+              '<path d="M168 100 L204 100" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr1)"/>' +
+
+              '<rect x="208" y="14" width="150" height="172" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>' +
+              '<text x="283" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">EDTA / Streck Spin</text>' +
+              '<rect x="253" y="50" width="60" height="46" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+              '<text x="283" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">Plasma</text>' +
+              '<text x="283" y="84" text-anchor="middle" font-size="9.5" fill="#475569">mcfDNA</text>' +
+              '<rect x="253" y="96" width="60" height="14" fill="#FDE68A" stroke="#B45309"/>' +
+              '<text x="283" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">Buffy Coat</text>' +
+              '<rect x="253" y="110" width="60" height="34" rx="4" fill="#FEF2F2" stroke="#B91C1C"/>' +
+              '<text x="283" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">RBCs</text>' +
+              '<text x="283" y="164" text-anchor="middle" font-size="10" fill="#0F172A">Spin promptly (&lt;1–6 h)</text>' +
+              '<text x="283" y="177" text-anchor="middle" font-size="9.5" fill="#475569">Prevents WBC gDNA release</text>' +
+
+              '<path d="M362 100 L398 100" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4 3"/>' +
+
+              '<rect x="402" y="14" width="128" height="172" rx="8" fill="#FEF2F2" stroke="#FECACA"/>' +
+              '<text x="466" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Delayed Spin Trap</text>' +
+              '<circle cx="446" cy="84" r="14" fill="#FFFFFF" stroke="#B91C1C" stroke-dasharray="3 2"/>' +
+              '<circle cx="486" cy="96" r="14" fill="#FFFFFF" stroke="#B91C1C" stroke-dasharray="3 2"/>' +
+              '<text x="466" y="132" text-anchor="middle" font-size="10" font-weight="600" fill="#991B1B">WBC Lysis Floods</text>' +
+              '<text x="466" y="146" text-anchor="middle" font-size="10" fill="#991B1B">Human gDNA</text>' +
+              '<text x="466" y="166" text-anchor="middle" font-size="9.5" fill="#7F1D1D">Signal collapses &gt;100x</text>' +
+              '<defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker></defs>' +
+              '</svg>'
+            );
+          }
+        },
+        {
+          id: 2,
+          phase: 'Wet Lab — Stage 2',
+          shortTitle: 'Depletion, Lysis & Split',
+          fullTitle: '2. Host Depletion, Mechanical Bead-Beating & DNA/RNA Split',
+          takeaway: 'Physical bead-beating is mandatory for mycobacteria and moulds, while reverse transcription (RT-cDNA) is required to detect RNA viruses.',
+          pearls: [
+            '<strong>Differential Host Depletion:</strong> Saponin selectively permeabilizes cholesterol-rich mammalian membranes, allowing DNase/benzonase to digest human DNA while intact bacterial and fungal cell walls survive.',
+            '<strong>Mechanical Bead-Beating:</strong> Zirconia or glass bead agitation mechanically shears thick mycolic acid walls (<em>Mycobacterium</em>) and chitin/glucan walls (<em>Aspergillus</em>, <em>Mucorales</em>, <em>Cryptococcus</em>).',
+            '<strong>Parallel DNA &amp; RNA Workflows:</strong> Extracted RNA must undergo reverse transcription into cDNA (RT-cDNA) to capture RNA viruses (Enterovirus, West Nile, JEV, Powassan, Rabies, SARS-CoV-2).'
+          ],
+          failures: [
+            '<strong>Collateral Depletion Loss:</strong> Saponin + DNase destroys cell-wall-less <em>Mycoplasma</em>/<em>Ureaplasma</em>, fragile parasites (<em>Toxoplasma</em>), and extracellular microbial cfDNA.',
+            '<strong>Chemical-Only Lysis:</strong> Omitting bead-beating causes false-negative results for TB meningitis and invasive mould pneumonia.',
+            '<strong>DNA-Only Pipeline Blind Spot:</strong> Running a DNA-only library completely misses all RNA viral causes of encephalitis and pneumonia.'
+          ],
+          svg: function () {
+            return (
+              '<svg viewBox="0 0 540 200" width="100%" height="200" role="img" aria-label="Host depletion and DNA/RNA split schematic">' +
+              '<rect x="12" y="16" width="155" height="168" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+              '<text x="89" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Saponin + DNase</text>' +
+              '<circle cx="62" cy="76" r="18" fill="#FEF2F2" stroke="#B91C1C" stroke-dasharray="3 2"/>' +
+              '<text x="62" y="79" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C">WBC</text>' +
+              '<rect x="98" y="64" width="46" height="24" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>' +
+              '<text x="121" y="79" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">Pathogen</text>' +
+              '<text x="89" y="122" text-anchor="middle" font-size="10" fill="#475569">Human DNA digested</text>' +
+              '<text x="89" y="138" text-anchor="middle" font-size="9.5" fill="#B45309">Caution: lyses Mycoplasma</text>' +
+              '<text x="89" y="152" text-anchor="middle" font-size="9.5" fill="#B45309">&amp; extracellular cfDNA</text>' +
+
+              '<rect x="192" y="16" width="155" height="168" rx="8" fill="#FFFFFF" stroke="#1D4ED8"/>' +
+              '<text x="269" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">Zirconia Bead-Beating</text>' +
+              '<circle cx="242" cy="76" r="7" fill="#CBD5E1" stroke="#475569"/>' +
+              '<circle cx="264" cy="92" r="7" fill="#CBD5E1" stroke="#475569"/>' +
+              '<circle cx="294" cy="74" r="7" fill="#CBD5E1" stroke="#475569"/>' +
+              '<rect x="255" y="62" width="26" height="16" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>' +
+              '<text x="269" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Cracks Thick Cell Walls</text>' +
+              '<text x="269" y="140" text-anchor="middle" font-size="9.5" fill="#475569">MTB mycolic acid</text>' +
+              '<text x="269" y="154" text-anchor="middle" font-size="9.5" fill="#475569">Fungal chitin / glucan</text>' +
+
+              '<rect x="372" y="16" width="156" height="168" rx="8" fill="#FFFFFF" stroke="#047857"/>' +
+              '<text x="450" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">DNA / RNA Split</text>' +
+              '<rect x="388" y="54" width="124" height="44" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>' +
+              '<text x="450" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">DNA Library</text>' +
+              '<text x="450" y="88" text-anchor="middle" font-size="9.5" fill="#475569">Bacteria, Fungi, DNA Virus</text>' +
+              '<rect x="388" y="112" width="124" height="52" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>' +
+              '<text x="450" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">RNA &rarr; RT-cDNA</text>' +
+              '<text x="450" y="146" text-anchor="middle" font-size="9.5" fill="#475569">Enterovirus, WNV, JEV</text>' +
+              '<text x="450" y="158" text-anchor="middle" font-size="9" fill="#065F46">Missed if DNA-only</text>' +
+              '</svg>'
+            );
+          }
+        },
+        {
+          id: 3,
+          phase: 'Wet Lab — Stage 3',
+          shortTitle: 'Library & Sequencing',
+          fullTitle: '3. Unbiased Shotgun Library Prep & Sequencing',
+          takeaway: 'Unique Dual Indexing prevents cross-sample barcode bleed, while platform choice trades fixed short-read depth (Illumina/DNBSEQ) against real-time long reads (ONT).',
+          pearls: [
+            '<strong>Unique Dual Indexing (UDI):</strong> Assigning unique barcodes to both ends of each DNA fragment eliminates index hopping on patterned flow cells when pooling patient samples.',
+            '<strong>Illumina SBS vs. BGI DNBSEQ:</strong> Illumina generates high-accuracy 150 bp reads at 10M–30M reads/sample; BGI DNBSEQ uses rolling-circle DNA nanoballs (DNBs) that avoid PCR amplification index hopping.',
+            '<strong>Oxford Nanopore (ONT):</strong> Streams single-molecule long reads (300 bp to &gt;10 kb) in real time, allowing pathogen calls within 4 to 8 hours and physical linkage of AMR genes to host chromosomes.'
+          ],
+          failures: [
+            '<strong>Index Hopping / Cross-Talk:</strong> A high-titer sample (e.g., 10^6 viral reads) can bleed 5 to 50 false reads into an adjacent negative patient library if single or combinatorial indexing is used.',
+            '<strong>PCR Amplification Bias:</strong> Over-amplification of ultra-low-biomass CSF libraries inflates duplicate reads and reagent background.',
+            '<strong>Insufficient Depth:</strong> Shallow sequencing in high-WBC samples drops low-abundance pathogens below the limit of detection.'
+          ],
+          svg: function () {
+            return (
+              '<svg viewBox="0 0 540 200" width="100%" height="200" role="img" aria-label="Sequencing platform comparison schematic">' +
+              '<rect x="12" y="14" width="516" height="48" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>' +
+              '<text x="26" y="34" font-size="11" font-weight="700" fill="#1D4ED8">Unique Dual Indexing (UDI) Library Molecule</text>' +
+              '<rect x="26" y="40" width="62" height="14" rx="3" fill="#1D4ED8"/><text x="57" y="50" text-anchor="middle" font-size="9" fill="#FFFFFF">i5 Index</text>' +
+              '<rect x="92" y="40" width="356" height="14" rx="3" fill="#FFFFFF" stroke="#1D4ED8"/><text x="270" y="50" text-anchor="middle" font-size="9.5" fill="#0F172A">Unbiased Microbial / Host DNA Insert</text>' +
+              '<rect x="452" y="40" width="62" height="14" rx="3" fill="#047857"/><text x="483" y="50" text-anchor="middle" font-size="9" fill="#FFFFFF">i7 Index</text>' +
+
+              '<rect x="12" y="76" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+              '<text x="93" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Illumina SBS</text>' +
+              '<line x1="30" y1="112" x2="72" y2="112" stroke="#1D4ED8" stroke-width="3"/>' +
+              '<line x1="82" y1="112" x2="124" y2="112" stroke="#1D4ED8" stroke-width="3"/>' +
+              '<line x1="44" y1="122" x2="86" y2="122" stroke="#1D4ED8" stroke-width="3"/>' +
+              '<text x="93" y="144" text-anchor="middle" font-size="10" fill="#475569">150 bp fixed short reads</text>' +
+              '<text x="93" y="159" text-anchor="middle" font-size="10" fill="#475569">10M–30M reads / sample</text>' +
+              '<text x="93" y="174" text-anchor="middle" font-size="9.5" fill="#1D4ED8">High depth, 24–72 h TAT</text>' +
+
+              '<rect x="189" y="76" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+              '<text x="270" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">BGI DNBSEQ</text>' +
+              '<circle cx="244" cy="116" r="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>' +
+              '<circle cx="270" cy="116" r="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>' +
+              '<circle cx="296" cy="116" r="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>' +
+              '<text x="270" y="144" text-anchor="middle" font-size="10" fill="#475569">DNA Nanoball (rolling circle)</text>' +
+              '<text x="270" y="159" text-anchor="middle" font-size="10" fill="#475569">50–150 bp reads</text>' +
+              '<text x="270" y="174" text-anchor="middle" font-size="9.5" fill="#047857">Minimal index hopping</text>' +
+
+              '<rect x="366" y="76" width="162" height="110" rx="8" fill="#FFFFFF" stroke="#047857"/>' +
+              '<text x="447" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">Oxford Nanopore</text>' +
+              '<line x1="382" y1="112" x2="512" y2="112" stroke="#047857" stroke-width="3.5"/>' +
+              '<line x1="392" y1="122" x2="498" y2="122" stroke="#047857" stroke-width="3.5"/>' +
+              '<text x="447" y="144" text-anchor="middle" font-size="10" fill="#475569">Variable 300 bp – 15 kb</text>' +
+              '<text x="447" y="159" text-anchor="middle" font-size="10" fill="#475569">Real-time streaming</text>' +
+              '<text x="447" y="174" text-anchor="middle" font-size="9.5" fill="#047857">4–8 h TAT + AMR linkage</text>' +
+              '</svg>'
+            );
+          }
+        },
+        {
+          id: 4,
+          phase: 'Dry Lab — Stage 4',
+          shortTitle: 'In-Silico Host Subtraction',
+          fullTitle: '4. In-Silico Quality Filtering & Human Host Subtraction',
+          takeaway: 'Aligning reads against both GRCh38 and the complete T2T-CHM13 reference removes 85% to 99.9% human sequence and prevents human repeats from masquerading as bacteria.',
+          pearls: [
+            '<strong>Trimming &amp; Low-Complexity Filtering:</strong> Sequencing adapters, low-quality base tails, and low-complexity homopolymer/tandem repeats (DUST filter) are stripped prior to alignment.',
+            '<strong>GRCh38 + T2T-CHM13 Subtraction:</strong> Standard GRCh38 omits ~8% of the human genome (centromeric satellites and rDNA arrays). Adding the Telomere-to-Telomere (T2T-CHM13) reference prevents unmapped human repeats from falsely hitting bacterial assemblies.',
+            '<strong>Data Reduction:</strong> Typically 85% to 99.9% of all generated reads are discarded as human, leaving a small microbial read pool for taxonomic classification.'
+          ],
+          failures: [
+            '<strong>Incomplete Host Reference:</strong> Subtracting only against older GRCh37/GRCh38 allows human DNA to align to contaminated bacterial draft genomes in public databases.',
+            '<strong>Over-Aggressive Filtering:</strong> Excessively strict low-complexity filters can occasionally strip AT-rich protozoan reads (e.g., <em>Plasmodium falciparum</em>).',
+            '<strong>Human Endogenous Retroviruses (HERVs):</strong> Unmasked HERV transcripts in RNA libraries can trigger spurious retroviral hits if not filtered.'
+          ],
+          svg: function () {
+            return (
+              '<svg viewBox="0 0 540 200" width="100%" height="200" role="img" aria-label="In-silico host subtraction funnel">' +
+              '<rect x="16" y="20" width="142" height="160" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+              '<text x="87" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Raw FASTQ Pool</text>' +
+              '<text x="87" y="60" text-anchor="middle" font-size="10" fill="#475569">10,000,000 Reads</text>' +
+              '<rect x="30" y="74" width="114" height="72" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>' +
+              '<text x="87" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">99.5% Human</text>' +
+              '<rect x="30" y="146" width="114" height="14" rx="2" fill="#1D4ED8"/>' +
+              '<text x="87" y="156" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">0.5% Non-Human</text>' +
+
+              '<path d="M164 100 L198 100" stroke="#1D4ED8" stroke-width="2"/>' +
+
+              '<rect x="202" y="20" width="174" height="160" rx="8" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+              '<text x="289" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">Bioinformatic Filters</text>' +
+              '<rect x="218" y="56" width="142" height="30" rx="5" fill="#FFFFFF" stroke="#BFDBFE"/>' +
+              '<text x="289" y="75" text-anchor="middle" font-size="10" fill="#0F172A">1. Adapter &amp; Quality Trim</text>' +
+              '<rect x="218" y="94" width="142" height="30" rx="5" fill="#FFFFFF" stroke="#BFDBFE"/>' +
+              '<text x="289" y="113" text-anchor="middle" font-size="10" fill="#0F172A">2. Low-Complexity (DUST)</text>' +
+              '<rect x="218" y="132" width="142" height="34" rx="5" fill="#FFFFFF" stroke="#1D4ED8"/>' +
+              '<text x="289" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">3. GRCh38 + T2T-CHM13</text>' +
+              '<text x="289" y="161" text-anchor="middle" font-size="9" fill="#475569">Discards 85–99.9% human</text>' +
+
+              '<path d="M382 100 L414 100" stroke="#047857" stroke-width="2"/>' +
+
+              '<rect x="418" y="44" width="110" height="112" rx="8" fill="#ECFDF5" stroke="#047857"/>' +
+              '<text x="473" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Microbial Pool</text>' +
+              '<text x="473" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">~50,000</text>' +
+              '<text x="473" y="108" text-anchor="middle" font-size="10" fill="#475569">Clean reads</text>' +
+              '<text x="473" y="132" text-anchor="middle" font-size="9.5" fill="#065F46">Ready for NT/NR</text>' +
+              '<text x="473" y="144" text-anchor="middle" font-size="9.5" fill="#065F46">classification</text>' +
+              '</svg>'
+            );
+          }
+        },
+        {
+          id: 5,
+          phase: 'Dry Lab — Stage 5',
+          shortTitle: 'Taxonomic Classification',
+          fullTitle: '5. Taxonomic Classification (k-mer vs. Alignment & NT vs. NR)',
+          takeaway: 'Exact k-mer matching is fast for known pathogens, while alignment (minimap2/BLAST) verifies specificity and NR translated-protein alignment rescues divergent RNA viruses.',
+          pearls: [
+            '<strong>k-mer Classifiers (Kraken2 / Centrifuge):</strong> Decompose reads into short nucleotide k-mers (e.g., 31–35 bp) and assign taxa via Lowest Common Ancestor (LCA). Ultra-fast, but prone to false-positive k-mer collisions on low-count hits.',
+            '<strong>Alignment-Based Classifiers (BLAST / minimap2 / SNAP):</strong> Align full read length against reference genomes, generating Mapping Quality (MAPQ), percent identity, and genomic coordinates.',
+            '<strong>NT (Nucleotide) vs. NR (Protein) Logic:</strong> RNA viruses mutate rapidly at the nucleotide level while conserving protein function. Translating reads in 6 reading frames against NR amino-acid databases detects novel or divergent viruses invisible to NT search.'
+          ],
+          failures: [
+            '<strong>Database Contamination:</strong> Public NCBI draft assemblies occasionally contain human or vector sequence mislabeled as bacteria, generating reproducible phantom hits.',
+            '<strong>Close-Species Homology Spillover:</strong> Reads from <em>Aspergillus flavus</em> or <em>M. tuberculosis</em> can cross-map to sister taxa (<em>A. oryzae</em>, <em>M. bovis</em>) with &gt;98% sequence identity.',
+            '<strong>Unverified Single k-mer Calls:</strong> Trusting a Kraken2 species call without verifying alignment MAPQ and genome breadth leads to false-positive diagnoses.'
+          ],
+          svg: function () {
+            return (
+              '<svg viewBox="0 0 540 200" width="100%" height="200" role="img" aria-label="Taxonomic classification schematic">' +
+              '<rect x="12" y="16" width="248" height="168" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+              '<text x="136" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">k-mer vs. Full-Read Alignment</text>' +
+              '<rect x="26" y="52" width="220" height="52" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>' +
+              '<text x="36" y="70" font-size="10.5" font-weight="700" fill="#1D4ED8">Kraken2 / Centrifuge (k-mer LCA)</text>' +
+              '<text x="36" y="86" font-size="9.5" fill="#475569">Fast exact 31-mer lookup; lower specificity</text>' +
+              '<text x="36" y="98" font-size="9.5" fill="#475569">on divergent or low-read hits</text>' +
+              '<rect x="26" y="114" width="220" height="56" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>' +
+              '<text x="36" y="132" font-size="10.5" font-weight="700" fill="#047857">BLAST / minimap2 (Alignment)</text>' +
+              '<text x="36" y="148" font-size="9.5" fill="#475569">Full-length coordinate &amp; MAPQ scoring;</text>' +
+              '<text x="36" y="160" font-size="9.5" fill="#475569">verifies locus breadth &amp; specificity</text>' +
+
+              '<rect x="280" y="16" width="248" height="168" rx="8" fill="#FFFFFF" stroke="#1D4ED8"/>' +
+              '<text x="404" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">NT vs. NR Translation Logic</text>' +
+              '<rect x="294" y="52" width="220" height="52" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>' +
+              '<text x="304" y="70" font-size="10.5" font-weight="700" fill="#1D4ED8">NT (Nucleotide Database)</text>' +
+              '<text x="304" y="86" font-size="9.5" fill="#475569">High species resolution for known</text>' +
+              '<text x="304" y="98" font-size="9.5" fill="#475569">bacteria, fungi, and conserved viruses</text>' +
+              '<rect x="294" y="114" width="220" height="56" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>' +
+              '<text x="304" y="132" font-size="10.5" font-weight="700" fill="#B45309">NR (6-Frame Translated Protein)</text>' +
+              '<text x="304" y="148" font-size="9.5" fill="#475569">Detects divergent/novel RNA viruses</text>' +
+              '<text x="304" y="160" font-size="9.5" fill="#475569">despite &lt;70% nucleotide identity</text>' +
+              '</svg>'
+            );
+          }
+        },
+        {
+          id: 6,
+          phase: 'Dry Lab & Bedside — Stage 6',
+          shortTitle: 'NTC & Clinical Adjudication',
+          fullTitle: '6. Background Subtraction & Clinical Adjudication',
+          takeaway: 'Sequencing outputs are hypotheses, not final diagnoses; every hit must clear NTC kitome subtraction, genome breadth checks, and bedside clinical correlation.',
+          pearls: [
+            '<strong>No-Template Control (NTC) Subtraction:</strong> Every extraction batch runs a sterile water/buffer blank to quantify reagent "kitome" DNA (<em>Ralstonia</em>, <em>Sphingomonas</em>, <em>Bradyrhizobium</em>, <em>C. acnes</em>).',
+            '<strong>RPM-r &amp; Z-Score Filtering:</strong> Compute <code>RPM-r = RPM_patient / RPM_NTC</code> (typically requiring &ge;10 when detected in NTC) alongside cohort Z-scores to separate true signal from batch background.',
+            '<strong>Genome Coverage Breadth &amp; Plausibility:</strong> True pathogens map across multiple non-overlapping genomic loci; obligate pathogens (<em>MTB</em>, <em>Rhizopus</em>) require lower read thresholds than airway commensals.'
+          ],
+          failures: [
+            '<strong>Treating Kitome Noise:</strong> Acting on high Proportional Reads (%) of <em>C. acnes</em> or <em>Ralstonia</em> in low-biomass CSF when RPM-r is near 1.',
+            '<strong>Over-Interpreting Negative Reports:</strong> Excluding TB meningitis or invasive aspergillosis because mNGS returned "No Pathogen Detected."',
+            '<strong>AMR False-Negative De-Escalation:</strong> Stopping vancomycin or carbapenems because an mNGS report listed AMR genes as "Not Detected" at low pathogen depth.'
+          ],
+          svg: function () {
+            return (
+              '<svg viewBox="0 0 540 200" width="100%" height="200" role="img" aria-label="NTC subtraction and clinical adjudication gate">' +
+              '<rect x="14" y="20" width="150" height="70" rx="6" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+              '<text x="89" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">Patient Specimen</text>' +
+              '<text x="89" y="62" text-anchor="middle" font-size="10" fill="#0F172A">Taxon RPM_patient</text>' +
+              '<text x="89" y="78" text-anchor="middle" font-size="9.5" fill="#475569">+ Genome Breadth</text>' +
+
+              '<rect x="14" y="110" width="150" height="70" rx="6" fill="#FEF2F2" stroke="#FECACA"/>' +
+              '<text x="89" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">NTC Blank (Kitome)</text>' +
+              '<text x="89" y="152" text-anchor="middle" font-size="10" fill="#0F172A">Taxon RPM_NTC</text>' +
+              '<text x="89" y="168" text-anchor="middle" font-size="9.5" fill="#7F1D1D">Reagent / skin floor</text>' +
+
+              '<path d="M166 55 L208 92" stroke="#1D4ED8" stroke-width="1.8"/>' +
+              '<path d="M166 145 L208 108" stroke="#B91C1C" stroke-width="1.8"/>' +
+
+              '<rect x="210" y="34" width="150" height="132" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>' +
+              '<text x="285" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Adjudication Gate</text>' +
+              '<text x="285" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">RPM-r &ge; 10 (if in NTC)</text>' +
+              '<text x="285" y="99" text-anchor="middle" font-size="10" fill="#0F172A">Distributed Coverage</text>' +
+              '<text x="285" y="118" text-anchor="middle" font-size="10" fill="#0F172A">Syndrome Plausibility</text>' +
+              '<text x="285" y="137" text-anchor="middle" font-size="10" fill="#0F172A">Orthogonal Confirmation</text>' +
+
+              '<path d="M362 76 L396 56" stroke="#047857" stroke-width="2"/>' +
+              '<path d="M362 124 L396 144" stroke="#B91C1C" stroke-width="2"/>' +
+
+              '<rect x="398" y="24" width="130" height="64" rx="6" fill="#ECFDF5" stroke="#047857"/>' +
+              '<text x="463" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Actionable Hit</text>' +
+              '<text x="463" y="65" text-anchor="middle" font-size="9.5" fill="#065F46">Correlate &amp; confirm</text>' +
+              '<text x="463" y="78" text-anchor="middle" font-size="9.5" fill="#065F46">with conventional test</text>' +
+
+              '<rect x="398" y="112" width="130" height="64" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>' +
+              '<text x="463" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">Filter / Suppress</text>' +
+              '<text x="463" y="153" text-anchor="middle" font-size="9.5" fill="#475569">Kitome, spillover,</text>' +
+              '<text x="463" y="166" text-anchor="middle" font-size="9.5" fill="#475569">or commensal noise</text>' +
+              '</svg>'
+            );
+          }
+        }
+      ];
+
+      let m1ActiveIndex = 0;
+
+      function renderModule1() {
+        const bar = document.getElementById('m1PipelineBar');
+        bar.innerHTML = '';
+        WORKFLOW_STAGES.forEach(function (st, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stage-node' + (idx === m1ActiveIndex ? ' active' : '');
+          btn.innerHTML =
+            '<div class="stage-phase">' + st.phase + '</div>' +
+            '<div class="stage-name">' + st.id + '. ' + st.shortTitle + '</div>';
+          btn.addEventListener('click', function () {
+            m1ActiveIndex = idx;
+            renderModule1();
+          });
+          bar.appendChild(btn);
+        });
+
+        const current = WORKFLOW_STAGES[m1ActiveIndex];
+        document.getElementById('m1StageLabel').textContent = 'Stage ' + current.id + ' of 6';
+        document.getElementById('m1DetailTitle').textContent = current.fullTitle;
+        document.getElementById('m1DiagramTitle').textContent = 'Stage ' + current.id + ' Mechanism Schematic';
+        document.getElementById('m1PhaseBadge').textContent = current.id <= 3 ? 'Wet Lab' : 'Dry Lab / Clinical';
+        document.getElementById('m1SvgContainer').innerHTML = current.svg();
+        document.getElementById('m1KeyTakeaway').innerHTML =
+          '<span class="alert-title">Clinical Takeaway</span>' + current.takeaway;
+
+        const pearlsUl = document.getElementById('m1PearlsList');
+        pearlsUl.innerHTML = current.pearls.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+
+        const failUl = document.getElementById('m1FailuresList');
+        failUl.innerHTML = current.failures.map(function (f) { return '<li>' + f + '</li>'; }).join('');
+
+        document.getElementById('m1PrevBtn').disabled = m1ActiveIndex === 0;
+        document.getElementById('m1NextBtn').disabled = m1ActiveIndex === WORKFLOW_STAGES.length - 1;
+      }
+
+      document.getElementById('m1PrevBtn').addEventListener('click', function () {
+        if (m1ActiveIndex > 0) {
+          m1ActiveIndex -= 1;
+          renderModule1();
+        }
+      });
+      document.getElementById('m1NextBtn').addEventListener('click', function () {
+        if (m1ActiveIndex < WORKFLOW_STAGES.length - 1) {
+          m1ActiveIndex += 1;
+          renderModule1();
+        }
+      });
+
+      /* =====================================================================
+         MODULE 2: HOST DNA HAYSTACK & PLEOCYTOSIS SIMULATOR
+         ===================================================================== */
+      let m2SeqMode = 'illumina';
+
+      function getM2Params() {
+        const wbcPerUl = parseFloat(document.getElementById('m2WbcSlider').value);
+        const logLoad = parseFloat(document.getElementById('m2LoadSlider').value);
+        const pathogenLoad = Math.round(Math.pow(10, logLoad));
+        const organismKey = document.getElementById('m2OrganismSelect').value;
+        const depletionPct = parseFloat(document.getElementById('m2DepletionSlider').value);
+        const totalReads = parseFloat(document.getElementById('m2ReadsSlider').value);
+        return { wbcPerUl, pathogenLoad, organismKey, depletionPct, totalReads };
+      }
+
+      function updateModule2() {
+        const params = getM2Params();
+        const res = ClinicalEngine.computeHaystack(params);
+        if (!res) return;
+
+        document.getElementById('m2WbcVal').textContent = formatNumber(res.wbc) + ' cells/uL';
+        document.getElementById('m2MassVal').textContent = res.org.massPg.toFixed(4) + ' pg';
+        document.getElementById('m2LoadVal').textContent = formatNumber(res.load) + ' CFU/uL';
+        document.getElementById('m2DepletionVal').textContent = res.depletionPct.toFixed(1) + '%';
+        document.getElementById('m2ReadsVal').textContent =
+          res.totalReads >= 1e6 ? (res.totalReads / 1e6).toFixed(1) + 'M reads' : formatNumber(res.totalReads / 1e3) + 'K reads';
+
+        // Ratio display
+        let ratioStr = '0 : 1 (Host-Free)';
+        if (res.hostToPathogenRatio > 0) {
+          if (res.hostToPathogenRatio >= 100) {
+            ratioStr = formatNumber(Math.round(res.hostToPathogenRatio)) + ' : 1';
+          } else if (res.hostToPathogenRatio >= 1) {
+            ratioStr = res.hostToPathogenRatio.toFixed(1) + ' : 1';
+          } else {
+            ratioStr = res.hostToPathogenRatio.toFixed(3) + ' : 1';
+          }
+        }
+        document.getElementById('m2KpiRatio').textContent = ratioStr;
+        document.getElementById('m2KpiMasses').textContent =
+          formatNumber(res.hostMassPg, res.hostMassPg < 10 ? 2 : 0) + ' pg host vs ' +
+          formatNumber(res.pathogenMassPg, res.pathogenMassPg < 1 ? 4 : 2) + ' pg pathogen';
+
+        document.getElementById('m2KpiRpm').textContent =
+          res.pathogenRPM >= 100 ? formatNumber(res.pathogenRPM, 1) : res.pathogenRPM.toFixed(2);
+
+        const expReadsStr = res.expectedPathogenReads >= 10
+          ? formatNumber(Math.round(res.expectedPathogenReads))
+          : res.expectedPathogenReads.toFixed(2);
+        document.getElementById('m2KpiReads').textContent = expReadsStr;
+        document.getElementById('m2KpiBudgetSub').textContent =
+          'Out of ' + (res.totalReads >= 1e6 ? (res.totalReads / 1e6).toFixed(1) + 'M' : formatNumber(res.totalReads / 1e3) + 'K') + ' reads';
+
+        const statusEl = document.getElementById('m2KpiStatus');
+        const statusSubEl = document.getElementById('m2KpiStatusSub');
+        statusEl.className = 'kpi-val';
+        if (res.expectedPathogenReads >= 10) {
+          statusEl.textContent = 'Detected';
+          statusEl.classList.add('text-green');
+          statusSubEl.textContent = 'Reliable capture (>= 10 reads)';
+        } else if (res.expectedPathogenReads >= 2) {
+          statusEl.textContent = 'Borderline';
+          statusEl.classList.add('text-amber');
+          statusSubEl.textContent = '2–9 reads (high dropout risk)';
+        } else {
+          statusEl.textContent = 'False Negative';
+          statusEl.classList.add('text-red');
+          statusSubEl.textContent = 'Expected < 2 reads (missed)';
+        }
+
+        document.getElementById('m2HostPctBadge').textContent = (res.hostFraction * 100).toFixed(res.hostFraction > 0.99 ? 3 : 1) + '% Host';
+
+        // Dynamic depletion trade-off warning
+        const warnBox = document.getElementById('m2DepletionWarning');
+        if (res.depletionPct >= 50) {
+          warnBox.style.display = 'block';
+          warnBox.className = res.depletionPct >= 85 ? 'alert alert-red' : 'alert alert-amber';
+          let extraVirusNote = params.organismKey === 'dna_virus'
+            ? '<li><strong>DNA Virus Nuance:</strong> Encapsidated virions resist DNase better than free viral DNA, but extracellular viral cfDNA is degraded.</li>'
+            : '';
+          warnBox.innerHTML =
+            '<span class="alert-title">Wet-Lab Host Depletion Trade-Off Warning (' + res.depletionPct.toFixed(1) + '% Saponin/DNase)</span>' +
+            '<ul class="clinical-list" style="margin-top:4px;">' +
+            '<li><strong>Collateral Pathogen Loss:</strong> High-efficiency saponin/DNase depletes cell-wall-less bacteria (<em>Mycoplasma</em>, <em>Ureaplasma</em>) and fragile parasites (<em>Toxoplasma</em>, <em>Plasmodium</em>).</li>' +
+            '<li><strong>Cell-Free DNA Destruction:</strong> Never apply saponin/DNase to plasma mcfDNA or heavily lysed specimens because DNase digests extracellular microbial DNA.</li>' +
+            extraVirusNote +
+            '</ul>';
+        } else {
+          warnBox.style.display = 'none';
+        }
+
+        drawM2ParadoxCanvas(res);
+        drawM2BarCanvas(res);
+      }
+
+      function drawM2ParadoxCanvas(res) {
+        const canvas = document.getElementById('m2ParadoxCanvas');
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 240);
+
+        const pad = { left: 58, right: 22, top: 22, bottom: 38 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        // Y-axis: Log10 RPM from 0.1 (log=-1) to 1,000,000 (log=6)
+        const minLog = -1;
+        const maxLog = 6;
+        function yForRpm(rpm) {
+          const clamped = Math.max(Math.pow(10, minLog), Math.min(Math.pow(10, maxLog), rpm));
+          const frac = (Math.log10(clamped) - minLog) / (maxLog - minLog);
+          return pad.top + plotH * (1 - frac);
+        }
+        function xForWbc(wbc) {
+          return pad.left + (wbc / 5000) * plotW;
+        }
+
+        // Gridlines
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        ctx.font = '11px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillStyle = '#64748B';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        for (let exp = -1; exp <= 6; exp++) {
+          const y = yForRpm(Math.pow(10, exp));
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(pad.left + plotW, y);
+          ctx.stroke();
+          const label = exp === -1 ? '0.1' : exp >= 3 ? '10^' + exp : String(Math.pow(10, exp));
+          ctx.fillText(label, pad.left - 8, y);
+        }
+
+        // X-axis ticks
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        [0, 1000, 2000, 3000, 4000, 5000].forEach(function (tick) {
+          const x = xForWbc(tick);
+          ctx.beginPath();
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, pad.top + plotH);
+          ctx.strokeStyle = '#F1F5F9';
+          ctx.stroke();
+          ctx.fillStyle = '#64748B';
+          ctx.fillText(formatNumber(tick), x, pad.top + plotH + 6);
+        });
+
+        // Axis labels
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 11px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillText('Host WBC Count (cells/uL)', pad.left + plotW / 2, h - 14);
+
+        ctx.save();
+        ctx.translate(14, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.fillText('Pathogen RPM (Log10)', 0, 0);
+        ctx.restore();
+
+        // Detection floor line (10 reads equivalent RPM)
+        const floorRpm = (10 / res.totalReads) * 1e6;
+        const floorY = yForRpm(floorRpm);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = '#B91C1C';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, floorY);
+        ctx.lineTo(pad.left + plotW, floorY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#B91C1C';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.font = '600 10.5px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillText('10-Read Detection Floor (' + floorRpm.toFixed(1) + ' RPM)', pad.left + plotW - 4, floorY - 3);
+
+        // Plot Pleocytosis Paradox Curve
+        ctx.strokeStyle = '#1D4ED8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const sampleWbc = (i / 100) * 5000;
+          const pt = ClinicalEngine.computeHaystack({
+            wbcPerUl: sampleWbc,
+            pathogenLoad: res.load,
+            organismKey: document.getElementById('m2OrganismSelect').value,
+            depletionPct: res.depletionPct,
+            totalReads: res.totalReads
+          });
+          const px = xForWbc(sampleWbc);
+          const py = yForRpm(pt.pathogenRPM);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Current operating point marker
+        const curX = xForWbc(res.wbc);
+        const curY = yForRpm(res.pathogenRPM);
+
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.beginPath();
+        ctx.moveTo(curX, pad.top);
+        ctx.lineTo(curX, pad.top + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = res.expectedPathogenReads >= 10 ? '#047857' : (res.expectedPathogenReads >= 2 ? '#B45309' : '#B91C1C');
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Smart callout label (avoids edge clipping)
+        const labelText = 'Current: ' + (res.pathogenRPM >= 100 ? formatNumber(res.pathogenRPM, 0) : res.pathogenRPM.toFixed(1)) + ' RPM';
+        ctx.font = '700 11px ' + getComputedStyle(document.body).fontFamily;
+        const alignRight = curX > pad.left + plotW - 140;
+        ctx.textAlign = alignRight ? 'right' : 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillStyle = '#0F172A';
+        ctx.fillText(labelText, alignRight ? curX - 9 : curX + 9, Math.max(pad.top + 14, curY - 6));
+      }
+
+      function drawM2BarCanvas(res) {
+        const canvas = document.getElementById('m2BarCanvas');
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 92);
+
+        const padL = 12;
+        const padR = 12;
+        const barW = w - padL - padR;
+        const barY = 26;
+        const barH = 28;
+
+        // Background track (Host)
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillRect(padL, barY, barW, barH);
+
+        // Pathogen slice (ensure at least 2px visibility if >0)
+        const rawPathW = barW * res.pathogenFraction;
+        const drawPathW = res.pathogenFraction > 0 ? Math.max(2.5, rawPathW) : 0;
+        ctx.fillStyle = '#1D4ED8';
+        ctx.fillRect(padL + barW - drawPathW, barY, drawPathW, barH);
+
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.strokeRect(padL, barY, barW, barH);
+
+        // Legend text above
+        ctx.font = '600 11.5px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textBaseline = 'bottom';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#475569';
+        ctx.fillText('Human Host Reads: ' + (res.hostFraction * 100).toFixed(res.hostFraction > 0.99 ? 3 : 1) + '%', padL, barY - 6);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1D4ED8';
+        ctx.fillText('Pathogen Reads: ' + (res.pathogenFraction * 100).toFixed(res.pathogenFraction < 0.01 ? 4 : 2) + '%', padL + barW, barY - 6);
+
+        // Bottom caption
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '11px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillStyle = '#64748B';
+        ctx.fillText(
+          'Expected capture: ' + (res.expectedPathogenReads >= 10 ? formatNumber(Math.round(res.expectedPathogenReads)) : res.expectedPathogenReads.toFixed(2)) +
+          ' pathogen reads out of ' + formatNumber(res.totalReads) + ' total reads.',
+          padL,
+          barY + barH + 10
+        );
+      }
+
+      ['m2WbcSlider', 'm2LoadSlider', 'm2OrganismSelect', 'm2DepletionSlider', 'm2ReadsSlider'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateModule2);
+      });
+
+      document.getElementById('m2ModeIllumina').addEventListener('click', function () {
+        m2SeqMode = 'illumina';
+        this.classList.add('active');
+        document.getElementById('m2ModeOnt').classList.remove('active');
+        const sl = document.getElementById('m2ReadsSlider');
+        sl.min = 1000000;
+        sl.max = 30000000;
+        sl.step = 500000;
+        sl.value = 10000000;
+        updateModule2();
+      });
+
+      document.getElementById('m2ModeOnt').addEventListener('click', function () {
+        m2SeqMode = 'ont';
+        this.classList.add('active');
+        document.getElementById('m2ModeIllumina').classList.remove('active');
+        const sl = document.getElementById('m2ReadsSlider');
+        sl.min = 50000;
+        sl.max = 500000;
+        sl.step = 25000;
+        sl.value = 200000;
+        updateModule2();
+      });
+
+      document.querySelectorAll('#m2Presets .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = btn.getAttribute('data-preset');
+          if (p === 'normal_csf') {
+            document.getElementById('m2WbcSlider').value = 0;
+            document.getElementById('m2OrganismSelect').value = 'bacteria';
+            document.getElementById('m2LoadSlider').value = 2; // 100
+            document.getElementById('m2DepletionSlider').value = 0;
+          } else if (p === 'tb_meningitis') {
+            document.getElementById('m2WbcSlider').value = 180;
+            document.getElementById('m2OrganismSelect').value = 'mycobacteria';
+            document.getElementById('m2LoadSlider').value = 1; // 10
+            document.getElementById('m2DepletionSlider').value = 0;
+          } else if (p === 'bacterial_pleo') {
+            document.getElementById('m2WbcSlider').value = 3000;
+            document.getElementById('m2OrganismSelect').value = 'bacteria';
+            document.getElementById('m2LoadSlider').value = 2; // 100
+            document.getElementById('m2DepletionSlider').value = 0;
+          } else if (p === 'depleted_bal') {
+            document.getElementById('m2WbcSlider').value = 2000;
+            document.getElementById('m2OrganismSelect').value = 'fungi';
+            document.getElementById('m2LoadSlider').value = 1.7; // ~50
+            document.getElementById('m2DepletionSlider').value = 98;
+          }
+          updateModule2();
+        });
+      });
+
+      /* =====================================================================
+         MODULE 3: NORMALIZATION LAB & ONT PHYSICS
+         ===================================================================== */
+      const LAB_A_SCENARIOS = {
+        csf: {
+          title: 'Low-Biomass Sterile CSF (5.0M Total Reads)',
+          totalReads: 5000000,
+          alertClass: 'alert alert-red',
+          alertTitle: 'Compositional Trap: High Proportional Reads (%) from Pure Kitome Noise',
+          alertBody: 'Because sterile CSF has almost no true microbial DNA, 4 reads of Cutibacterium acnes plus 1 read of Ralstonia equal 80.0% of microbial reads. Absolute RPM (0.8) and RPM-r (1.14 vs. NTC) expose this as reagent/skin kitome noise.',
+          taxa: [
+            { name: 'Cutibacterium acnes', reads: 4, ntcRpm: 0.70, role: 'trap' },
+            { name: 'Ralstonia pickettii', reads: 1, ntcRpm: 0.30, role: 'trap' }
+          ]
+        },
+        bal: {
+          title: 'High-Biomass Colonized BAL (5.0M Total Reads)',
+          totalReads: 5000000,
+          alertClass: 'alert alert-green',
+          alertTitle: 'Compositional Trap: True Invasive Mould Buried at 1.0% Proportional Reads',
+          alertBody: 'In a colonized BAL containing 1,500 oral commensal reads, 15 distributed reads of Aspergillus fumigatus represent only 0.99% of microbial reads. Yet an absolute RPM of 3.0 with 0 reads in NTC in a neutropenic host is clinically actionable invasive pulmonary aspergillosis.',
+          taxa: [
+            { name: 'Prevotella melaninogenica', reads: 620, ntcRpm: 0.0, role: 'commensal' },
+            { name: 'Veillonella parvula', reads: 410, ntcRpm: 0.0, role: 'commensal' },
+            { name: 'Streptococcus mitis', reads: 320, ntcRpm: 0.0, role: 'commensal' },
+            { name: 'Rothia mucilaginosa', reads: 150, ntcRpm: 0.0, role: 'commensal' },
+            { name: 'Aspergillus fumigatus', reads: 15, ntcRpm: 0.0, role: 'pathogen' }
+          ]
+        }
+      };
+
+      let m3LabAMode = 'csf';
+
+      function renderModule3LabA() {
+        const sc = LAB_A_SCENARIOS[m3LabAMode];
+        const totalMicrobialReads = sc.taxa.reduce(function (acc, t) { return acc + t.reads; }, 0);
+
+        const tbody = document.getElementById('m3LabATbody');
+        tbody.innerHTML = sc.taxa.map(function (t) {
+          const propPct = (t.reads / totalMicrobialReads) * 100;
+          const rpm = ClinicalEngine.computeRPM(t.reads, sc.totalReads);
+          const rpmr = ClinicalEngine.computeRPMr(rpm, t.ntcRpm);
+          const rpmrStr = rpmr === Infinity ? 'Inf (0 in NTC)' : rpmr.toFixed(2);
+          const rowBadge = t.role === 'pathogen'
+            ? '<span class="badge badge-green">True Pathogen</span>'
+            : (t.role === 'trap' ? '<span class="badge badge-red">Kitome Noise</span>' : '<span class="badge badge-slate">Commensal</span>');
+          return (
+            '<tr>' +
+            '<td><strong><em>' + t.name + '</em></strong> ' + rowBadge + '</td>' +
+            '<td class="mono">' + t.reads + '</td>' +
+            '<td class="mono"><strong>' + propPct.toFixed(2) + '%</strong></td>' +
+            '<td class="mono">' + rpm.toFixed(2) + '</td>' +
+            '<td class="mono">' + t.ntcRpm.toFixed(2) + '</td>' +
+            '<td class="mono">' + rpmrStr + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        const alertEl = document.getElementById('m3LabAAlert');
+        alertEl.className = sc.alertClass;
+        alertEl.innerHTML = '<span class="alert-title">' + sc.alertTitle + '</span>' + sc.alertBody;
+
+        // Draw Lab A Canvas
+        const canvas = document.getElementById('m3LabACanvas');
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 230);
+
+        const padL = 165;
+        const padR = 54;
+        const padT = 30;
+        const barAreaW = w - padL - padR;
+
+        ctx.font = '700 12px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillStyle = '#0F172A';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(sc.title + ' — Proportional Reads (%)', 12, 8);
+
+        const rowH = Math.min(34, (h - padT - 16) / sc.taxa.length);
+        sc.taxa.forEach(function (t, i) {
+          const propPct = (t.reads / totalMicrobialReads) * 100;
+          const y = padT + i * rowH + 6;
+          const bh = Math.max(16, rowH - 12);
+
+          // Label
+          ctx.font = 'italic 600 11.5px ' + getComputedStyle(document.body).fontFamily;
+          ctx.fillStyle = '#0F172A';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(t.name, padL - 10, y + bh / 2);
+
+          // Track
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillRect(padL, y, barAreaW, bh);
+
+          // Bar
+          const bw = Math.max(3, (propPct / 100) * barAreaW);
+          ctx.fillStyle = t.role === 'pathogen' ? '#047857' : (t.role === 'trap' ? '#B91C1C' : '#94A3B8');
+          ctx.fillRect(padL, y, bw, bh);
+
+          // Value
+          ctx.font = '700 11px ' + getComputedStyle(document.body).fontFamily;
+          ctx.fillStyle = '#0F172A';
+          ctx.textAlign = 'left';
+          ctx.fillText(propPct.toFixed(1) + '%', padL + barAreaW + 8, y + bh / 2);
+        });
+      }
+
+      document.getElementById('m3LabACsfBtn').addEventListener('click', function () {
+        m3LabAMode = 'csf';
+        this.classList.add('active');
+        document.getElementById('m3LabABalBtn').classList.remove('active');
+        renderModule3LabA();
+      });
+
+      document.getElementById('m3LabABalBtn').addEventListener('click', function () {
+        m3LabAMode = 'bal';
+        this.classList.add('active');
+        document.getElementById('m3LabACsfBtn').classList.remove('active');
+        renderModule3LabA();
+      });
+
+      function updateModule3LabB() {
+        const params = {
+          bactReads: parseInt(document.getElementById('m3OntBactReads').value, 10),
+          bactLen: parseInt(document.getElementById('m3OntBactLen').value, 10),
+          shortReads: parseInt(document.getElementById('m3OntShortReads').value, 10),
+          shortLen: parseInt(document.getElementById('m3OntShortLen').value, 10),
+          illuminaLen: parseInt(document.getElementById('m3IlluminaLen').value, 10)
+        };
+        const res = ClinicalEngine.computeOntPhysics(params);
+
+        document.getElementById('m3OntBactReadsVal').textContent = res.bactReads + ' reads';
+        document.getElementById('m3OntBactLenVal').textContent = formatNumber(res.bactLen) + ' bp';
+        document.getElementById('m3OntShortReadsVal').textContent = res.shortReads + ' reads';
+        document.getElementById('m3OntShortLenVal').textContent = formatNumber(res.shortLen) + ' bp';
+        document.getElementById('m3IlluminaLenVal').textContent = res.illuminaLen + ' bp';
+
+        document.getElementById('m3KpiBases').textContent = (res.bactBases / 1000).toFixed(1) + ' kb';
+        document.getElementById('m3KpiEquiv').textContent =
+          'Equivalent to ' + formatNumber(Math.round(res.illuminaEquivalentReads)) + ' Illumina ' + res.illuminaLen + ' bp reads';
+        document.getElementById('m3KpiReadPct').textContent = res.bactReadPct.toFixed(1) + '%';
+        document.getElementById('m3KpiBasePct').textContent = res.bactBasePct.toFixed(1) + '%';
+
+        drawModule3OntCanvas(res);
+      }
+
+      function drawModule3OntCanvas(res) {
+        const canvas = document.getElementById('m3OntCanvas');
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 175);
+
+        const padL = 16;
+        const padR = 16;
+        const barW = w - padL - padR;
+
+        function drawStackedBar(y, title, bactPct, shortPct, bactDetail, shortDetail) {
+          ctx.font = '700 11.5px ' + getComputedStyle(document.body).fontFamily;
+          ctx.fillStyle = '#0F172A';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(title, padL, y - 5);
+
+          const bh = 30;
+          const wBact = (bactPct / 100) * barW;
+          const wShort = barW - wBact;
+
+          ctx.fillStyle = '#1D4ED8';
+          ctx.fillRect(padL, y, wBact, bh);
+
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(padL + wBact, y, wShort, bh);
+
+          ctx.strokeStyle = '#94A3B8';
+          ctx.strokeRect(padL, y, barW, bh);
+
+          ctx.font = '700 11px ' + getComputedStyle(document.body).fontFamily;
+          ctx.textBaseline = 'middle';
+          if (wBact > 72) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.fillText(bactPct.toFixed(1) + '%', padL + wBact / 2, y + bh / 2);
+          }
+          if (wShort > 72) {
+            ctx.fillStyle = '#0F172A';
+            ctx.textAlign = 'center';
+            ctx.fillText(shortPct.toFixed(1) + '%', padL + wBact + wShort / 2, y + bh / 2);
+          }
+
+          ctx.font = '10.5px ' + getComputedStyle(document.body).fontFamily;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1D4ED8';
+          ctx.fillText('Long Bacterial: ' + bactDetail, padL, y + bh + 4);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#475569';
+          ctx.fillText('Short Viral/Background: ' + shortDetail, padL + barW, y + bh + 4);
+        }
+
+        drawStackedBar(
+          26,
+          '1. Proportional Read Count (%) — Underweights Long Bacterial Reads',
+          res.bactReadPct,
+          res.shortReadPct,
+          res.bactReads + ' reads (' + res.bactReadPct.toFixed(1) + '%)',
+          res.shortReads + ' reads (' + res.shortReadPct.toFixed(1) + '%)'
+        );
+
+        drawStackedBar(
+          110,
+          '2. Proportional Aligned Bases / Yield (%) — True Sequence Contribution',
+          res.bactBasePct,
+          res.shortBasePct,
+          (res.bactBases / 1000).toFixed(1) + ' kb (' + res.bactBasePct.toFixed(1) + '%)',
+          (res.shortBases / 1000).toFixed(1) + ' kb (' + res.shortBasePct.toFixed(1) + '%)'
+        );
+      }
+
+      function renderM3AmrSvg() {
+        document.getElementById('m3AmrSvgWrap').innerHTML =
+          '<svg viewBox="0 0 560 128" width="100%" height="128" role="img" aria-label="ONT physical AMR to host linkage vs Illumina short reads">' +
+          '<text x="8" y="16" font-size="11" font-weight="700" fill="#047857">ONT Single 10 kb Long Read (Direct Host-AMR Linkage)</text>' +
+          '<rect x="8" y="24" width="188" height="22" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+          '<text x="102" y="39" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">K. pneumoniae Flanking Locus</text>' +
+          '<rect x="196" y="24" width="146" height="22" rx="4" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>' +
+          '<text x="269" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">blaCTX-M-15 (ESBL)</text>' +
+          '<rect x="342" y="24" width="210" height="22" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+          '<text x="447" y="39" text-anchor="middle" font-size="10" font-weight="600" fill="#1D4ED8">K. pneumoniae Downstream Locus</text>' +
+
+          '<text x="8" y="76" font-size="11" font-weight="700" fill="#B45309">Illumina 150 bp Short Reads (Unlinked Mobile AMR Cassette)</text>' +
+          '<rect x="18" y="84" width="66" height="16" rx="3" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+          '<rect x="104" y="84" width="66" height="16" rx="3" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+          '<rect x="202" y="84" width="62" height="16" rx="3" fill="#FEF2F2" stroke="#B91C1C"/>' +
+          '<rect x="274" y="84" width="62" height="16" rx="3" fill="#FEF2F2" stroke="#B91C1C"/>' +
+          '<rect x="372" y="84" width="66" height="16" rx="3" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+          '<rect x="462" y="84" width="66" height="16" rx="3" fill="#EFF6FF" stroke="#1D4ED8"/>' +
+          '<text x="269" y="117" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">Disconnected AMR reads: ambiguous host in polymicrobial BAL (E. coli vs. K. pneumoniae)</text>' +
+          '</svg>';
+      }
+
+      ['m3OntBactReads', 'm3OntBactLen', 'm3OntShortReads', 'm3OntShortLen', 'm3IlluminaLen'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateModule3LabB);
+      });
+
+      /* =====================================================================
+         MODULE 4: CROSS-PLATFORM MATRIX & COVERAGE-MAP INSPECTOR
+         ===================================================================== */
+      const PLATFORMS = [
+        {
+          name: 'Karius Spectrum',
+          subtitle: 'Plasma mcfDNA',
+          specimens: 'Plasma (EDTA / Streck)',
+          na: 'DNA only',
+          metrics: 'MPM (Molecules Per Microliter)',
+          rules: '25% family & 3% superkingdom suppression heuristics can mask closely related co-pathogens; normalized against healthy donor cohort; mucosal barrier injury elevates commensal MPM.',
+          tat: '24–48 h',
+          amr: 'Targeted AMR markers (mecA, vanA, blaKPC, blaCTX-M) only called above high MPM depth threshold.',
+          tags: ['plasma']
+        },
+        {
+          name: 'UCSF / Delve Bio',
+          subtitle: 'Clinical CSF mNGS',
+          specimens: 'CSF',
+          na: 'DNA + RNA',
+          metrics: 'rPM, RPM-r (>=10 vs NTC), Z-score, genome coverage',
+          rules: 'Strict batch NTC kitome subtraction and clinical microbiology director review; low sensitivity for paucibacillary TB and late-presenting arboviruses requiring IgM serology.',
+          tat: '48–72 h',
+          amr: 'Not routinely reported for phenotypic susceptibility.',
+          tags: ['rna', 'csf']
+        },
+        {
+          name: 'BGI PMseq / DNBSEQ',
+          subtitle: 'Shotgun mNGS',
+          specimens: 'CSF, BAL, blood, tissue, sterile fluids',
+          na: 'DNA (RNA optional)',
+          metrics: 'SDSMRN (species-level stringently mapped reads), relative abundance, coverage %',
+          rules: 'DNA nanoball rolling-circle amplification minimizes index hopping; close-species homology spillover still occurs (e.g., A. flavus to A. oryzae).',
+          tat: '24–48 h',
+          amr: 'Optional resistance gene annotation; absence never confirms susceptibility.',
+          tags: ['rna', 'csf']
+        },
+        {
+          name: 'Illumina Explify (tNGS)',
+          subtitle: 'RPIP / UPIP Panels',
+          specimens: 'BAL, respiratory, urine, targeted panels',
+          na: 'DNA + RNA (panel)',
+          metrics: 'RPKM, target hybrid-capture coverage, semi-quantitative load',
+          rules: 'Panel-restricted (~200–300 taxa): misses novel or off-panel organisms, but resists host DNA dilution better than shotgun mNGS in purulent BAL.',
+          tat: '12–24 h',
+          amr: 'Enriched panel of >1,000 AMR markers; still requires phenotypic AST confirmation.',
+          tags: ['rna', 'rapid']
+        },
+        {
+          name: 'CZ ID',
+          subtitle: 'Open-Source Cloud Pipeline',
+          specimens: 'CSF, respiratory, plasma, tissue (research/public health)',
+          na: 'DNA + RNA',
+          metrics: 'NT & NR rPM, Z-score, contig length, % identity',
+          rules: 'Requires user-supplied NTC background model; NR translated-protein alignment excels at detecting divergent/novel RNA viruses.',
+          tat: '2–6 h compute (+ wet lab)',
+          amr: 'CARD/RGI AMR module (research surveillance use).',
+          tags: ['rna', 'csf']
+        },
+        {
+          name: 'Oxford Nanopore',
+          subtitle: 'MinION / GridION',
+          specimens: 'BAL, CSF, sterile fluids, tissue, blood culture',
+          na: 'DNA + cDNA / RNA',
+          metrics: 'Aligned bases (Yield %), mean read length, MAPQ, coverage breadth',
+          rules: 'Variable read lengths make raw Proportional Read Count misleading; supports real-time adaptive sampling for in-silico host depletion.',
+          tat: '4–8 h (real-time)',
+          amr: 'Rapid AMR detection with direct physical AMR-to-host linkage on long reads.',
+          tags: ['rna', 'csf', 'rapid']
+        }
+      ];
+
+      function renderModule4Table(filterKey) {
+        const tbody = document.getElementById('m4PlatformTbody');
+        const rows = PLATFORMS.filter(function (p) {
+          return filterKey === 'all' || p.tags.indexOf(filterKey) !== -1;
+        });
+
+        tbody.innerHTML = rows.map(function (p) {
+          const naBadge = p.na.indexOf('RNA') !== -1
+            ? '<span class="badge badge-green">' + p.na + '</span>'
+            : '<span class="badge badge-amber">' + p.na + '</span>';
+          return (
+            '<tr>' +
+            '<td><strong>' + p.name + '</strong><div style="font-size:11px; color:var(--text-muted);">' + p.subtitle + '</div></td>' +
+            '<td>' + p.specimens + '</td>' +
+            '<td>' + naBadge + '</td>' +
+            '<td class="mono" style="font-size:11.5px;">' + p.metrics + '</td>' +
+            '<td>' + p.rules + '</td>' +
+            '<td class="mono">' + p.tat + '</td>' +
+            '<td>' + p.amr + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('#m4FilterGroup .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#m4FilterGroup .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderModule4Table(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Coverage Map Inspector
+      let m4CovMode = 'true';
+      let m4Seed = 42;
+
+      function seededRand() {
+        m4Seed = (m4Seed * 1664525 + 1013904223) % 4294967296;
+        return m4Seed / 4294967296;
+      }
+
+      function drawModule4Coverage() {
+        const canvas = document.getElementById('m4CoverageCanvas');
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 260);
+
+        const padL = 44;
+        const padR = 18;
+        const plotW = w - padL - padR;
+
+        // Top panel: Full 4.4 Mb Genome Track
+        const trackY = 128;
+        const trackTop = 36;
+        const maxBarH = trackY - trackTop;
+
+        ctx.font = '700 12px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillStyle = '#0F172A';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(
+          m4CovMode === 'true'
+            ? 'Whole-Genome Alignment Track (4.4 Mb) — Distributed Loci'
+            : 'Whole-Genome Alignment Track (4.4 Mb) — Single 150 bp rRNA Pileup',
+          padL,
+          10
+        );
+
+        // Highlight conserved 16S/23S rRNA island around 1.45 Mb (33% across genome)
+        const rrnaX = padL + plotW * 0.33;
+        ctx.fillStyle = '#FEF2F2';
+        ctx.fillRect(rrnaX - 8, trackTop, 16, maxBarH);
+        ctx.strokeStyle = '#FECACA';
+        ctx.strokeRect(rrnaX - 8, trackTop, 16, maxBarH);
+
+        // Genome baseline
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, trackY);
+        ctx.lineTo(padL + plotW, trackY);
+        ctx.stroke();
+
+        // Genomic coordinate ticks
+        ctx.font = '10.5px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillStyle = '#64748B';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        [0, 1.1, 2.2, 3.3, 4.4].forEach(function (mb, idx) {
+          const tx = padL + (idx / 4) * plotW;
+          ctx.fillText(mb.toFixed(1) + ' Mb', tx, trackY + 5);
+        });
+
+        ctx.fillStyle = '#B91C1C';
+        ctx.font = '600 10px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillText('16S/23S rRNA Island', rrnaX, trackY + 20);
+
+        if (m4CovMode === 'true') {
+          // 24 distributed reads across distinct loci
+          const loci = [];
+          for (let i = 0; i < 24; i++) {
+            loci.push(0.03 + seededRand() * 0.94);
+          }
+          ctx.fillStyle = '#047857';
+          loci.forEach(function (frac) {
+            const rx = padL + frac * plotW;
+            const rh = 14 + seededRand() * 16;
+            ctx.fillRect(rx - 2, trackY - rh, 4, rh);
+          });
+
+          // Bottom zoomed locus view
+          const zoomY = 178;
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 11.5px ' + getComputedStyle(document.body).fontFamily;
+          ctx.textAlign = 'left';
+          ctx.fillText('Read Mapping Diversity (Non-Overlapping Unique Start Coordinates)', padL, zoomY);
+
+          for (let i = 0; i < 12; i++) {
+            const bx = padL + (i / 12) * (plotW - 36) + (i % 2) * 8;
+            const by = zoomY + 22 + (i % 3) * 14;
+            ctx.fillStyle = '#047857';
+            ctx.fillRect(bx, by, 34, 7);
+          }
+
+          document.getElementById('m4CovReads').textContent = '24';
+          document.getElementById('m4CovLoci').textContent = '22 / 24';
+          document.getElementById('m4CovMapq').textContent = '60';
+          document.getElementById('m4CovExplanation').innerHTML =
+            '<div class="alert alert-green" style="margin-top:0;">' +
+            '<span class="alert-title">Diagnostic Pattern: True Pathogen Hit</span>' +
+            '<ul class="clinical-list" style="margin-top:4px;">' +
+            '<li>Reads map across 22 non-overlapping housekeeping and species-specific loci throughout the 4.4 Mb genome.</li>' +
+            '<li>High Mapping Quality (MAPQ 60) confirms unique species-level alignment with minimal homology ambiguity.</li>' +
+            '<li>Even at modest read count (24 reads), broad genomic distribution strongly supports true organism presence.</li>' +
+            '</ul></div>';
+        } else {
+          // 180 reads piled tightly onto the single 150 bp conserved rRNA island
+          ctx.fillStyle = '#B91C1C';
+          ctx.fillRect(rrnaX - 4, trackTop + 4, 8, maxBarH - 4);
+
+          // Bottom zoomed pileup view
+          const zoomY = 178;
+          ctx.fillStyle = '#B91C1C';
+          ctx.font = '700 11.5px ' + getComputedStyle(document.body).fontFamily;
+          ctx.textAlign = 'left';
+          ctx.fillText('Zoomed 150 bp Conserved rRNA Island (180 Stacked Identical-Locus Reads)', padL, zoomY);
+
+          const stackX = padL + plotW * 0.28;
+          for (let row = 0; row < 6; row++) {
+            ctx.fillStyle = row % 2 === 0 ? '#B91C1C' : '#DC2626';
+            ctx.fillRect(stackX + (row % 3) * 3, zoomY + 20 + row * 8, 120, 5.5);
+          }
+          ctx.fillStyle = '#64748B';
+          ctx.font = '10.5px ' + getComputedStyle(document.body).fontFamily;
+          ctx.fillText('Depth: 180x at 1 locus | Rest of 4.4 Mb genome: 0 reads', stackX + 136, zoomY + 42);
+
+          document.getElementById('m4CovReads').textContent = '180';
+          document.getElementById('m4CovLoci').textContent = '1 / 180';
+          document.getElementById('m4CovMapq').textContent = '3';
+          document.getElementById('m4CovExplanation').innerHTML =
+            '<div class="alert alert-red" style="margin-top:0;">' +
+            '<span class="alert-title">Artifact Pattern: Conserved rRNA / Cross-Mapping Pileup</span>' +
+            '<ul class="clinical-list" style="margin-top:4px;">' +
+            '<li>Despite 180 raw reads (7.5x higher than the true hit), every read piles onto a single 150 bp conserved ribosomal RNA island.</li>' +
+            '<li>Low MAPQ (3) indicates multi-mapping ambiguity across phylogenetically related commensals or human/kitome rDNA.</li>' +
+            '<li>Always inspect genome coverage breadth before acting on an unexpected high-read hit.</li>' +
+            '</ul></div>';
+        }
+      }
+
+      document.getElementById('m4CovTrueBtn').addEventListener('click', function () {
+        m4CovMode = 'true';
+        this.classList.add('active');
+        document.getElementById('m4CovArtifactBtn').classList.remove('active');
+        drawModule4Coverage();
+      });
+
+      document.getElementById('m4CovArtifactBtn').addEventListener('click', function () {
+        m4CovMode = 'artifact';
+        this.classList.add('active');
+        document.getElementById('m4CovTrueBtn').classList.remove('active');
+        drawModule4Coverage();
+      });
+
+      document.getElementById('m4ResampleBtn').addEventListener('click', function () {
+        m4Seed += 7919;
+        drawModule4Coverage();
+      });
+
+      /* =====================================================================
+         MODULE 5: INTERACTIVE BEDSIDE REPORT ADJUDICATION LAB (4 CASES)
+         ===================================================================== */
+      const ADJUDICATION_CHOICES = [
+        'Actionable Pathogen',
+        'Opportunist / Needs Correlation',
+        'Cross-Mapping Spillover',
+        'Kitome / Commensal Noise'
+      ];
+
+      const CASES = [
+        {
+          id: 'case1',
+          platform: 'Oxford Nanopore Rapid CSF mNGS',
+          badge: 'ONT Long-Read Report',
+          vignette: '34-year-old immunocompetent patient with 3 weeks of fever, headache, cranial nerve VI palsy, basal meningeal enhancement on MRI. CSF: WBC 180/uL (85% lymphocytes), glucose 28 mg/dL, protein 165 mg/dL. Gram stain and routine bacterial culture negative.',
+          meta: [
+            { k: 'Specimen', v: 'CSF (Sterile)' },
+            { k: 'Total Reads', v: '220,000 ONT reads' },
+            { k: 'Human Host %', v: '99.4%' },
+            { k: 'NTC Status', v: 'Clean (C. acnes present)' }
+          ],
+          items: [
+            {
+              id: 'c1_mtb',
+              taxon: 'Mycobacterium tuberculosis',
+              metrics: '3 reads | Mean length: 3,200 bp (9.6 kb aligned) | MAPQ: 60 | 3 distinct loci | NTC: 0 reads',
+              correct: 'Actionable Pathogen',
+              explanation: 'Even 1 to 3 unique, long (3.2 kb), high-MAPQ M. tuberculosis reads with 0 reads in NTC are clinically actionable in subacute lymphocytic meningitis. MTB has paucibacillary CSF burden and a thick mycolic acid wall, so low read counts are expected; start RIPE + dexamethasone and send CSF Xpert Ultra and MGIT culture.'
+            },
+            {
+              id: 'c1_cacnes',
+              taxon: 'Cutibacterium acnes',
+              metrics: '12 reads | Mean length: 420 bp (5.0 kb aligned) | 80% proportional reads | Present in NTC | RPM-r = 1.4',
+              correct: 'Kitome / Commensal Noise',
+              explanation: 'Classic low-biomass compositional trap. Although 12 reads equal 80% of microbial read count, C. acnes is present in the NTC blank with RPM-r = 1.4 (far below the >=10 threshold) and represents skin/reagent kitome noise. Note also that MTB actually generated nearly twice as many aligned bases (9.6 kb vs. 5.0 kb).'
+            }
+          ]
+        },
+        {
+          id: 'case2',
+          platform: 'BGI PMseq / DNBSEQ BAL mNGS',
+          badge: 'Respiratory BAL Report',
+          vignette: '58-year-old with AML undergoing induction chemotherapy, day 14 of profound neutropenia, persistent fever despite cefepime, and peripheral pulmonary nodules with halo sign on chest CT.',
+          meta: [
+            { k: 'Specimen', v: 'Bronchoalveolar Lavage' },
+            { k: 'Total Reads', v: '18.5M DNBSEQ reads' },
+            { k: 'Human Host %', v: '96.2%' },
+            { k: 'NTC Status', v: 'Pass (No fungi in NTC)' }
+          ],
+          items: [
+            {
+              id: 'c2_aflavus',
+              taxon: 'Aspergillus flavus',
+              metrics: 'SDSMRN: 48 | Distributed coverage across 34 non-overlapping loci | NTC: 0 reads',
+              correct: 'Actionable Pathogen',
+              explanation: 'Primary invasive mould pathogen in a profoundly neutropenic host with halo sign. Distributed genome coverage across 34 loci and absence in NTC confirm true Aspergillus flavus infection; initiate mould-active therapy (voriconazole or isavuconazole) and correlate with BAL galactomannan and fungal culture.'
+            },
+            {
+              id: 'c2_aoryzae',
+              taxon: 'Aspergillus oryzae',
+              metrics: 'SDSMRN: 6 | Reads restricted to loci homologous to A. flavus | NTC: 0 reads',
+              correct: 'Cross-Mapping Spillover',
+              explanation: 'Aspergillus oryzae is the domesticated clade variant of A. flavus sharing >99% genomic identity. Low-count reads mapping to conserved regions alongside a dominant A. flavus hit represent bioinformatic cross-mapping spillover, not co-infection.'
+            },
+            {
+              id: 'c2_candida',
+              taxon: 'Candida albicans',
+              metrics: 'SDSMRN: 310 | High read count in BAL | NTC: 0 reads',
+              correct: 'Kitome / Commensal Noise',
+              explanation: 'Candida species in BAL almost universally reflect oropharyngeal/airway colonization rather than true Candida pneumonia, even when read counts exceed those of Aspergillus. Do not let high Candida reads distract from invasive mould therapy.'
+            },
+            {
+              id: 'c2_prevotella',
+              taxon: 'Prevotella melaninogenica',
+              metrics: 'SDSMRN: 840 | Oral anaerobe | NTC: 0 reads',
+              correct: 'Kitome / Commensal Noise',
+              explanation: 'Routine upper airway and oral mucosal commensal aspirated during bronchoscopy. High relative abundance in BAL does not indicate anaerobic pneumonia in the absence of aspiration abscess.'
+            }
+          ]
+        },
+        {
+          id: 'case3',
+          platform: 'Karius Spectrum Plasma mcfDNA',
+          badge: 'Plasma mcfDNA Report',
+          vignette: '47-year-old with relapsed ALL, absolute neutrophil count 0 cells/uL, severe Grade 3 oral/GI mucositis, new refractory fever and sinus pain on empiric meropenem.',
+          meta: [
+            { k: 'Specimen', v: 'Plasma (EDTA, spun <2 h)' },
+            { k: 'Assay Scope', v: 'DNA-Only (mcfDNA)' },
+            { k: 'Quantification', v: 'MPM (Molecules/uL)' },
+            { k: 'QC Status', v: 'Pass' }
+          ],
+          items: [
+            {
+              id: 'c3_prevotella',
+              taxon: 'Prevotella melaninogenica',
+              metrics: '1,850 MPM | Oral/GI mucosal anaerobe',
+              correct: 'Kitome / Commensal Noise',
+              explanation: 'Severe chemotherapy-induced mucositis disrupts mucosal barriers, flooding plasma with microbial cell-free DNA from oral and gut commensals. High MPM alone does not establish invasive pathogenicity.'
+            },
+            {
+              id: 'c3_veillonella',
+              taxon: 'Veillonella parvula',
+              metrics: '920 MPM | Oral/GI mucosal commensal',
+              correct: 'Kitome / Commensal Noise',
+              explanation: 'Parallel mucosal barrier translocation signal expected alongside Prevotella in Grade 3 mucositis.'
+            },
+            {
+              id: 'c3_rhizopus',
+              taxon: 'Rhizopus microsporus',
+              metrics: '45 MPM | Obligate angioinvasive Mucorales mould',
+              correct: 'Actionable Pathogen',
+              explanation: 'Rhizopus microsporus is an obligate angioinvasive pathogen. Even a low plasma mcfDNA signal (45 MPM) in a neutropenic host with sinus pain is an emergency requiring immediate liposomal amphotericin B, sinus/chest CT, and ENT surgical debridement evaluation.'
+            },
+            {
+              id: 'c3_kpneumo',
+              taxon: 'Klebsiella pneumoniae (AMR: blaCTX-M, blaKPC "Not Detected")',
+              metrics: '210 MPM | AMR markers: Not Detected (below AMR calling depth)',
+              correct: 'Opportunist / Needs Correlation',
+              explanation: 'Requires blood culture correlation for gram-negative translocation/bacteremia. Critically, at 210 MPM the sequencing depth is insufficient to reliably detect plasmid AMR genes. "Not Detected" for blaCTX-M/blaKPC NEVER confirms cephalosporin susceptibility and must NOT be used to de-escalate meropenem.'
+            }
+          ]
+        },
+        {
+          id: 'case4',
+          platform: 'DNA-Only CSF mNGS Report',
+          badge: 'Negative Report Trap',
+          vignette: '29-year-old presenting in late August with 4 days of high fever, confusion, asymmetric tremor, CSF WBC 95/uL (lymphocytic), normal glucose, protein 88 mg/dL. Bacterial cultures and HSV-1/2 PCR are negative. DNA-only CSF mNGS returns "No Pathogen Detected."',
+          meta: [
+            { k: 'Specimen', v: 'CSF (Sterile)' },
+            { k: 'Workflow Scope', v: 'DNA-Only Shotgun Library' },
+            { k: 'Total Reads', v: '18.4M (99.6% human)' },
+            { k: 'Report Output', v: 'No Pathogen Detected' }
+          ],
+          isWorkflowCase: true,
+          workflowQuestion: {
+            id: 'c4_dna_only',
+            prompt: 'Report Output: "No Pathogen Detected" (DNA-Only CSF mNGS). Select the correct bedside adjudication:',
+            choices: [
+              'Rule out infectious meningoencephalitis and stop all infectious workup',
+              'Recognize DNA-only blind spot for RNA viruses; order Enterovirus/Arbovirus RT-PCR, CSF IgM serology, and/or DNA+RNA mNGS',
+              'Repeat the exact same DNA-only CSF mNGS assay at higher depth to find West Nile virus',
+              'Interpret as confirmed bacterial meningitis suppressed by pleocytosis alone'
+            ],
+            correct: 'Recognize DNA-only blind spot for RNA viruses; order Enterovirus/Arbovirus RT-PCR, CSF IgM serology, and/or DNA+RNA mNGS',
+            explanation: 'DNA-only mNGS workflows omit reverse transcription (RT-cDNA) and therefore have 0% sensitivity for RNA viruses (Enteroviruses, West Nile virus, Japanese Encephalitis virus, Powassan, EEE). In late-summer febrile encephalopathy with tremor, immediately order CSF West Nile/Arbovirus IgM serology (essential because CSF viral RNA often clears early) and Enterovirus RT-PCR, or send a validated DNA+RNA CSF mNGS assay.'
+          }
+        }
+      ];
+
+      let m5ActiveCase = 0;
+      const m5Answers = {}; // itemId -> selectedChoice
+
+      function updateM5Score() {
+        let totalItems = 0;
+        let correctItems = 0;
+        CASES.forEach(function (c) {
+          if (c.isWorkflowCase) {
+            totalItems += 1;
+            if (m5Answers[c.workflowQuestion.id] === c.workflowQuestion.correct) correctItems += 1;
+          } else {
+            c.items.forEach(function (it) {
+              totalItems += 1;
+              if (m5Answers[it.id] === it.correct) correctItems += 1;
+            });
+          }
+        });
+        const answeredCount = Object.keys(m5Answers).length;
+        document.getElementById('m5ScoreBadge').textContent =
+          'Score: ' + correctItems + ' / ' + totalItems + ' Correct (' + answeredCount + ' Answered)';
+      }
+
+      function renderModule5() {
+        document.querySelectorAll('#m5CaseTabs .pill-btn').forEach(function (btn) {
+          btn.classList.toggle('active', parseInt(btn.getAttribute('data-case'), 10) === m5ActiveCase);
+        });
+
+        const c = CASES[m5ActiveCase];
+        const container = document.getElementById('m5CaseContainer');
+
+        const metaHtml = c.meta.map(function (m) {
+          return '<div><span style="color:var(--text-muted); font-size:11px; display:block;">' + m.k + '</span><strong class="mono">' + m.v + '</strong></div>';
+        }).join('');
+
+        let bodyHtml = '';
+        if (c.isWorkflowCase) {
+          const q = c.workflowQuestion;
+          const chosen = m5Answers[q.id] || null;
+          const btnsHtml = q.choices.map(function (ch) {
+            let cls = 'choice-btn';
+            if (chosen) {
+              if (ch === q.correct) cls += ' correct';
+              else if (ch === chosen && ch !== q.correct) cls += ' incorrect';
+            }
+            return '<button type="button" class="' + cls + '" data-item="' + q.id + '" data-choice="' + ch.replace(/"/g, '&quot;') + '">' + ch + '</button>';
+          }).join('');
+
+          let fbHtml = '';
+          if (chosen) {
+            const isRight = chosen === q.correct;
+            fbHtml =
+              '<div class="alert ' + (isRight ? 'alert-green' : 'alert-red') + '" style="margin-top:10px;">' +
+              '<span class="alert-title">' + (isRight ? 'Correct Clinical Adjudication' : 'Revisit Workflow Blind Spot') + '</span>' +
+              q.explanation +
+              '</div>';
+          }
+
+          bodyHtml =
+            '<div class="adjudication-row">' +
+            '<div style="font-weight:700; font-size:13.5px; color:var(--text-primary);">' + q.prompt + '</div>' +
+            '<div class="adjudication-options" style="flex-direction:column; align-items:stretch;">' + btnsHtml + '</div>' +
+            fbHtml +
+            '</div>';
+        } else {
+          bodyHtml = c.items.map(function (it) {
+            const chosen = m5Answers[it.id] || null;
+            const btnsHtml = ADJUDICATION_CHOICES.map(function (ch) {
+              let cls = 'choice-btn';
+              if (chosen) {
+                if (ch === it.correct) cls += ' correct';
+                else if (ch === chosen && ch !== it.correct) cls += ' incorrect';
+              }
+              return '<button type="button" class="' + cls + '" data-item="' + it.id + '" data-choice="' + ch + '">' + ch + '</button>';
+            }).join('');
+
+            let fbHtml = '';
+            if (chosen) {
+              const isRight = chosen === it.correct;
+              fbHtml =
+                '<div class="alert ' + (isRight ? 'alert-green' : 'alert-red') + '" style="margin-top:10px;">' +
+                '<span class="alert-title">' + (isRight ? 'Correct: ' : 'Expected: ') + it.correct + '</span>' +
+                it.explanation +
+                '</div>';
+            }
+
+            return (
+              '<div class="adjudication-row">' +
+              '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">' +
+              '<strong style="font-size:14px;"><em>' + it.taxon + '</em></strong>' +
+              '<span class="mono" style="font-size:11.5px; color:var(--text-secondary);">' + it.metrics + '</span>' +
+              '</div>' +
+              '<div class="adjudication-options">' + btnsHtml + '</div>' +
+              fbHtml +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        container.innerHTML =
+          '<div class="report-sheet">' +
+          '<div class="report-banner">' +
+          '<div><strong style="font-size:14.5px;">' + c.platform + '</strong></div>' +
+          '<span class="badge badge-blue">' + c.badge + '</span>' +
+          '</div>' +
+          '<div class="report-meta">' + metaHtml + '</div>' +
+          '<div class="report-body">' +
+          '<div class="alert alert-blue" style="margin-top:0; margin-bottom:14px;">' +
+          '<span class="alert-title">Clinical Vignette</span>' + c.vignette +
+          '</div>' +
+          bodyHtml +
+          '</div>' +
+          '</div>';
+
+        container.querySelectorAll('.choice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const itemId = btn.getAttribute('data-item');
+            const choice = btn.getAttribute('data-choice');
+            m5Answers[itemId] = choice;
+            updateM5Score();
+            renderModule5();
+          });
+        });
+
+        updateM5Score();
+      }
+
+      document.querySelectorAll('#m5CaseTabs .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          m5ActiveCase = parseInt(btn.getAttribute('data-case'), 10);
+          renderModule5();
+        });
+      });
+
+      document.getElementById('m5ResetAllBtn').addEventListener('click', function () {
+        Object.keys(m5Answers).forEach(function (k) { delete m5Answers[k]; });
+        updateM5Score();
+        renderModule5();
+      });
+
+      /* =====================================================================
+         MODULE 6: SYNDROME MODALITY SELECTOR & WARD-ROUND CHECKLIST
+         ===================================================================== */
+      const SYNDROME_CATALOG = {
+        meningoencephalitis: {
+          title: 'Culture-Negative Meningoencephalitis',
+          modality: 'Shotgun DNA + RNA CSF mNGS (e.g., UCSF/Delve dual-library CSF mNGS)',
+          rationale: 'Broad pathogen-agnostic capture of atypical bacteria, fungi, parasites, and RNA/DNA neurotropic viruses in a sterile compartment.',
+          companions: [
+            'CSF Xpert MTB/RIF Ultra & AFB culture',
+            'CSF Cryptococcal Antigen (CrAg)',
+            'Arbovirus CSF IgM serology (West Nile, JEV, Powassan)',
+            'HSV-1/2, VZV, Enterovirus targeted PCR',
+            'Autoimmune encephalitis antibody panel'
+          ],
+          blindSpots: [
+            'DNA-only assays miss all RNA viruses',
+            'Suboptimal sensitivity (~40–60%) for paucibacillary TB meningitis',
+            'Flavivirus RNA clears rapidly; IgM serology remains essential',
+            'Compartmentalized parenchymal abscesses may not shed DNA into CSF'
+          ]
+        },
+        pneumonia_bal: {
+          title: 'Immunocompromised Pneumonia / BAL',
+          modality: 'Targeted tNGS (e.g., Illumina Explify RPIP) or Quantitative BAL mNGS (+ Plasma mcfDNA if bronchoscopy unsafe)',
+          rationale: 'Targeted hybrid-capture tNGS resists heavy host leukocyte dilution in purulent BAL while capturing respiratory RNA viruses, bacteria, fungi, and key AMR markers.',
+          companions: [
+            'BAL & serum Galactomannan (Aspergillus)',
+            'Serum (1->3)-beta-D-glucan',
+            'Pneumocystis jirovecii PCR / DFA',
+            'AFB smear, liquid culture, and Xpert Ultra',
+            'Fungal culture, Legionella PCR/UAg, and respiratory viral RT-PCR'
+          ],
+          blindSpots: [
+            'Heavy oral commensals (Candida, Prevotella) bury low-read invasive moulds on proportional % metrics',
+            'Negative BAL mNGS does not exclude invasive pulmonary aspergillosis or TB',
+            'Targeted tNGS panels miss rare off-panel organisms',
+            'Absence of AMR markers on mNGS never confirms phenotypic susceptibility'
+          ]
+        },
+        endocarditis_abscess: {
+          title: 'Culture-Negative Endocarditis / Deep Abscess',
+          modality: 'Direct Valve / Tissue Bead-Beating mNGS (or 16S/ITS) when tissue is available; Plasma mcfDNA as non-invasive adjunct',
+          rationale: 'Retains diagnostic yield despite prior empiric antibiotics by detecting residual microbial DNA; mechanical bead-beating cracks biofilms and granulomas.',
+          companions: [
+            'Coxiella burnetii (Q fever) phase I/II serology',
+            'Bartonella henselae/quintana serology & PCR',
+            'Brucella serology & Tropheryma whipplei PCR',
+            'Valve/tissue histopathology (GMS, AFB, Warthin-Starry)',
+            'Extended-incubation blood cultures'
+          ],
+          blindSpots: [
+            'Plasma mcfDNA can show gut/oral commensal translocation noise in mucositis or bowel ischemia',
+            'Chemical-only lysis misses mycobacteria and moulds inside calcified valves or granulomas',
+            'Does not provide MICs for definitive endocarditis bactericidal regimen selection'
+          ]
+        },
+        disseminated_ntm: {
+          title: 'HIV-Negative Disseminated NTM / Moulds',
+          modality: 'Direct Tissue / Lymph Node / Marrow Bead-Beating mNGS (+ Plasma mcfDNA for disseminated Talaromyces / Histoplasma / NTM)',
+          rationale: 'Rapid species-level identification of slow-growing mycobacteria and endemic dimorphic fungi when paired with zirconia bead-beating.',
+          companions: [
+            'Anti-Interferon-Gamma Autoantibody (AIGA) host immunodeficiency screen',
+            'AFB liquid culture (MGIT) + phenotypic drug susceptibility testing (DST)',
+            'Fungal blood/marrow cultures & urine Histoplasma antigen',
+            'Tissue histopathology (AFB, GMS, PAS stains)',
+            'Targeted Mendelian host workup (STAT1, GATA2, IL-12R) as clinically indicated'
+          ],
+          blindSpots: [
+            'Treating the pathogen without screening for AIGA misses the underlying adult-onset immunodeficiency',
+            'Thick mycolic acid and chitin walls yield false negatives without mechanical bead-beating',
+            'Phenotypic DST remains mandatory to guide macrolide/aminoglycoside NTM therapy'
+          ]
+        }
+      };
+
+      const CHECKLIST_ITEMS = [
+        {
+          title: '1. Pre-Analytical & Workflow Fit Verified',
+          desc: 'Confirmed DNA+RNA coverage if RNA viruses are on the differential, bead-beating for mycobacteria/moulds, and prompt EDTA plasma spin.',
+          noteLine: 'Workflow scope (DNA/RNA, bead-beating, pre-analytical handling) verified'
+        },
+        {
+          title: '2. NTC Background & Kitome Screened',
+          desc: 'Verified organism is absent in No-Template Control or RPM-r >= 10; excluded kitome/skin flora (C. acnes, Ralstonia, Sphingomonas).',
+          noteLine: 'NTC blank and kitome background checked (RPM-r threshold applied)'
+        },
+        {
+          title: '3. Quantitative Normalization Checked',
+          desc: 'Evaluated absolute RPM, MPM, or ONT Aligned Bases (Yield %) rather than raw Proportional Reads (%); accounted for pleocytosis paradox.',
+          noteLine: 'Absolute RPM/MPM/aligned bases evaluated; pleocytosis effect considered'
+        },
+        {
+          title: '4. Coverage Breadth & Homology Inspected',
+          desc: 'Confirmed distributed non-overlapping genomic loci rather than a single 150 bp conserved rRNA pileup; ruled out close-species spillover.',
+          noteLine: 'Distributed genome coverage verified; cross-mapping spillover excluded'
+        },
+        {
+          title: '5. Host & Anatomical Plausibility Correlated',
+          desc: 'Distinguished obligate pathogens (MTB, Rhizopus) from airway colonization (BAL Candida) or mucositis translocation (Prevotella).',
+          noteLine: 'Organism correlated with host immunity, anatomy, and clinical syndrome'
+        },
+        {
+          title: '6. Orthogonal Testing & AMR Guardrails Applied',
+          desc: 'Ordered mandatory companion conventional assays; confirmed negative mNGS does not exclude TB/moulds and absent AMR does not confirm susceptibility.',
+          noteLine: 'Companion conventional assays ordered; negative/AMR safety guardrails applied'
+        }
+      ];
+
+      // Canonical single source of truth for Module 6 (Export Parity)
+      const AdjudicationState = {
+        syndromeKey: 'meningoencephalitis',
+        specimenText: null,
+        organismText: null,
+        checks: [false, false, false, false, false, false]
+      };
+
+      function renderModule6() {
+        // Syndrome pills
+        const pillWrap = document.getElementById('m6SyndromePills');
+        pillWrap.innerHTML = '';
+        Object.keys(SYNDROME_CATALOG).forEach(function (key) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill-btn' + (key === AdjudicationState.syndromeKey ? ' active' : '');
+          btn.textContent = SYNDROME_CATALOG[key].title;
+          btn.addEventListener('click', function () {
+            AdjudicationState.syndromeKey = key;
+            renderModule6();
+          });
+          pillWrap.appendChild(btn);
+        });
+
+        // Syndrome details
+        const syn = SYNDROME_CATALOG[AdjudicationState.syndromeKey];
+        document.getElementById('m6SyndromeDetail').innerHTML =
+          '<div class="section-label">Recommended Sequencing Modality</div>' +
+          '<div style="font-size:14px; font-weight:700; color:var(--blue); margin-bottom:6px;">' + syn.modality + '</div>' +
+          '<p style="margin:0 0 12px 0; font-size:12.5px; color:var(--text-secondary);">' + syn.rationale + '</p>' +
+          '<div class="section-label" style="color:var(--green);">Mandatory Companion Conventional Tests</div>' +
+          '<ul class="clinical-list" style="margin-bottom:12px;">' +
+          syn.companions.map(function (item) { return '<li>' + item + '</li>'; }).join('') +
+          '</ul>' +
+          '<div class="section-label" style="color:var(--amber);">Key Diagnostic Blind Spots</div>' +
+          '<ul class="clinical-list">' +
+          syn.blindSpots.map(function (item) { return '<li>' + item + '</li>'; }).join('') +
+          '</ul>';
+
+        // Checklist
+        const clWrap = document.getElementById('m6ChecklistContainer');
+        clWrap.innerHTML = '';
+        CHECKLIST_ITEMS.forEach(function (item, idx) {
+          const label = document.createElement('label');
+          label.className = 'checklist-item';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = AdjudicationState.checks[idx];
+          cb.addEventListener('change', function () {
+            AdjudicationState.checks[idx] = cb.checked;
+            updateModule6NotePreview();
+          });
+          const textDiv = document.createElement('div');
+          textDiv.innerHTML =
+            '<div style="font-size:12.5px; font-weight:700; color:var(--text-primary);">' + item.title + '</div>' +
+            '<div style="font-size:12px; color:var(--text-secondary);">' + item.desc + '</div>';
+          label.appendChild(cb);
+          label.appendChild(textDiv);
+          clWrap.appendChild(label);
+        });
+
+        updateModule6NotePreview();
+      }
+
+      function updateModule6NotePreview() {
+        const done = AdjudicationState.checks.filter(Boolean).length;
+        document.getElementById('m6CheckProgress').textContent = done + ' / 6 Verified';
+        // Canonical serialization directly from engine state
+        document.getElementById('m6NotePreview').textContent = ClinicalEngine.serializeConsultNote(AdjudicationState);
+      }
+
+      document.getElementById('m6InputSpecimen').addEventListener('input', function (e) {
+        const v = e.target.value;
+        AdjudicationState.specimenText = v.trim() === '' ? null : v;
+        updateModule6NotePreview();
+      });
+
+      document.getElementById('m6InputOrganism').addEventListener('input', function (e) {
+        const v = e.target.value;
+        AdjudicationState.organismText = v.trim() === '' ? null : v;
+        updateModule6NotePreview();
+      });
+
+      document.getElementById('m6ResetCheckBtn').addEventListener('click', function () {
+        AdjudicationState.checks = [false, false, false, false, false, false];
+        AdjudicationState.specimenText = null;
+        AdjudicationState.organismText = null;
+        document.getElementById('m6InputSpecimen').value = '';
+        document.getElementById('m6InputOrganism').value = '';
+        document.getElementById('m6CopyStatus').textContent = '';
+        renderModule6();
+      });
+
+      document.getElementById('m6CopyNoteBtn').addEventListener('click', function () {
+        const noteText = ClinicalEngine.serializeConsultNote(AdjudicationState);
+        const statusEl = document.getElementById('m6CopyStatus');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(noteText).then(function () {
+            statusEl.textContent = 'Clinical adjudication note copied to clipboard.';
+          }).catch(function () {
+            fallbackCopyText(noteText, statusEl);
+          });
+        } else {
+          fallbackCopyText(noteText, statusEl);
+        }
+      });
+
+      function fallbackCopyText(text, statusEl) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          statusEl.textContent = 'Clinical adjudication note copied to clipboard.';
+        } catch (err) {
+          statusEl.textContent = 'Select and copy the note text from the preview box below.';
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =====================================================================
+         INITIALIZATION & RESIZE HANDLING
+         ===================================================================== */
+      function initStudio() {
+        renderModule1();
+        updateModule2();
+        renderModule3LabA();
+        updateModule3LabB();
+        renderM3AmrSvg();
+        renderModule4Table('all');
+        drawModule4Coverage();
+        renderModule5();
+        renderModule6();
+      }
+
+      window.addEventListener('resize', function () {
+        const activePanel = document.querySelector('.module-panel.active');
+        if (!activePanel) return;
+        if (activePanel.id === 'mod2') updateModule2();
+        if (activePanel.id === 'mod3') {
+          renderModule3LabA();
+          updateModule3LabB();
+        }
+        if (activePanel.id === 'mod4') drawModule4Coverage();
+      });
+
+      // Expose read-only engine reference for automated audit verification
+      window.__MNGS_STUDIO__ = {
+        ClinicalEngine: ClinicalEngine,
+        AdjudicationState: AdjudicationState,
+        ORGANISM_CATALOG: ORGANISM_CATALOG
+      };
+
+      initStudio();
+    })();
+  </script>
+</body>
+</html>

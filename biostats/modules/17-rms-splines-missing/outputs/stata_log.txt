@@ -1,0 +1,26 @@
+================================================================================
+Module 17 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH or /Applications/Stata*)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/17-rms-splines-missing/`:
+
+    stata-mp -b do code/mod17.do
+
+Expected outputs produced by `code/mod17.do`:
+  1. outputs/stata_log.txt                        (full Stata session log)
+  2. outputs/out_stata.json                       (parity-checked JSON metrics)
+  3. outputs/stata_figs/mod17_rcs_potassium.svg   (4-knot RCS mortality curve)
+
+Stata commands exercised:
+  - `mkspline k_rcs = potassium, cubic knots(...)`
+  - `logit` + `roctab` + bootstrap optimism loop (`bsample`)
+  - `mi set flong` + `mi register imputed` + `mi impute regress ..., add(10)`
+  - `mi estimate: mean ...` and `mi estimate: logit ...` (Rubin's Rules + FMI)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/17-rms-splines-missing
+================================================================================

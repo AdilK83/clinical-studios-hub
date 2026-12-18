@@ -1,0 +1,20 @@
+================================================================================
+Module 21 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/21-deep-learning-foundations/`:
+
+    stata-mp -b do code/mod21.do
+
+Expected outputs produced by `code/mod21.do`:
+  1. outputs/stata_log.txt                     (full Stata & Mata session log)
+  2. outputs/out_stata.json                    (parity-checked JSON metrics)
+  3. outputs/stata_figs/mod21_mlp_vs_rcs.svg   (ReLU MLP vs. Harrell RCS plot)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/21-deep-learning-foundations
+================================================================================

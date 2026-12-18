@@ -1,0 +1,24 @@
+================================================================================
+Module 19 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/19-bayesian-prior-workflow/`:
+
+    stata-mp -b do code/mod19.do
+
+Expected outputs produced by `code/mod19.do`:
+  1. outputs/stata_log.txt                        (full Stata session log)
+  2. outputs/m1_{flat,weak,skep,opt}.dta          (4-prior MCMC posterior draws)
+  3. outputs/m{0,2,3}_*.dta & bayesstats ic       (nested model comparison)
+  4. outputs/m2_ppc.dta & bayesstats ppvalues     (posterior predictive checks)
+
+Note: Stata's `normal(mean, var)` prior syntax parameterizes by VARIANCE
+(e.g., SD = 0.355 -> `normal(0, 0.126025)`; SD = 10 -> `normal(0, 100)`).
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/19-bayesian-prior-workflow
+================================================================================

@@ -1,0 +1,25 @@
+================================================================================
+Module 16 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/16-trial-design-sequential/`:
+
+    stata-mp -b do code/mod16.do
+
+Expected outputs produced by `code/mod16.do`:
+  1. outputs/stata_log.txt                   (full Stata session log)
+  2. outputs/out_stata.json                  (parity-checked JSON metrics)
+  3. outputs/stata_figs/mod16_ancova.svg     (ANCOVA baseline vs. follow-up plot)
+
+Notes on Stata 17/18 commands verified in `code/mod16.do`:
+  - `regress` for post-score, change-score, ANCOVA, and Grizzle carryover tests
+  - `mixed` (and commented `pkcross` syntax) for 2x2 crossover decomposition
+  - `gsbounds` (Stata 18) syntax for O'Brien-Fleming and Pocock stopping bounds
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/16-trial-design-sequential
+================================================================================

@@ -1261,15 +1261,7 @@
         const versionEl = document.createElement("span");
         versionEl.className = "meta-version";
         versionEl.textContent = studio.version;
-          if (studio.path) {
-            fetch(`${studio.path}index.html`, { cache: "no-store" })
-              .then((r) => (r.ok ? r.text() : ""))
-              .then((html) => {
-                const m = html.match(/<meta\s+name="studio-version"\s+content="([^"]+)"/i);
-                if (m) versionEl.textContent = `v${m[1]}`;
-              })
-              .catch(() => {});
-          }
+
         metaEl.appendChild(versionEl);
 
         const sepEl = document.createElement("span");

@@ -1302,7 +1302,7 @@
         arrowEl.textContent = "\u2192";
         openLink.appendChild(arrowEl);
 
-        if (!studio.noOffline) { actionsEl.appendChild(openLink); }
+        actionsEl.appendChild(openLink);
 
         const downloadLink = document.createElement("a");
         downloadLink.className = "action-download";
@@ -1321,7 +1321,7 @@
         const printUrl = document.createElement("span");
         printUrl.className = "print-url";
         printUrl.textContent = "Path: " + studio.path;
-        if (!studio.noOffline) { actionsEl.appendChild(printUrl); }
+        actionsEl.appendChild(printUrl);
 
         li.appendChild(actionsEl);
         return li;

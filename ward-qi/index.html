@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <title>Ward Focus-Cycle QI Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Offline Queue Banner -->
+  <button
+    type="button"
+    id="offline-banner"
+    class="offline-banner hidden"
+    aria-live="polite"
+  >
+    <span id="offline-banner-text">1 entry saved offline — Tap to Sync</span>
+  </button>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Compact Sticky Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <span class="brand-mark" aria-hidden="true">QI</span>
+          <h1 class="brand-title">Ward Focus-Cycle</h1>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="btn-standard-card"
+            class="btn-ghost"
+            aria-haspopup="dialog"
+          >
+            Standard Card
+          </button>
+          <button
+            type="button"
+            id="btn-change-pin"
+            class="btn-ghost"
+            aria-haspopup="dialog"
+          >
+            Change PIN
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Module + Mode Strip -->
+      <div class="context-bar">
+        <div class="module-row">
+          <div class="module-identity">
+            <span id="active-module-badge" class="module-badge">ETT_01</span>
+            <span id="active-phase-pill" class="phase-pill">Baseline</span>
+          </div>
+          <label class="module-switch-wrap">
+            <span class="sr-only">Switch Module</span>
+            <select id="module-selector" class="module-select" aria-label="Switch Module"></select>
+          </label>
+        </div>
+
+        <p id="active-module-title" class="module-title">Loading module configuration...</p>
+
+        <!-- Mode Toggle Tabs -->
+        <div class="mode-tabs" role="tablist" aria-label="Audit Mode">
+          <button
+            type="button"
+            id="tab-mode-a"
+            class="mode-tab active"
+            role="tab"
+            aria-selected="true"
+            data-mode="modeA"
+          >
+            <span class="mode-tab-main">Bedside Glance</span>
+            <span class="mode-tab-sub">Mode A</span>
+          </button>
+          <button
+            type="button"
+            id="tab-mode-b"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            data-mode="modeB"
+          >
+            <span class="mode-tab-main">Procedure Spot-Check</span>
+            <span class="mode-tab-sub">Mode B</span>
+          </button>
+        </div>
+
+        <!-- Mode B Sub-card Pills (shown when Mode B is active) -->
+        <div id="submode-bar" class="submode-bar hidden" role="group" aria-label="Procedure Spot-Check Type"></div>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="main-content">
+      <form id="audit-form" novalidate>
+        <!-- Compact Metadata Selectors -->
+        <section class="meta-section" aria-label="Audit Context">
+          <div class="meta-group">
+            <span class="meta-label">Ward / Unit</span>
+            <div id="ward-selector" class="seg-grid seg-grid-wards" role="radiogroup" aria-label="Ward or Unit"></div>
+          </div>
+
+          <div class="meta-row-split">
+            <div class="meta-group">
+              <span class="meta-label">Shift</span>
+              <div id="shift-selector" class="seg-grid seg-grid-3" role="radiogroup" aria-label="Shift"></div>
+            </div>
+            <div class="meta-group">
+              <span class="meta-label">Role</span>
+              <div id="role-selector" class="seg-grid seg-grid-2" role="radiogroup" aria-label="Role"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sub-Mode Descriptor -->
+        <div class="section-heading-row">
+          <h2 id="checks-heading" class="section-heading">Bedside Glance Checks</h2>
+          <span id="checks-progress" class="checks-progress">0 / 4</span>
+        </div>
+
+        <!-- 4 Binary Check Cards -->
+        <section id="checks-container" class="checks-list" aria-label="Audit Checks"></section>
+
+        <!-- Conditional Barrier Selector -->
+        <section id="barrier-section" class="card barrier-card hidden" aria-label="Primary Barrier">
+          <div class="barrier-header">
+            <h2 class="barrier-title">Primary Barrier</h2>
+            <span class="required-tag">Required</span>
+          </div>
+          <p class="barrier-help">Select the main system factor for any item marked No or Equip N/A.</p>
+          <div id="barrier-options" class="barrier-list" role="radiogroup" aria-label="Primary Barrier"></div>
+        </section>
+
+        <!-- Optional 1-Line Note -->
+        <section class="card note-card">
+          <div class="note-header">
+            <label for="free-note" class="note-label">Operational Note (Optional)</label>
+            <span id="note-counter" class="note-counter">0 / 140</span>
+          </div>
+          <input
+            type="text"
+            id="free-note"
+            class="note-input"
+            maxlength="140"
+            autocomplete="off"
+            placeholder="Concrete friction only (e.g., crank jammed, 12 Fr catheter out of stock)"
+          >
+        </section>
+
+        <!-- Submit Area -->
+        <div class="submit-block">
+          <p id="form-hint" class="form-hint" aria-live="polite">Complete all 4 checks to submit.</p>
+          <button type="submit" id="btn-submit" class="btn-primary" disabled>
+            Log Audit Entry
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Persistent Zero-PHI Footer -->
+    <footer class="phi-footer" role="contentinfo">
+      Anonymous system audit. Do not enter patient names, UHID/CR numbers, bed numbers, or staff names.
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Ward PIN Gate Modal -->
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-header">
+        <h2 id="pin-modal-title" class="modal-title">Enter Ward PIN</h2>
+        <button type="button" id="btn-pin-close" class="btn-icon hidden" aria-label="Close">Close</button>
+      </div>
+      <p class="modal-desc">Enter the 4-digit unit PIN to unlock auditing on this device. PIN is validated server-side on submission.</p>
+      <form id="pin-form" novalidate>
+        <label for="pin-input" class="sr-only">4-digit Ward PIN</label>
+        <input
+          type="password"
+          id="pin-input"
+          class="pin-input"
+          inputmode="numeric"
+          pattern="[0-9]{4}"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="0000"
+          required
+        >
+        <p id="pin-error" class="pin-error hidden" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" id="btn-pin-cancel" class="btn-secondary hidden">Cancel</button>
+          <button type="submit" id="btn-pin-save" class="btn-primary">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Standard Card Reference Modal -->
+  <div id="standard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="std-modal-title">
+    <div class="modal-panel modal-panel-lg">
+      <div class="modal-header">
+        <div>
+          <span id="std-module-id" class="module-badge">ETT_01</span>
+          <h2 id="std-modal-title" class="modal-title">Clinical Standard Card</h2>
+        </div>
+        <button type="button" id="btn-std-close" class="btn-icon" aria-label="Close Standard Card">Close</button>
+      </div>
+      <div id="std-modal-body" class="std-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

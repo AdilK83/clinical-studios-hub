@@ -1,0 +1,455 @@
+{
+  "activeModuleId": "ETT_01",
+  "activePhase": "Baseline",
+  "endpointUrl":  "https://script.google.com/macros/s/AKfycbx_jWIaLb4DTtIN2x0JwRYPo0wBXlGOg4hto3arnsEw1xUZTSQiudr4vNiKYIRInbrq/exec",
+  "wards": [
+    "Ward A",
+    "Ward B",
+    "Medicine ICU",
+    "Step-Down"
+  ],
+  "shifts": [
+    "Morning",
+    "Evening",
+    "Night"
+  ],
+  "roles": [
+    "Resident",
+    "Nursing Officer"
+  ],
+  "barriers": [
+    {
+      "code": "B1_Supply",
+      "label": "Supply or equipment missing/broken"
+    },
+    {
+      "code": "B2_Workload",
+      "label": "Workload or staffing crunch"
+    },
+    {
+      "code": "B3_Handover",
+      "label": "Handover or unclear role ownership"
+    },
+    {
+      "code": "B4_Protocol",
+      "label": "Protocol unclear or training gap"
+    },
+    {
+      "code": "B5_Clinical_Exception",
+      "label": "Documented clinical contraindication"
+    }
+  ],
+  "modules": [
+    {
+      "id": "ETT_01",
+      "shortName": "ET Tube Care",
+      "title": "ET Tube Care (VAP & Airway Safety)",
+      "modes": {
+        "modeA": {
+          "subMode": "Mode_A_Glance",
+          "label": "Bedside Glance",
+          "checks": [
+            {
+              "id": "C1",
+              "text": "Tube depth (cm at lip/teeth) documented and fixation clean/secure"
+            },
+            {
+              "id": "C2",
+              "text": "Head-of-bed verified 30 to 45 degrees"
+            },
+            {
+              "id": "C3",
+              "text": "Cuff pressure 20 to 30 cmH2O verified by manometer"
+            },
+            {
+              "id": "C4",
+              "text": "Circuit patent (HME dated/humidifier filled, no loops) and suction jar (<2/3 full, dated) + oral kit at bedside"
+            }
+          ]
+        },
+        "modeB": [
+          {
+            "subMode": "Mode_B_Suction",
+            "label": "Suctioning Technique",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Performed as needed (clinical indication), not rigid routine schedule"
+              },
+              {
+                "id": "C2",
+                "text": "Catheter size <= 50% of ETT internal diameter (e.g., 10-12 Fr for 7.0-7.5 mm tube)"
+              },
+              {
+                "id": "C3",
+                "text": "Aseptic technique (hand hygiene, single-use sterile catheter, no dipping into open stock bottle; sterile fluid flush)"
+              },
+              {
+                "id": "C4",
+                "text": "Shallow/pre-measured depth, suction on withdrawal only, pass under 15 seconds"
+              }
+            ]
+          },
+          {
+            "subMode": "Mode_B_Oral",
+            "label": "Oral Care",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Mechanical toothbrushing performed with soft brush"
+              },
+              {
+                "id": "C2",
+                "text": "Sterile or HICC-approved safe water used (no unboiled hospital tap water)"
+              },
+              {
+                "id": "C3",
+                "text": "Oropharyngeal/subglottic secretions cleared prior to cuff check or repositioning"
+              },
+              {
+                "id": "C4",
+                "text": "Performed per shift schedule (q6-8h) and documented on flowsheet"
+              }
+            ]
+          }
+        ]
+      },
+      "standardCard": {
+        "goal": "Prevent ventilator-associated pneumonia (VAP) and unplanned extubation through consistent airway maintenance.",
+        "rules": [
+          "Verify ETT depth in cm at lip or teeth every shift and confirm clean, tension-free fixation.",
+          "Maintain head-of-bed elevation at 30 to 45 degrees unless clinically contraindicated (e.g., spine instability, severe shock).",
+          "Check cuff pressure with a calibrated manometer (target 20 to 30 cmH2O); finger palpation does not qualify as Yes.",
+          "Keep ventilator circuit free of condensate loops, date HME filters, keep suction canister under 2/3 full, and stock oral care kit at bedside.",
+          "Suction only for clinical indications (coarse secretions, rising peak pressure, desaturation, sawtooth flow waveform) using catheter <= 50% ETT ID, sterile single-use technique, shallow depth, and < 15 seconds per pass.",
+          "Perform mechanical toothbrushing q6-8h with sterile or HICC-approved water and clear oropharyngeal secretions before cuff checks or turning.",
+          "Suction Flushing & Water Safety: Never dip a used suction catheter into a stock bottle. Use single-use sterile 0.9% saline ampoules or a poured single-use cup per episode; discard opened capped flush bottles at 24 hours (labeled with date/time). Avoid routine saline instillation (lavage) down the ETT.",
+          "Open vs. Closed Suctioning: Prefer closed in-line suction for high PEEP (>= 8-10 cmH2O), high FiO2 (>= 0.60), airborne/droplet pathogens (e.g., pulmonary TB, influenza), or frequent suctioning (> 6/day). Do not change closed suction systems routinely every 24 hours; replace only when visibly soiled, malfunctioning, or per manufacturer-validated interval.",
+          "Suspected Blocked Tube Rescue: Call for senior help and airway trolley; switch to 100% FiO2 and disconnect ventilator to hand-bag with BVM; attempt lubricated suction catheter passage and check for kinking or biting; if catheter cannot pass and ventilation fails, deflate cuff, extubate immediately, and support with BVM or supraglottic airway."
+        ],
+        "scoringNotes": "Mark Equip N/A if a required tool (e.g., cuff manometer, correctly sized catheter, soft toothbrush) is unavailable on the unit. Mark Contraindicated only when a documented clinical exception applies."
+      }
+    },
+    {
+      "id": "CVC_02",
+      "shortName": "Central Line Care",
+      "title": "Central Line Care (CLABSI & Line Safety)",
+      "modes": {
+        "modeA": {
+          "subMode": "Mode_A_Glance",
+          "label": "Bedside Glance",
+          "checks": [
+            {
+              "id": "C1",
+              "text": "Daily clinical necessity documented (or removal ordered)"
+            },
+            {
+              "id": "C2",
+              "text": "Dressing clean, dry, intact, and dated"
+            },
+            {
+              "id": "C3",
+              "text": "Insertion site visible/inspected with no erythema, oozing, or swelling"
+            },
+            {
+              "id": "C4",
+              "text": "All ports capped/clean and 70% alcohol or CHG hub swabs stocked at bedside"
+            }
+          ]
+        },
+        "modeB": [
+          {
+            "subMode": "Mode_B_Insertion",
+            "label": "Line Insertion",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Real-time ultrasound guidance used for cannulation"
+              },
+              {
+                "id": "C2",
+                "text": "Maximal sterile barrier precautions maintained (cap, mask, sterile gown, gloves, full-body drape)"
+              },
+              {
+                "id": "C3",
+                "text": "2% CHG-alcohol skin prep applied and allowed to dry completely"
+              },
+              {
+                "id": "C4",
+                "text": "Post-procedure tip position and complication check (CXR/USG) completed"
+              }
+            ]
+          }
+        ]
+      },
+      "standardCard": {
+        "goal": "Prevent central line-associated bloodstream infection (CLABSI) and mechanical insertion complications.",
+        "rules": [
+          "Review central venous access daily during rounds and document active clinical necessity or place a removal order.",
+          "Inspect transparent dressing for integrity, dryness, and date; replace immediately if damp, loose, or visibly soiled.",
+          "Visually inspect and palpate through intact dressing for tenderness, erythema, purulence, or swelling.",
+          "Keep all needleless connectors/ports capped and clean; scrub the hub with 70% alcohol or CHG before every access.",
+          "During insertion, use real-time ultrasound, full maximal sterile barrier precautions, and 2% CHG-alcohol allowed to dry completely before puncture.",
+          "Confirm catheter tip position and rule out pneumothorax or malposition via CXR or bedside ultrasound before routine use."
+        ],
+        "scoringNotes": "Mark Equip N/A if USG probe cover, CHG prep, or sterile full-body drape is unavailable. Mark Contraindicated if a documented patient factor precludes an element (e.g., CHG allergy)."
+      }
+    },
+    {
+      "id": "FOLEY_03",
+      "shortName": "Foley Catheter Care",
+      "title": "Foley Catheter Care (CAUTI Prevention)",
+      "modes": {
+        "modeA": {
+          "subMode": "Mode_A_Glance",
+          "label": "Bedside Glance",
+          "checks": [
+            {
+              "id": "C1",
+              "text": "Valid daily clinical indication documented"
+            },
+            {
+              "id": "C2",
+              "text": "Closed drainage system intact (seal unbroken)"
+            },
+            {
+              "id": "C3",
+              "text": "Bag below bladder level, off the floor, tubing free of dependent loops"
+            },
+            {
+              "id": "C4",
+              "text": "Catheter properly secured to thigh or abdomen without traction"
+            }
+          ]
+        },
+        "modeB": [
+          {
+            "subMode": "Mode_B_Insertion",
+            "label": "Catheter Insertion",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Aseptic insertion technique and sterile field maintained throughout"
+              },
+              {
+                "id": "C2",
+                "text": "Single-use sterile lubricant and appropriately sized catheter used"
+              },
+              {
+                "id": "C3",
+                "text": "Balloon inflated only after clear urine return (no trauma)"
+              },
+              {
+                "id": "C4",
+                "text": "Connected immediately to sterile closed drainage bag and secured"
+              }
+            ]
+          }
+        ]
+      },
+      "standardCard": {
+        "goal": "Reduce catheter-associated urinary tract infection (CAUTI) and urethral trauma.",
+        "rules": [
+          "Confirm a valid daily clinical indication (e.g., acute urinary retention, strict hourly output in critical illness, perioperative use, stage 3-4 sacral ulcer healing).",
+          "Maintain an unbroken closed drainage system; never disconnect catheter from tubing for routine sampling.",
+          "Position drainage bag below bladder level and off the floor at all times, with unobstructed downward flow and no dependent loops.",
+          "Secure catheter to thigh or lower abdomen to prevent meatal traction and urethral erosion.",
+          "Use strict aseptic technique, single-use sterile lubricant, smallest effective French size, and inflate balloon only after confirmed urine return."
+        ],
+        "scoringNotes": "Mark Equip N/A if securement devices or single-use sterile lubricant packets are out of stock. Mark Contraindicated only for documented urologic or surgical exceptions."
+      }
+    },
+    {
+      "id": "BCX_04",
+      "shortName": "Blood Culture",
+      "title": "Blood Culture Technique (Contamination Reduction)",
+      "modes": {
+        "modeA": {
+          "subMode": "Mode_A_Glance",
+          "label": "Trolley Readiness Proxy",
+          "checks": [
+            {
+              "id": "C1",
+              "text": "Pre-assembled blood culture kits stocked on procedure trolley"
+            },
+            {
+              "id": "C2",
+              "text": "2% CHG-alcohol skin prep swabs available and within expiry"
+            },
+            {
+              "id": "C3",
+              "text": "70% alcohol wipes available for bottle septa"
+            },
+            {
+              "id": "C4",
+              "text": "Aerobic/anaerobic bottle pairs stocked and within expiry"
+            }
+          ]
+        },
+        "modeB": [
+          {
+            "subMode": "Mode_B_Draw",
+            "label": "Active Blood Draw",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Peripheral venipuncture used (not drawn via existing line unless CRBSI workup)"
+              },
+              {
+                "id": "C2",
+                "text": "2% CHG-alcohol skin prep allowed to air-dry fully with no re-palpation"
+              },
+              {
+                "id": "C3",
+                "text": "Culture bottle septa disinfected with 70% alcohol prior to inoculation"
+              },
+              {
+                "id": "C4",
+                "text": "Adequate adult volume inoculated (8-10 mL per bottle; 2 sets where indicated)"
+              }
+            ]
+          }
+        ]
+      },
+      "standardCard": {
+        "goal": "Keep blood culture contamination below 3% and maximize pathogen yield through standardized collection.",
+        "rules": [
+          "Stock procedure trolleys with pre-assembled blood culture kits, in-date 2% CHG-alcohol swabs, 70% alcohol wipes, and paired aerobic/anaerobic bottles.",
+          "Draw blood cultures by fresh peripheral venipuncture; use an existing central line only when paired peripheral + line cultures are ordered for CRBSI evaluation.",
+          "Scrub skin with 2% CHG-alcohol and allow full air-drying (30 seconds) with zero re-palpation of the puncture site.",
+          "Remove plastic flip-caps and scrub bottle rubber septa with 70% alcohol; allow to dry before inoculating.",
+          "Inoculate 8 to 10 mL per adult bottle (16 to 20 mL per set) and collect 2 sets from separate sites when clinically indicated."
+        ],
+        "scoringNotes": "Mark Contraindicated for C1 in Mode B if a paired catheter-blood draw is explicitly ordered for suspected CRBSI, or for C4 in pediatric/low-weight patients."
+      }
+    },
+    {
+      "id": "TRANS_05",
+      "shortName": "Patient Transport",
+      "title": "Intra-Hospital Patient Transport",
+      "modes": {
+        "modeA": {
+          "subMode": "Mode_A_Glance",
+          "label": "Trolley Readiness Proxy",
+          "checks": [
+            {
+              "id": "C1",
+              "text": "Portable O2 cylinder checked with adequate pressure reserve"
+            },
+            {
+              "id": "C2",
+              "text": "Transport monitor and infusion pumps fully charged"
+            },
+            {
+              "id": "C3",
+              "text": "Working emergency airway bag, ambu, suction, and rescue drugs sealed/ready"
+            },
+            {
+              "id": "C4",
+              "text": "Laminated Ticket-to-Ride checklist attached to transport trolley"
+            }
+          ]
+        },
+        "modeB": [
+          {
+            "subMode": "Mode_B_Event",
+            "label": "Active Transport",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Receiving unit or radiology confirmed ready prior to departure"
+              },
+              {
+                "id": "C2",
+                "text": "Lines, tubes, and drains secured before trolley transfer"
+              },
+              {
+                "id": "C3",
+                "text": "Escort qualification matches patient acuity"
+              },
+              {
+                "id": "C4",
+                "text": "Structured SBAR handover completed at receiving unit"
+              }
+            ]
+          }
+        ]
+      },
+      "standardCard": {
+        "goal": "Eliminate preventable physiological deterioration, oxygen depletion, and line dislodgement during intra-hospital transfers.",
+        "rules": [
+          "Verify portable O2 cylinder pressure provides at least twice the expected transport duration plus 30 minutes reserve.",
+          "Keep transport monitors and syringe/infusion pumps docked and charged between transfers.",
+          "Maintain a sealed, checked emergency airway bag (self-inflating bag, masks, laryngoscope, suction, rescue drugs) on the transfer trolley.",
+          "Confirm receiving unit or imaging suite readiness before leaving the ward to avoid corridor delays.",
+          "Secure all IV lines, ETTs, chest tubes, and drains prior to bed-to-trolley transfer, match escort clinical level to acuity, and perform structured SBAR handover on arrival."
+        ],
+        "scoringNotes": "Mark Equip N/A if transport monitors, cylinders, or laminated checklists are unavailable on the ward. Mark Contraindicated only for time-critical emergency transfers where a documented exception applies."
+      }
+    },
+    {
+      "id": "HH_06",
+      "shortName": "Hand Hygiene",
+      "title": "Hand Hygiene (WHO 5 Moments)",
+      "modes": {
+        "modeA": {
+          "subMode": "Mode_A_Glance",
+          "label": "Point-of-Care Supply Proxy",
+          "checks": [
+            {
+              "id": "C1",
+              "text": "Bedside ABHR dispenser present and functional at point of care"
+            },
+            {
+              "id": "C2",
+              "text": "ABHR bottle not expired and >20% full"
+            },
+            {
+              "id": "C3",
+              "text": "Ward sink stocked with liquid soap and single-use paper towels"
+            },
+            {
+              "id": "C4",
+              "text": "WHO 5 Moments visual cue visible at nursing station/washbasin"
+            }
+          ]
+        },
+        "modeB": [
+          {
+            "subMode": "Mode_B_Moments",
+            "label": "Observed Opportunity",
+            "checks": [
+              {
+                "id": "C1",
+                "text": "Moment 1 or 2 performed (before patient / before aseptic task)"
+              },
+              {
+                "id": "C2",
+                "text": "Moment 3, 4, or 5 performed (after fluid / patient / surroundings)"
+              },
+              {
+                "id": "C3",
+                "text": "Adequate volume and duration (20-30 s ABHR or 40-60 s soap and water)"
+              },
+              {
+                "id": "C4",
+                "text": "Bare-below-elbows / no gloved re-use across patients observed"
+              }
+            ]
+          }
+        ]
+      },
+      "standardCard": {
+        "goal": "Sustain point-of-care alcohol-based hand rub (ABHR) availability and adherence to the WHO 5 Moments.",
+        "rules": [
+          "Ensure a functional, in-date ABHR dispenser (>20% full) is mounted within arm's reach at every patient care point.",
+          "Keep ward sinks stocked with liquid soap and single-use paper towels for visibly soiled hands or spore-forming pathogens.",
+          "Perform Moment 1 (before touching a patient) and Moment 2 (before clean/aseptic procedures).",
+          "Perform Moment 3 (after body fluid exposure risk), Moment 4 (after touching a patient), and Moment 5 (after touching patient surroundings).",
+          "Rub with adequate ABHR volume for 20 to 30 seconds until dry (or wash with soap and water for 40 to 60 seconds), keeping bare below elbows and changing gloves between patients."
+        ],
+        "scoringNotes": "In Mode B, if an observed encounter did not include one of the moment groups (e.g., only a Moment 1/2 opportunity was observed), mark the non-applicable group Contraindicated or observe a full bedside interaction."
+      }
+    }
+  ]
+}

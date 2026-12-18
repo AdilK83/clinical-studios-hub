@@ -18,38 +18,54 @@
     h1 { font-size: 24px; margin: 0 0 6px; }
     p.sub { color: #64748b; margin: 0 0 28px; font-size: 14px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    a.card {
-      display: block;
+    .card {
+      display: flex;
+      flex-direction: column;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 20px;
-      text-decoration: none;
-      color: inherit;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    a.card:hover { border-color: #0f172a; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+    .card:hover { border-color: #0f172a; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
     .title { font-weight: 600; font-size: 16px; margin-bottom: 6px; }
-    .desc { font-size: 13px; color: #475569; line-height: 1.45; }
-    .cta { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: #0f172a; }
+    .desc { font-size: 13px; color: #475569; line-height: 1.45; flex: 1; }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+    .open { font-weight: 600; color: #0f172a; text-decoration: none; }
+    .offline { color: #64748b; text-decoration: none; }
+    .offline:hover { color: #0f172a; }
     .back { display: inline-block; margin-top: 24px; font-size: 13px; color: #64748b; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>NGS &amp; mNGS Studios</h1>
-    <p class="sub">Select a studio to launch</p>
+    <p class="sub">Select a studio to launch or save locally</p>
     <div class="grid">
-      <a class="card" href="./ngs-studio.html">
+      <div class="card">
         <div class="title">NGS Clinical Studio</div>
         <div class="desc">Platform trade-offs, targeted sequencing workflows, and QC checkpoints.</div>
-        <span class="cta">Open NGS &rarr;</span>
-      </a>
-      <a class="card" href="./mngs-studio.html">
+        <div class="actions">
+          <a class="open" href="./ngs-studio.html">Open NGS &rarr;</a>
+          <a class="offline" href="./ngs-studio.html" download="ngs-studio.html">&darr; Save Offline</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="title">mNGS Studio</div>
         <div class="desc">Metagenomic sequencing strategy, reporting workflows, and diagnostic pitfalls.</div>
-        <span class="cta">Open mNGS &rarr;</span>
-      </a>
+        <div class="actions">
+          <a class="open" href="./mngs-studio.html">Open mNGS &rarr;</a>
+          <a class="offline" href="./mngs-studio.html" download="mngs-studio.html">&darr; Save Offline</a>
+        </div>
+      </div>
     </div>
     <a class="back" href="../">&larr; Back to Clinical Studios Hub</a>
   </div>

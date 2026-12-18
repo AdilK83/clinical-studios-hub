@@ -1,0 +1,24 @@
+================================================================================
+Module 23 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/23-nonparametrics-rank-resampling/`:
+
+    stata-mp -b do code/mod23.do
+
+Commands verified in `code/mod23.do`:
+  - `ttest ..., unequal` and `ranksum ..., porder` (Normal, Log-Normal, t(3),
+    Same-Median/Different-Shape, Heavy-Ties mRS)
+  - `signtest` and `signrank` (Paired NT-proBNP cohort)
+  - `oneway` and `kwallis` (3-Group sepsis IL-6 cohort)
+  - `anova` and Friedman rank-sum test (4-Visit repeated-measures cohort)
+  - `correlate`, `spearman`, and `ktau` (Monotonic, U-shaped, Outlier pairs)
+  - `permute` and `bootstrap ..., strata(grp) bca` (B = 2000, seed 2026)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/23-nonparametrics-rank-resampling
+================================================================================

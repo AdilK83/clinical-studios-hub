@@ -1,0 +1,26 @@
+================================================================================
+Module 24 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/24-advanced-survival/`:
+
+    stata-mp -b do code/mod24.do
+
+Expected outputs produced by `code/mod24.do`:
+  1. outputs/stata_log.txt                        (full Stata session log)
+  2. outputs/out_stata.json                       (parity-checked JSON metrics)
+  3. outputs/stata_figs/mod24_aft_survival.svg    (Log-Logistic AFT survival plot)
+  4. outputs/stata_figs/mod24_frailty_hazard.svg  (Shared Gamma frailty marginal hazard)
+
+Note on Royston-Parmar Flexible Parametric Models in Stata:
+  Install the official SSC package once via `ssc install stpm2`.
+  The script automatically detects `stpm2` and fits:
+      stpm2 arm x_sev, scale(hazard) df(3)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/24-advanced-survival
+================================================================================

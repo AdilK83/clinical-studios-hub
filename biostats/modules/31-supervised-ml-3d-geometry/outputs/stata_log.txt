@@ -1,0 +1,25 @@
+================================================================================
+Module 31 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/31-supervised-ml-3d-geometry/`:
+
+    stata-mp -b do code/mod31.do
+
+Expected outputs produced by `code/mod31.do`:
+  1. outputs/stata_log.txt                        (full Stata + Mata session log)
+  2. Concentric cohort linear `logit` failure check, exact Mata Newton GBDT
+     round-1 split gain & leaf weights (w_L*, w_R*), explicit 3D lifted linear
+     SVM hyperplane & margin, and RBF kernel dual coordinate ascent SVM.
+  3. Exact Mata high-dimensional Euclidean distance contrast (d_max - d_min)/d_min
+     across p = 2, 10, 50, 200 on `mod31_curse_dim.csv`.
+  4. Correlated cohort (`corr(Cr, eGFR) = -0.8853`) 1D PDP vs. 1D ALE contrast
+     and exact 2^4 = 16 coalition Shapley values verifying sum(phi_j) = f(x) - E[f(X)].
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/31-supervised-ml-3d-geometry
+================================================================================

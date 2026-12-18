@@ -1,0 +1,812 @@
+{
+  "module": "23-nonparametrics-rank-resampling",
+  "engines_checked": [
+    "r",
+    "py"
+  ],
+  "status": "PASS",
+  "checks": [
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_norm_welch_t",
+      "r": 2.587115,
+      "py": 2.587115,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_norm_welch_p",
+      "r": 0.012905,
+      "py": 0.012905,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_norm_mwu_U",
+      "r": 431,
+      "py": 431.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_norm_mwu_p",
+      "r": 0.021491,
+      "py": 0.021491,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_norm_hl_shift",
+      "r": 0.7851,
+      "py": 0.7851,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_norm_p_sup",
+      "r": 0.6896,
+      "py": 0.6896,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_lognorm_welch_t",
+      "r": 0.900699,
+      "py": 0.900699,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_lognorm_welch_p",
+      "r": 0.372294,
+      "py": 0.372294,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_lognorm_mwu_U",
+      "r": 384,
+      "py": 384.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_lognorm_mwu_p",
+      "r": 0.165349,
+      "py": 0.165349,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_lognorm_hl_shift",
+      "r": 0.4734,
+      "py": 0.4734,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_lognorm_p_sup",
+      "r": 0.6144,
+      "py": 0.6144,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_t3_welch_t",
+      "r": 1.37128,
+      "py": 1.37128,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_t3_welch_p",
+      "r": 0.177084,
+      "py": 0.177084,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_t3_mwu_U",
+      "r": 435,
+      "py": 435.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_t3_mwu_p",
+      "r": 0.017461,
+      "py": 0.017461,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_t3_hl_shift",
+      "r": 0.8448,
+      "py": 0.8448,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_t3_p_sup",
+      "r": 0.696,
+      "py": 0.696,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_med0",
+      "r": 3.7459,
+      "py": 3.7459,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_med1",
+      "r": 3.9393,
+      "py": 3.9393,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_welch_p",
+      "r": 0.000584,
+      "py": 0.000584,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_mwu_U",
+      "r": 438,
+      "py": 438.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_mwu_p",
+      "r": 0.014889,
+      "py": 0.014889,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_p_sup",
+      "r": 0.7008,
+      "py": 0.7008,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_sm_hl_shift",
+      "r": 1.5157,
+      "py": 1.5157,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_tie_frac",
+      "r": 1,
+      "py": 1.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_mwu_U",
+      "r": 159,
+      "py": 159.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_p_sup",
+      "r": 0.2544,
+      "py": 0.2544,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_mwu_z_uncorr",
+      "r": -2.978337,
+      "py": -2.978337,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_mwu_p_uncorr",
+      "r": 0.002898,
+      "py": 0.002898,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_mwu_z_corr",
+      "r": -3.045624,
+      "py": -3.045624,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_mwu_p_corr",
+      "r": 0.002322,
+      "py": 0.002322,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "c1_ties_var_ratio",
+      "r": 0.956303,
+      "py": 0.956303,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_mean_diff",
+      "r": -35.08522,
+      "py": -35.08522,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_med_diff",
+      "r": -121.2005,
+      "py": -121.2005,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_t_stat",
+      "r": -0.497228,
+      "py": -0.497228,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_t_p",
+      "r": 0.623553,
+      "py": 0.623553,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_sign_pos",
+      "r": 2,
+      "py": 2,
+      "abs_diff": 0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_sign_p",
+      "r": 1.9e-05,
+      "py": 1.9e-05,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_wsr_W",
+      "r": 49,
+      "py": 49.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_wsr_z",
+      "r": -3.053934,
+      "py": -3.053934,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "pair_wsr_p",
+      "r": 0.002259,
+      "py": 0.002259,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_anova_F",
+      "r": 0.707238,
+      "py": 0.707238,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_anova_p",
+      "r": 0.495816,
+      "py": 0.495816,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_kw_H",
+      "r": 18.5682,
+      "py": 18.568205,
+      "abs_diff": 5e-06,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_kw_p",
+      "r": 9.3e-05,
+      "py": 9.3e-05,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_dunn_p12_holm",
+      "r": 0.057749,
+      "py": 0.057749,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_dunn_p13_holm",
+      "r": 5.1e-05,
+      "py": 5.1e-05,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "multi_dunn_p23_holm",
+      "r": 0.032643,
+      "py": 0.032643,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "rm_anova_F",
+      "r": 1.86958,
+      "py": 1.86958,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "rm_anova_p",
+      "r": 0.140669,
+      "py": 0.140669,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "rm_friedman_Q",
+      "r": 58,
+      "py": 58.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "rm_friedman_p",
+      "r": 0,
+      "py": 0.0,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_mono_pearson",
+      "r": 0.843,
+      "py": 0.843,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_mono_spearman",
+      "r": 0.981006,
+      "py": 0.981006,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_mono_kendall",
+      "r": 0.910644,
+      "py": 0.910644,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_u_pearson",
+      "r": 0.199235,
+      "py": 0.199235,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_u_spearman",
+      "r": 0.083902,
+      "py": 0.083902,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_u_kendall",
+      "r": 0.02381,
+      "py": 0.02381,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_out_pearson",
+      "r": 0.164041,
+      "py": 0.164041,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_out_spearman",
+      "r": 0.875887,
+      "py": 0.875887,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "biv_out_kendall",
+      "r": 0.720448,
+      "py": 0.720448,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_welch_ci_lo",
+      "r": -0.596306,
+      "py": -0.596306,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_welch_ci_hi",
+      "r": 1.563602,
+      "py": 1.563602,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_perm_p",
+      "r": 0.374813,
+      "py": 0.369315,
+      "abs_diff": 0.005498,
+      "tol": 0.025,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_pct_lo",
+      "r": -0.533684,
+      "py": -0.563443,
+      "abs_diff": 0.029759,
+      "tol": 0.25,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_pct_hi",
+      "r": 1.554518,
+      "py": 1.540603,
+      "abs_diff": 0.013915,
+      "tol": 0.25,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_bca_lo",
+      "r": -0.574677,
+      "py": -0.587839,
+      "abs_diff": 0.013162,
+      "tol": 0.25,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "resamp_bca_hi",
+      "r": 1.537236,
+      "py": 1.516199,
+      "abs_diff": 0.021037,
+      "tol": 0.25,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_norm_rej_t",
+      "r": 0.58,
+      "py": 0.58,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_norm_rej_mwu",
+      "r": 0.5575,
+      "py": 0.5575,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_lognorm_rej_t",
+      "r": 0.45,
+      "py": 0.45,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_lognorm_rej_mwu",
+      "r": 0.605,
+      "py": 0.605,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_t3_rej_t",
+      "r": 0.5875,
+      "py": 0.5875,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_t3_rej_mwu",
+      "r": 0.775,
+      "py": 0.775,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_sm_rej_t",
+      "r": 0.995,
+      "py": 0.995,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_sm_rej_mwu",
+      "r": 0.7225,
+      "py": 0.7225,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_ties_rej_t",
+      "r": 0.565,
+      "py": 0.565,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_ties_rej_mwu",
+      "r": 0.5875,
+      "py": 0.5875,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_norm_cov_t",
+      "r": 0.955,
+      "py": 0.955,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_t3_cov_t",
+      "r": 0.95,
+      "py": 0.95,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_norm_bias_mean",
+      "r": 0.006644,
+      "py": 0.006644,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_norm_bias_hl",
+      "r": 0.011947,
+      "py": 0.011947,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_t3_bias_mean",
+      "r": -0.013985,
+      "py": -0.013985,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_t3_bias_hl",
+      "r": 0.008208,
+      "py": 0.008208,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_norm_emp_are",
+      "r": 0.936702,
+      "py": 0.936702,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "mc_t3_emp_are",
+      "r": 1.722008,
+      "py": 1.722008,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "theo_are_normal",
+      "r": 0.95493,
+      "py": 0.95493,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "pair": "r_vs_py",
+      "metric": "theo_are_t3",
+      "r": 1.899772,
+      "py": 1.899772,
+      "abs_diff": 0.0,
+      "tol": 0.0001,
+      "pass": true
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,24 @@
+================================================================================
+Module 27 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/27-bayesian-foundations-engines/`:
+
+    stata-mp -b do code/mod27.do
+
+Expected outputs produced by `code/mod27.do`:
+  1. outputs/stata_log.txt                     (full Stata & Mata session log)
+  2. outputs/stata_figs/mod27_mh_diag.svg      (bayesgraph diagnostics for beta_1)
+
+Parameterization notes in Stata 17/18 `bayesmh`:
+  - `normal(mean, var)` uses VARIANCE (e.g., SD = 2.5 -> `normal(0, 6.25)`).
+  - `gamma(shape, scale)` uses SCALE = 1/rate (e.g., rate = 2 -> `gamma(3, 0.5)`).
+  - `igamma(shape, scale)` matches standard Inverse-Gamma(alpha, beta).
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/27-bayesian-foundations-engines
+================================================================================

@@ -1,0 +1,20 @@
+================================================================================
+Module 25 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/25-longitudinal-analysis/`:
+
+    stata-mp -b do code/mod25.do
+
+Expected outputs produced by `code/mod25.do` (using `reshape`, `mixed`, `xtgee`):
+  1. outputs/stata_log.txt                        (full Stata session log)
+  2. outputs/out_stata.json                       (parity-checked JSON metrics)
+  3. outputs/stata_figs/mod25_trajectories.svg    (True vs. LOCF trajectory plot)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/25-longitudinal-analysis
+================================================================================

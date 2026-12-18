@@ -1,0 +1,25 @@
+================================================================================
+Module 28 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH or /Applications)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17+ installed, run from `modules/28-bayesian-hierarchical-decision/`:
+
+    stata-mp -b do code/mod28.do
+
+Expected outputs produced by `code/mod28.do`:
+  1. outputs/stata_log.txt                        (full Stata & Mata session log)
+  2. outputs/mod28_glmm_mcmc.dta & _pred.dta      (bayes: melogit shrinkage draws)
+  3. outputs/mod28_weibull_mcmc.dta               (bayes: streg Weibull draws)
+  4. Mata verification of 3D Bayesian misclassification quadrature, Bayes Risk,
+     Vickers-Elkin Net Benefit, EVPI, and exact Beta-Binomial EVSI(50, 200, 1000)
+
+Note: Stata's `normal(mean, var)` prior syntax parameterizes by VARIANCE
+(e.g., SD = 1.5 -> `normal(-2.2, 2.25)`; SD = 2.0 -> `normal(6.5, 4)`).
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/28-bayesian-hierarchical-decision
+================================================================================

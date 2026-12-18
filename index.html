@@ -980,7 +980,7 @@
         title: "Stewart Acid-Base Physicochemical Studio",
         specialty: "Critical Care & Physiology",
         scope: "Blood gas validity checks, Henderson-Hasselbalch & Fencl-Stewart partitioning, vertical Gamblegrams, Davenport nomograms, triple disorders, and EMR consult notes.",
-        version: "v1.2",
+        version: "v1.0",
         audited: "Audited Dec 2026",
         status: "Clinical Reference",
         path: "./stewart/",
@@ -992,7 +992,7 @@
         title: "Bedside Respiratory Physiology Workbench",
         specialty: "Critical Care & Physiology",
         scope: "Bohr & Enghoff dead space, volumetric capnography, mechanical power, Chatburn ventilator taxonomy, and live asynchrony waveforms.",
-        version: "v1.6.1",
+        version: "v1.0",
         audited: "Audited Dec 2026",
         status: "Clinical Reference",
         path: "./resp/",
@@ -1004,9 +1004,9 @@
         title: "ATT TDM & MIC Workbench",
         specialty: "ID & Microbiology",
         scope: "Bayesian PK modeling, limited-sampling strategies, MIC breakpoints, DILI/QTcF rules, paediatric maturation scaling, and renal/CRRT adjustments.",
-        version: "v1.4",
+        version: "v1.0",
         audited: "Audited Dec 2026",
-        status: "In Audit",
+        status: "Clinical Reference",
         path: "./att-tdm/",
         offlineFile: "att-tdm-mic-workbench.html",
         keywords: ["tuberculosis", "tb", "att", "tdm", "therapeutic drug monitoring", "rifampicin", "isoniazid", "linezolid", "bedaquiline", "levofloxacin", "moxifloxacin", "bayesian", "pk", "auc", "mic", "dili", "qtcf", "crrt", "renal", "paediatric", "pediatric"]
@@ -1016,7 +1016,7 @@
         title: "AmpC Beta-Lactamase Workbench",
         specialty: "ID & Microbiology",
         scope: "Interactive 3Dmol.js active-site presets (apo, ceftazidime, imipenem complexes), induction risk, and cefepime/carbapenem decision logic.",
-        version: "v1.1",
+        version: "v1.0",
         audited: "Audited Dec 2026",
         status: "Educational",
         path: "./ampc/",
@@ -1100,7 +1100,7 @@
         title: "Clinical NGS & mNGS Procurement Blueprint",
         specialty: "ID & Microbiology",
         scope: "Interactive Gate 0 sizing simulator (DNBSEQ-G99 vs. MiSeq i100 Plus vs. mid-throughput), BioFire PNplus/ME triage, inactivate-first BSL-2+ mNGS, Deep UMI, and Phase 2 WES Go/No-Go gate.",
-        version: "v2.9",
+        version: "v1.0",
         audited: "Audited Dec 2026",
         status: "Clinical Reference",
         path: "./ngs-blueprint/",
@@ -1125,9 +1125,9 @@
         title: "Biostatistics & Trial Simulation Suite",
         specialty: "Biostatistics & Trial Labs",
         scope: "Interactive Selection Bias Lab, Compatibility & S-Value Lab, Precision & Type M Exaggeration Lab, and VERDICT Trial Audit Explorer.",
-        version: "v1.0",
-        audited: "Audited Dec 2026",
-        status: "Educational",
+        version: "—",
+        audited: "Pending Upload",
+        status: "Pending Upload",
         path: "./biostats/",
         offlineFile: "biostatistics-trial-simulation-suite.html",
         keywords: ["biostatistics", "statistics", "rct", "clinical trial", "selection bias", "collider", "s-value", "p-value", "compatibility interval", "confidence interval", "type m", "exaggeration", "power", "verdict", "epidemiology"]
@@ -1261,6 +1261,15 @@
         const versionEl = document.createElement("span");
         versionEl.className = "meta-version";
         versionEl.textContent = studio.version;
+          if (studio.path) {
+            fetch(`${studio.path}index.html`, { cache: "no-store" })
+              .then((r) => (r.ok ? r.text() : ""))
+              .then((html) => {
+                const m = html.match(/<meta\s+name="studio-version"\s+content="([^"]+)"/i);
+                if (m) versionEl.textContent = `v${m[1]}`;
+              })
+              .catch(() => {});
+          }
         metaEl.appendChild(versionEl);
 
         const sepEl = document.createElement("span");

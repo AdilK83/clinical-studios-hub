@@ -1,0 +1,13 @@
+study_id,study_name,threshold_regime,tp,fp,fn,tn,n_dis,n_non,n_total
+1,Hospital_01,strict,41,6,17,116,58,122,180
+2,Hospital_02,strict,40,33,27,140,67,173,240
+3,Hospital_03,strict,74,3,34,199,108,202,310
+4,Hospital_04,strict,29,11,19,101,48,112,160
+5,Hospital_05,moderate,57,27,18,188,75,215,290
+6,Hospital_06,moderate,61,16,12,131,73,147,220
+7,Hospital_07,moderate,87,49,15,199,102,248,350
+8,Hospital_08,moderate,49,17,11,118,60,135,195
+9,Hospital_09,liberal,82,36,10,142,92,178,270
+10,Hospital_10,liberal,52,79,5,74,57,153,210
+11,Hospital_11,liberal,88,104,8,120,96,224,320
+12,Hospital_12,liberal,78,40,4,133,82,173,255

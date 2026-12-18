@@ -1,0 +1,20 @@
+================================================================================
+Module 39 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/39-highdim-post-selection-discovery/`:
+
+    stata-mp -b do code/mod39.do
+
+Expected outputs produced by `code/mod39.do` (using `lasso linear`, `elasticnet`,
+`poregress`, `splitsample`, `pcorr`, and Mata partial-correlation PC checks):
+  1. outputs/stata_log.txt      (full Stata session log)
+  2. outputs/out_stata.json     (parity-checked JSON metrics)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/39-highdim-post-selection-discovery
+================================================================================

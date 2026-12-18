@@ -1,0 +1,23 @@
+================================================================================
+Module 38 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed (with optional SSC packages `diagt`, `metandi`, `midas`,
+`pmsampsize`, `pmcalplot`, and `dca`), run from
+`modules/38-diagnostic-external-validation/`:
+
+    stata-mp -b do code/mod38.do
+
+Expected outputs produced by `code/mod38.do` (using `roctab`, `diagt` / logit
+LR math, `pmsampsize` formula checks, `pmcalplot` logic, `dca` net-benefit
+equations, and leave-one-hospital-out IECV):
+  1. outputs/stata_log.txt      (full Stata session log)
+  2. outputs/out_stata.json     (parity-checked JSON metrics)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/38-diagnostic-external-validation
+================================================================================

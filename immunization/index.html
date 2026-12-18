@@ -52,5 +52,16 @@ Error generating stack: `+o.message+`
 </head>
 <body class="bg-white text-slate-900 antialiased">
   <div id="root"></div>
+<script id="studio-version-badge-script">
+(function () {
+  var meta = document.querySelector('meta[name="studio-version"]');
+  if (!meta || document.getElementById("studio-version-badge")) return;
+  var badge = document.createElement("div");
+  badge.id = "studio-version-badge";
+  badge.textContent = "v" + meta.content;
+  badge.style.cssText = "position:fixed;top:8px;right:10px;z-index:9999;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:600;letter-spacing:0.02em;padding:2px 7px;border-radius:9999px;background:rgba(15,23,42,0.72);color:#f8fafc;border:1px solid rgba(255,255,255,0.16);pointer-events:none;backdrop-filter:blur(4px);opacity:0.85;";
+  document.body.appendChild(badge);
+})();
+</script>
 </body>
 </html>

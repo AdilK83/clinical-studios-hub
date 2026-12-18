@@ -4,7 +4,7 @@
   <meta name=\"studio-version\" content=\"1.0\">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATT TDM &amp; MIC Clinical Workbench v9.3 — Citation-Indexed Educational Prototype</title>
+<title>ATT TDM &amp; MIC Clinical Workbench v1.0 — Citation-Indexed Educational Prototype</title>
 <style>
   :root {
     --bg: #f3f6fa;
@@ -473,7 +473,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <h1>ATT TDM &amp; MIC Clinical Workbench v9.3 &mdash; Citation-Indexed Educational Prototype</h1>
+      <h1>ATT TDM &amp; MIC Clinical Workbench v1.0 &mdash; Citation-Indexed Educational Prototype</h1>
       <div class="sub">Infectious Diseases &middot; Clinical Pharmacology &middot; Reference Mycobacteriology (Primary-Source Provenance &amp; Evidence Grading)</div>
     </div>
     <div class="top-actions">
@@ -1189,7 +1189,7 @@
   </details>
 
   <div class="footer-note">
-    ATT TDM &amp; MIC Clinical Workbench v9.3 &middot; Citation-Indexed Educational &amp; Pharmacometrics Prototype (Not a Validated Medical Device / SaMD) &middot; Built-in Self-Test: <code>window.runTdmSelfTest()</code> &middot; Verify KKGT/SKML EQA accreditation before clinical dosing decisions.
+    ATT TDM &amp; MIC Clinical Workbench v1.0 &middot; Citation-Indexed Educational &amp; Pharmacometrics Prototype (Not a Validated Medical Device / SaMD) &middot; Built-in Self-Test: <code>window.runTdmSelfTest()</code> &middot; Verify KKGT/SKML EQA accreditation before clinical dosing decisions.
   </div>
 </main>
 
@@ -2570,7 +2570,7 @@
     let vdP = d.tvVd * (effWt / 70);
     let kaP = d.tvKa;
 
-    /* v9.3 FIX (P2): Smooth SLCO1B1/OATP1B1 saturation now also shapes the RIF PRIOR, anchored so
+    /* v1.0 FIX (P2): Smooth SLCO1B1/OATP1B1 saturation now also shapes the RIF PRIOR, anchored so
        that tvCL 11.5 L/h remains the ~10 mg/kg reference CL/F. Previously rifClScale() was reached
        only from simulateRegimen(), so the prior was dose-independent and prior-dominated fits
        (trough-only / single-sample, explicitly supported here) under-predicted exposure at
@@ -2584,7 +2584,7 @@
       if (["RIF","BDQ","CFZ","DLM","RFB","PMD"].includes(code)) { clP *= 1.45; vdP *= 1.35; }
       else { vdP *= 1.22; }
     }
-    // v9.3 FIX: 0.65 implied +54% AUC; the cited caveat is ~30-40% (0.72 => +38.9%).
+    // v1.0 FIX: 0.65 implied +54% AUC; the cited caveat is ~30-40% (0.72 => +38.9%).
     if (code === "RIF" && preSS) clP *= 0.72;
     if (code === "RIF" && alb < 3.5) {
       const albRatio = Math.pow(3.8 / Math.max(1.4, alb), 0.55);
@@ -3468,7 +3468,7 @@
     let effCmaxMin = d.cmaxMin, effCmaxMax = d.cmaxMax;
     if (code === "MFX") { effCmaxMin = dose < 600 ? 3 : 5; effCmaxMax = dose < 600 ? 5 : 8; }
     if (code === "AMK") { effCmaxMin = tau === 56 ? 65 : 35; effCmaxMax = tau === 56 ? 80 : 45; }
-    // v9.3 FIX (P1): high-dose / TIW INH band is 9-15 (NODE 06), not 3-15. The floor must rise
+    // v1.0 FIX (P1): high-dose / TIW INH band is 9-15 (NODE 06), not 3-15. The floor must rise
     // with the ceiling, otherwise a 4 ug/mL peak on 900 mg/d reads as "adequate".
     if (code === "INH" && (mgKg >= 9 || tau > 24)) { effCmaxMin = 9; effCmaxMax = 15; }
 
@@ -3648,7 +3648,7 @@
     }
     if (renal !== "normal" && CIRCUIT_GUIDANCE[code] && CIRCUIT_GUIDANCE[code][renal]) {
       if (!(renal === "ckd" && crcl !== null && crcl < 30 && severeCkdDrug)) {
-        // v9.3 FIX (P3): under CRRT the prior is pinned to effCrcl=35; never claim the entered value was used.
+        // v1.0 FIX (P3): under CRRT the prior is pinned to effCrcl=35; never claim the entered value was used.
         const crclDesc = renal === "crrt"
           ? ("effCrcl=35 mL/min (CRRT)" + (crcl !== null ? `; entered CrCl=${crcl} NOT used by the CRRT prior` : ""))
           : `CrCl=${crcl} mL/min preserved`;
@@ -3684,7 +3684,7 @@
       else if (code === "MFX") alerts.push({ type: "warn", msg: "<strong>RIF&ndash;MFX UGT1A1 INDUCTION:</strong> Rifampicin cuts MFX AUC by ~27&ndash;31% (CL/F &times;1.40 [illustrative prior]) &rarr; often requires <strong>600&ndash;800 mg QD</strong> with QTcF monitoring." });
       else if (code === "RFB") alerts.push({ type: "pitfall", msg: "<strong>DUAL RIFAMYCIN WARNING:</strong> Never co-administer RIF with RFB; strong CYP3A4 inducers deplete RFB exposure." });
     }
-    // v9.3 FIX: CL is scaled by RIF OR EFV, never both; fire the EFV alert only when EFV is the applied factor.
+    // v1.0 FIX: CL is scaled by RIF OR EFV, never both; fire the EFV alert only when EFV is the applied factor.
     if (hasEfvDdi && !hasRifDdi && code === "BDQ") {
       alerts.push({ type: "pitfall", msg: "<strong>AVOID EFV + BDQ (Svensson 2013, <code>10.1128/AAC.00191-13</code>):</strong> Efavirenz cuts BDQ AUC by <strong>~50%</strong> (CL/F &times;2.0; distinct from RIF ~79% &amp; RPT ~75%) &rarr; switch ART to DTG or boosted PI rather than combining EFV + BDQ." });
     }
@@ -4015,7 +4015,7 @@
       const hi = v * Math.exp(1.96 * seLnC);
       curvePts.push({ t: tClamped, v, lo, hi });
       if (v > curveMax) curveMax = v;
-      // v9.3 FIX: Math.max guard - a capped tail point could previously LOWER curveMax below the
+      // v1.0 FIX: Math.max guard - a capped tail point could previously LOWER curveMax below the
       // already-observed peak, under-scaling the y-axis and clipping the posterior curve.
       if (hi > curveMax) curveMax = Math.max(curveMax, Math.min(hi, v * 2.2 + 0.5));
     }
@@ -4055,7 +4055,7 @@
     const yCmin = Math.max(padT, Math.min(padT + plotH, yCminRaw));
     const yCminLbl = Math.max(padT + 11, Math.min(padT + plotH - 4, yCmin - 4));
     const cminClipped = yCminRaw < padT ? " (clamped)" : "";
-    // v9.3 FIX: cminInfo:false marks a drug with no published trough referent (CS - its cminMax
+    // v1.0 FIX: cminInfo:false marks a drug with no published trough referent (CS - its cminMax
     // merely duplicated cmaxMin, drawing a dashed "Ref Trough" line on the lower peak-band edge).
     const showCmin = (d.toxCeiling && d.toxCeiling.type === "cmin") || d.cminInfo !== false;
     const cminTitle = (d.toxCeiling && d.toxCeiling.type === "cmin")
@@ -5095,7 +5095,7 @@
     const demoFlag = (LIVE_STATE.pkDemo || LIVE_STATE.safetyDemo) ? " [CONTAINS SYNTHETIC DEMO DATA — DO NOT FILE IN PATIENT CHART]" : "";
     return [
       `================================================================`,
-      `ATT TDM & MIC CLINICAL HANDOFF — v9.3 PROTOTYPE (${ts})${demoFlag}`,
+      `ATT TDM & MIC CLINICAL HANDOFF — v1.0 PROTOTYPE (${ts})${demoFlag}`,
       `DE-IDENTIFIED SUMMARY — VERIFY AGAINST PRIMARY GUIDELINES & EHR`,
       `================================================================`,
       ``,
@@ -6044,7 +6044,7 @@
       );
 
 
-      // 27. v9.3 Suite: P1 INH high-dose floor, P2 dose-aware RIF prior, P3 CRRT CrCl honesty,
+      // 27. v1.0 Suite: P1 INH high-dose floor, P2 dose-aware RIF prior, P3 CRRT CrCl honesty,
       //     curveMax guard, preSS factor, BDQ label fidelity, EFV/RIF alert exclusivity, CS trough line
       // P1: 900 mg INH (15 mg/kg) with a 4.0 ug/mL peak must read SUBTHERAPEUTIC against the 9-15 band
       setProtocolMode("na"); // the peak-band directive asserted below is NA-mode text; earlier checks leave EU active
@@ -6142,7 +6142,7 @@
       const rifKeepsCminLine = !!document.getElementById("svgCminLine");
 
       check(
-        "v9.3: P1 INH 9-15 floor, P2 dose-aware RIF prior (10 mg/kg anchored, RIF-only), P3 CRRT CrCl honesty, curveMax guard, preSS 30-40%, BDQ label, RIF/EFV exclusivity & CS trough line",
+        "v1.0: P1 INH 9-15 floor, P2 dose-aware RIF prior (10 mg/kg anchored, RIF-only), P3 CRRT CrCl honesty, curveMax guard, preSS 30-40%, BDQ label, RIF/EFV exclusivity & CS trough line",
         p1HighDose && p1StdDose && p2Ok && p2Isolated && p3Ok && p3BlankOk && preSsOk && curveNotClipped
           && bdqLabelOk && ddiExclusiveOk && efvAloneOk && csNoCminLine && rifKeepsCminLine,
         `P1=${p1HighDose && p1StdDose}, P2ratio=${p2Ratio.toFixed(3)}/iso=${p2Isolated}, P3=${p3Ok && p3BlankOk}, curve=${curveNotClipped}, preSS=${(preSsPct*100).toFixed(1)}%, bdq=${bdqLabelOk}, ddi=${ddiExclusiveOk && efvAloneOk}, cs=${csNoCminLine && rifKeepsCminLine}`
@@ -6201,7 +6201,7 @@
     const passed = results.filter(r => r.pass).length;
     const failed = results.length - passed;
     return {
-      version: "v9.3",
+      version: "v1.0",
       timestamp: new Date().toISOString(),
       total: results.length,
       passed,
@@ -6225,6 +6225,17 @@
   renderGenotypes();
   renderChecklist();
   validateWardClocks();
+})();
+</script>
+<script id="studio-version-badge-script">
+(function () {
+  var meta = document.querySelector('meta[name="studio-version"]');
+  if (!meta || document.getElementById("studio-version-badge")) return;
+  var badge = document.createElement("div");
+  badge.id = "studio-version-badge";
+  badge.textContent = "v" + meta.content;
+  badge.style.cssText = "position:fixed;top:8px;right:10px;z-index:9999;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:600;letter-spacing:0.02em;padding:2px 7px;border-radius:9999px;background:rgba(15,23,42,0.72);color:#f8fafc;border:1px solid rgba(255,255,255,0.16);pointer-events:none;backdrop-filter:blur(4px);opacity:0.85;";
+  document.body.appendChild(badge);
 })();
 </script>
 </body>

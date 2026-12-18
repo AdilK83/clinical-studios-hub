@@ -4,15 +4,15 @@
   <meta name=\"studio-version\" content=\"1.0\">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clinical NGS &amp; mNGS Infrastructure Flowchart (v2.9)</title>
+    <title>Clinical NGS &amp; mNGS Infrastructure Flowchart (v1.0)</title>
     <meta
       name="description"
-      content="Interactive vertical clinical and procurement flowchart, Gate 0 hardware sizing simulator, and Phase 2 WES Go/No-Go workbench for a tertiary hospital's Departmental Clinical NGS & Pathogen-Agnostic mNGS Infrastructure Proposal (v2.9)."
+      content="Interactive vertical clinical and procurement flowchart, Gate 0 hardware sizing simulator, and Phase 2 WES Go/No-Go workbench for a tertiary hospital's Departmental Clinical NGS & Pathogen-Agnostic mNGS Infrastructure Proposal (v1.0)."
     />
-    <meta property="og:title" content="Clinical NGS & mNGS Infrastructure Flowchart (v2.9)" />
+    <meta property="og:title" content="Clinical NGS & mNGS Infrastructure Flowchart (v1.0)" />
     <meta
       property="og:description"
-      content="Interactive vertical clinical and procurement flowchart, Gate 0 hardware sizing simulator, and Phase 2 WES Go/No-Go workbench for Proposal v2.9."
+      content="Interactive vertical clinical and procurement flowchart, Gate 0 hardware sizing simulator, and Phase 2 WES Go/No-Go workbench for Proposal v1.0."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -27,5 +27,16 @@
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
     <div id="root"></div>
-  </body>
+  <script id="studio-version-badge-script">
+(function () {
+  var meta = document.querySelector('meta[name="studio-version"]');
+  if (!meta || document.getElementById("studio-version-badge")) return;
+  var badge = document.createElement("div");
+  badge.id = "studio-version-badge";
+  badge.textContent = "v" + meta.content;
+  badge.style.cssText = "position:fixed;top:8px;right:10px;z-index:9999;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:600;letter-spacing:0.02em;padding:2px 7px;border-radius:9999px;background:rgba(15,23,42,0.72);color:#f8fafc;border:1px solid rgba(255,255,255,0.16);pointer-events:none;backdrop-filter:blur(4px);opacity:0.85;";
+  document.body.appendChild(badge);
+})();
+</script>
+</body>
 </html>

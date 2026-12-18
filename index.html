@@ -1032,6 +1032,7 @@
         audited: "Audited Dec 2026",
         status: "Educational",
         path: "./eucast-clsi/",
+          noOffline: true,
         offlineFile: "eucast-clsi-ast-discordance-studio.html",
         keywords: ["eucast", "clsi", "ast", "antimicrobial susceptibility", "breakpoints", "atu", "sdd", "vitek", "vitek 2", "mic", "disk diffusion", "discordance", "microbiology", "lab"]
       },
@@ -1068,6 +1069,7 @@
         audited: "Audited Dec 2026",
         status: "Educational",
         path: "./hiv-salvage/",
+          noOffline: true,
         offlineFile: "hiv-drug-resistance-salvage-studio.html",
         keywords: ["hiv", "art", "antiretroviral", "salvage", "resistance", "mutations", "stanford", "insti", "dolutegravir", "darunavir", "nrti", "nnrti", "ddi", "drug interactions", "virologic failure"]
       },
@@ -1129,6 +1131,7 @@
         audited: "Pending Upload",
         status: "Pending Upload",
         path: "./biostats/",
+          noOffline: true,
         offlineFile: "biostatistics-trial-simulation-suite.html",
         keywords: ["biostatistics", "statistics", "rct", "clinical trial", "selection bias", "collider", "s-value", "p-value", "compatibility interval", "confidence interval", "type m", "exaggeration", "power", "verdict", "epidemiology"]
       }
@@ -1299,7 +1302,7 @@
         arrowEl.textContent = "\u2192";
         openLink.appendChild(arrowEl);
 
-        actionsEl.appendChild(openLink);
+        if (!studio.noOffline) { actionsEl.appendChild(openLink); }
 
         const downloadLink = document.createElement("a");
         downloadLink.className = "action-download";
@@ -1313,12 +1316,12 @@
         dlText.textContent = "Save Offline";
         downloadLink.appendChild(dlText);
 
-        actionsEl.appendChild(downloadLink);
+        if (!studio.noOffline) { actionsEl.appendChild(downloadLink); }
 
         const printUrl = document.createElement("span");
         printUrl.className = "print-url";
         printUrl.textContent = "Path: " + studio.path;
-        actionsEl.appendChild(printUrl);
+        if (!studio.noOffline) { actionsEl.appendChild(printUrl); }
 
         li.appendChild(actionsEl);
         return li;

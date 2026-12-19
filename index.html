@@ -939,7 +939,7 @@
           </div>
 
           <div class="results-meta">
-            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 13 studios</p>
+            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 14 studios</p>
             <button type="button" id="reset-inline" class="reset-inline-btn">Reset filters</button>
           </div>
         </div>
@@ -952,7 +952,7 @@
       <div id="empty-state" class="empty-state" role="region" aria-live="polite">
         <p class="empty-title">No matching studios found</p>
         <p class="empty-desc" id="empty-desc">Try a broader clinical term or switch back to all specialties.</p>
-        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 13 studios</button>
+        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 14 studios</button>
       </div>
     </div>
   </main>
@@ -1122,6 +1122,18 @@
         path: "./osteoporosis/",
         offlineFile: "osteoporosis-diagnosis-management-studio.html",
         keywords: ["osteoporosis", "dxa", "dexa", "bmd", "t-score", "z-score", "frax", "fraxplus", "tbs", "giop", "glucocorticoid", "bisphosphonate", "denosumab", "teriparatide", "romosozumab", "osteomalacia", "endocrinology"]
+      },
+      {
+        id: "lab-medicine",
+        title: "Lab Medicine & Analytical Endocrinology Studio",
+        specialty: "Core Internal Medicine",
+        scope: "CLSI EP15-A3 ANOVA precision verification, EP17-A2 LoB/LoD/LoQ, EFLM Sigma metrics, Westgard multi-rule QC, immunoassay interferences (hook, biotin, macro-complexes), free hormone equilibrium dialysis, and LC-MS/MS validation.",
+        version: "v1.0",
+        audited: "Audited Dec 2026",
+        status: "Educational",
+        path: "./lab-medicine/",
+        noOffline: true,
+        keywords: ["lab medicine", "clinical chemistry", "endocrinology", "ep15", "ep17", "clsi", "sigma", "eflm", "westgard", "hook effect", "biotin", "macroprolactin", "macro-tsh", "free t4", "equilibrium dialysis", "fdh", "vermeulen", "lc-ms/ms", "osmolal gap", "copeptin", "pth"]
       },
       {
         id: "biostats",

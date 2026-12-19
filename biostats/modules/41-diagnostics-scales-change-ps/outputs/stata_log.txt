@@ -1,0 +1,21 @@
+================================================================================
+Module 41 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/41-diagnostics-scales-change-ps/`:
+
+    stata-mp -b do code/mod41.do
+
+Expected outputs produced by `code/mod41.do` (using `glm, family(gamma) link(log)`,
+`regress ... , vce(hc3)`, `estat vif`, `predict, hat cooksd rstudent`,
+`teffects psmatch`, and ANCOVA `regress y_post c.y_pre##c.y_pre i.trt` + `mkspline`):
+  1. outputs/stata_log.txt      (full Stata session log)
+  2. outputs/out_stata.json     (parity-checked JSON metrics)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/41-diagnostics-scales-change-ps
+================================================================================

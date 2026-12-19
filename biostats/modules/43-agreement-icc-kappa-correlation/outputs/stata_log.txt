@@ -1,0 +1,21 @@
+================================================================================
+Module 43 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from
+`modules/43-agreement-icc-kappa-correlation/`:
+
+    stata-mp -b do code/mod43.do
+
+Expected outputs produced by `code/mod43.do` (using `kap`, `icc ... , random
+absolute`, `icc ... , mixed consistency`, `regress`, `logit ... , offset()`,
+and Mata Deming / Passing-Bablok / Gwet AC1 / Bland-Altman computations):
+  1. outputs/stata_log.txt      (full Stata session log)
+
+Cross-engine parity on the build host is verified between R and Python via:
+
+    python3 .agents/scripts/check_parity.py modules/43-agreement-icc-kappa-correlation
+================================================================================

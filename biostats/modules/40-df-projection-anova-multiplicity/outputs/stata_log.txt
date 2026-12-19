@@ -1,0 +1,20 @@
+================================================================================
+Module 40 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/40-df-projection-anova-multiplicity/`:
+
+    stata-mp -b do code/mod40.do
+
+Expected outputs produced by `code/mod40.do` (using `anova` sequential vs.
+partial, `contrast` (`r.`, `g.`, `h.`, `p.`), `pwcompare` with `mcompare(tukey)`
+and `mcompare(bonferroni)`, and Mata projection/BH checks):
+  1. outputs/stata_log.txt      (full Stata session log)
+
+Then re-run cross-engine parity verification across R, Python, and Stata:
+
+    python3 .agents/scripts/check_parity.py modules/40-df-projection-anova-multiplicity
+================================================================================

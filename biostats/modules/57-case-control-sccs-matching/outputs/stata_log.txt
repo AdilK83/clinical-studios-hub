@@ -1,0 +1,20 @@
+================================================================================
+Module 57 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/57-case-control-sccs-matching/`:
+
+    stata-mp -b do code/mod57.do
+
+Expected outputs produced by `code/mod57.do` (using `cs`, `ir`, `stcox` with
+Barlow weights, `clogit`, `xtpoisson, fe i(patient_id)`, `cc ..., by(stratum_id)`,
+`teffects psmatch`, `teffects nnmatch`, and `tebalance summarize`):
+  1. outputs/stata_log.txt      (full Stata session log)
+
+Cross-engine verification between R and Python is verified via:
+
+    python3 .agents/scripts/check_parity.py modules/57-case-control-sccs-matching
+================================================================================

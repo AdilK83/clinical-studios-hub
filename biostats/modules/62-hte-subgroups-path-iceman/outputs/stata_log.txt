@@ -1,0 +1,21 @@
+================================================================================
+Module 62 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/62-hte-subgroups-path-iceman/`:
+
+    stata-mp -b do code/mod62.do
+
+Expected outputs produced by `code/mod62.do` (using `import delimited`,
+`logit y i.trt##c.lp_internal`, 3-knot restricted cubic spline `lrtest`,
+`margins, dydx(trt) at(...)`, `lincom`, and Mata hierarchical shrinkage and
+interaction sample-size multiplier calculations):
+  1. outputs/stata_log.txt      (full Stata session log)
+
+Cross-engine verification between R and Python is already verified via:
+
+    python3 .agents/scripts/check_parity.py modules/62-hte-subgroups-path-iceman
+================================================================================

@@ -939,7 +939,7 @@
           </div>
 
           <div class="results-meta">
-            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 14 studios</p>
+            <p id="studio-count" class="count-indicator" role="status" aria-live="polite">Showing 16 studios</p>
             <button type="button" id="reset-inline" class="reset-inline-btn">Reset filters</button>
           </div>
         </div>
@@ -952,7 +952,7 @@
       <div id="empty-state" class="empty-state" role="region" aria-live="polite">
         <p class="empty-title">No matching studios found</p>
         <p class="empty-desc" id="empty-desc">Try a broader clinical term or switch back to all specialties.</p>
-        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 14 studios</button>
+        <button type="button" id="empty-reset" class="empty-reset-btn">Show all 16 studios</button>
       </div>
     </div>
   </main>
@@ -1208,10 +1208,14 @@
         return "status-educational";
       }
 
+      function getSpecialties(studio) {
+        return Array.isArray(studio.specialty) ? studio.specialty : [studio.specialty];
+      }
+
       function getCategoryCount(category) {
         if (category === "All") return STUDIOS.length;
         return STUDIOS.filter(function (studio) {
-          return studio.specialty === category;
+          return getSpecialties(studio).indexOf(category) !== -1;
         }).length;
       }
 
@@ -1220,7 +1224,7 @@
       }
 
       function matchesStudio(studio, normalizedQuery, activeCategory) {
-        if (activeCategory !== "All" && studio.specialty !== activeCategory) {
+        if (activeCategory !== "All" && getSpecialties(studio).indexOf(activeCategory) === -1) {
           return false;
         }
         if (!normalizedQuery) {
@@ -1228,7 +1232,7 @@
         }
         const haystack = [
           studio.title,
-          studio.specialty,
+          getSpecialties(studio).join(" "),
           studio.scope,
           studio.status,
           studio.version,
@@ -1279,7 +1283,7 @@
 
         const specialtyEl = document.createElement("p");
         specialtyEl.className = "card-specialty";
-        specialtyEl.textContent = studio.specialty;
+        specialtyEl.textContent = getSpecialties(studio).join(" \u00B7 ");
         li.appendChild(specialtyEl);
 
         const titleEl = document.createElement("h2");

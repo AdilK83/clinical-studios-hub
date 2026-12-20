@@ -1,0 +1,19 @@
+================================================================================
+Module 46 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/46-study-design-failure-nodes/`:
+
+    stata-mp -b do code/mod46.do
+
+Expected outputs produced by `code/mod46.do` (using `stset`, `stsplit`,
+`stcox ..., breslow`, `cc ..., woolf`, and `logit ..., or`):
+  1. outputs/stata_log.txt      (full Stata session log)
+
+Cross-engine verification between R and Python is already verified via:
+
+    python3 .agents/scripts/check_parity.py modules/46-study-design-failure-nodes
+================================================================================

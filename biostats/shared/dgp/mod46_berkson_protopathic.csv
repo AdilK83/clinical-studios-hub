@@ -1,0 +1,1501 @@
+id,specialty,risk_x,risk_z,hospitalized,case_diag,exp_gt30d,exp_8_30d,exp_0_7d,exp_lag0,exp_lag7,exp_lag30
+1,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+2,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+3,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+4,Rheumatology,0,1,1,0,0,0,0,0,0,0
+5,Oncology,0,0,0,1,0,0,0,0,0,0
+6,Acute Febrile Illness,1,1,1,0,1,0,0,1,1,1
+7,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+8,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+9,Internal Medicine/Nephrology,0,0,0,1,0,1,0,1,1,0
+10,Rheumatology,0,0,0,0,1,0,0,1,1,1
+11,Oncology,0,0,0,0,0,0,0,0,0,0
+12,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+13,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+14,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+15,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+16,Rheumatology,0,0,0,1,1,0,0,1,1,1
+17,Oncology,0,0,0,1,0,0,0,0,0,0
+18,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+19,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+20,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+21,Internal Medicine/Nephrology,0,0,0,1,1,0,0,1,1,1
+22,Rheumatology,0,0,0,0,0,0,0,0,0,0
+23,Oncology,1,0,1,0,0,0,0,0,0,0
+24,Acute Febrile Illness,1,1,1,0,0,1,0,1,1,0
+25,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+26,Critical Care/Sepsis,1,0,0,1,1,0,0,1,1,1
+27,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+28,Rheumatology,0,0,0,0,0,0,0,0,0,0
+29,Oncology,0,0,0,0,1,0,0,1,1,1
+30,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+31,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+32,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+33,Internal Medicine/Nephrology,0,1,0,1,1,0,0,1,1,1
+34,Rheumatology,0,0,0,0,0,0,0,0,0,0
+35,Oncology,0,1,0,1,1,0,0,1,1,1
+36,Acute Febrile Illness,0,0,1,1,0,0,0,0,0,0
+37,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+38,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+39,Internal Medicine/Nephrology,0,0,1,1,0,0,0,0,0,0
+40,Rheumatology,0,0,0,0,0,0,0,0,0,0
+41,Oncology,1,0,0,0,0,0,0,0,0,0
+42,Acute Febrile Illness,0,0,0,1,0,1,0,1,1,0
+43,Infectious Diseases/TB,1,0,0,1,0,0,1,1,0,0
+44,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+45,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+46,Rheumatology,0,0,0,1,0,0,0,0,0,0
+47,Oncology,1,1,1,0,0,0,0,0,0,0
+48,Acute Febrile Illness,0,0,0,0,0,1,0,1,1,0
+49,Infectious Diseases/TB,0,1,0,1,1,0,0,1,1,1
+50,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+51,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+52,Rheumatology,0,0,0,0,0,0,0,0,0,0
+53,Oncology,0,0,1,1,0,0,0,0,0,0
+54,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+55,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+56,Critical Care/Sepsis,1,1,0,0,0,0,0,0,0,0
+57,Internal Medicine/Nephrology,1,0,1,1,1,0,0,1,1,1
+58,Rheumatology,1,1,1,0,0,0,0,0,0,0
+59,Oncology,0,0,0,0,1,0,0,1,1,1
+60,Acute Febrile Illness,0,1,0,0,1,0,0,1,1,1
+61,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+62,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+63,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+64,Rheumatology,1,0,1,1,0,1,0,1,1,0
+65,Oncology,1,0,1,0,0,1,0,1,1,0
+66,Acute Febrile Illness,1,0,0,0,1,0,0,1,1,1
+67,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+68,Critical Care/Sepsis,1,0,1,0,1,0,0,1,1,1
+69,Internal Medicine/Nephrology,0,1,1,1,1,0,0,1,1,1
+70,Rheumatology,1,1,1,0,1,0,0,1,1,1
+71,Oncology,0,0,0,1,0,1,0,1,1,0
+72,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+73,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+74,Critical Care/Sepsis,0,0,0,1,1,0,0,1,1,1
+75,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+76,Rheumatology,0,0,0,0,1,0,0,1,1,1
+77,Oncology,0,0,0,0,1,0,0,1,1,1
+78,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+79,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+80,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+81,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+82,Rheumatology,0,0,0,0,0,0,0,0,0,0
+83,Oncology,1,0,0,0,0,0,0,0,0,0
+84,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+85,Infectious Diseases/TB,0,0,0,0,0,0,1,1,0,0
+86,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+87,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+88,Rheumatology,0,1,0,0,0,0,0,0,0,0
+89,Oncology,0,0,0,0,0,0,0,0,0,0
+90,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+91,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+92,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+93,Internal Medicine/Nephrology,0,0,0,1,1,0,0,1,1,1
+94,Rheumatology,0,0,0,0,0,0,0,0,0,0
+95,Oncology,0,0,0,0,1,0,0,1,1,1
+96,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+97,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+98,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+99,Internal Medicine/Nephrology,0,1,1,1,0,0,0,0,0,0
+100,Rheumatology,0,0,0,0,0,0,0,0,0,0
+101,Oncology,0,1,1,0,0,0,0,0,0,0
+102,Acute Febrile Illness,0,1,1,1,0,1,0,1,1,0
+103,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+104,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+105,Internal Medicine/Nephrology,0,0,0,1,0,1,0,1,1,0
+106,Rheumatology,1,0,0,1,0,0,1,1,0,0
+107,Oncology,1,0,0,0,0,0,0,0,0,0
+108,Acute Febrile Illness,0,0,0,1,0,0,1,1,0,0
+109,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+110,Critical Care/Sepsis,0,0,0,0,0,1,0,1,1,0
+111,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+112,Rheumatology,1,0,0,1,0,0,0,0,0,0
+113,Oncology,1,0,1,0,0,0,0,0,0,0
+114,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+115,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+116,Critical Care/Sepsis,0,1,1,0,0,0,1,1,0,0
+117,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+118,Rheumatology,0,0,0,0,0,0,0,0,0,0
+119,Oncology,0,0,0,0,0,0,0,0,0,0
+120,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+121,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+122,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+123,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+124,Rheumatology,1,0,0,0,0,0,0,0,0,0
+125,Oncology,0,0,0,0,0,0,1,1,0,0
+126,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+127,Infectious Diseases/TB,1,0,0,0,1,0,0,1,1,1
+128,Critical Care/Sepsis,1,1,1,1,0,1,0,1,1,0
+129,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+130,Rheumatology,0,0,0,1,0,0,0,0,0,0
+131,Oncology,1,0,0,0,1,0,0,1,1,1
+132,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+133,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+134,Critical Care/Sepsis,0,1,0,1,0,0,1,1,0,0
+135,Internal Medicine/Nephrology,1,1,1,1,0,1,0,1,1,0
+136,Rheumatology,1,0,1,0,1,0,0,1,1,1
+137,Oncology,0,0,0,0,0,0,0,0,0,0
+138,Acute Febrile Illness,0,1,1,0,1,0,0,1,1,1
+139,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+140,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+141,Internal Medicine/Nephrology,0,1,0,0,1,0,0,1,1,1
+142,Rheumatology,1,0,0,0,0,0,0,0,0,0
+143,Oncology,0,0,1,0,1,0,0,1,1,1
+144,Acute Febrile Illness,0,0,0,1,1,0,0,1,1,1
+145,Infectious Diseases/TB,1,1,1,1,0,1,0,1,1,0
+146,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+147,Internal Medicine/Nephrology,0,1,0,1,0,0,0,0,0,0
+148,Rheumatology,0,1,0,0,0,0,0,0,0,0
+149,Oncology,0,1,0,0,0,0,0,0,0,0
+150,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+151,Infectious Diseases/TB,0,1,1,1,0,0,1,1,0,0
+152,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+153,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+154,Rheumatology,0,0,0,0,1,0,0,1,1,1
+155,Oncology,1,0,1,0,0,0,0,0,0,0
+156,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+157,Infectious Diseases/TB,1,0,0,0,1,0,0,1,1,1
+158,Critical Care/Sepsis,1,0,0,0,0,1,0,1,1,0
+159,Internal Medicine/Nephrology,0,0,1,0,1,0,0,1,1,1
+160,Rheumatology,0,0,0,0,0,0,1,1,0,0
+161,Oncology,0,1,0,1,0,0,0,0,0,0
+162,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+163,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+164,Critical Care/Sepsis,1,0,1,1,0,1,0,1,1,0
+165,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+166,Rheumatology,1,0,0,0,0,0,0,0,0,0
+167,Oncology,1,1,1,0,0,0,0,0,0,0
+168,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+169,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+170,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+171,Internal Medicine/Nephrology,0,1,1,1,0,0,0,0,0,0
+172,Rheumatology,0,1,0,0,0,0,0,0,0,0
+173,Oncology,0,0,0,0,0,0,0,0,0,0
+174,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+175,Infectious Diseases/TB,0,1,0,1,0,0,1,1,0,0
+176,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+177,Internal Medicine/Nephrology,0,1,0,1,0,1,0,1,1,0
+178,Rheumatology,0,0,0,1,0,0,0,0,0,0
+179,Oncology,0,1,0,0,1,0,0,1,1,1
+180,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+181,Infectious Diseases/TB,1,1,1,1,1,0,0,1,1,1
+182,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+183,Internal Medicine/Nephrology,0,0,1,0,0,0,0,0,0,0
+184,Rheumatology,0,1,0,0,0,1,0,1,1,0
+185,Oncology,0,0,0,1,0,1,0,1,1,0
+186,Acute Febrile Illness,0,0,1,1,1,0,0,1,1,1
+187,Infectious Diseases/TB,0,1,0,0,0,1,0,1,1,0
+188,Critical Care/Sepsis,1,1,1,0,0,1,0,1,1,0
+189,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+190,Rheumatology,0,0,0,0,1,0,0,1,1,1
+191,Oncology,0,1,1,0,1,0,0,1,1,1
+192,Acute Febrile Illness,1,0,1,1,0,1,0,1,1,0
+193,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+194,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+195,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+196,Rheumatology,0,0,0,0,0,0,0,0,0,0
+197,Oncology,1,0,1,0,0,0,0,0,0,0
+198,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+199,Infectious Diseases/TB,1,0,1,1,0,0,0,0,0,0
+200,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+201,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+202,Rheumatology,0,1,0,0,0,0,0,0,0,0
+203,Oncology,0,1,0,0,0,0,0,0,0,0
+204,Acute Febrile Illness,0,1,0,1,1,0,0,1,1,1
+205,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+206,Critical Care/Sepsis,0,1,0,0,1,0,0,1,1,1
+207,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+208,Rheumatology,0,0,0,0,0,1,0,1,1,0
+209,Oncology,0,0,0,0,0,0,0,0,0,0
+210,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+211,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+212,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+213,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+214,Rheumatology,0,0,0,0,1,0,0,1,1,1
+215,Oncology,1,0,0,0,0,0,0,0,0,0
+216,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+217,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+218,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+219,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+220,Rheumatology,1,1,1,1,0,1,0,1,1,0
+221,Oncology,1,0,1,1,0,0,1,1,0,0
+222,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+223,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+224,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+225,Internal Medicine/Nephrology,1,0,0,1,1,0,0,1,1,1
+226,Rheumatology,0,0,0,1,1,0,0,1,1,1
+227,Oncology,1,1,1,0,0,0,1,1,0,0
+228,Acute Febrile Illness,0,1,0,1,0,0,0,0,0,0
+229,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+230,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+231,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+232,Rheumatology,0,1,1,0,0,0,0,0,0,0
+233,Oncology,0,1,1,0,1,0,0,1,1,1
+234,Acute Febrile Illness,1,0,1,1,0,1,0,1,1,0
+235,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+236,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+237,Internal Medicine/Nephrology,1,0,1,1,0,0,0,0,0,0
+238,Rheumatology,0,0,0,1,0,0,0,0,0,0
+239,Oncology,0,0,0,0,0,0,0,0,0,0
+240,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+241,Infectious Diseases/TB,0,0,1,0,0,0,1,1,0,0
+242,Critical Care/Sepsis,1,0,1,1,0,0,0,0,0,0
+243,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+244,Rheumatology,0,0,0,0,0,0,0,0,0,0
+245,Oncology,0,0,1,0,0,0,0,0,0,0
+246,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+247,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+248,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+249,Internal Medicine/Nephrology,1,0,1,1,0,0,1,1,0,0
+250,Rheumatology,1,0,1,1,0,0,0,0,0,0
+251,Oncology,0,0,0,1,1,0,0,1,1,1
+252,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+253,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+254,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+255,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+256,Rheumatology,0,0,0,1,1,0,0,1,1,1
+257,Oncology,1,0,1,1,0,1,0,1,1,0
+258,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+259,Infectious Diseases/TB,1,0,1,0,0,1,0,1,1,0
+260,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+261,Internal Medicine/Nephrology,0,1,0,0,1,0,0,1,1,1
+262,Rheumatology,0,1,0,0,0,0,0,0,0,0
+263,Oncology,1,0,0,0,1,0,0,1,1,1
+264,Acute Febrile Illness,1,0,0,1,0,0,1,1,0,0
+265,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+266,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+267,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+268,Rheumatology,0,1,1,0,0,0,0,0,0,0
+269,Oncology,0,0,0,0,1,0,0,1,1,1
+270,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+271,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+272,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+273,Internal Medicine/Nephrology,1,0,1,0,0,0,1,1,0,0
+274,Rheumatology,0,0,0,0,0,0,0,0,0,0
+275,Oncology,1,0,1,0,0,0,0,0,0,0
+276,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+277,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+278,Critical Care/Sepsis,1,1,0,0,0,1,0,1,1,0
+279,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+280,Rheumatology,0,0,0,1,0,1,0,1,1,0
+281,Oncology,0,0,0,0,0,0,0,0,0,0
+282,Acute Febrile Illness,0,1,0,1,0,0,1,1,0,0
+283,Infectious Diseases/TB,0,1,0,1,0,0,1,1,0,0
+284,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+285,Internal Medicine/Nephrology,1,0,1,0,1,0,0,1,1,1
+286,Rheumatology,1,0,0,0,0,0,1,1,0,0
+287,Oncology,0,0,0,1,0,0,0,0,0,0
+288,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+289,Infectious Diseases/TB,1,0,1,0,1,0,0,1,1,1
+290,Critical Care/Sepsis,1,0,1,0,0,0,1,1,0,0
+291,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+292,Rheumatology,0,0,1,0,0,0,0,0,0,0
+293,Oncology,0,1,1,0,0,0,0,0,0,0
+294,Acute Febrile Illness,1,1,1,0,0,1,0,1,1,0
+295,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+296,Critical Care/Sepsis,1,1,0,0,0,0,0,0,0,0
+297,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+298,Rheumatology,0,1,1,1,0,0,0,0,0,0
+299,Oncology,0,0,0,0,0,0,0,0,0,0
+300,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+301,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+302,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+303,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+304,Rheumatology,1,1,1,0,0,0,0,0,0,0
+305,Oncology,0,0,0,0,0,0,0,0,0,0
+306,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+307,Infectious Diseases/TB,0,0,0,0,0,0,1,1,0,0
+308,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+309,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+310,Rheumatology,1,1,0,1,0,0,0,0,0,0
+311,Oncology,1,0,1,0,0,0,0,0,0,0
+312,Acute Febrile Illness,0,1,1,1,0,1,0,1,1,0
+313,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+314,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+315,Internal Medicine/Nephrology,0,0,1,0,0,0,0,0,0,0
+316,Rheumatology,0,0,0,0,1,0,0,1,1,1
+317,Oncology,0,0,0,1,0,0,0,0,0,0
+318,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+319,Infectious Diseases/TB,1,0,0,1,0,1,0,1,1,0
+320,Critical Care/Sepsis,0,1,1,1,0,1,0,1,1,0
+321,Internal Medicine/Nephrology,1,1,1,1,0,0,0,0,0,0
+322,Rheumatology,1,0,0,1,0,0,0,0,0,0
+323,Oncology,0,0,0,1,0,0,1,1,0,0
+324,Acute Febrile Illness,1,0,0,0,0,1,0,1,1,0
+325,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+326,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+327,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+328,Rheumatology,0,0,0,1,0,0,0,0,0,0
+329,Oncology,1,0,1,0,0,0,0,0,0,0
+330,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+331,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+332,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+333,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+334,Rheumatology,1,0,0,0,0,0,0,0,0,0
+335,Oncology,0,1,0,0,0,0,0,0,0,0
+336,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+337,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+338,Critical Care/Sepsis,0,1,1,0,1,0,0,1,1,1
+339,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+340,Rheumatology,0,0,0,1,0,1,0,1,1,0
+341,Oncology,1,0,1,0,0,1,0,1,1,0
+342,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+343,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+344,Critical Care/Sepsis,0,0,0,1,0,0,1,1,0,0
+345,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+346,Rheumatology,0,0,0,0,1,0,0,1,1,1
+347,Oncology,1,0,1,0,1,0,0,1,1,1
+348,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+349,Infectious Diseases/TB,0,1,1,0,0,0,1,1,0,0
+350,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+351,Internal Medicine/Nephrology,0,1,1,0,1,0,0,1,1,1
+352,Rheumatology,0,0,0,1,0,1,0,1,1,0
+353,Oncology,0,0,0,0,0,1,0,1,1,0
+354,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+355,Infectious Diseases/TB,0,1,1,1,0,0,0,0,0,0
+356,Critical Care/Sepsis,0,1,1,0,1,0,0,1,1,1
+357,Internal Medicine/Nephrology,0,1,0,0,0,1,0,1,1,0
+358,Rheumatology,1,0,0,0,0,0,0,0,0,0
+359,Oncology,1,0,0,0,0,0,0,0,0,0
+360,Acute Febrile Illness,0,1,1,1,0,0,0,0,0,0
+361,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+362,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+363,Internal Medicine/Nephrology,0,1,1,1,0,1,0,1,1,0
+364,Rheumatology,0,1,1,0,1,0,0,1,1,1
+365,Oncology,0,1,0,0,0,0,0,0,0,0
+366,Acute Febrile Illness,0,0,0,0,0,1,0,1,1,0
+367,Infectious Diseases/TB,0,0,1,0,0,0,0,0,0,0
+368,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+369,Internal Medicine/Nephrology,1,0,1,1,1,0,0,1,1,1
+370,Rheumatology,0,0,0,0,0,0,0,0,0,0
+371,Oncology,1,0,1,0,0,0,0,0,0,0
+372,Acute Febrile Illness,1,0,0,0,1,0,0,1,1,1
+373,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+374,Critical Care/Sepsis,0,1,0,1,0,0,0,0,0,0
+375,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+376,Rheumatology,1,1,1,1,0,1,0,1,1,0
+377,Oncology,1,0,1,0,0,0,0,0,0,0
+378,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+379,Infectious Diseases/TB,1,0,1,1,0,0,1,1,0,0
+380,Critical Care/Sepsis,1,1,1,1,0,0,0,0,0,0
+381,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+382,Rheumatology,0,1,0,0,1,0,0,1,1,1
+383,Oncology,0,1,1,0,0,0,0,0,0,0
+384,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+385,Infectious Diseases/TB,0,1,0,1,0,0,1,1,0,0
+386,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+387,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+388,Rheumatology,0,0,0,1,0,0,0,0,0,0
+389,Oncology,0,0,0,0,0,0,0,0,0,0
+390,Acute Febrile Illness,0,1,1,0,1,0,0,1,1,1
+391,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+392,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+393,Internal Medicine/Nephrology,0,0,0,1,1,0,0,1,1,1
+394,Rheumatology,1,0,0,0,0,0,0,0,0,0
+395,Oncology,1,1,1,1,1,0,0,1,1,1
+396,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+397,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+398,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+399,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+400,Rheumatology,1,0,1,0,1,0,0,1,1,1
+401,Oncology,0,0,0,0,1,0,0,1,1,1
+402,Acute Febrile Illness,0,0,0,1,0,0,1,1,0,0
+403,Infectious Diseases/TB,1,1,1,1,0,1,0,1,1,0
+404,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+405,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+406,Rheumatology,1,1,1,0,1,0,0,1,1,1
+407,Oncology,1,0,0,0,0,0,1,1,0,0
+408,Acute Febrile Illness,1,1,1,0,1,0,0,1,1,1
+409,Infectious Diseases/TB,0,1,0,1,0,0,0,0,0,0
+410,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+411,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+412,Rheumatology,1,1,1,0,0,0,0,0,0,0
+413,Oncology,1,0,0,0,1,0,0,1,1,1
+414,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+415,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+416,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+417,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+418,Rheumatology,0,1,1,0,1,0,0,1,1,1
+419,Oncology,0,0,0,1,0,0,1,1,0,0
+420,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+421,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+422,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+423,Internal Medicine/Nephrology,1,1,1,0,0,0,1,1,0,0
+424,Rheumatology,0,1,0,0,0,0,0,0,0,0
+425,Oncology,0,0,0,0,0,0,0,0,0,0
+426,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+427,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+428,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+429,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+430,Rheumatology,1,0,1,0,1,0,0,1,1,1
+431,Oncology,0,1,0,0,1,0,0,1,1,1
+432,Acute Febrile Illness,1,1,1,1,0,0,1,1,0,0
+433,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+434,Critical Care/Sepsis,1,0,1,0,1,0,0,1,1,1
+435,Internal Medicine/Nephrology,1,0,1,1,0,0,0,0,0,0
+436,Rheumatology,0,0,0,0,1,0,0,1,1,1
+437,Oncology,0,0,0,0,0,0,0,0,0,0
+438,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+439,Infectious Diseases/TB,0,0,0,0,0,0,1,1,0,0
+440,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+441,Internal Medicine/Nephrology,0,1,1,0,1,0,0,1,1,1
+442,Rheumatology,1,1,1,0,1,0,0,1,1,1
+443,Oncology,0,1,0,1,0,1,0,1,1,0
+444,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+445,Infectious Diseases/TB,0,0,0,0,0,0,1,1,0,0
+446,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+447,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+448,Rheumatology,0,1,1,0,1,0,0,1,1,1
+449,Oncology,1,0,1,0,1,0,0,1,1,1
+450,Acute Febrile Illness,1,1,1,0,0,0,1,1,0,0
+451,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+452,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+453,Internal Medicine/Nephrology,0,1,1,1,0,1,0,1,1,0
+454,Rheumatology,1,1,1,1,1,0,0,1,1,1
+455,Oncology,1,0,0,1,0,0,1,1,0,0
+456,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+457,Infectious Diseases/TB,0,0,1,1,0,0,1,1,0,0
+458,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+459,Internal Medicine/Nephrology,1,1,1,1,0,0,0,0,0,0
+460,Rheumatology,1,0,0,0,0,0,0,0,0,0
+461,Oncology,1,1,1,0,0,0,0,0,0,0
+462,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+463,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+464,Critical Care/Sepsis,1,0,1,1,1,0,0,1,1,1
+465,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+466,Rheumatology,0,0,0,1,0,0,0,0,0,0
+467,Oncology,0,0,0,0,0,0,0,0,0,0
+468,Acute Febrile Illness,0,0,0,1,0,0,1,1,0,0
+469,Infectious Diseases/TB,1,0,0,0,0,1,0,1,1,0
+470,Critical Care/Sepsis,0,0,0,1,1,0,0,1,1,1
+471,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+472,Rheumatology,1,1,1,1,0,0,0,0,0,0
+473,Oncology,0,0,0,1,0,0,0,0,0,0
+474,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+475,Infectious Diseases/TB,0,1,1,0,1,0,0,1,1,1
+476,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+477,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+478,Rheumatology,1,0,1,1,0,1,0,1,1,0
+479,Oncology,1,0,1,0,0,1,0,1,1,0
+480,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+481,Infectious Diseases/TB,0,1,0,0,1,0,0,1,1,1
+482,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+483,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+484,Rheumatology,0,0,0,0,1,0,0,1,1,1
+485,Oncology,0,0,0,0,0,0,0,0,0,0
+486,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+487,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+488,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+489,Internal Medicine/Nephrology,0,0,0,1,0,1,0,1,1,0
+490,Rheumatology,0,0,0,0,1,0,0,1,1,1
+491,Oncology,1,0,1,0,0,0,0,0,0,0
+492,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+493,Infectious Diseases/TB,1,0,0,1,0,0,0,0,0,0
+494,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+495,Internal Medicine/Nephrology,1,0,1,0,1,0,0,1,1,1
+496,Rheumatology,0,1,1,0,0,0,0,0,0,0
+497,Oncology,0,0,0,1,0,0,1,1,0,0
+498,Acute Febrile Illness,1,1,0,0,0,0,0,0,0,0
+499,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+500,Critical Care/Sepsis,1,0,0,1,0,0,1,1,0,0
+501,Internal Medicine/Nephrology,1,1,1,0,1,0,0,1,1,1
+502,Rheumatology,1,0,0,0,0,0,0,0,0,0
+503,Oncology,0,0,0,0,1,0,0,1,1,1
+504,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+505,Infectious Diseases/TB,0,1,0,1,0,0,0,0,0,0
+506,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+507,Internal Medicine/Nephrology,1,0,1,1,0,0,1,1,0,0
+508,Rheumatology,0,1,1,0,0,0,0,0,0,0
+509,Oncology,0,0,0,0,0,0,0,0,0,0
+510,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+511,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+512,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+513,Internal Medicine/Nephrology,0,1,0,1,0,1,0,1,1,0
+514,Rheumatology,1,1,1,0,0,1,0,1,1,0
+515,Oncology,1,1,1,0,1,0,0,1,1,1
+516,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+517,Infectious Diseases/TB,1,0,0,0,1,0,0,1,1,1
+518,Critical Care/Sepsis,1,1,1,1,1,0,0,1,1,1
+519,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+520,Rheumatology,0,0,0,0,0,0,0,0,0,0
+521,Oncology,0,1,1,0,0,0,0,0,0,0
+522,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+523,Infectious Diseases/TB,0,1,0,0,1,0,0,1,1,1
+524,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+525,Internal Medicine/Nephrology,1,1,0,0,0,0,0,0,0,0
+526,Rheumatology,1,0,0,0,0,0,0,0,0,0
+527,Oncology,1,0,0,1,0,0,1,1,0,0
+528,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+529,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+530,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+531,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+532,Rheumatology,0,1,1,0,1,0,0,1,1,1
+533,Oncology,1,0,1,0,0,0,0,0,0,0
+534,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+535,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+536,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+537,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+538,Rheumatology,0,1,1,0,1,0,0,1,1,1
+539,Oncology,0,0,0,0,0,0,0,0,0,0
+540,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+541,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+542,Critical Care/Sepsis,1,1,1,1,0,0,1,1,0,0
+543,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+544,Rheumatology,1,0,0,1,0,0,0,0,0,0
+545,Oncology,1,0,0,0,0,0,0,0,0,0
+546,Acute Febrile Illness,0,0,0,0,0,0,1,1,0,0
+547,Infectious Diseases/TB,1,1,1,1,1,0,0,1,1,1
+548,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+549,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+550,Rheumatology,0,0,0,1,0,1,0,1,1,0
+551,Oncology,1,0,1,0,1,0,0,1,1,1
+552,Acute Febrile Illness,1,0,1,1,0,0,1,1,0,0
+553,Infectious Diseases/TB,1,0,0,1,0,0,0,0,0,0
+554,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+555,Internal Medicine/Nephrology,0,0,0,1,0,1,0,1,1,0
+556,Rheumatology,1,1,1,0,0,0,0,0,0,0
+557,Oncology,0,0,0,1,0,0,0,0,0,0
+558,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+559,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+560,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+561,Internal Medicine/Nephrology,1,0,1,1,0,1,0,1,1,0
+562,Rheumatology,1,0,1,0,0,0,0,0,0,0
+563,Oncology,0,0,0,0,0,0,0,0,0,0
+564,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+565,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+566,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+567,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+568,Rheumatology,0,1,0,0,0,0,1,1,0,0
+569,Oncology,0,1,0,0,0,0,0,0,0,0
+570,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+571,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+572,Critical Care/Sepsis,0,0,0,1,1,0,0,1,1,1
+573,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+574,Rheumatology,0,0,0,0,0,0,0,0,0,0
+575,Oncology,0,0,0,0,0,0,0,0,0,0
+576,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+577,Infectious Diseases/TB,0,0,0,1,0,1,0,1,1,0
+578,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+579,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+580,Rheumatology,1,0,0,0,0,0,0,0,0,0
+581,Oncology,0,0,0,0,0,0,0,0,0,0
+582,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+583,Infectious Diseases/TB,1,1,0,0,0,0,0,0,0,0
+584,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+585,Internal Medicine/Nephrology,0,0,1,1,0,0,0,0,0,0
+586,Rheumatology,0,1,1,0,0,0,0,0,0,0
+587,Oncology,0,1,0,1,0,0,0,0,0,0
+588,Acute Febrile Illness,1,1,1,0,0,1,0,1,1,0
+589,Infectious Diseases/TB,0,1,0,1,0,0,0,0,0,0
+590,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+591,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+592,Rheumatology,1,0,0,0,0,1,0,1,1,0
+593,Oncology,0,0,0,0,1,0,0,1,1,1
+594,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+595,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+596,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+597,Internal Medicine/Nephrology,0,0,0,1,1,0,0,1,1,1
+598,Rheumatology,1,1,1,1,0,1,0,1,1,0
+599,Oncology,0,0,0,0,0,0,0,0,0,0
+600,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+601,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+602,Critical Care/Sepsis,1,0,0,1,0,1,0,1,1,0
+603,Internal Medicine/Nephrology,0,1,1,0,0,0,1,1,0,0
+604,Rheumatology,0,1,1,0,0,0,0,0,0,0
+605,Oncology,0,1,0,0,0,0,0,0,0,0
+606,Acute Febrile Illness,0,0,0,0,0,1,0,1,1,0
+607,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+608,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+609,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+610,Rheumatology,1,0,1,0,0,0,0,0,0,0
+611,Oncology,0,0,0,0,1,0,0,1,1,1
+612,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+613,Infectious Diseases/TB,0,0,0,1,0,1,0,1,1,0
+614,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+615,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+616,Rheumatology,0,0,0,0,0,0,0,0,0,0
+617,Oncology,0,0,0,0,0,0,0,0,0,0
+618,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+619,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+620,Critical Care/Sepsis,0,1,1,1,0,0,0,0,0,0
+621,Internal Medicine/Nephrology,0,1,0,0,0,1,0,1,1,0
+622,Rheumatology,1,1,1,0,0,0,0,0,0,0
+623,Oncology,1,0,1,0,0,0,0,0,0,0
+624,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+625,Infectious Diseases/TB,0,1,0,0,1,0,0,1,1,1
+626,Critical Care/Sepsis,0,1,0,0,1,0,0,1,1,1
+627,Internal Medicine/Nephrology,1,0,1,1,0,0,1,1,0,0
+628,Rheumatology,0,0,0,0,0,0,0,0,0,0
+629,Oncology,0,1,1,1,0,1,0,1,1,0
+630,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+631,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+632,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+633,Internal Medicine/Nephrology,0,0,0,1,1,0,0,1,1,1
+634,Rheumatology,0,0,0,1,0,0,0,0,0,0
+635,Oncology,0,1,1,1,0,0,0,0,0,0
+636,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+637,Infectious Diseases/TB,1,0,0,0,0,1,0,1,1,0
+638,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+639,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+640,Rheumatology,0,0,0,0,0,0,0,0,0,0
+641,Oncology,1,0,0,0,0,0,0,0,0,0
+642,Acute Febrile Illness,1,1,1,0,0,1,0,1,1,0
+643,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+644,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+645,Internal Medicine/Nephrology,1,0,0,0,0,0,1,1,0,0
+646,Rheumatology,0,0,0,1,1,0,0,1,1,1
+647,Oncology,0,0,0,0,0,1,0,1,1,0
+648,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+649,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+650,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+651,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+652,Rheumatology,0,1,1,0,0,0,0,0,0,0
+653,Oncology,1,1,0,0,0,0,0,0,0,0
+654,Acute Febrile Illness,0,0,1,0,0,0,0,0,0,0
+655,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+656,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+657,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+658,Rheumatology,1,1,1,0,0,0,0,0,0,0
+659,Oncology,1,0,0,0,0,0,0,0,0,0
+660,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+661,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+662,Critical Care/Sepsis,1,1,1,1,0,0,0,0,0,0
+663,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+664,Rheumatology,1,1,1,1,1,0,0,1,1,1
+665,Oncology,1,0,0,0,0,0,0,0,0,0
+666,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+667,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+668,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+669,Internal Medicine/Nephrology,1,0,0,1,0,0,1,1,0,0
+670,Rheumatology,0,0,0,1,0,1,0,1,1,0
+671,Oncology,0,0,0,0,0,0,0,0,0,0
+672,Acute Febrile Illness,1,0,0,1,0,1,0,1,1,0
+673,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+674,Critical Care/Sepsis,0,0,0,0,0,0,1,1,0,0
+675,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+676,Rheumatology,1,0,1,0,0,0,0,0,0,0
+677,Oncology,0,1,0,1,1,0,0,1,1,1
+678,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+679,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+680,Critical Care/Sepsis,1,0,0,1,1,0,0,1,1,1
+681,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+682,Rheumatology,0,1,0,0,1,0,0,1,1,1
+683,Oncology,0,0,1,0,0,0,0,0,0,0
+684,Acute Febrile Illness,0,1,1,1,0,1,0,1,1,0
+685,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+686,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+687,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+688,Rheumatology,0,0,0,0,0,0,0,0,0,0
+689,Oncology,0,0,0,0,0,0,0,0,0,0
+690,Acute Febrile Illness,1,1,1,1,1,0,0,1,1,1
+691,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+692,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+693,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+694,Rheumatology,0,0,0,0,0,0,0,0,0,0
+695,Oncology,0,1,1,0,1,0,0,1,1,1
+696,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+697,Infectious Diseases/TB,1,0,1,1,1,0,0,1,1,1
+698,Critical Care/Sepsis,0,1,1,1,1,0,0,1,1,1
+699,Internal Medicine/Nephrology,1,0,0,1,0,0,1,1,0,0
+700,Rheumatology,0,0,0,0,0,0,0,0,0,0
+701,Oncology,1,1,1,0,1,0,0,1,1,1
+702,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+703,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+704,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+705,Internal Medicine/Nephrology,0,0,0,1,0,0,1,1,0,0
+706,Rheumatology,0,0,0,0,0,0,0,0,0,0
+707,Oncology,0,0,0,0,0,0,0,0,0,0
+708,Acute Febrile Illness,1,1,1,1,1,0,0,1,1,1
+709,Infectious Diseases/TB,1,0,1,1,0,0,1,1,0,0
+710,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+711,Internal Medicine/Nephrology,1,0,0,1,0,0,0,0,0,0
+712,Rheumatology,0,0,0,1,0,0,0,0,0,0
+713,Oncology,1,0,0,0,0,1,0,1,1,0
+714,Acute Febrile Illness,0,0,0,1,0,1,0,1,1,0
+715,Infectious Diseases/TB,0,1,1,0,1,0,0,1,1,1
+716,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+717,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+718,Rheumatology,0,1,0,0,0,0,0,0,0,0
+719,Oncology,0,0,0,0,0,0,0,0,0,0
+720,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+721,Infectious Diseases/TB,1,0,0,1,0,0,0,0,0,0
+722,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+723,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+724,Rheumatology,0,0,1,1,0,0,0,0,0,0
+725,Oncology,1,0,1,0,1,0,0,1,1,1
+726,Acute Febrile Illness,1,0,0,0,0,0,1,1,0,0
+727,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+728,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+729,Internal Medicine/Nephrology,0,0,1,1,0,1,0,1,1,0
+730,Rheumatology,0,0,0,0,0,1,0,1,1,0
+731,Oncology,0,0,0,1,0,0,0,0,0,0
+732,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+733,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+734,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+735,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+736,Rheumatology,1,0,0,0,0,0,0,0,0,0
+737,Oncology,1,0,1,0,0,1,0,1,1,0
+738,Acute Febrile Illness,0,1,1,0,1,0,0,1,1,1
+739,Infectious Diseases/TB,1,0,0,0,1,0,0,1,1,1
+740,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+741,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+742,Rheumatology,1,0,1,0,1,0,0,1,1,1
+743,Oncology,0,1,0,0,0,0,0,0,0,0
+744,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+745,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+746,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+747,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+748,Rheumatology,0,0,0,0,0,0,0,0,0,0
+749,Oncology,0,0,0,0,0,0,0,0,0,0
+750,Acute Febrile Illness,0,0,0,0,0,1,0,1,1,0
+751,Infectious Diseases/TB,0,0,0,1,0,0,1,1,0,0
+752,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+753,Internal Medicine/Nephrology,0,1,0,0,1,0,0,1,1,1
+754,Rheumatology,0,1,0,0,1,0,0,1,1,1
+755,Oncology,0,0,0,1,1,0,0,1,1,1
+756,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+757,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+758,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+759,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+760,Rheumatology,0,0,0,0,0,0,1,1,0,0
+761,Oncology,1,0,0,0,0,0,0,0,0,0
+762,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+763,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+764,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+765,Internal Medicine/Nephrology,1,0,0,1,0,0,0,0,0,0
+766,Rheumatology,0,0,0,0,0,0,0,0,0,0
+767,Oncology,0,1,0,0,0,0,0,0,0,0
+768,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+769,Infectious Diseases/TB,0,1,1,1,0,1,0,1,1,0
+770,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+771,Internal Medicine/Nephrology,0,1,0,0,1,0,0,1,1,1
+772,Rheumatology,0,0,1,0,1,0,0,1,1,1
+773,Oncology,1,0,1,1,0,0,0,0,0,0
+774,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+775,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+776,Critical Care/Sepsis,0,0,0,0,0,1,0,1,1,0
+777,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+778,Rheumatology,1,1,1,0,0,0,0,0,0,0
+779,Oncology,1,0,0,1,0,0,0,0,0,0
+780,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+781,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+782,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+783,Internal Medicine/Nephrology,1,1,1,1,0,1,0,1,1,0
+784,Rheumatology,0,1,1,0,1,0,0,1,1,1
+785,Oncology,0,0,0,0,0,0,0,0,0,0
+786,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+787,Infectious Diseases/TB,1,0,1,1,0,0,0,0,0,0
+788,Critical Care/Sepsis,0,1,1,1,0,0,0,0,0,0
+789,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+790,Rheumatology,0,0,0,0,0,0,0,0,0,0
+791,Oncology,0,1,0,1,0,0,0,0,0,0
+792,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+793,Infectious Diseases/TB,0,1,0,1,1,0,0,1,1,1
+794,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+795,Internal Medicine/Nephrology,0,0,0,1,0,1,0,1,1,0
+796,Rheumatology,0,0,0,0,0,0,0,0,0,0
+797,Oncology,1,1,1,0,0,0,0,0,0,0
+798,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+799,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+800,Critical Care/Sepsis,0,0,1,1,0,0,0,0,0,0
+801,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+802,Rheumatology,1,1,1,0,1,0,0,1,1,1
+803,Oncology,0,0,0,1,0,0,1,1,0,0
+804,Acute Febrile Illness,0,1,1,1,1,0,0,1,1,1
+805,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+806,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+807,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+808,Rheumatology,0,1,1,0,0,0,0,0,0,0
+809,Oncology,1,0,1,0,0,0,0,0,0,0
+810,Acute Febrile Illness,0,0,0,1,0,1,0,1,1,0
+811,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+812,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+813,Internal Medicine/Nephrology,1,0,0,1,1,0,0,1,1,1
+814,Rheumatology,0,0,0,0,1,0,0,1,1,1
+815,Oncology,0,0,0,0,0,0,0,0,0,0
+816,Acute Febrile Illness,0,1,1,0,0,1,0,1,1,0
+817,Infectious Diseases/TB,0,1,0,1,0,0,0,0,0,0
+818,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+819,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+820,Rheumatology,0,0,0,0,1,0,0,1,1,1
+821,Oncology,0,0,0,0,0,0,0,0,0,0
+822,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+823,Infectious Diseases/TB,0,0,1,0,0,0,0,0,0,0
+824,Critical Care/Sepsis,0,1,1,1,0,1,0,1,1,0
+825,Internal Medicine/Nephrology,0,1,0,1,0,0,0,0,0,0
+826,Rheumatology,1,0,0,0,0,0,0,0,0,0
+827,Oncology,0,0,0,0,0,0,0,0,0,0
+828,Acute Febrile Illness,0,0,0,0,0,0,1,1,0,0
+829,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+830,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+831,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+832,Rheumatology,0,0,0,0,1,0,0,1,1,1
+833,Oncology,1,1,1,0,0,0,0,0,0,0
+834,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+835,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+836,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+837,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+838,Rheumatology,0,1,1,0,1,0,0,1,1,1
+839,Oncology,0,1,0,0,0,0,0,0,0,0
+840,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+841,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+842,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+843,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+844,Rheumatology,0,1,1,1,0,0,0,0,0,0
+845,Oncology,0,1,1,0,0,0,0,0,0,0
+846,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+847,Infectious Diseases/TB,0,1,1,1,0,0,0,0,0,0
+848,Critical Care/Sepsis,0,0,0,0,0,1,0,1,1,0
+849,Internal Medicine/Nephrology,0,0,0,1,0,0,1,1,0,0
+850,Rheumatology,0,1,0,0,0,0,0,0,0,0
+851,Oncology,1,0,0,0,0,0,0,0,0,0
+852,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+853,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+854,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+855,Internal Medicine/Nephrology,1,0,0,1,0,0,0,0,0,0
+856,Rheumatology,0,1,0,0,0,0,0,0,0,0
+857,Oncology,1,0,1,1,1,0,0,1,1,1
+858,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+859,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+860,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+861,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+862,Rheumatology,0,1,0,0,1,0,0,1,1,1
+863,Oncology,0,0,0,0,0,0,0,0,0,0
+864,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+865,Infectious Diseases/TB,1,0,1,0,1,0,0,1,1,1
+866,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+867,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+868,Rheumatology,0,0,1,1,0,0,0,0,0,0
+869,Oncology,0,0,0,0,0,0,0,0,0,0
+870,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+871,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+872,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+873,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+874,Rheumatology,0,1,1,1,0,0,1,1,0,0
+875,Oncology,0,0,1,0,0,0,0,0,0,0
+876,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+877,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+878,Critical Care/Sepsis,1,0,0,1,0,0,1,1,0,0
+879,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+880,Rheumatology,1,1,0,1,0,1,0,1,1,0
+881,Oncology,1,0,1,0,1,0,0,1,1,1
+882,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+883,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+884,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+885,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+886,Rheumatology,0,0,0,1,0,0,0,0,0,0
+887,Oncology,1,0,0,0,0,0,0,0,0,0
+888,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+889,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+890,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+891,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+892,Rheumatology,0,1,1,1,1,0,0,1,1,1
+893,Oncology,1,1,0,0,1,0,0,1,1,1
+894,Acute Febrile Illness,1,0,1,1,0,0,1,1,0,0
+895,Infectious Diseases/TB,1,0,0,1,0,1,0,1,1,0
+896,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+897,Internal Medicine/Nephrology,1,0,0,1,0,1,0,1,1,0
+898,Rheumatology,0,0,0,0,0,0,0,0,0,0
+899,Oncology,0,0,1,0,0,0,0,0,0,0
+900,Acute Febrile Illness,1,1,1,0,0,1,0,1,1,0
+901,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+902,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+903,Internal Medicine/Nephrology,1,1,1,1,0,0,0,0,0,0
+904,Rheumatology,0,0,1,1,0,0,0,0,0,0
+905,Oncology,0,1,1,0,0,0,0,0,0,0
+906,Acute Febrile Illness,0,1,1,1,0,1,0,1,1,0
+907,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+908,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+909,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+910,Rheumatology,1,0,1,1,0,0,0,0,0,0
+911,Oncology,0,0,0,0,0,0,0,0,0,0
+912,Acute Febrile Illness,0,0,1,1,0,0,0,0,0,0
+913,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+914,Critical Care/Sepsis,0,1,1,1,0,0,0,0,0,0
+915,Internal Medicine/Nephrology,0,1,1,1,1,0,0,1,1,1
+916,Rheumatology,0,0,0,1,0,0,0,0,0,0
+917,Oncology,0,0,0,0,0,0,0,0,0,0
+918,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+919,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+920,Critical Care/Sepsis,1,0,0,1,0,1,0,1,1,0
+921,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+922,Rheumatology,1,0,1,1,0,0,0,0,0,0
+923,Oncology,0,0,0,0,0,1,0,1,1,0
+924,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+925,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+926,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+927,Internal Medicine/Nephrology,0,1,1,0,1,0,0,1,1,1
+928,Rheumatology,0,1,0,0,0,0,0,0,0,0
+929,Oncology,1,1,0,0,0,0,0,0,0,0
+930,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+931,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+932,Critical Care/Sepsis,0,1,1,0,1,0,0,1,1,1
+933,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+934,Rheumatology,1,0,0,0,0,0,0,0,0,0
+935,Oncology,0,0,0,0,0,0,0,0,0,0
+936,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+937,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+938,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+939,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+940,Rheumatology,0,0,0,0,0,0,0,0,0,0
+941,Oncology,0,0,0,0,0,0,0,0,0,0
+942,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+943,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+944,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+945,Internal Medicine/Nephrology,1,0,0,1,0,1,0,1,1,0
+946,Rheumatology,0,0,0,0,0,1,0,1,1,0
+947,Oncology,0,0,0,1,0,0,0,0,0,0
+948,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+949,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+950,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+951,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+952,Rheumatology,1,1,1,0,1,0,0,1,1,1
+953,Oncology,1,0,0,0,0,1,0,1,1,0
+954,Acute Febrile Illness,0,0,0,1,1,0,0,1,1,1
+955,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+956,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+957,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+958,Rheumatology,1,0,1,0,0,0,0,0,0,0
+959,Oncology,0,0,0,0,1,0,0,1,1,1
+960,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+961,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+962,Critical Care/Sepsis,0,1,0,0,1,0,0,1,1,1
+963,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+964,Rheumatology,0,1,1,0,0,0,0,0,0,0
+965,Oncology,0,0,0,1,0,0,1,1,0,0
+966,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+967,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+968,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+969,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+970,Rheumatology,0,1,1,0,0,0,0,0,0,0
+971,Oncology,1,0,0,0,0,0,0,0,0,0
+972,Acute Febrile Illness,0,0,0,1,0,0,1,1,0,0
+973,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+974,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+975,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+976,Rheumatology,0,0,0,1,0,0,0,0,0,0
+977,Oncology,1,0,1,0,0,0,0,0,0,0
+978,Acute Febrile Illness,0,1,1,0,1,0,0,1,1,1
+979,Infectious Diseases/TB,0,0,0,1,0,0,1,1,0,0
+980,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+981,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+982,Rheumatology,0,0,0,1,0,0,0,0,0,0
+983,Oncology,0,1,1,0,0,0,0,0,0,0
+984,Acute Febrile Illness,0,1,1,0,1,0,0,1,1,1
+985,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+986,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+987,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+988,Rheumatology,1,0,1,0,1,0,0,1,1,1
+989,Oncology,1,1,1,1,1,0,0,1,1,1
+990,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+991,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+992,Critical Care/Sepsis,1,0,0,0,0,1,0,1,1,0
+993,Internal Medicine/Nephrology,0,1,1,1,0,0,1,1,0,0
+994,Rheumatology,0,0,0,1,0,0,1,1,0,0
+995,Oncology,1,1,1,0,0,0,0,0,0,0
+996,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+997,Infectious Diseases/TB,0,1,1,1,0,0,0,0,0,0
+998,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+999,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1000,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1001,Oncology,1,0,0,0,1,0,0,1,1,1
+1002,Acute Febrile Illness,0,1,1,1,0,0,0,0,0,0
+1003,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+1004,Critical Care/Sepsis,1,0,0,1,0,1,0,1,1,0
+1005,Internal Medicine/Nephrology,0,1,1,0,1,0,0,1,1,1
+1006,Rheumatology,0,1,0,0,1,0,0,1,1,1
+1007,Oncology,0,0,0,0,1,0,0,1,1,1
+1008,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1009,Infectious Diseases/TB,1,0,0,1,1,0,0,1,1,1
+1010,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+1011,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1012,Rheumatology,0,1,0,1,1,0,0,1,1,1
+1013,Oncology,0,1,0,0,1,0,0,1,1,1
+1014,Acute Febrile Illness,0,1,0,0,1,0,0,1,1,1
+1015,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+1016,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1017,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1018,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1019,Oncology,1,0,0,0,0,1,0,1,1,0
+1020,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+1021,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+1022,Critical Care/Sepsis,0,1,0,0,1,0,0,1,1,1
+1023,Internal Medicine/Nephrology,1,0,0,1,0,0,1,1,0,0
+1024,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1025,Oncology,1,0,1,0,0,0,0,0,0,0
+1026,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+1027,Infectious Diseases/TB,0,1,1,1,0,1,0,1,1,0
+1028,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+1029,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1030,Rheumatology,1,1,1,0,0,1,0,1,1,0
+1031,Oncology,0,0,0,1,1,0,0,1,1,1
+1032,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1033,Infectious Diseases/TB,0,1,1,1,0,0,0,0,0,0
+1034,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+1035,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+1036,Rheumatology,0,1,0,0,1,0,0,1,1,1
+1037,Oncology,0,0,0,0,0,0,0,0,0,0
+1038,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1039,Infectious Diseases/TB,0,1,0,0,0,1,0,1,1,0
+1040,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+1041,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+1042,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1043,Oncology,0,0,0,0,0,0,0,0,0,0
+1044,Acute Febrile Illness,0,1,0,1,0,1,0,1,1,0
+1045,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+1046,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1047,Internal Medicine/Nephrology,0,1,1,0,1,0,0,1,1,1
+1048,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1049,Oncology,0,0,0,0,0,0,0,0,0,0
+1050,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1051,Infectious Diseases/TB,1,0,1,0,1,0,0,1,1,1
+1052,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+1053,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1054,Rheumatology,1,0,1,0,0,0,0,0,0,0
+1055,Oncology,0,0,0,0,0,0,0,0,0,0
+1056,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+1057,Infectious Diseases/TB,1,0,0,0,1,0,0,1,1,1
+1058,Critical Care/Sepsis,0,0,1,1,0,0,0,0,0,0
+1059,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+1060,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1061,Oncology,1,0,1,0,1,0,0,1,1,1
+1062,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+1063,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1064,Critical Care/Sepsis,1,0,1,1,0,0,1,1,0,0
+1065,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+1066,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1067,Oncology,1,0,0,0,0,0,0,0,0,0
+1068,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1069,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+1070,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1071,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1072,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1073,Oncology,1,1,1,0,0,0,0,0,0,0
+1074,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+1075,Infectious Diseases/TB,1,0,0,1,1,0,0,1,1,1
+1076,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+1077,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1078,Rheumatology,0,0,0,1,0,0,0,0,0,0
+1079,Oncology,0,1,1,0,1,0,0,1,1,1
+1080,Acute Febrile Illness,0,1,0,0,1,0,0,1,1,1
+1081,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1082,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1083,Internal Medicine/Nephrology,0,0,0,1,1,0,0,1,1,1
+1084,Rheumatology,1,0,0,0,0,0,0,0,0,0
+1085,Oncology,0,0,0,0,1,0,0,1,1,1
+1086,Acute Febrile Illness,1,0,0,1,0,0,0,0,0,0
+1087,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1088,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+1089,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1090,Rheumatology,0,1,0,0,0,0,0,0,0,0
+1091,Oncology,0,0,0,0,0,0,0,0,0,0
+1092,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1093,Infectious Diseases/TB,1,1,1,0,0,1,0,1,1,0
+1094,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+1095,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1096,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1097,Oncology,1,0,1,0,1,0,0,1,1,1
+1098,Acute Febrile Illness,1,1,1,0,1,0,0,1,1,1
+1099,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+1100,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1101,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1102,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1103,Oncology,0,1,1,0,0,1,0,1,1,0
+1104,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+1105,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+1106,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+1107,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+1108,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1109,Oncology,0,1,0,1,0,0,0,0,0,0
+1110,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1111,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+1112,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+1113,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1114,Rheumatology,0,1,0,1,0,1,0,1,1,0
+1115,Oncology,0,1,1,1,0,0,0,0,0,0
+1116,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+1117,Infectious Diseases/TB,0,1,1,1,0,0,1,1,0,0
+1118,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+1119,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1120,Rheumatology,1,1,1,0,0,0,0,0,0,0
+1121,Oncology,0,0,0,0,0,0,0,0,0,0
+1122,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1123,Infectious Diseases/TB,1,1,1,1,0,1,0,1,1,0
+1124,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1125,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1126,Rheumatology,0,1,0,0,0,0,0,0,0,0
+1127,Oncology,0,1,1,0,0,0,0,0,0,0
+1128,Acute Febrile Illness,0,0,1,0,0,0,0,0,0,0
+1129,Infectious Diseases/TB,0,1,1,0,1,0,0,1,1,1
+1130,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1131,Internal Medicine/Nephrology,1,0,0,0,0,0,1,1,0,0
+1132,Rheumatology,1,0,1,0,0,0,0,0,0,0
+1133,Oncology,0,0,0,0,0,0,0,0,0,0
+1134,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1135,Infectious Diseases/TB,0,1,0,1,1,0,0,1,1,1
+1136,Critical Care/Sepsis,0,0,0,1,1,0,0,1,1,1
+1137,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1138,Rheumatology,1,0,0,1,0,0,0,0,0,0
+1139,Oncology,0,1,0,0,0,0,0,0,0,0
+1140,Acute Febrile Illness,1,0,0,1,1,0,0,1,1,1
+1141,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+1142,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1143,Internal Medicine/Nephrology,1,1,1,0,0,0,0,0,0,0
+1144,Rheumatology,1,0,0,0,0,0,1,1,0,0
+1145,Oncology,1,0,1,0,0,0,0,0,0,0
+1146,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1147,Infectious Diseases/TB,0,1,1,1,0,0,0,0,0,0
+1148,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1149,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1150,Rheumatology,1,1,1,0,0,0,0,0,0,0
+1151,Oncology,0,1,1,0,1,0,0,1,1,1
+1152,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1153,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1154,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+1155,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+1156,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1157,Oncology,1,0,0,0,0,0,0,0,0,0
+1158,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1159,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+1160,Critical Care/Sepsis,1,1,1,0,1,0,0,1,1,1
+1161,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+1162,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1163,Oncology,1,0,1,1,1,0,0,1,1,1
+1164,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+1165,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+1166,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+1167,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+1168,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1169,Oncology,0,1,1,1,1,0,0,1,1,1
+1170,Acute Febrile Illness,0,1,0,0,1,0,0,1,1,1
+1171,Infectious Diseases/TB,1,0,1,1,1,0,0,1,1,1
+1172,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+1173,Internal Medicine/Nephrology,1,1,1,0,0,1,0,1,1,0
+1174,Rheumatology,0,0,0,0,1,0,0,1,1,1
+1175,Oncology,0,1,0,0,0,0,0,0,0,0
+1176,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1177,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+1178,Critical Care/Sepsis,1,0,1,0,0,1,0,1,1,0
+1179,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1180,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1181,Oncology,0,0,0,0,0,0,0,0,0,0
+1182,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+1183,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+1184,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+1185,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1186,Rheumatology,0,0,1,0,0,0,0,0,0,0
+1187,Oncology,1,0,0,0,0,0,0,0,0,0
+1188,Acute Febrile Illness,1,0,0,1,0,0,1,1,0,0
+1189,Infectious Diseases/TB,0,1,1,0,1,0,0,1,1,1
+1190,Critical Care/Sepsis,0,1,0,1,0,1,0,1,1,0
+1191,Internal Medicine/Nephrology,1,1,1,1,0,1,0,1,1,0
+1192,Rheumatology,1,1,1,0,0,0,0,0,0,0
+1193,Oncology,0,1,0,0,0,1,0,1,1,0
+1194,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+1195,Infectious Diseases/TB,0,0,0,0,0,1,0,1,1,0
+1196,Critical Care/Sepsis,1,1,0,1,0,0,0,0,0,0
+1197,Internal Medicine/Nephrology,0,1,1,0,1,0,0,1,1,1
+1198,Rheumatology,0,1,1,0,0,0,0,0,0,0
+1199,Oncology,0,0,0,0,0,0,0,0,0,0
+1200,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+1201,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+1202,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+1203,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1204,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1205,Oncology,0,0,0,0,0,0,0,0,0,0
+1206,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1207,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+1208,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+1209,Internal Medicine/Nephrology,1,0,0,1,0,0,0,0,0,0
+1210,Rheumatology,0,0,0,0,0,1,0,1,1,0
+1211,Oncology,1,1,1,1,0,0,1,1,0,0
+1212,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+1213,Infectious Diseases/TB,0,0,1,0,0,0,0,0,0,0
+1214,Critical Care/Sepsis,0,0,0,1,0,1,0,1,1,0
+1215,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1216,Rheumatology,0,0,0,0,1,0,0,1,1,1
+1217,Oncology,1,0,0,0,1,0,0,1,1,1
+1218,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1219,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1220,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1221,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1222,Rheumatology,0,1,0,0,0,0,0,0,0,0
+1223,Oncology,0,0,0,0,1,0,0,1,1,1
+1224,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1225,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1226,Critical Care/Sepsis,1,0,1,1,0,0,0,0,0,0
+1227,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1228,Rheumatology,0,0,1,0,0,0,0,0,0,0
+1229,Oncology,0,0,0,0,1,0,0,1,1,1
+1230,Acute Febrile Illness,0,0,0,0,1,0,0,1,1,1
+1231,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+1232,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+1233,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1234,Rheumatology,1,0,1,1,0,1,0,1,1,0
+1235,Oncology,0,0,0,1,0,0,0,0,0,0
+1236,Acute Febrile Illness,0,1,0,1,0,0,0,0,0,0
+1237,Infectious Diseases/TB,1,1,1,1,1,0,0,1,1,1
+1238,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1239,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1240,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1241,Oncology,1,0,0,0,0,0,0,0,0,0
+1242,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1243,Infectious Diseases/TB,0,0,0,1,0,0,1,1,0,0
+1244,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+1245,Internal Medicine/Nephrology,0,0,0,1,0,1,0,1,1,0
+1246,Rheumatology,0,1,0,1,1,0,0,1,1,1
+1247,Oncology,0,1,1,1,0,0,0,0,0,0
+1248,Acute Febrile Illness,0,1,0,1,0,0,0,0,0,0
+1249,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+1250,Critical Care/Sepsis,0,1,0,1,0,0,1,1,0,0
+1251,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1252,Rheumatology,0,0,0,1,1,0,0,1,1,1
+1253,Oncology,1,1,1,1,0,0,0,0,0,0
+1254,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1255,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1256,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+1257,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1258,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1259,Oncology,1,1,1,0,0,0,0,0,0,0
+1260,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+1261,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+1262,Critical Care/Sepsis,1,0,1,1,1,0,0,1,1,1
+1263,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1264,Rheumatology,0,0,0,1,0,1,0,1,1,0
+1265,Oncology,1,0,0,1,0,0,0,0,0,0
+1266,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1267,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1268,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1269,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1270,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1271,Oncology,0,0,0,0,1,0,0,1,1,1
+1272,Acute Febrile Illness,1,0,0,1,0,0,0,0,0,0
+1273,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+1274,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1275,Internal Medicine/Nephrology,0,0,0,0,0,0,1,1,0,0
+1276,Rheumatology,0,0,0,1,1,0,0,1,1,1
+1277,Oncology,1,0,0,0,0,0,0,0,0,0
+1278,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+1279,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+1280,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+1281,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+1282,Rheumatology,1,0,1,0,1,0,0,1,1,1
+1283,Oncology,0,0,0,0,0,0,0,0,0,0
+1284,Acute Febrile Illness,1,0,0,1,1,0,0,1,1,1
+1285,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1286,Critical Care/Sepsis,1,1,0,0,0,1,0,1,1,0
+1287,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+1288,Rheumatology,1,1,1,0,1,0,0,1,1,1
+1289,Oncology,1,1,1,0,0,0,0,0,0,0
+1290,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1291,Infectious Diseases/TB,1,1,0,0,0,0,0,0,0,0
+1292,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+1293,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+1294,Rheumatology,1,0,1,1,0,0,1,1,0,0
+1295,Oncology,0,0,0,0,0,0,0,0,0,0
+1296,Acute Febrile Illness,0,1,0,0,0,1,0,1,1,0
+1297,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1298,Critical Care/Sepsis,0,0,1,0,0,0,0,0,0,0
+1299,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1300,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1301,Oncology,0,0,0,0,0,0,0,0,0,0
+1302,Acute Febrile Illness,1,1,1,1,0,0,0,0,0,0
+1303,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+1304,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+1305,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1306,Rheumatology,0,0,0,0,1,0,0,1,1,1
+1307,Oncology,0,0,0,0,0,0,1,1,0,0
+1308,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+1309,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1310,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1311,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1312,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1313,Oncology,1,0,0,0,1,0,0,1,1,1
+1314,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1315,Infectious Diseases/TB,1,0,0,0,0,0,0,0,0,0
+1316,Critical Care/Sepsis,0,0,0,0,0,0,1,1,0,0
+1317,Internal Medicine/Nephrology,1,0,0,1,0,1,0,1,1,0
+1318,Rheumatology,0,1,1,0,1,0,0,1,1,1
+1319,Oncology,0,1,1,0,0,0,0,0,0,0
+1320,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1321,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+1322,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1323,Internal Medicine/Nephrology,1,0,1,0,0,0,0,0,0,0
+1324,Rheumatology,0,1,1,0,0,0,0,0,0,0
+1325,Oncology,0,1,0,0,1,0,0,1,1,1
+1326,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1327,Infectious Diseases/TB,1,0,1,0,1,0,0,1,1,1
+1328,Critical Care/Sepsis,1,0,0,1,0,0,0,0,0,0
+1329,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+1330,Rheumatology,1,1,1,0,1,0,0,1,1,1
+1331,Oncology,1,0,0,0,1,0,0,1,1,1
+1332,Acute Febrile Illness,0,0,0,1,0,0,1,1,0,0
+1333,Infectious Diseases/TB,0,0,0,1,1,0,0,1,1,1
+1334,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+1335,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1336,Rheumatology,0,1,1,0,0,0,1,1,0,0
+1337,Oncology,0,1,1,0,0,0,0,0,0,0
+1338,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1339,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+1340,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+1341,Internal Medicine/Nephrology,0,0,0,0,1,0,0,1,1,1
+1342,Rheumatology,0,1,0,0,0,0,0,0,0,0
+1343,Oncology,0,0,0,0,0,1,0,1,1,0
+1344,Acute Febrile Illness,1,0,1,0,1,0,0,1,1,1
+1345,Infectious Diseases/TB,1,1,1,1,0,0,0,0,0,0
+1346,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+1347,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1348,Rheumatology,1,0,0,1,0,0,0,0,0,0
+1349,Oncology,1,0,1,0,0,0,0,0,0,0
+1350,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1351,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+1352,Critical Care/Sepsis,0,0,0,0,0,0,1,1,0,0
+1353,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1354,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1355,Oncology,0,0,0,0,0,0,0,0,0,0
+1356,Acute Febrile Illness,0,1,0,1,0,0,1,1,0,0
+1357,Infectious Diseases/TB,0,0,0,1,0,1,0,1,1,0
+1358,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+1359,Internal Medicine/Nephrology,1,0,0,1,0,0,0,0,0,0
+1360,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1361,Oncology,0,1,1,0,0,0,0,0,0,0
+1362,Acute Febrile Illness,1,0,1,1,0,1,0,1,1,0
+1363,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+1364,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1365,Internal Medicine/Nephrology,1,1,1,0,1,0,0,1,1,1
+1366,Rheumatology,1,0,0,0,0,0,0,0,0,0
+1367,Oncology,0,1,1,0,1,0,0,1,1,1
+1368,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+1369,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+1370,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+1371,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1372,Rheumatology,0,1,1,0,0,0,0,0,0,0
+1373,Oncology,0,0,0,0,1,0,0,1,1,1
+1374,Acute Febrile Illness,0,0,0,1,0,0,0,0,0,0
+1375,Infectious Diseases/TB,0,1,0,1,0,0,0,0,0,0
+1376,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+1377,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1378,Rheumatology,0,0,1,0,1,0,0,1,1,1
+1379,Oncology,1,1,1,0,0,0,0,0,0,0
+1380,Acute Febrile Illness,1,1,1,1,0,0,1,1,0,0
+1381,Infectious Diseases/TB,0,1,1,0,0,0,0,0,0,0
+1382,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1383,Internal Medicine/Nephrology,0,1,0,0,1,0,0,1,1,1
+1384,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1385,Oncology,0,0,1,1,0,0,0,0,0,0
+1386,Acute Febrile Illness,0,0,0,1,1,0,0,1,1,1
+1387,Infectious Diseases/TB,1,0,1,0,0,0,0,0,0,0
+1388,Critical Care/Sepsis,1,0,0,0,0,0,0,0,0,0
+1389,Internal Medicine/Nephrology,1,0,0,0,1,0,0,1,1,1
+1390,Rheumatology,0,1,1,0,1,0,0,1,1,1
+1391,Oncology,1,0,0,0,0,0,0,0,0,0
+1392,Acute Febrile Illness,0,0,1,0,0,0,0,0,0,0
+1393,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1394,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+1395,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1396,Rheumatology,1,0,0,0,0,0,1,1,0,0
+1397,Oncology,0,0,0,0,0,1,0,1,1,0
+1398,Acute Febrile Illness,0,0,0,1,1,0,0,1,1,1
+1399,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1400,Critical Care/Sepsis,1,1,1,1,0,1,0,1,1,0
+1401,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1402,Rheumatology,0,1,0,0,1,0,0,1,1,1
+1403,Oncology,0,0,0,0,0,0,0,0,0,0
+1404,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+1405,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+1406,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1407,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1408,Rheumatology,0,1,1,0,0,0,0,0,0,0
+1409,Oncology,1,1,1,1,1,0,0,1,1,1
+1410,Acute Febrile Illness,1,1,1,0,0,0,0,0,0,0
+1411,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+1412,Critical Care/Sepsis,0,1,0,0,0,0,0,0,0,0
+1413,Internal Medicine/Nephrology,1,1,1,0,0,1,0,1,1,0
+1414,Rheumatology,1,1,1,0,1,0,0,1,1,1
+1415,Oncology,0,0,0,0,0,0,0,0,0,0
+1416,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1417,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1418,Critical Care/Sepsis,1,1,1,0,0,0,0,0,0,0
+1419,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1420,Rheumatology,0,1,0,0,0,0,0,0,0,0
+1421,Oncology,0,0,0,0,0,0,0,0,0,0
+1422,Acute Febrile Illness,1,0,1,1,1,0,0,1,1,1
+1423,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1424,Critical Care/Sepsis,0,0,0,0,0,1,0,1,1,0
+1425,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1426,Rheumatology,0,1,1,1,0,0,1,1,0,0
+1427,Oncology,0,1,1,0,0,0,0,0,0,0
+1428,Acute Febrile Illness,1,1,0,0,0,0,0,0,0,0
+1429,Infectious Diseases/TB,1,0,0,1,0,0,0,0,0,0
+1430,Critical Care/Sepsis,1,0,0,0,1,0,0,1,1,1
+1431,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1432,Rheumatology,0,0,0,1,0,0,0,0,0,0
+1433,Oncology,0,0,1,1,1,0,0,1,1,1
+1434,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1435,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1436,Critical Care/Sepsis,1,0,1,0,1,0,0,1,1,1
+1437,Internal Medicine/Nephrology,1,0,0,0,0,0,0,0,0,0
+1438,Rheumatology,1,0,0,1,0,0,0,0,0,0
+1439,Oncology,0,0,0,0,0,0,0,0,0,0
+1440,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0
+1441,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1442,Critical Care/Sepsis,0,0,0,0,1,0,0,1,1,1
+1443,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1444,Rheumatology,1,0,1,0,0,0,0,0,0,0
+1445,Oncology,0,0,0,1,0,0,0,0,0,0
+1446,Acute Febrile Illness,0,1,0,1,0,0,0,0,0,0
+1447,Infectious Diseases/TB,0,1,0,0,0,0,0,0,0,0
+1448,Critical Care/Sepsis,1,0,1,0,0,0,0,0,0,0
+1449,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1450,Rheumatology,0,1,1,0,1,0,0,1,1,1
+1451,Oncology,0,0,0,0,0,0,0,0,0,0
+1452,Acute Febrile Illness,0,1,0,0,0,0,0,0,0,0
+1453,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1454,Critical Care/Sepsis,0,1,1,0,1,0,0,1,1,1
+1455,Internal Medicine/Nephrology,1,1,0,0,0,0,0,0,0,0
+1456,Rheumatology,0,1,0,0,1,0,0,1,1,1
+1457,Oncology,0,1,0,0,1,0,0,1,1,1
+1458,Acute Febrile Illness,1,0,0,1,1,0,0,1,1,1
+1459,Infectious Diseases/TB,0,0,0,0,1,0,0,1,1,1
+1460,Critical Care/Sepsis,0,0,0,0,0,0,0,0,0,0
+1461,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1462,Rheumatology,1,0,1,1,0,0,0,0,0,0
+1463,Oncology,0,1,0,0,0,0,0,0,0,0
+1464,Acute Febrile Illness,0,1,1,0,0,0,0,0,0,0
+1465,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+1466,Critical Care/Sepsis,0,1,1,0,0,0,0,0,0,0
+1467,Internal Medicine/Nephrology,0,0,0,0,0,0,0,0,0,0
+1468,Rheumatology,0,0,0,1,0,0,1,1,0,0
+1469,Oncology,1,0,0,0,0,0,0,0,0,0
+1470,Acute Febrile Illness,0,0,0,1,0,1,0,1,1,0
+1471,Infectious Diseases/TB,0,1,0,1,0,0,1,1,0,0
+1472,Critical Care/Sepsis,1,1,1,1,0,0,0,0,0,0
+1473,Internal Medicine/Nephrology,0,1,1,0,0,0,0,0,0,0
+1474,Rheumatology,1,0,1,0,1,0,0,1,1,1
+1475,Oncology,0,0,0,0,1,0,0,1,1,1
+1476,Acute Febrile Illness,1,0,1,0,0,0,0,0,0,0
+1477,Infectious Diseases/TB,1,1,1,0,1,0,0,1,1,1
+1478,Critical Care/Sepsis,0,0,0,1,0,0,0,0,0,0
+1479,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1480,Rheumatology,0,0,0,0,0,0,0,0,0,0
+1481,Oncology,1,1,1,0,0,0,0,0,0,0
+1482,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1483,Infectious Diseases/TB,1,1,1,0,0,0,0,0,0,0
+1484,Critical Care/Sepsis,0,1,0,1,0,1,0,1,1,0
+1485,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1486,Rheumatology,1,1,1,0,0,0,0,0,0,0
+1487,Oncology,0,0,0,1,0,1,0,1,1,0
+1488,Acute Febrile Illness,0,0,0,0,0,0,0,0,0,0
+1489,Infectious Diseases/TB,0,0,0,1,0,0,0,0,0,0
+1490,Critical Care/Sepsis,1,0,1,0,0,1,0,1,1,0
+1491,Internal Medicine/Nephrology,0,1,0,0,0,0,0,0,0,0
+1492,Rheumatology,1,0,1,1,0,0,0,0,0,0
+1493,Oncology,0,0,0,0,1,0,0,1,1,1
+1494,Acute Febrile Illness,0,1,1,1,0,0,0,0,0,0
+1495,Infectious Diseases/TB,0,0,0,0,0,0,0,0,0,0
+1496,Critical Care/Sepsis,0,1,1,0,1,0,0,1,1,1
+1497,Internal Medicine/Nephrology,0,0,0,1,0,0,0,0,0,0
+1498,Rheumatology,0,1,0,0,0,0,0,0,0,0
+1499,Oncology,0,0,0,0,0,0,0,0,0,0
+1500,Acute Febrile Illness,1,0,0,0,0,0,0,0,0,0

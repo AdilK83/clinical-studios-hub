@@ -1,0 +1,1201 @@
+id,specialty,age,severity_score,t_event,event,ever_treated,t_init
+1,Infectious Diseases/TB,70.1,0.804,53.6568,1,0,
+2,Critical Care/Sepsis,66.0,0.427,60.0000,0,1,23.1048
+3,Internal Medicine/Nephrology,55.1,-1.697,60.0000,0,1,5.6530
+4,Rheumatology,77.8,1.181,39.9086,1,0,
+5,Oncology,49.6,-1.385,34.0553,1,1,24.9528
+6,Acute Febrile Illness,52.4,-0.034,40.0361,1,1,6.5988
+7,Infectious Diseases/TB,73.6,-1.093,60.0000,0,1,18.4907
+8,Critical Care/Sepsis,45.5,0.474,60.0000,0,1,3.4140
+9,Internal Medicine/Nephrology,58.0,-1.354,60.0000,0,0,
+10,Rheumatology,57.2,1.042,60.0000,0,1,11.4668
+11,Oncology,59.2,0.519,4.0854,1,0,
+12,Acute Febrile Illness,62.9,-0.304,60.0000,0,1,10.5547
+13,Infectious Diseases/TB,72.8,-0.922,60.0000,0,1,48.7444
+14,Critical Care/Sepsis,40.8,-0.362,60.0000,0,1,24.4727
+15,Internal Medicine/Nephrology,29.2,0.275,49.7689,1,1,15.9534
+16,Rheumatology,41.6,0.316,58.2461,1,0,
+17,Oncology,57.0,1.151,48.2753,1,0,
+18,Acute Febrile Illness,64.4,-1.194,60.0000,0,0,
+19,Infectious Diseases/TB,45.3,2.037,5.3529,1,0,
+20,Critical Care/Sepsis,23.3,0.756,60.0000,0,0,
+21,Internal Medicine/Nephrology,52.9,0.048,29.0906,1,1,3.0271
+22,Rheumatology,45.0,0.578,1.1316,1,0,
+23,Oncology,79.6,0.886,20.7931,1,0,
+24,Acute Febrile Illness,48.3,-1.238,23.2149,1,1,13.3501
+25,Infectious Diseases/TB,73.5,-0.36,60.0000,0,1,5.3493
+26,Critical Care/Sepsis,85.6,-0.53,60.0000,0,1,16.4940
+27,Internal Medicine/Nephrology,64.5,-2.172,60.0000,0,1,25.2182
+28,Rheumatology,58.8,0.159,10.1879,1,0,
+29,Oncology,70.3,0.293,38.0325,1,0,
+30,Acute Febrile Illness,74.5,0.193,35.6951,1,1,7.2330
+31,Infectious Diseases/TB,75.3,-0.412,60.0000,0,1,11.5100
+32,Critical Care/Sepsis,48.2,1.156,60.0000,0,1,8.6865
+33,Internal Medicine/Nephrology,61.8,-0.144,60.0000,0,0,
+34,Rheumatology,35.6,0.5,17.1246,1,0,
+35,Oncology,63.3,-0.365,60.0000,0,0,
+36,Acute Febrile Illness,23.1,-0.265,18.0271,1,0,
+37,Infectious Diseases/TB,46.6,0.671,41.6297,1,1,6.8356
+38,Critical Care/Sepsis,56.6,1.169,60.0000,0,1,10.2083
+39,Internal Medicine/Nephrology,51.0,0.057,60.0000,0,0,
+40,Rheumatology,69.0,-1.775,42.6769,1,0,
+41,Oncology,72.6,-0.995,60.0000,0,0,
+42,Acute Febrile Illness,70.2,-1.208,60.0000,0,1,4.1640
+43,Infectious Diseases/TB,42.4,-0.546,13.0351,1,0,
+44,Critical Care/Sepsis,41.0,-0.445,26.2688,1,1,6.1600
+45,Internal Medicine/Nephrology,66.8,0.466,60.0000,0,1,17.2049
+46,Rheumatology,56.5,-0.631,60.0000,0,1,6.3178
+47,Oncology,54.9,0.84,22.3747,1,1,8.9502
+48,Acute Febrile Illness,60.4,-1.02,2.0111,1,0,
+49,Infectious Diseases/TB,70.0,-0.363,60.0000,0,1,15.9157
+50,Critical Care/Sepsis,68.9,-0.397,26.0574,1,1,17.2935
+51,Internal Medicine/Nephrology,44.7,-2.061,60.0000,0,0,
+52,Rheumatology,43.9,1.28,37.2362,1,1,17.7116
+53,Oncology,82.3,-0.465,14.2856,1,0,
+54,Acute Febrile Illness,45.3,1.961,41.3136,1,1,12.6689
+55,Infectious Diseases/TB,72.8,0.903,9.1439,1,1,7.7735
+56,Critical Care/Sepsis,56.1,-0.201,60.0000,0,1,8.3754
+57,Internal Medicine/Nephrology,49.3,0.335,11.5218,1,0,
+58,Rheumatology,52.3,-0.92,36.9420,1,1,1.2746
+59,Oncology,47.1,0.104,34.8908,1,0,
+60,Acute Febrile Illness,35.7,-1.062,60.0000,0,1,6.1079
+61,Infectious Diseases/TB,58.3,-0.874,60.0000,0,1,31.6938
+62,Critical Care/Sepsis,69.7,-0.562,60.0000,0,0,
+63,Internal Medicine/Nephrology,60.9,1.868,22.9001,1,1,7.8733
+64,Rheumatology,42.9,-0.342,60.0000,0,1,4.7248
+65,Oncology,74.9,1.742,60.0000,0,0,
+66,Acute Febrile Illness,69.1,-1.34,60.0000,0,1,2.7733
+67,Infectious Diseases/TB,57.1,-0.541,60.0000,0,0,
+68,Critical Care/Sepsis,67.7,0.081,60.0000,0,1,13.0243
+69,Internal Medicine/Nephrology,31.7,1.752,40.9281,1,1,4.1874
+70,Rheumatology,77.5,0.831,30.1258,1,1,1.7977
+71,Oncology,59.9,-0.579,39.2716,1,1,7.8361
+72,Acute Febrile Illness,66.7,1.536,0.5703,1,0,
+73,Infectious Diseases/TB,69.5,-1.994,60.0000,0,0,
+74,Critical Care/Sepsis,66.0,1.059,13.7240,1,1,4.2942
+75,Internal Medicine/Nephrology,29.2,-0.195,60.0000,0,1,8.1815
+76,Rheumatology,59.7,0.566,60.0000,0,1,33.6491
+77,Oncology,43.8,0.941,60.0000,0,1,11.4922
+78,Acute Febrile Illness,51.7,-1.009,60.0000,0,1,10.8690
+79,Infectious Diseases/TB,58.2,-0.716,46.4024,1,1,7.3411
+80,Critical Care/Sepsis,53.5,-1.947,60.0000,0,1,17.4194
+81,Internal Medicine/Nephrology,61.3,-0.999,60.0000,0,1,4.1207
+82,Rheumatology,54.0,-0.435,33.7987,1,0,
+83,Oncology,46.6,1.736,33.2549,1,1,14.8418
+84,Acute Febrile Illness,75.7,-0.223,13.3921,1,1,9.9824
+85,Infectious Diseases/TB,80.0,0.216,60.0000,0,1,16.9607
+86,Critical Care/Sepsis,80.8,-1.054,60.0000,0,1,12.2483
+87,Internal Medicine/Nephrology,50.5,0.717,60.0000,0,0,
+88,Rheumatology,75.9,0.084,26.9861,1,1,15.5033
+89,Oncology,60.8,-1.119,60.0000,0,1,1.6891
+90,Acute Febrile Illness,77.8,1.345,19.9029,1,1,5.1051
+91,Infectious Diseases/TB,54.7,1.39,5.1643,1,0,
+92,Critical Care/Sepsis,68.3,0.506,20.2678,1,1,14.1068
+93,Internal Medicine/Nephrology,51.4,1.206,60.0000,0,1,12.6184
+94,Rheumatology,56.1,1.034,14.3087,1,0,
+95,Oncology,92.0,-0.216,60.0000,0,1,7.5247
+96,Acute Febrile Illness,49.6,-0.477,60.0000,0,0,
+97,Infectious Diseases/TB,73.8,0.265,1.9364,1,0,
+98,Critical Care/Sepsis,57.4,1.677,12.7589,1,1,5.2667
+99,Internal Medicine/Nephrology,53.7,0.194,60.0000,0,1,17.0910
+100,Rheumatology,53.2,1.095,6.5212,1,0,
+101,Oncology,52.7,0.829,14.8438,1,0,
+102,Acute Febrile Illness,63.7,-0.468,32.6281,1,0,
+103,Infectious Diseases/TB,69.7,-0.876,59.7776,1,1,14.2191
+104,Critical Care/Sepsis,48.6,0.155,60.0000,0,1,11.3532
+105,Internal Medicine/Nephrology,54.3,2.018,34.8605,1,1,14.4240
+106,Rheumatology,68.2,1.033,60.0000,0,0,
+107,Oncology,75.5,1.351,60.0000,0,1,23.5975
+108,Acute Febrile Illness,62.8,0.712,59.7848,1,1,9.9645
+109,Infectious Diseases/TB,66.5,0.212,14.9351,1,1,10.7424
+110,Critical Care/Sepsis,67.7,0.128,41.4995,1,1,10.1596
+111,Internal Medicine/Nephrology,65.0,0.733,60.0000,0,1,13.4438
+112,Rheumatology,62.2,-0.711,60.0000,0,1,4.7860
+113,Oncology,44.8,0.497,60.0000,0,1,5.3801
+114,Acute Febrile Illness,59.9,0.571,60.0000,0,1,9.1987
+115,Infectious Diseases/TB,47.7,-2.525,60.0000,0,1,2.9284
+116,Critical Care/Sepsis,57.5,-0.495,9.0707,1,0,
+117,Internal Medicine/Nephrology,52.1,-0.407,20.3257,1,1,4.7498
+118,Rheumatology,61.5,-0.026,60.0000,0,1,6.5067
+119,Oncology,75.0,0.073,60.0000,0,0,
+120,Acute Febrile Illness,50.4,0.04,60.0000,0,1,14.1911
+121,Infectious Diseases/TB,76.9,-0.628,45.4064,1,1,17.0897
+122,Critical Care/Sepsis,43.2,1.54,44.7182,1,1,3.0600
+123,Internal Medicine/Nephrology,76.2,0.31,6.3211,1,0,
+124,Rheumatology,45.3,-0.389,60.0000,0,1,9.9569
+125,Oncology,87.6,0.294,12.5775,1,1,2.9303
+126,Acute Febrile Illness,56.8,2.671,59.0645,1,1,13.9671
+127,Infectious Diseases/TB,87.6,-0.488,60.0000,0,1,10.2814
+128,Critical Care/Sepsis,75.1,-0.926,60.0000,0,1,10.7229
+129,Internal Medicine/Nephrology,35.8,0.645,60.0000,0,1,10.5724
+130,Rheumatology,71.0,-0.331,3.6429,1,0,
+131,Oncology,47.1,-0.105,55.5436,1,0,
+132,Acute Febrile Illness,76.8,0.223,60.0000,0,0,
+133,Infectious Diseases/TB,67.7,0.666,19.0584,1,1,4.4048
+134,Critical Care/Sepsis,63.1,0.304,60.0000,0,1,6.0619
+135,Internal Medicine/Nephrology,27.5,-0.341,9.3198,1,0,
+136,Rheumatology,30.3,-0.818,60.0000,0,1,17.6425
+137,Oncology,25.5,-0.227,60.0000,0,0,
+138,Acute Febrile Illness,77.9,-0.295,60.0000,0,1,2.9147
+139,Infectious Diseases/TB,57.7,0.119,60.0000,0,1,17.9757
+140,Critical Care/Sepsis,41.9,-0.354,60.0000,0,1,2.0875
+141,Internal Medicine/Nephrology,42.8,-0.256,28.5332,1,1,8.4108
+142,Rheumatology,54.0,-0.558,30.4393,1,1,11.1238
+143,Oncology,54.4,1.418,11.5157,1,1,7.5841
+144,Acute Febrile Illness,80.7,1.734,60.0000,0,0,
+145,Infectious Diseases/TB,65.0,-1.018,60.0000,0,1,7.1638
+146,Critical Care/Sepsis,58.6,0.036,44.9688,1,0,
+147,Internal Medicine/Nephrology,43.4,0.013,60.0000,0,1,7.8113
+148,Rheumatology,41.0,-0.786,32.7693,1,1,5.7394
+149,Oncology,48.5,-1.347,60.0000,0,1,11.8243
+150,Acute Febrile Illness,45.4,1.364,60.0000,0,1,5.7017
+151,Infectious Diseases/TB,75.9,-0.488,60.0000,0,1,3.3503
+152,Critical Care/Sepsis,48.8,-0.563,59.0605,1,1,9.6673
+153,Internal Medicine/Nephrology,69.6,1.149,0.3388,1,0,
+154,Rheumatology,53.1,0.13,44.5582,1,1,22.0501
+155,Oncology,63.2,-0.664,60.0000,0,1,6.6785
+156,Acute Febrile Illness,67.5,1.199,2.0680,1,0,
+157,Infectious Diseases/TB,58.9,-1.014,60.0000,0,1,4.3293
+158,Critical Care/Sepsis,43.7,0.896,60.0000,0,1,14.4656
+159,Internal Medicine/Nephrology,22.1,-0.708,60.0000,0,1,11.2225
+160,Rheumatology,51.3,-0.455,20.3192,1,1,13.2680
+161,Oncology,46.4,0.828,4.5315,1,1,1.6528
+162,Acute Febrile Illness,51.9,0.717,41.0509,1,0,
+163,Infectious Diseases/TB,46.1,-0.899,60.0000,0,0,
+164,Critical Care/Sepsis,53.4,1.442,60.0000,0,1,8.4868
+165,Internal Medicine/Nephrology,44.9,0.503,60.0000,0,0,
+166,Rheumatology,73.3,-1.424,60.0000,0,1,31.9243
+167,Oncology,68.1,0.134,17.5794,1,1,10.3316
+168,Acute Febrile Illness,49.7,0.256,2.7841,1,0,
+169,Infectious Diseases/TB,71.6,0.948,60.0000,0,0,
+170,Critical Care/Sepsis,47.8,-0.74,46.0690,1,0,
+171,Internal Medicine/Nephrology,62.3,0.212,37.3723,1,1,14.8588
+172,Rheumatology,78.4,1.136,60.0000,0,1,10.6429
+173,Oncology,67.2,0.651,12.6766,1,1,9.2076
+174,Acute Febrile Illness,75.9,0.825,40.8956,1,0,
+175,Infectious Diseases/TB,53.3,0.127,59.1736,1,0,
+176,Critical Care/Sepsis,72.3,-0.015,53.4665,1,1,18.5957
+177,Internal Medicine/Nephrology,46.4,0.423,15.5182,1,0,
+178,Rheumatology,38.2,-1.063,39.1168,1,0,
+179,Oncology,62.8,-1.502,60.0000,0,0,
+180,Acute Febrile Illness,41.2,0.756,60.0000,0,1,7.1027
+181,Infectious Diseases/TB,66.1,-0.641,60.0000,0,1,4.6063
+182,Critical Care/Sepsis,76.8,0.291,60.0000,0,1,20.0287
+183,Internal Medicine/Nephrology,66.5,2.241,60.0000,0,1,7.8479
+184,Rheumatology,69.6,-0.253,60.0000,0,1,7.4547
+185,Oncology,75.6,-0.678,60.0000,0,1,9.2233
+186,Acute Febrile Illness,53.3,0.333,40.1803,1,0,
+187,Infectious Diseases/TB,38.8,0.638,60.0000,0,1,7.8566
+188,Critical Care/Sepsis,48.2,0.609,22.9386,1,1,7.8942
+189,Internal Medicine/Nephrology,35.7,-1.206,47.6019,1,0,
+190,Rheumatology,59.9,-0.479,44.1759,1,1,6.7450
+191,Oncology,57.8,-0.065,23.9154,1,1,4.5214
+192,Acute Febrile Illness,90.7,-1.01,60.0000,0,1,14.3291
+193,Infectious Diseases/TB,49.4,-0.556,12.8723,1,1,3.4159
+194,Critical Care/Sepsis,78.8,-0.973,9.5050,1,0,
+195,Internal Medicine/Nephrology,82.2,2.009,43.0148,1,1,22.1288
+196,Rheumatology,73.8,-0.599,60.0000,0,1,4.0328
+197,Oncology,66.4,-0.056,49.0228,1,1,9.8743
+198,Acute Febrile Illness,64.5,-0.972,60.0000,0,0,
+199,Infectious Diseases/TB,52.3,1.695,60.0000,0,1,6.1897
+200,Critical Care/Sepsis,50.1,-0.085,37.8756,1,0,
+201,Internal Medicine/Nephrology,56.7,-0.233,11.1083,1,1,2.6231
+202,Rheumatology,92.0,1.456,28.1428,1,1,6.3117
+203,Oncology,54.7,0.372,60.0000,0,1,12.1660
+204,Acute Febrile Illness,45.4,0.207,60.0000,0,1,4.0347
+205,Infectious Diseases/TB,52.3,-0.908,60.0000,0,1,4.7813
+206,Critical Care/Sepsis,72.7,-0.43,60.0000,0,1,14.7084
+207,Internal Medicine/Nephrology,75.2,-0.144,60.0000,0,1,10.3523
+208,Rheumatology,65.0,-0.285,60.0000,0,0,
+209,Oncology,79.0,-0.5,25.7791,1,1,2.5108
+210,Acute Febrile Illness,46.8,2.543,53.7762,1,0,
+211,Infectious Diseases/TB,68.4,-0.372,60.0000,0,0,
+212,Critical Care/Sepsis,39.3,-1.939,1.9417,1,0,
+213,Internal Medicine/Nephrology,63.8,1.34,24.4213,1,1,17.1346
+214,Rheumatology,54.9,-0.196,60.0000,0,1,10.8062
+215,Oncology,56.2,-0.333,60.0000,0,0,
+216,Acute Febrile Illness,67.8,2.249,39.2564,1,1,24.2806
+217,Infectious Diseases/TB,59.6,-1.418,60.0000,0,0,
+218,Critical Care/Sepsis,28.2,0.946,3.8527,1,0,
+219,Internal Medicine/Nephrology,51.0,0.085,60.0000,0,0,
+220,Rheumatology,68.6,-0.207,28.2058,1,1,5.0763
+221,Oncology,37.4,0.377,10.9944,1,0,
+222,Acute Febrile Illness,45.2,-0.16,50.0083,1,0,
+223,Infectious Diseases/TB,42.0,-1.434,60.0000,0,1,6.8885
+224,Critical Care/Sepsis,44.8,0.5,46.4413,1,1,8.2087
+225,Internal Medicine/Nephrology,61.8,1.223,59.9347,1,0,
+226,Rheumatology,68.5,-0.205,38.6624,1,0,
+227,Oncology,55.1,-1.803,60.0000,0,1,2.8694
+228,Acute Febrile Illness,57.4,0.404,16.3128,1,0,
+229,Infectious Diseases/TB,59.8,0.849,38.4845,1,0,
+230,Critical Care/Sepsis,68.8,0.213,60.0000,0,0,
+231,Internal Medicine/Nephrology,56.5,0.425,3.9711,1,0,
+232,Rheumatology,60.2,-0.891,60.0000,0,0,
+233,Oncology,70.8,-0.77,60.0000,0,1,3.4755
+234,Acute Febrile Illness,61.5,0.229,60.0000,0,1,7.2254
+235,Infectious Diseases/TB,53.9,0.652,60.0000,0,1,16.9769
+236,Critical Care/Sepsis,47.7,-0.321,60.0000,0,1,11.4614
+237,Internal Medicine/Nephrology,56.8,-1.704,21.9049,1,0,
+238,Rheumatology,51.0,0.377,60.0000,0,1,8.7855
+239,Oncology,75.9,0.061,6.7371,1,0,
+240,Acute Febrile Illness,62.1,-0.037,36.2217,1,1,1.0817
+241,Infectious Diseases/TB,53.8,0.112,60.0000,0,1,10.8174
+242,Critical Care/Sepsis,72.9,0.265,19.5644,1,1,17.6428
+243,Internal Medicine/Nephrology,70.0,0.595,60.0000,0,0,
+244,Rheumatology,67.6,-0.51,30.2092,1,1,11.3016
+245,Oncology,69.4,0.263,60.0000,0,1,4.8845
+246,Acute Febrile Illness,70.7,0.549,8.3834,1,0,
+247,Infectious Diseases/TB,66.2,1.205,60.0000,0,1,1.8149
+248,Critical Care/Sepsis,62.9,-1.694,60.0000,0,1,1.1753
+249,Internal Medicine/Nephrology,35.6,0.011,60.0000,0,1,5.0081
+250,Rheumatology,84.1,0.844,15.6047,1,0,
+251,Oncology,55.4,-0.422,58.7877,1,1,13.3779
+252,Acute Febrile Illness,32.7,-1.294,60.0000,0,0,
+253,Infectious Diseases/TB,50.0,-0.972,53.1275,1,1,8.6054
+254,Critical Care/Sepsis,60.5,-0.412,60.0000,0,0,
+255,Internal Medicine/Nephrology,18.0,-0.338,60.0000,0,1,4.8685
+256,Rheumatology,67.3,0.426,50.9006,1,0,
+257,Oncology,49.4,-1.383,25.3225,1,0,
+258,Acute Febrile Illness,36.8,1.005,51.2568,1,1,1.3222
+259,Infectious Diseases/TB,27.9,-1.819,2.4564,1,0,
+260,Critical Care/Sepsis,56.4,-0.524,60.0000,0,1,4.1276
+261,Internal Medicine/Nephrology,63.5,0.45,21.0676,1,1,17.1205
+262,Rheumatology,56.7,-0.285,6.4430,1,0,
+263,Oncology,87.7,1.997,46.3835,1,1,3.4910
+264,Acute Febrile Illness,64.2,0.159,23.8535,1,1,7.5567
+265,Infectious Diseases/TB,33.4,-1.139,60.0000,0,0,
+266,Critical Care/Sepsis,73.7,-0.09,60.0000,0,0,
+267,Internal Medicine/Nephrology,70.1,-0.509,3.7056,1,1,3.0039
+268,Rheumatology,52.5,0.276,8.6363,1,1,7.6062
+269,Oncology,66.2,0.157,21.7939,1,1,21.5279
+270,Acute Febrile Illness,47.8,-0.537,33.7120,1,1,6.6633
+271,Infectious Diseases/TB,52.9,0.799,5.0950,1,0,
+272,Critical Care/Sepsis,57.8,-0.504,60.0000,0,0,
+273,Internal Medicine/Nephrology,66.7,0.214,60.0000,0,1,2.4934
+274,Rheumatology,69.3,-0.797,60.0000,0,1,21.5670
+275,Oncology,60.9,1.394,4.7321,1,0,
+276,Acute Febrile Illness,44.6,-0.353,60.0000,0,0,
+277,Infectious Diseases/TB,53.6,0.625,38.6284,1,0,
+278,Critical Care/Sepsis,66.0,0.733,13.0086,1,1,4.1930
+279,Internal Medicine/Nephrology,56.8,-0.411,60.0000,0,1,15.7947
+280,Rheumatology,72.5,-2.727,60.0000,0,1,5.1928
+281,Oncology,57.6,-0.368,27.3976,1,0,
+282,Acute Febrile Illness,54.6,-2.153,25.4579,1,1,5.2276
+283,Infectious Diseases/TB,37.5,-0.205,48.0100,1,1,38.9936
+284,Critical Care/Sepsis,44.3,0.225,30.3781,1,1,6.8359
+285,Internal Medicine/Nephrology,67.4,-1.01,50.6852,1,1,5.9407
+286,Rheumatology,33.9,0.803,5.4673,1,0,
+287,Oncology,35.5,-1.405,60.0000,0,1,5.9254
+288,Acute Febrile Illness,54.7,0.161,60.0000,0,0,
+289,Infectious Diseases/TB,48.2,0.146,23.5365,1,0,
+290,Critical Care/Sepsis,51.3,-0.776,40.2651,1,1,8.9810
+291,Internal Medicine/Nephrology,57.1,0.702,17.5377,1,0,
+292,Rheumatology,66.8,1.085,45.5268,1,1,14.7316
+293,Oncology,49.3,0.446,42.4907,1,1,5.7269
+294,Acute Febrile Illness,51.2,1.148,60.0000,0,0,
+295,Infectious Diseases/TB,64.4,-0.88,60.0000,0,1,7.4816
+296,Critical Care/Sepsis,70.3,-0.326,55.2436,1,1,2.2029
+297,Internal Medicine/Nephrology,67.4,1.311,60.0000,0,1,4.4203
+298,Rheumatology,42.9,-0.599,60.0000,0,1,5.8026
+299,Oncology,54.7,-1.15,16.0336,1,1,12.9052
+300,Acute Febrile Illness,37.2,0.002,2.8451,1,0,
+301,Infectious Diseases/TB,61.2,-0.559,1.4122,1,0,
+302,Critical Care/Sepsis,69.9,1.095,20.7532,1,1,10.9560
+303,Internal Medicine/Nephrology,51.2,-1.554,60.0000,0,1,6.1297
+304,Rheumatology,43.3,0.221,49.3241,1,0,
+305,Oncology,56.9,0.596,18.5427,1,1,10.3715
+306,Acute Febrile Illness,53.2,-0.239,9.8423,1,0,
+307,Infectious Diseases/TB,34.9,0.629,60.0000,0,1,3.7321
+308,Critical Care/Sepsis,66.1,1.088,60.0000,0,1,5.1193
+309,Internal Medicine/Nephrology,68.4,0.763,38.2087,1,1,13.5798
+310,Rheumatology,71.3,1.643,14.4569,1,1,12.8043
+311,Oncology,44.5,0.068,2.6016,1,0,
+312,Acute Febrile Illness,74.3,1.191,60.0000,0,1,4.6018
+313,Infectious Diseases/TB,64.6,0.868,28.4370,1,1,4.7515
+314,Critical Care/Sepsis,54.8,-0.662,45.8718,1,1,24.2072
+315,Internal Medicine/Nephrology,66.5,-0.477,0.4211,1,0,
+316,Rheumatology,70.0,0.454,60.0000,0,1,1.5562
+317,Oncology,46.0,0.402,60.0000,0,1,20.0820
+318,Acute Febrile Illness,77.5,0.247,60.0000,0,1,22.9978
+319,Infectious Diseases/TB,57.0,1.513,48.8723,1,0,
+320,Critical Care/Sepsis,71.3,-0.727,60.0000,0,1,27.3462
+321,Internal Medicine/Nephrology,71.2,-0.448,60.0000,0,1,2.2982
+322,Rheumatology,83.6,-0.478,60.0000,0,0,
+323,Oncology,69.1,-0.322,7.0036,1,0,
+324,Acute Febrile Illness,57.5,-0.753,60.0000,0,1,2.4505
+325,Infectious Diseases/TB,47.2,1.048,60.0000,0,0,
+326,Critical Care/Sepsis,37.5,-1.217,60.0000,0,0,
+327,Internal Medicine/Nephrology,42.2,-0.367,60.0000,0,0,
+328,Rheumatology,54.0,1.331,18.3454,1,1,6.7227
+329,Oncology,51.2,-0.496,53.2676,1,1,9.6753
+330,Acute Febrile Illness,72.5,-0.036,38.0489,1,0,
+331,Infectious Diseases/TB,67.8,0.862,22.6929,1,0,
+332,Critical Care/Sepsis,76.4,0.096,60.0000,0,1,19.6891
+333,Internal Medicine/Nephrology,45.0,-0.128,56.9137,1,0,
+334,Rheumatology,66.1,0.679,59.1901,1,1,11.5414
+335,Oncology,55.0,-0.748,60.0000,0,1,5.2342
+336,Acute Febrile Illness,48.7,0.785,60.0000,0,1,15.6679
+337,Infectious Diseases/TB,51.1,-0.128,36.2982,1,1,2.5678
+338,Critical Care/Sepsis,84.9,-1.2,34.2241,1,1,6.2637
+339,Internal Medicine/Nephrology,42.2,0.983,60.0000,0,1,8.7919
+340,Rheumatology,46.3,-0.201,60.0000,0,1,2.5801
+341,Oncology,81.9,0.772,60.0000,0,1,1.9076
+342,Acute Febrile Illness,40.2,0.636,43.3065,1,1,13.3595
+343,Infectious Diseases/TB,50.8,0.615,40.8713,1,0,
+344,Critical Care/Sepsis,35.4,-0.113,60.0000,0,1,9.5314
+345,Internal Medicine/Nephrology,22.3,0.065,30.5964,1,1,6.6716
+346,Rheumatology,81.7,2.231,60.0000,0,1,28.1149
+347,Oncology,85.9,2.08,60.0000,0,1,4.1710
+348,Acute Febrile Illness,41.2,-1.202,60.0000,0,1,2.3280
+349,Infectious Diseases/TB,41.8,-0.123,28.9116,1,1,3.4830
+350,Critical Care/Sepsis,28.9,-0.549,47.5104,1,1,8.9436
+351,Internal Medicine/Nephrology,32.9,1.863,18.7693,1,1,16.3240
+352,Rheumatology,51.9,-1.49,60.0000,0,1,12.2425
+353,Oncology,55.2,0.322,60.0000,0,1,6.8200
+354,Acute Febrile Illness,72.0,0.452,60.0000,0,0,
+355,Infectious Diseases/TB,48.6,0.445,60.0000,0,1,2.5036
+356,Critical Care/Sepsis,61.6,0.479,4.6346,1,0,
+357,Internal Medicine/Nephrology,54.6,0.068,60.0000,0,1,10.7898
+358,Rheumatology,70.7,-0.02,34.4510,1,1,2.8393
+359,Oncology,70.8,-0.364,60.0000,0,1,14.2863
+360,Acute Febrile Illness,67.1,-0.004,56.3027,1,0,
+361,Infectious Diseases/TB,65.9,-0.584,60.0000,0,0,
+362,Critical Care/Sepsis,56.1,0.867,9.3337,1,1,5.0874
+363,Internal Medicine/Nephrology,44.4,0.296,57.0804,1,0,
+364,Rheumatology,54.1,-0.808,9.5466,1,0,
+365,Oncology,61.4,0.671,14.0720,1,0,
+366,Acute Febrile Illness,30.0,2.12,60.0000,0,0,
+367,Infectious Diseases/TB,70.5,-0.739,14.5150,1,1,9.7435
+368,Critical Care/Sepsis,59.5,-0.125,24.9233,1,1,22.7887
+369,Internal Medicine/Nephrology,46.1,-0.107,60.0000,0,0,
+370,Rheumatology,74.9,-2.194,60.0000,0,1,13.1423
+371,Oncology,34.3,-0.126,60.0000,0,1,6.5590
+372,Acute Febrile Illness,50.0,0.98,60.0000,0,0,
+373,Infectious Diseases/TB,79.9,0.776,60.0000,0,1,4.3913
+374,Critical Care/Sepsis,64.8,0.245,60.0000,0,1,25.0607
+375,Internal Medicine/Nephrology,48.7,-0.753,60.0000,0,1,16.9168
+376,Rheumatology,56.0,-0.614,60.0000,0,1,7.8619
+377,Oncology,54.3,-0.227,60.0000,0,1,12.0424
+378,Acute Febrile Illness,46.8,1.047,39.0446,1,1,2.9599
+379,Infectious Diseases/TB,53.5,-0.022,60.0000,0,1,9.8681
+380,Critical Care/Sepsis,36.9,1.332,60.0000,0,1,4.5579
+381,Internal Medicine/Nephrology,67.8,-0.993,60.0000,0,1,8.7036
+382,Rheumatology,55.2,-0.17,60.0000,0,1,5.5804
+383,Oncology,64.3,1.716,23.6914,1,0,
+384,Acute Febrile Illness,57.8,-0.076,53.8689,1,0,
+385,Infectious Diseases/TB,75.8,1.306,29.7050,1,1,7.2983
+386,Critical Care/Sepsis,58.8,0.78,51.9667,1,1,7.6936
+387,Internal Medicine/Nephrology,68.0,-0.51,60.0000,0,0,
+388,Rheumatology,45.3,1.09,60.0000,0,0,
+389,Oncology,30.2,-1.379,60.0000,0,1,8.8485
+390,Acute Febrile Illness,52.5,-1.007,1.4399,1,0,
+391,Infectious Diseases/TB,56.6,0.062,60.0000,0,0,
+392,Critical Care/Sepsis,79.6,0.526,9.8039,1,0,
+393,Internal Medicine/Nephrology,57.9,-1.472,60.0000,0,1,5.6265
+394,Rheumatology,66.0,-1.467,60.0000,0,1,17.5111
+395,Oncology,55.8,-1.117,3.5887,1,1,1.9592
+396,Acute Febrile Illness,66.7,0.934,10.1619,1,1,6.3352
+397,Infectious Diseases/TB,55.2,0.688,60.0000,0,0,
+398,Critical Care/Sepsis,57.3,0.502,28.0532,1,1,10.7438
+399,Internal Medicine/Nephrology,54.6,1.49,11.2092,1,0,
+400,Rheumatology,67.9,0.528,60.0000,0,1,15.5753
+401,Oncology,34.5,0.579,60.0000,0,0,
+402,Acute Febrile Illness,60.8,-0.054,60.0000,0,0,
+403,Infectious Diseases/TB,85.9,1.226,60.0000,0,1,13.1350
+404,Critical Care/Sepsis,59.6,0.575,60.0000,0,1,13.9967
+405,Internal Medicine/Nephrology,69.0,0.471,2.4015,1,0,
+406,Rheumatology,52.6,0.324,60.0000,0,0,
+407,Oncology,69.7,-0.155,31.1484,1,1,9.8669
+408,Acute Febrile Illness,41.4,0.006,60.0000,0,0,
+409,Infectious Diseases/TB,42.9,0.232,50.2465,1,1,41.2951
+410,Critical Care/Sepsis,62.4,0.809,60.0000,0,1,9.4774
+411,Internal Medicine/Nephrology,69.7,-0.346,60.0000,0,1,7.2957
+412,Rheumatology,49.1,0.096,60.0000,0,1,21.6041
+413,Oncology,39.6,0.699,60.0000,0,1,5.9585
+414,Acute Febrile Illness,64.4,-0.22,60.0000,0,0,
+415,Infectious Diseases/TB,61.9,1.104,13.8914,1,1,6.9429
+416,Critical Care/Sepsis,67.9,-0.492,13.1106,1,1,3.1576
+417,Internal Medicine/Nephrology,42.4,0.132,60.0000,0,1,17.6737
+418,Rheumatology,78.1,-0.126,8.6943,1,0,
+419,Oncology,66.9,-1.984,60.0000,0,1,8.1688
+420,Acute Febrile Illness,54.8,-1.492,58.6798,1,1,9.0284
+421,Infectious Diseases/TB,65.2,-0.185,60.0000,0,1,8.4890
+422,Critical Care/Sepsis,50.2,-0.391,60.0000,0,1,2.5260
+423,Internal Medicine/Nephrology,44.8,-1.415,10.6315,1,0,
+424,Rheumatology,46.7,-0.061,60.0000,0,1,13.8045
+425,Oncology,72.5,-0.455,60.0000,0,0,
+426,Acute Febrile Illness,39.1,0.273,60.0000,0,1,7.8541
+427,Infectious Diseases/TB,68.7,0.05,11.3590,1,0,
+428,Critical Care/Sepsis,47.9,1.8,60.0000,0,1,23.7202
+429,Internal Medicine/Nephrology,92.0,-0.938,45.6717,1,1,36.7062
+430,Rheumatology,65.8,-0.627,60.0000,0,1,3.0863
+431,Oncology,25.3,0.325,60.0000,0,1,5.2167
+432,Acute Febrile Illness,54.4,-0.172,60.0000,0,1,37.2544
+433,Infectious Diseases/TB,67.8,-1.445,60.0000,0,1,13.0972
+434,Critical Care/Sepsis,46.2,-0.544,60.0000,0,1,8.4848
+435,Internal Medicine/Nephrology,51.7,-0.201,59.8776,1,1,9.8419
+436,Rheumatology,56.4,-0.833,60.0000,0,1,29.0725
+437,Oncology,57.1,-1.807,60.0000,0,1,7.1637
+438,Acute Febrile Illness,70.7,-0.102,2.5227,1,0,
+439,Infectious Diseases/TB,73.7,-0.683,60.0000,0,1,4.8756
+440,Critical Care/Sepsis,70.8,0.574,60.0000,0,1,12.1937
+441,Internal Medicine/Nephrology,61.1,-0.961,60.0000,0,1,18.2718
+442,Rheumatology,71.6,1.981,15.9444,1,1,5.5797
+443,Oncology,64.3,1.049,41.5987,1,1,26.9159
+444,Acute Febrile Illness,54.2,-2.24,60.0000,0,1,11.8605
+445,Infectious Diseases/TB,63.3,0.088,60.0000,0,1,14.3012
+446,Critical Care/Sepsis,70.6,0.356,26.6692,1,0,
+447,Internal Medicine/Nephrology,69.6,-0.832,16.5221,1,0,
+448,Rheumatology,37.9,0.099,60.0000,0,1,6.1479
+449,Oncology,58.3,2.354,3.2827,1,0,
+450,Acute Febrile Illness,60.3,-2.021,36.5542,1,1,2.9141
+451,Infectious Diseases/TB,66.0,1.281,60.0000,0,1,9.3089
+452,Critical Care/Sepsis,70.4,0.057,38.2310,1,1,4.0752
+453,Internal Medicine/Nephrology,60.9,-0.02,60.0000,0,0,
+454,Rheumatology,70.2,0.547,47.7263,1,1,17.9027
+455,Oncology,75.5,0.788,60.0000,0,1,18.8868
+456,Acute Febrile Illness,43.2,-1.636,29.5641,1,1,23.6052
+457,Infectious Diseases/TB,47.7,-0.933,60.0000,0,1,10.3815
+458,Critical Care/Sepsis,64.6,-1.807,37.3075,1,1,11.9832
+459,Internal Medicine/Nephrology,66.3,-0.132,34.5229,1,1,5.7780
+460,Rheumatology,51.5,1.031,44.6474,1,1,26.2844
+461,Oncology,61.5,-1.065,60.0000,0,0,
+462,Acute Febrile Illness,34.6,-1.086,17.1076,1,0,
+463,Infectious Diseases/TB,47.6,-0.528,17.2683,1,1,15.9000
+464,Critical Care/Sepsis,60.6,-1.012,60.0000,0,1,15.0975
+465,Internal Medicine/Nephrology,67.6,0.547,42.5651,1,1,33.5839
+466,Rheumatology,79.0,1.249,60.0000,0,0,
+467,Oncology,53.5,-2.082,60.0000,0,1,6.4449
+468,Acute Febrile Illness,42.8,-1.095,38.9861,1,1,7.3152
+469,Infectious Diseases/TB,59.9,-0.79,3.5510,1,0,
+470,Critical Care/Sepsis,69.6,-0.19,60.0000,0,1,15.0452
+471,Internal Medicine/Nephrology,61.1,0.005,60.0000,0,1,6.0495
+472,Rheumatology,55.9,-0.218,60.0000,0,0,
+473,Oncology,59.2,-0.813,60.0000,0,1,11.6201
+474,Acute Febrile Illness,67.4,-0.616,60.0000,0,1,3.1715
+475,Infectious Diseases/TB,52.0,0.358,3.6650,1,0,
+476,Critical Care/Sepsis,67.4,0.009,3.1523,1,0,
+477,Internal Medicine/Nephrology,53.2,1.08,41.6877,1,1,5.4943
+478,Rheumatology,70.9,1.198,60.0000,0,1,5.3958
+479,Oncology,79.4,0.115,1.1194,1,0,
+480,Acute Febrile Illness,74.2,1.001,48.4852,1,0,
+481,Infectious Diseases/TB,59.7,-0.106,59.2128,1,0,
+482,Critical Care/Sepsis,69.2,0.789,10.6052,1,0,
+483,Internal Medicine/Nephrology,70.1,-1.604,51.3619,1,0,
+484,Rheumatology,70.7,0.335,60.0000,0,1,2.8533
+485,Oncology,70.3,2.486,0.2270,1,0,
+486,Acute Febrile Illness,55.8,1.403,7.6951,1,1,7.3072
+487,Infectious Diseases/TB,71.3,0.222,44.4616,1,0,
+488,Critical Care/Sepsis,63.9,1.833,50.7525,1,0,
+489,Internal Medicine/Nephrology,48.4,0.645,60.0000,0,1,16.6404
+490,Rheumatology,41.0,-0.697,60.0000,0,1,6.6471
+491,Oncology,61.1,0.184,60.0000,0,0,
+492,Acute Febrile Illness,76.3,1.364,60.0000,0,1,7.9976
+493,Infectious Diseases/TB,55.1,-0.149,60.0000,0,1,6.2514
+494,Critical Care/Sepsis,75.4,1.729,33.6081,1,1,10.7707
+495,Internal Medicine/Nephrology,68.5,-0.257,60.0000,0,1,6.7043
+496,Rheumatology,72.7,0.792,23.8284,1,0,
+497,Oncology,66.0,0.294,27.7311,1,0,
+498,Acute Febrile Illness,51.7,0.084,15.3732,1,0,
+499,Infectious Diseases/TB,47.7,-0.982,53.1552,1,0,
+500,Critical Care/Sepsis,44.5,-1.01,8.1348,1,0,
+501,Internal Medicine/Nephrology,65.4,-0.629,52.6389,1,1,4.0485
+502,Rheumatology,70.2,-0.254,60.0000,0,0,
+503,Oncology,64.6,0.493,38.4275,1,1,8.8524
+504,Acute Febrile Illness,51.2,0.769,11.8091,1,1,2.8740
+505,Infectious Diseases/TB,61.5,1.428,34.4762,1,1,15.8782
+506,Critical Care/Sepsis,46.0,-0.101,14.2212,1,1,9.2248
+507,Internal Medicine/Nephrology,30.6,-0.558,37.8399,1,1,10.9188
+508,Rheumatology,55.3,0.222,60.0000,0,0,
+509,Oncology,57.7,1.037,60.0000,0,1,34.7346
+510,Acute Febrile Illness,53.7,-0.935,60.0000,0,1,10.5763
+511,Infectious Diseases/TB,28.2,0.189,60.0000,0,1,14.6949
+512,Critical Care/Sepsis,56.1,1.219,27.1836,1,1,22.1477
+513,Internal Medicine/Nephrology,54.5,-0.483,60.0000,0,0,
+514,Rheumatology,43.3,-0.81,60.0000,0,1,5.2017
+515,Oncology,46.9,1.241,38.4950,1,0,
+516,Acute Febrile Illness,65.6,0.039,60.0000,0,1,8.9418
+517,Infectious Diseases/TB,56.6,0.774,41.1422,1,1,24.7338
+518,Critical Care/Sepsis,65.6,-1.27,60.0000,0,1,14.7020
+519,Internal Medicine/Nephrology,29.6,1.854,60.0000,0,1,7.2037
+520,Rheumatology,34.8,-1.067,60.0000,0,1,3.9299
+521,Oncology,56.6,-0.986,60.0000,0,0,
+522,Acute Febrile Illness,49.1,1.137,60.0000,0,0,
+523,Infectious Diseases/TB,55.0,-1.576,60.0000,0,0,
+524,Critical Care/Sepsis,78.2,-0.911,28.6879,1,1,5.8003
+525,Internal Medicine/Nephrology,46.3,0.57,60.0000,0,0,
+526,Rheumatology,53.8,-0.086,54.0087,1,1,5.6440
+527,Oncology,46.9,-0.349,47.0343,1,1,18.3839
+528,Acute Febrile Illness,35.4,-0.078,14.4074,1,0,
+529,Infectious Diseases/TB,55.1,-0.335,60.0000,0,0,
+530,Critical Care/Sepsis,59.8,0.098,60.0000,0,0,
+531,Internal Medicine/Nephrology,57.6,0.233,56.1176,1,0,
+532,Rheumatology,55.8,2.146,45.9258,1,1,12.8194
+533,Oncology,73.3,0.679,28.8029,1,1,21.0928
+534,Acute Febrile Illness,92.0,-1.129,60.0000,0,1,38.3143
+535,Infectious Diseases/TB,47.3,0.659,60.0000,0,1,5.4072
+536,Critical Care/Sepsis,56.2,0.743,60.0000,0,1,6.2148
+537,Internal Medicine/Nephrology,70.8,0.042,33.4733,1,1,2.7885
+538,Rheumatology,50.6,-0.616,52.8231,1,1,11.8305
+539,Oncology,66.4,0.032,3.7821,1,0,
+540,Acute Febrile Illness,81.1,0.152,12.9693,1,0,
+541,Infectious Diseases/TB,70.3,-1.08,60.0000,0,0,
+542,Critical Care/Sepsis,50.7,-1.059,60.0000,0,1,24.9499
+543,Internal Medicine/Nephrology,37.2,-0.55,60.0000,0,1,35.2483
+544,Rheumatology,47.6,0.756,60.0000,0,1,1.8739
+545,Oncology,38.7,-0.124,60.0000,0,1,7.8260
+546,Acute Febrile Illness,43.7,-0.755,60.0000,0,1,12.2370
+547,Infectious Diseases/TB,56.0,-0.389,45.3485,1,1,5.8356
+548,Critical Care/Sepsis,68.7,0.944,28.4219,1,1,28.1552
+549,Internal Medicine/Nephrology,67.2,-0.448,56.7805,1,1,8.4012
+550,Rheumatology,51.5,-2.313,23.4491,1,0,
+551,Oncology,56.2,2.444,32.8006,1,0,
+552,Acute Febrile Illness,66.8,-0.07,60.0000,0,0,
+553,Infectious Diseases/TB,31.5,2.173,15.6496,1,0,
+554,Critical Care/Sepsis,79.4,-0.368,60.0000,0,1,27.5119
+555,Internal Medicine/Nephrology,44.1,0.633,24.3296,1,1,1.6418
+556,Rheumatology,67.1,-0.981,11.0878,1,1,4.2955
+557,Oncology,63.5,-1.9,31.4890,1,0,
+558,Acute Febrile Illness,45.2,-0.793,60.0000,0,0,
+559,Infectious Diseases/TB,47.0,-0.945,60.0000,0,1,10.7363
+560,Critical Care/Sepsis,55.3,1.22,60.0000,0,1,10.8968
+561,Internal Medicine/Nephrology,69.7,1.629,9.0891,1,1,3.4021
+562,Rheumatology,54.0,0.0,60.0000,0,1,19.0722
+563,Oncology,83.9,-0.484,60.0000,0,1,9.1635
+564,Acute Febrile Illness,61.5,0.747,60.0000,0,1,0.4433
+565,Infectious Diseases/TB,63.2,1.454,60.0000,0,1,1.1199
+566,Critical Care/Sepsis,72.0,0.44,60.0000,0,1,4.3833
+567,Internal Medicine/Nephrology,55.4,0.659,14.4934,1,0,
+568,Rheumatology,35.3,0.521,60.0000,0,1,10.5659
+569,Oncology,36.5,0.088,60.0000,0,0,
+570,Acute Febrile Illness,57.6,1.725,6.0797,1,0,
+571,Infectious Diseases/TB,47.6,-0.62,60.0000,0,1,2.7926
+572,Critical Care/Sepsis,53.3,0.288,26.0810,1,1,21.9495
+573,Internal Medicine/Nephrology,41.1,1.869,16.3076,1,1,9.3216
+574,Rheumatology,92.0,0.466,60.0000,0,0,
+575,Oncology,56.1,-1.743,60.0000,0,1,4.8756
+576,Acute Febrile Illness,54.3,2.046,20.2096,1,1,6.0029
+577,Infectious Diseases/TB,53.7,0.83,7.3641,1,0,
+578,Critical Care/Sepsis,92.0,0.127,60.0000,0,1,3.2716
+579,Internal Medicine/Nephrology,63.0,1.485,60.0000,0,1,23.1202
+580,Rheumatology,62.4,-0.565,60.0000,0,0,
+581,Oncology,64.2,1.578,10.4359,1,0,
+582,Acute Febrile Illness,72.6,-0.505,39.5638,1,0,
+583,Infectious Diseases/TB,39.2,1.342,12.2321,1,1,3.8556
+584,Critical Care/Sepsis,54.0,1.237,40.1751,1,1,1.1049
+585,Internal Medicine/Nephrology,59.1,-0.881,31.9481,1,1,4.7733
+586,Rheumatology,59.1,-0.91,60.0000,0,1,1.8757
+587,Oncology,51.5,0.588,60.0000,0,1,13.3348
+588,Acute Febrile Illness,60.2,-0.43,60.0000,0,0,
+589,Infectious Diseases/TB,69.9,-0.158,60.0000,0,0,
+590,Critical Care/Sepsis,72.8,0.084,60.0000,0,1,8.5680
+591,Internal Medicine/Nephrology,36.5,-0.179,60.0000,0,1,2.6660
+592,Rheumatology,35.0,1.548,27.5968,1,1,11.0464
+593,Oncology,61.6,0.696,60.0000,0,0,
+594,Acute Febrile Illness,58.2,-2.109,60.0000,0,1,21.1101
+595,Infectious Diseases/TB,48.6,-0.821,22.5011,1,0,
+596,Critical Care/Sepsis,59.2,0.353,60.0000,0,1,14.6777
+597,Internal Medicine/Nephrology,49.7,1.169,60.0000,0,1,12.0360
+598,Rheumatology,49.0,0.228,0.9285,1,0,
+599,Oncology,69.1,1.339,22.1241,1,1,7.3898
+600,Acute Febrile Illness,45.5,0.085,0.7721,1,0,
+601,Infectious Diseases/TB,76.9,1.948,60.0000,0,1,3.1104
+602,Critical Care/Sepsis,65.2,0.762,4.5186,1,0,
+603,Internal Medicine/Nephrology,70.2,-0.707,60.0000,0,1,19.4175
+604,Rheumatology,91.7,-0.016,60.0000,0,1,9.8741
+605,Oncology,57.6,-1.932,60.0000,0,0,
+606,Acute Febrile Illness,44.1,0.183,60.0000,0,1,10.9545
+607,Infectious Diseases/TB,43.8,-1.52,60.0000,0,1,8.2267
+608,Critical Care/Sepsis,66.9,0.674,25.3273,1,1,16.9164
+609,Internal Medicine/Nephrology,35.8,0.642,25.6340,1,0,
+610,Rheumatology,50.9,-0.02,17.8381,1,0,
+611,Oncology,55.4,-0.349,60.0000,0,0,
+612,Acute Febrile Illness,59.5,0.963,25.8178,1,1,6.3833
+613,Infectious Diseases/TB,60.5,0.592,27.9060,1,1,13.5037
+614,Critical Care/Sepsis,74.2,-1.502,60.0000,0,0,
+615,Internal Medicine/Nephrology,48.2,0.918,60.0000,0,1,2.3280
+616,Rheumatology,34.4,1.428,41.6213,1,0,
+617,Oncology,61.5,-1.532,55.8048,1,0,
+618,Acute Febrile Illness,62.9,-1.618,60.0000,0,1,9.0639
+619,Infectious Diseases/TB,48.6,1.609,60.0000,0,0,
+620,Critical Care/Sepsis,57.1,-1.695,60.0000,0,0,
+621,Internal Medicine/Nephrology,61.7,0.818,15.2036,1,1,11.5690
+622,Rheumatology,61.2,0.417,60.0000,0,0,
+623,Oncology,42.4,0.207,9.2750,1,0,
+624,Acute Febrile Illness,44.5,-1.15,47.9958,1,0,
+625,Infectious Diseases/TB,77.6,1.982,1.8381,1,0,
+626,Critical Care/Sepsis,60.9,-1.728,60.0000,0,0,
+627,Internal Medicine/Nephrology,67.7,-2.462,60.0000,0,0,
+628,Rheumatology,72.5,0.629,11.4197,1,0,
+629,Oncology,46.3,-1.686,60.0000,0,1,3.3821
+630,Acute Febrile Illness,49.2,0.641,55.1003,1,1,22.8918
+631,Infectious Diseases/TB,61.1,1.256,60.0000,0,0,
+632,Critical Care/Sepsis,44.5,0.167,60.0000,0,1,4.3136
+633,Internal Medicine/Nephrology,49.6,1.051,60.0000,0,1,17.8790
+634,Rheumatology,37.2,0.089,11.4995,1,0,
+635,Oncology,53.5,0.905,60.0000,0,0,
+636,Acute Febrile Illness,60.1,0.943,21.4675,1,0,
+637,Infectious Diseases/TB,83.0,-0.743,60.0000,0,1,7.1189
+638,Critical Care/Sepsis,62.3,-0.145,60.0000,0,1,4.1681
+639,Internal Medicine/Nephrology,66.6,1.845,6.7287,1,0,
+640,Rheumatology,64.2,2.038,54.5396,1,1,6.1386
+641,Oncology,60.4,-0.575,60.0000,0,1,6.9354
+642,Acute Febrile Illness,85.9,-0.853,60.0000,0,1,9.4150
+643,Infectious Diseases/TB,41.7,-1.672,60.0000,0,1,4.3807
+644,Critical Care/Sepsis,65.9,0.13,60.0000,0,1,2.6939
+645,Internal Medicine/Nephrology,53.4,-0.051,33.5497,1,1,0.9309
+646,Rheumatology,41.8,0.235,60.0000,0,1,13.5977
+647,Oncology,61.5,-0.27,2.5287,1,0,
+648,Acute Febrile Illness,71.5,-1.112,60.0000,0,1,7.3969
+649,Infectious Diseases/TB,46.4,-1.635,60.0000,0,0,
+650,Critical Care/Sepsis,75.1,-0.819,60.0000,0,1,11.8227
+651,Internal Medicine/Nephrology,60.4,0.18,60.0000,0,1,18.9364
+652,Rheumatology,53.2,1.211,26.8674,1,1,0.8833
+653,Oncology,59.7,-0.644,9.3357,1,0,
+654,Acute Febrile Illness,70.6,1.071,60.0000,0,1,12.6465
+655,Infectious Diseases/TB,66.0,-0.913,60.0000,0,0,
+656,Critical Care/Sepsis,63.2,2.043,23.6305,1,1,10.9520
+657,Internal Medicine/Nephrology,50.2,0.092,35.0169,1,1,6.2576
+658,Rheumatology,77.1,1.861,38.5776,1,0,
+659,Oncology,63.2,-0.761,6.4152,1,0,
+660,Acute Febrile Illness,49.1,-0.051,60.0000,0,1,7.8615
+661,Infectious Diseases/TB,59.1,0.674,60.0000,0,0,
+662,Critical Care/Sepsis,56.4,1.488,9.1545,1,0,
+663,Internal Medicine/Nephrology,60.2,-1.398,60.0000,0,0,
+664,Rheumatology,50.6,-0.614,10.9977,1,0,
+665,Oncology,57.1,0.149,60.0000,0,1,3.1128
+666,Acute Febrile Illness,47.0,1.346,53.3124,1,0,
+667,Infectious Diseases/TB,62.2,-0.716,60.0000,0,1,7.8342
+668,Critical Care/Sepsis,50.4,-0.867,60.0000,0,1,12.1491
+669,Internal Medicine/Nephrology,34.8,0.398,60.0000,0,1,12.4687
+670,Rheumatology,30.0,-0.569,17.4107,1,0,
+671,Oncology,49.7,0.235,60.0000,0,1,11.8054
+672,Acute Febrile Illness,64.5,-1.435,60.0000,0,0,
+673,Infectious Diseases/TB,47.1,0.338,60.0000,0,1,15.6749
+674,Critical Care/Sepsis,44.2,0.059,30.6528,1,0,
+675,Internal Medicine/Nephrology,37.6,1.376,12.3352,1,1,10.7133
+676,Rheumatology,69.6,-0.404,46.3475,1,1,17.1336
+677,Oncology,49.4,0.112,56.8652,1,1,24.4309
+678,Acute Febrile Illness,65.7,-0.133,60.0000,0,1,17.7372
+679,Infectious Diseases/TB,48.1,0.992,45.1075,1,0,
+680,Critical Care/Sepsis,72.5,-0.575,31.1422,1,0,
+681,Internal Medicine/Nephrology,66.1,1.454,28.3479,1,0,
+682,Rheumatology,55.4,0.479,60.0000,0,1,17.2268
+683,Oncology,80.7,0.484,11.3905,1,0,
+684,Acute Febrile Illness,27.8,0.022,60.0000,0,1,8.8252
+685,Infectious Diseases/TB,55.3,-0.813,60.0000,0,1,22.8708
+686,Critical Care/Sepsis,52.3,0.103,54.3689,1,1,10.9665
+687,Internal Medicine/Nephrology,80.8,-1.015,60.0000,0,0,
+688,Rheumatology,68.6,-1.099,60.0000,0,0,
+689,Oncology,70.3,-0.002,55.5214,1,1,9.7120
+690,Acute Febrile Illness,64.1,-0.782,60.0000,0,1,2.7552
+691,Infectious Diseases/TB,46.1,-0.469,60.0000,0,1,2.7750
+692,Critical Care/Sepsis,53.4,-1.071,60.0000,0,1,7.5004
+693,Internal Medicine/Nephrology,60.9,0.2,60.0000,0,1,11.8939
+694,Rheumatology,56.1,-0.997,6.2561,1,0,
+695,Oncology,30.0,0.95,15.8927,1,0,
+696,Acute Febrile Illness,55.8,0.373,17.5331,1,1,4.1730
+697,Infectious Diseases/TB,65.9,-0.504,44.5859,1,1,11.4591
+698,Critical Care/Sepsis,47.1,0.251,56.3207,1,1,12.4129
+699,Internal Medicine/Nephrology,61.1,0.472,60.0000,0,1,9.8484
+700,Rheumatology,47.8,0.043,15.2079,1,1,6.2163
+701,Oncology,73.5,-0.334,48.1558,1,1,10.9300
+702,Acute Febrile Illness,41.3,0.12,39.5940,1,1,6.9227
+703,Infectious Diseases/TB,43.7,0.277,60.0000,0,0,
+704,Critical Care/Sepsis,41.4,0.64,9.7493,1,0,
+705,Internal Medicine/Nephrology,48.7,-2.915,60.0000,0,1,25.6252
+706,Rheumatology,62.2,0.988,60.0000,0,1,7.3080
+707,Oncology,50.5,-0.915,23.9256,1,1,6.9557
+708,Acute Febrile Illness,73.1,0.456,60.0000,0,1,15.1994
+709,Infectious Diseases/TB,43.7,0.296,55.9658,1,1,5.9988
+710,Critical Care/Sepsis,53.9,0.046,60.0000,0,0,
+711,Internal Medicine/Nephrology,67.7,0.795,23.9438,1,0,
+712,Rheumatology,62.2,0.842,50.6015,1,1,4.9758
+713,Oncology,41.2,-0.013,60.0000,0,1,0.9105
+714,Acute Febrile Illness,86.7,1.14,10.4831,1,0,
+715,Infectious Diseases/TB,59.6,0.031,60.0000,0,1,1.3934
+716,Critical Care/Sepsis,41.6,-0.258,50.5022,1,1,3.0456
+717,Internal Medicine/Nephrology,90.6,-0.644,60.0000,0,0,
+718,Rheumatology,54.7,0.564,60.0000,0,1,12.4454
+719,Oncology,68.1,-0.336,6.3114,1,1,6.2707
+720,Acute Febrile Illness,70.1,0.586,50.2163,1,1,23.9260
+721,Infectious Diseases/TB,44.5,-0.406,60.0000,0,1,7.2362
+722,Critical Care/Sepsis,50.8,0.506,60.0000,0,0,
+723,Internal Medicine/Nephrology,61.2,-0.904,12.9297,1,0,
+724,Rheumatology,35.8,1.533,56.2777,1,1,21.4741
+725,Oncology,34.2,-2.061,60.0000,0,0,
+726,Acute Febrile Illness,70.4,0.958,0.8511,1,0,
+727,Infectious Diseases/TB,36.6,0.56,60.0000,0,1,5.9580
+728,Critical Care/Sepsis,64.2,0.791,21.7939,1,0,
+729,Internal Medicine/Nephrology,37.7,0.435,10.9563,1,1,7.7593
+730,Rheumatology,58.8,-0.108,60.0000,0,0,
+731,Oncology,51.1,0.687,16.0181,1,1,11.7709
+732,Acute Febrile Illness,48.9,-0.217,27.3363,1,1,2.3038
+733,Infectious Diseases/TB,58.3,-0.271,60.0000,0,0,
+734,Critical Care/Sepsis,57.7,0.295,8.6641,1,1,1.2293
+735,Internal Medicine/Nephrology,51.4,-1.392,46.9174,1,1,14.6527
+736,Rheumatology,58.3,-0.629,60.0000,0,0,
+737,Oncology,55.1,-1.382,60.0000,0,1,21.9044
+738,Acute Febrile Illness,58.6,0.348,2.4019,1,0,
+739,Infectious Diseases/TB,44.3,0.793,46.8293,1,0,
+740,Critical Care/Sepsis,78.8,1.493,59.0383,1,1,14.1282
+741,Internal Medicine/Nephrology,44.1,0.454,57.7770,1,1,7.3087
+742,Rheumatology,59.2,-0.498,60.0000,0,0,
+743,Oncology,62.9,1.4,19.0141,1,0,
+744,Acute Febrile Illness,84.4,-0.736,60.0000,0,0,
+745,Infectious Diseases/TB,66.8,-0.074,60.0000,0,1,1.3173
+746,Critical Care/Sepsis,76.5,-2.8,60.0000,0,1,6.0262
+747,Internal Medicine/Nephrology,27.6,0.971,60.0000,0,0,
+748,Rheumatology,45.3,0.846,0.9436,1,0,
+749,Oncology,65.3,-0.12,60.0000,0,1,10.9134
+750,Acute Febrile Illness,34.5,-0.188,29.2801,1,0,
+751,Infectious Diseases/TB,19.0,-0.282,60.0000,0,1,3.9027
+752,Critical Care/Sepsis,49.3,-0.905,60.0000,0,1,14.4175
+753,Internal Medicine/Nephrology,52.0,-0.809,60.0000,0,1,18.3341
+754,Rheumatology,47.7,-1.324,60.0000,0,0,
+755,Oncology,54.8,-1.394,60.0000,0,0,
+756,Acute Febrile Illness,51.1,1.081,52.1276,1,1,7.3119
+757,Infectious Diseases/TB,46.9,0.511,60.0000,0,1,10.1861
+758,Critical Care/Sepsis,85.4,-2.11,29.8048,1,1,20.9421
+759,Internal Medicine/Nephrology,56.7,-0.05,39.6484,1,0,
+760,Rheumatology,62.6,-0.053,20.6631,1,0,
+761,Oncology,44.0,-1.082,60.0000,0,1,11.3121
+762,Acute Febrile Illness,38.7,0.582,60.0000,0,1,8.1150
+763,Infectious Diseases/TB,47.3,-0.791,60.0000,0,1,5.1794
+764,Critical Care/Sepsis,60.8,0.196,60.0000,0,0,
+765,Internal Medicine/Nephrology,49.6,0.784,22.4125,1,1,5.8628
+766,Rheumatology,50.1,1.052,60.0000,0,1,7.0751
+767,Oncology,60.6,-1.138,55.2998,1,1,4.4873
+768,Acute Febrile Illness,71.4,-1.199,44.7136,1,1,11.2098
+769,Infectious Diseases/TB,61.6,0.227,60.0000,0,1,3.5434
+770,Critical Care/Sepsis,51.0,-0.693,60.0000,0,1,17.9768
+771,Internal Medicine/Nephrology,39.7,-1.744,60.0000,0,1,24.4186
+772,Rheumatology,55.7,-0.378,24.6576,1,1,4.0842
+773,Oncology,46.2,0.123,60.0000,0,0,
+774,Acute Febrile Illness,50.8,-1.345,41.8753,1,0,
+775,Infectious Diseases/TB,69.6,1.371,10.9601,1,0,
+776,Critical Care/Sepsis,46.4,-0.856,60.0000,0,1,22.1498
+777,Internal Medicine/Nephrology,51.4,0.18,60.0000,0,1,20.2983
+778,Rheumatology,60.7,-1.096,60.0000,0,1,25.1491
+779,Oncology,67.0,-1.523,60.0000,0,1,24.7683
+780,Acute Febrile Illness,79.1,-0.441,10.0479,1,0,
+781,Infectious Diseases/TB,52.8,1.148,4.5561,1,0,
+782,Critical Care/Sepsis,43.2,0.849,32.1499,1,1,18.9678
+783,Internal Medicine/Nephrology,80.1,0.312,60.0000,0,1,10.9198
+784,Rheumatology,54.9,1.581,60.0000,0,1,19.0713
+785,Oncology,49.3,0.665,26.3798,1,1,15.8880
+786,Acute Febrile Illness,62.7,-0.825,39.8465,1,0,
+787,Infectious Diseases/TB,51.6,0.27,40.1105,1,1,10.8180
+788,Critical Care/Sepsis,57.4,1.175,27.9012,1,0,
+789,Internal Medicine/Nephrology,58.8,0.714,58.6392,1,1,18.9084
+790,Rheumatology,50.6,0.24,7.3450,1,0,
+791,Oncology,46.1,0.422,45.8808,1,1,11.6411
+792,Acute Febrile Illness,61.1,-1.758,17.4289,1,1,13.0095
+793,Infectious Diseases/TB,58.3,-0.654,39.4260,1,0,
+794,Critical Care/Sepsis,25.9,1.371,0.9045,1,0,
+795,Internal Medicine/Nephrology,46.0,-0.267,0.0902,1,0,
+796,Rheumatology,51.3,-0.237,50.9233,1,0,
+797,Oncology,68.2,-0.307,4.4002,1,0,
+798,Acute Febrile Illness,61.4,-1.703,43.3880,1,1,12.3807
+799,Infectious Diseases/TB,55.0,-0.857,15.3887,1,0,
+800,Critical Care/Sepsis,50.9,0.718,48.9539,1,1,20.2150
+801,Internal Medicine/Nephrology,67.5,0.727,7.6572,1,0,
+802,Rheumatology,84.4,0.299,58.7080,1,1,47.4317
+803,Oncology,41.0,-0.157,10.6997,1,0,
+804,Acute Febrile Illness,56.4,1.144,60.0000,0,0,
+805,Infectious Diseases/TB,73.5,0.283,60.0000,0,0,
+806,Critical Care/Sepsis,52.4,-1.602,19.2566,1,1,9.0869
+807,Internal Medicine/Nephrology,48.0,1.048,4.2797,1,0,
+808,Rheumatology,51.8,1.405,5.0929,1,0,
+809,Oncology,34.1,0.342,20.1657,1,1,12.7801
+810,Acute Febrile Illness,38.2,-0.124,60.0000,0,1,7.0873
+811,Infectious Diseases/TB,61.6,0.467,60.0000,0,1,24.9673
+812,Critical Care/Sepsis,46.1,-0.979,60.0000,0,1,11.6845
+813,Internal Medicine/Nephrology,58.5,2.174,22.0427,1,1,0.2500
+814,Rheumatology,51.2,-1.546,60.0000,0,1,15.5374
+815,Oncology,56.6,0.103,60.0000,0,1,2.9563
+816,Acute Febrile Illness,72.4,0.125,8.4141,1,1,4.4952
+817,Infectious Diseases/TB,47.9,-0.313,60.0000,0,1,10.2836
+818,Critical Care/Sepsis,71.5,-0.271,13.6399,1,1,9.2842
+819,Internal Medicine/Nephrology,61.6,-1.541,3.3857,1,0,
+820,Rheumatology,64.5,-0.686,49.4631,1,0,
+821,Oncology,52.2,0.893,4.8608,1,0,
+822,Acute Febrile Illness,74.8,0.798,11.0157,1,1,8.7512
+823,Infectious Diseases/TB,48.1,-1.242,9.1189,1,0,
+824,Critical Care/Sepsis,69.9,-0.474,60.0000,0,1,3.5549
+825,Internal Medicine/Nephrology,53.0,0.311,19.4672,1,1,4.8983
+826,Rheumatology,52.5,-1.078,4.4336,1,0,
+827,Oncology,92.0,1.768,45.3489,1,1,7.6361
+828,Acute Febrile Illness,62.6,-0.065,57.0897,1,1,12.0188
+829,Infectious Diseases/TB,50.5,1.399,48.3802,1,1,12.3135
+830,Critical Care/Sepsis,74.8,1.219,13.1494,1,1,5.2240
+831,Internal Medicine/Nephrology,56.5,-0.303,60.0000,0,1,0.6150
+832,Rheumatology,52.0,-1.252,60.0000,0,1,3.9408
+833,Oncology,76.3,0.613,60.0000,0,0,
+834,Acute Febrile Illness,48.3,0.854,57.4937,1,1,4.9048
+835,Infectious Diseases/TB,37.4,0.524,16.3244,1,0,
+836,Critical Care/Sepsis,49.7,0.081,19.2621,1,1,4.8886
+837,Internal Medicine/Nephrology,36.8,0.0,60.0000,0,0,
+838,Rheumatology,48.8,0.267,60.0000,0,1,17.1384
+839,Oncology,58.9,0.794,41.5516,1,1,3.1676
+840,Acute Febrile Illness,37.6,0.981,59.5087,1,1,3.2653
+841,Infectious Diseases/TB,41.8,-1.451,60.0000,0,1,22.5195
+842,Critical Care/Sepsis,71.9,1.675,14.8620,1,1,3.4499
+843,Internal Medicine/Nephrology,22.8,-0.134,60.0000,0,0,
+844,Rheumatology,44.0,1.754,16.7102,1,0,
+845,Oncology,45.1,1.039,23.3437,1,1,20.2568
+846,Acute Febrile Illness,66.2,0.075,60.0000,0,0,
+847,Infectious Diseases/TB,33.2,0.847,3.6170,1,0,
+848,Critical Care/Sepsis,59.4,1.711,60.0000,0,1,9.0436
+849,Internal Medicine/Nephrology,78.5,0.454,1.6347,1,0,
+850,Rheumatology,40.4,0.424,60.0000,0,1,23.1529
+851,Oncology,64.6,-1.101,60.0000,0,0,
+852,Acute Febrile Illness,89.0,1.34,60.0000,0,0,
+853,Infectious Diseases/TB,91.1,0.995,16.6531,1,1,13.7000
+854,Critical Care/Sepsis,61.4,-0.36,60.0000,0,1,10.2237
+855,Internal Medicine/Nephrology,34.2,0.764,60.0000,0,0,
+856,Rheumatology,62.2,1.367,9.1777,1,0,
+857,Oncology,70.7,-0.331,60.0000,0,0,
+858,Acute Febrile Illness,48.0,0.215,60.0000,0,1,3.3366
+859,Infectious Diseases/TB,42.9,0.222,41.1819,1,0,
+860,Critical Care/Sepsis,75.4,0.171,35.0405,1,1,9.1109
+861,Internal Medicine/Nephrology,56.0,-0.863,60.0000,0,1,23.2107
+862,Rheumatology,69.9,-0.983,60.0000,0,0,
+863,Oncology,63.5,0.47,60.0000,0,1,11.3117
+864,Acute Febrile Illness,58.5,-0.647,9.3422,1,1,8.6415
+865,Infectious Diseases/TB,57.1,-1.314,60.0000,0,1,4.2129
+866,Critical Care/Sepsis,83.6,0.714,52.9165,1,1,9.3415
+867,Internal Medicine/Nephrology,66.6,-1.171,23.1276,1,0,
+868,Rheumatology,43.9,-1.363,60.0000,0,1,9.2564
+869,Oncology,77.0,0.38,4.5785,1,0,
+870,Acute Febrile Illness,54.8,1.337,60.0000,0,0,
+871,Infectious Diseases/TB,71.8,-0.734,18.3229,1,1,9.6058
+872,Critical Care/Sepsis,40.6,0.636,56.6733,1,0,
+873,Internal Medicine/Nephrology,72.2,0.015,60.0000,0,0,
+874,Rheumatology,64.6,-1.125,60.0000,0,1,1.6689
+875,Oncology,22.5,1.742,35.1509,1,0,
+876,Acute Febrile Illness,60.6,-0.282,60.0000,0,1,6.7568
+877,Infectious Diseases/TB,53.6,0.467,60.0000,0,1,3.2114
+878,Critical Care/Sepsis,63.2,1.157,37.6969,1,1,5.2737
+879,Internal Medicine/Nephrology,68.8,1.012,1.8848,1,0,
+880,Rheumatology,61.3,-0.191,53.9776,1,1,9.2673
+881,Oncology,60.1,-0.879,60.0000,0,1,24.0298
+882,Acute Febrile Illness,60.4,-0.491,60.0000,0,1,1.3212
+883,Infectious Diseases/TB,56.7,1.213,43.1948,1,1,14.5972
+884,Critical Care/Sepsis,43.0,0.514,9.5878,1,1,7.3644
+885,Internal Medicine/Nephrology,53.9,0.651,9.2218,1,1,6.3737
+886,Rheumatology,56.4,0.162,60.0000,0,1,3.0908
+887,Oncology,65.3,-0.202,60.0000,0,1,27.1946
+888,Acute Febrile Illness,69.5,-0.094,49.0764,1,1,11.0459
+889,Infectious Diseases/TB,53.8,-1.377,60.0000,0,1,4.4864
+890,Critical Care/Sepsis,90.7,1.152,11.5762,1,0,
+891,Internal Medicine/Nephrology,48.6,0.718,60.0000,0,0,
+892,Rheumatology,46.1,-0.571,60.0000,0,1,7.5677
+893,Oncology,67.3,-0.77,60.0000,0,0,
+894,Acute Febrile Illness,64.3,0.987,24.0370,1,1,4.7528
+895,Infectious Diseases/TB,58.5,-0.362,32.2920,1,1,3.6490
+896,Critical Care/Sepsis,54.1,0.96,36.9772,1,0,
+897,Internal Medicine/Nephrology,74.9,0.599,15.7632,1,0,
+898,Rheumatology,29.0,0.236,60.0000,0,1,11.6707
+899,Oncology,65.7,1.177,60.0000,0,0,
+900,Acute Febrile Illness,45.0,0.89,39.3452,1,1,9.3456
+901,Infectious Diseases/TB,56.4,0.98,60.0000,0,0,
+902,Critical Care/Sepsis,54.6,-1.758,5.3692,1,0,
+903,Internal Medicine/Nephrology,59.6,-0.485,60.0000,0,1,11.4218
+904,Rheumatology,64.1,-2.666,60.0000,0,1,15.0877
+905,Oncology,57.3,-0.606,60.0000,0,0,
+906,Acute Febrile Illness,54.6,-1.83,5.6326,1,0,
+907,Infectious Diseases/TB,60.8,-0.245,60.0000,0,0,
+908,Critical Care/Sepsis,46.2,1.098,1.0130,1,0,
+909,Internal Medicine/Nephrology,65.4,-0.181,42.0900,1,1,13.6453
+910,Rheumatology,61.4,0.442,33.2531,1,1,17.2120
+911,Oncology,54.3,0.437,51.6706,1,1,17.8404
+912,Acute Febrile Illness,59.4,-0.18,35.3023,1,0,
+913,Infectious Diseases/TB,65.4,2.175,7.1208,1,1,1.4971
+914,Critical Care/Sepsis,70.3,0.745,18.9823,1,0,
+915,Internal Medicine/Nephrology,62.6,0.83,47.4055,1,0,
+916,Rheumatology,67.3,0.622,60.0000,0,1,5.8379
+917,Oncology,51.0,0.488,21.6015,1,1,3.7953
+918,Acute Febrile Illness,42.5,-1.653,60.0000,0,1,21.7018
+919,Infectious Diseases/TB,49.3,0.171,60.0000,0,1,1.4948
+920,Critical Care/Sepsis,74.6,1.18,35.8502,1,1,0.6986
+921,Internal Medicine/Nephrology,92.0,-0.017,7.0307,1,0,
+922,Rheumatology,68.1,0.575,11.6970,1,1,4.5707
+923,Oncology,79.4,-0.502,60.0000,0,1,6.1356
+924,Acute Febrile Illness,66.3,2.387,60.0000,0,0,
+925,Infectious Diseases/TB,75.1,1.236,24.8818,1,0,
+926,Critical Care/Sepsis,57.5,-0.578,4.1987,1,0,
+927,Internal Medicine/Nephrology,45.7,0.373,13.4163,1,1,9.7354
+928,Rheumatology,62.2,0.336,60.0000,0,0,
+929,Oncology,47.0,1.049,28.2797,1,1,13.9558
+930,Acute Febrile Illness,51.8,-2.33,14.6816,1,0,
+931,Infectious Diseases/TB,45.7,-1.638,48.4548,1,1,7.2519
+932,Critical Care/Sepsis,45.5,-0.289,60.0000,0,0,
+933,Internal Medicine/Nephrology,48.4,-0.519,60.0000,0,1,11.5594
+934,Rheumatology,66.0,0.235,40.4937,1,1,23.0287
+935,Oncology,37.7,-0.585,60.0000,0,1,9.1014
+936,Acute Febrile Illness,60.4,0.836,19.6352,1,1,9.7898
+937,Infectious Diseases/TB,68.0,0.138,60.0000,0,1,2.1226
+938,Critical Care/Sepsis,49.2,0.48,60.0000,0,0,
+939,Internal Medicine/Nephrology,69.5,2.399,60.0000,0,1,6.3934
+940,Rheumatology,86.8,-0.033,60.0000,0,1,5.6979
+941,Oncology,46.6,1.542,60.0000,0,1,21.3438
+942,Acute Febrile Illness,58.6,-0.522,60.0000,0,1,7.4069
+943,Infectious Diseases/TB,53.6,-2.616,60.0000,0,0,
+944,Critical Care/Sepsis,57.7,0.326,35.0772,1,1,15.4839
+945,Internal Medicine/Nephrology,62.0,-0.281,60.0000,0,1,19.6976
+946,Rheumatology,34.1,0.472,60.0000,0,1,13.0906
+947,Oncology,80.8,1.068,8.1324,1,0,
+948,Acute Febrile Illness,41.7,-1.331,60.0000,0,1,9.1254
+949,Infectious Diseases/TB,51.6,-0.034,60.0000,0,1,8.7217
+950,Critical Care/Sepsis,53.8,1.091,13.9538,1,0,
+951,Internal Medicine/Nephrology,69.3,1.426,60.0000,0,1,31.7426
+952,Rheumatology,62.0,0.525,60.0000,0,1,1.4683
+953,Oncology,49.1,0.142,60.0000,0,1,5.6085
+954,Acute Febrile Illness,50.6,0.211,36.9806,1,1,22.3346
+955,Infectious Diseases/TB,74.5,1.633,60.0000,0,1,5.4937
+956,Critical Care/Sepsis,80.6,0.954,60.0000,0,1,6.7033
+957,Internal Medicine/Nephrology,72.7,2.6,26.5642,1,1,8.9384
+958,Rheumatology,58.5,-0.21,0.9152,1,0,
+959,Oncology,74.8,-1.098,60.0000,0,0,
+960,Acute Febrile Illness,65.3,-0.111,60.0000,0,0,
+961,Infectious Diseases/TB,49.4,-1.233,60.0000,0,1,22.9076
+962,Critical Care/Sepsis,62.7,-0.298,60.0000,0,1,6.4410
+963,Internal Medicine/Nephrology,54.9,-0.166,9.8056,1,0,
+964,Rheumatology,73.3,0.003,24.7021,1,0,
+965,Oncology,33.8,0.563,60.0000,0,1,3.5048
+966,Acute Febrile Illness,35.6,-0.505,60.0000,0,0,
+967,Infectious Diseases/TB,52.9,-0.567,60.0000,0,1,14.7337
+968,Critical Care/Sepsis,56.0,-1.179,60.0000,0,1,22.9385
+969,Internal Medicine/Nephrology,41.1,-1.587,60.0000,0,0,
+970,Rheumatology,63.4,-2.735,60.0000,0,0,
+971,Oncology,39.7,0.469,19.4289,1,1,6.9017
+972,Acute Febrile Illness,48.4,-0.554,60.0000,0,0,
+973,Infectious Diseases/TB,39.9,-0.002,46.2812,1,1,21.1191
+974,Critical Care/Sepsis,44.6,0.563,60.0000,0,1,6.4909
+975,Internal Medicine/Nephrology,50.7,-0.263,60.0000,0,1,13.8219
+976,Rheumatology,84.3,-0.438,60.0000,0,1,15.9763
+977,Oncology,72.7,2.525,14.1613,1,1,4.0630
+978,Acute Febrile Illness,56.8,1.151,60.0000,0,1,8.1612
+979,Infectious Diseases/TB,41.6,-0.403,60.0000,0,1,6.9385
+980,Critical Care/Sepsis,62.6,-0.397,25.8345,1,1,5.5744
+981,Internal Medicine/Nephrology,44.5,0.593,20.9823,1,0,
+982,Rheumatology,78.9,0.989,60.0000,0,1,3.2651
+983,Oncology,43.9,-0.888,60.0000,0,0,
+984,Acute Febrile Illness,52.7,0.006,60.0000,0,1,9.5088
+985,Infectious Diseases/TB,48.1,-0.148,25.2293,1,0,
+986,Critical Care/Sepsis,61.0,1.061,60.0000,0,0,
+987,Internal Medicine/Nephrology,81.0,-0.666,60.0000,0,0,
+988,Rheumatology,66.6,-1.786,27.8266,1,0,
+989,Oncology,74.4,0.539,50.1409,1,0,
+990,Acute Febrile Illness,70.0,0.758,13.3676,1,1,3.5007
+991,Infectious Diseases/TB,52.9,-0.74,21.0371,1,1,8.0818
+992,Critical Care/Sepsis,42.1,1.764,60.0000,0,1,10.2237
+993,Internal Medicine/Nephrology,33.1,0.946,17.3385,1,1,8.9367
+994,Rheumatology,62.5,-0.734,60.0000,0,0,
+995,Oncology,59.8,-1.642,17.9427,1,0,
+996,Acute Febrile Illness,78.1,0.87,60.0000,0,1,11.5391
+997,Infectious Diseases/TB,76.3,0.575,33.0855,1,1,15.1541
+998,Critical Care/Sepsis,64.0,0.797,60.0000,0,1,3.8958
+999,Internal Medicine/Nephrology,50.7,-0.377,60.0000,0,1,3.1173
+1000,Rheumatology,52.6,0.165,5.6133,1,0,
+1001,Oncology,48.1,-1.944,60.0000,0,0,
+1002,Acute Febrile Illness,58.8,-0.785,60.0000,0,1,6.8128
+1003,Infectious Diseases/TB,49.8,-1.295,60.0000,0,1,30.1945
+1004,Critical Care/Sepsis,63.5,-0.042,29.5916,1,0,
+1005,Internal Medicine/Nephrology,53.0,0.342,0.9052,1,0,
+1006,Rheumatology,40.8,1.671,60.0000,0,1,7.9594
+1007,Oncology,69.1,-1.106,60.0000,0,1,43.6133
+1008,Acute Febrile Illness,76.4,1.14,60.0000,0,1,0.2500
+1009,Infectious Diseases/TB,72.0,0.201,60.0000,0,1,26.2803
+1010,Critical Care/Sepsis,43.3,-0.029,46.9432,1,0,
+1011,Internal Medicine/Nephrology,65.0,0.479,17.0831,1,1,12.8527
+1012,Rheumatology,55.5,-1.033,45.0353,1,1,18.5370
+1013,Oncology,89.8,1.309,43.6406,1,0,
+1014,Acute Febrile Illness,51.3,0.346,60.0000,0,1,17.1127
+1015,Infectious Diseases/TB,43.8,-1.37,60.0000,0,1,1.9322
+1016,Critical Care/Sepsis,60.3,1.375,43.1303,1,1,9.6492
+1017,Internal Medicine/Nephrology,67.8,0.018,60.0000,0,0,
+1018,Rheumatology,69.5,1.841,50.9664,1,1,12.1269
+1019,Oncology,54.2,0.925,31.3492,1,0,
+1020,Acute Febrile Illness,48.7,-0.205,39.2677,1,1,12.3272
+1021,Infectious Diseases/TB,64.9,0.525,15.0221,1,0,
+1022,Critical Care/Sepsis,71.5,-0.459,60.0000,0,1,4.2896
+1023,Internal Medicine/Nephrology,48.1,0.896,24.9165,1,0,
+1024,Rheumatology,73.7,-0.359,29.8305,1,1,7.5979
+1025,Oncology,50.9,1.564,60.0000,0,1,6.5986
+1026,Acute Febrile Illness,44.5,1.282,60.0000,0,1,2.0873
+1027,Infectious Diseases/TB,80.2,-0.297,51.2902,1,1,2.4956
+1028,Critical Care/Sepsis,40.5,-1.367,60.0000,0,1,16.0757
+1029,Internal Medicine/Nephrology,69.8,-0.811,58.6749,1,0,
+1030,Rheumatology,41.8,0.156,8.9184,1,1,7.7184
+1031,Oncology,62.0,1.043,60.0000,0,0,
+1032,Acute Febrile Illness,44.0,-1.194,60.0000,0,1,26.8723
+1033,Infectious Diseases/TB,69.3,-1.171,60.0000,0,1,8.0078
+1034,Critical Care/Sepsis,52.7,1.134,1.9693,1,0,
+1035,Internal Medicine/Nephrology,55.4,-0.571,18.2325,1,1,7.8862
+1036,Rheumatology,60.1,0.183,60.0000,0,0,
+1037,Oncology,19.9,0.15,24.4755,1,1,11.0334
+1038,Acute Febrile Illness,44.6,-1.566,29.1956,1,1,14.8656
+1039,Infectious Diseases/TB,57.3,0.362,60.0000,0,0,
+1040,Critical Care/Sepsis,66.6,-1.368,6.1178,1,0,
+1041,Internal Medicine/Nephrology,51.7,0.346,13.3750,1,1,6.9315
+1042,Rheumatology,38.1,1.641,52.8105,1,0,
+1043,Oncology,77.6,-0.822,55.6558,1,1,15.5965
+1044,Acute Febrile Illness,67.4,0.732,34.4526,1,0,
+1045,Infectious Diseases/TB,65.3,2.789,1.0870,1,0,
+1046,Critical Care/Sepsis,75.7,1.504,60.0000,0,0,
+1047,Internal Medicine/Nephrology,69.2,1.281,60.0000,0,1,4.2054
+1048,Rheumatology,52.1,-2.207,60.0000,0,1,12.8081
+1049,Oncology,60.1,-0.514,60.0000,0,1,30.4311
+1050,Acute Febrile Illness,64.1,0.014,16.8893,1,1,8.5080
+1051,Infectious Diseases/TB,54.3,-1.437,60.0000,0,1,25.7673
+1052,Critical Care/Sepsis,54.3,-1.558,60.0000,0,1,3.1842
+1053,Internal Medicine/Nephrology,73.9,-0.097,60.0000,0,0,
+1054,Rheumatology,54.7,-0.313,60.0000,0,1,9.9991
+1055,Oncology,66.8,1.073,0.3364,1,0,
+1056,Acute Febrile Illness,87.6,0.464,3.2171,1,0,
+1057,Infectious Diseases/TB,55.9,-1.709,60.0000,0,1,0.2500
+1058,Critical Care/Sepsis,41.3,2.238,8.0644,1,0,
+1059,Internal Medicine/Nephrology,63.4,0.646,60.0000,0,1,6.6384
+1060,Rheumatology,56.3,-1.473,60.0000,0,0,
+1061,Oncology,66.9,-0.244,60.0000,0,0,
+1062,Acute Febrile Illness,85.4,-0.533,39.0699,1,1,0.9108
+1063,Infectious Diseases/TB,44.0,0.883,26.5344,1,1,9.3579
+1064,Critical Care/Sepsis,66.6,0.148,60.0000,0,1,2.5797
+1065,Internal Medicine/Nephrology,78.7,-0.762,19.2138,1,1,6.5814
+1066,Rheumatology,56.8,0.324,37.0867,1,1,14.0533
+1067,Oncology,49.9,-0.284,60.0000,0,1,10.4311
+1068,Acute Febrile Illness,67.9,-0.397,7.1037,1,0,
+1069,Infectious Diseases/TB,47.8,0.462,23.4537,1,0,
+1070,Critical Care/Sepsis,40.2,-0.731,60.0000,0,1,9.7062
+1071,Internal Medicine/Nephrology,58.6,0.159,39.0411,1,0,
+1072,Rheumatology,41.3,0.161,29.5338,1,0,
+1073,Oncology,39.8,-0.241,18.1367,1,0,
+1074,Acute Febrile Illness,36.3,0.167,60.0000,0,0,
+1075,Infectious Diseases/TB,63.3,0.428,53.8709,1,0,
+1076,Critical Care/Sepsis,53.3,-0.69,60.0000,0,1,9.5722
+1077,Internal Medicine/Nephrology,50.5,0.08,60.0000,0,1,14.9742
+1078,Rheumatology,58.3,0.287,60.0000,0,1,15.0848
+1079,Oncology,75.0,0.266,32.6679,1,1,14.0227
+1080,Acute Febrile Illness,67.2,-0.496,60.0000,0,1,48.7628
+1081,Infectious Diseases/TB,55.1,-0.522,18.3676,1,1,4.3632
+1082,Critical Care/Sepsis,39.4,0.125,60.0000,0,0,
+1083,Internal Medicine/Nephrology,56.8,-0.022,60.0000,0,1,0.4156
+1084,Rheumatology,81.2,1.383,60.0000,0,1,17.7557
+1085,Oncology,69.8,-2.002,60.0000,0,1,4.8790
+1086,Acute Febrile Illness,66.7,0.807,41.7135,1,1,17.8683
+1087,Infectious Diseases/TB,63.2,1.026,60.0000,0,1,25.3207
+1088,Critical Care/Sepsis,35.2,0.556,60.0000,0,1,5.2186
+1089,Internal Medicine/Nephrology,40.2,0.222,60.0000,0,1,6.7587
+1090,Rheumatology,65.8,-0.137,36.2847,1,1,24.7622
+1091,Oncology,58.5,-0.475,36.6963,1,1,1.7991
+1092,Acute Febrile Illness,55.5,0.23,15.9827,1,0,
+1093,Infectious Diseases/TB,79.3,-0.733,60.0000,0,1,8.9733
+1094,Critical Care/Sepsis,43.2,0.98,60.0000,0,1,32.1713
+1095,Internal Medicine/Nephrology,56.4,-0.059,27.4997,1,0,
+1096,Rheumatology,63.8,0.168,1.3668,1,0,
+1097,Oncology,53.0,-0.209,58.3349,1,1,34.7672
+1098,Acute Febrile Illness,53.0,1.592,3.4334,1,0,
+1099,Infectious Diseases/TB,37.1,-0.96,36.8753,1,1,17.1879
+1100,Critical Care/Sepsis,51.1,1.286,37.8416,1,0,
+1101,Internal Medicine/Nephrology,46.2,1.766,56.4340,1,1,15.6292
+1102,Rheumatology,56.5,-0.817,0.0725,1,0,
+1103,Oncology,65.4,0.687,60.0000,0,0,
+1104,Acute Febrile Illness,54.0,0.102,60.0000,0,1,7.7669
+1105,Infectious Diseases/TB,54.4,0.168,6.0167,1,1,5.2259
+1106,Critical Care/Sepsis,67.9,1.802,60.0000,0,1,10.8219
+1107,Internal Medicine/Nephrology,77.8,-1.178,10.6776,1,0,
+1108,Rheumatology,53.7,-0.459,60.0000,0,1,9.4266
+1109,Oncology,48.6,0.482,22.6635,1,1,10.7807
+1110,Acute Febrile Illness,58.7,0.457,13.3568,1,0,
+1111,Infectious Diseases/TB,72.1,0.352,60.0000,0,1,8.3957
+1112,Critical Care/Sepsis,66.6,-0.76,60.0000,0,0,
+1113,Internal Medicine/Nephrology,48.2,-0.484,19.5354,1,1,17.1666
+1114,Rheumatology,57.2,-0.159,58.6025,1,1,4.3435
+1115,Oncology,69.8,-0.741,60.0000,0,1,8.0827
+1116,Acute Febrile Illness,56.4,-1.095,60.0000,0,1,16.7168
+1117,Infectious Diseases/TB,65.9,0.591,60.0000,0,1,7.3394
+1118,Critical Care/Sepsis,67.5,-0.705,60.0000,0,0,
+1119,Internal Medicine/Nephrology,78.5,-0.044,49.2172,1,0,
+1120,Rheumatology,62.7,-0.429,32.7244,1,1,17.3957
+1121,Oncology,44.4,-1.03,28.8518,1,1,11.6241
+1122,Acute Febrile Illness,68.6,1.269,60.0000,0,1,3.1775
+1123,Infectious Diseases/TB,53.5,0.811,3.5167,1,0,
+1124,Critical Care/Sepsis,44.6,0.924,60.0000,0,1,7.7838
+1125,Internal Medicine/Nephrology,50.0,0.332,60.0000,0,1,21.3249
+1126,Rheumatology,86.2,0.335,60.0000,0,1,9.0367
+1127,Oncology,46.6,0.112,60.0000,0,0,
+1128,Acute Febrile Illness,40.8,-0.879,27.5164,1,1,16.0584
+1129,Infectious Diseases/TB,64.4,1.422,37.1499,1,1,5.7106
+1130,Critical Care/Sepsis,51.9,-0.401,60.0000,0,0,
+1131,Internal Medicine/Nephrology,61.2,-1.257,60.0000,0,0,
+1132,Rheumatology,53.1,-0.129,60.0000,0,1,0.9813
+1133,Oncology,26.0,-0.15,60.0000,0,1,4.6275
+1134,Acute Febrile Illness,76.0,-0.257,4.4662,1,0,
+1135,Infectious Diseases/TB,47.1,-2.525,5.2302,1,0,
+1136,Critical Care/Sepsis,37.4,0.684,60.0000,0,0,
+1137,Internal Medicine/Nephrology,57.5,-1.004,58.8734,1,1,19.1635
+1138,Rheumatology,50.1,-1.153,0.1464,1,0,
+1139,Oncology,63.1,0.846,60.0000,0,1,11.0729
+1140,Acute Febrile Illness,58.4,0.059,60.0000,0,0,
+1141,Infectious Diseases/TB,82.9,-0.847,60.0000,0,1,9.3994
+1142,Critical Care/Sepsis,21.6,0.015,60.0000,0,1,8.6301
+1143,Internal Medicine/Nephrology,48.3,0.209,11.3518,1,1,0.7819
+1144,Rheumatology,50.4,1.213,60.0000,0,1,22.6812
+1145,Oncology,66.1,0.161,60.0000,0,1,14.2481
+1146,Acute Febrile Illness,40.8,1.097,60.0000,0,0,
+1147,Infectious Diseases/TB,44.0,-0.547,60.0000,0,0,
+1148,Critical Care/Sepsis,61.9,0.136,60.0000,0,1,13.6742
+1149,Internal Medicine/Nephrology,66.9,-0.668,60.0000,0,0,
+1150,Rheumatology,64.2,-0.261,60.0000,0,1,2.6833
+1151,Oncology,43.4,-1.16,60.0000,0,1,11.5619
+1152,Acute Febrile Illness,50.4,-1.951,12.4453,1,0,
+1153,Infectious Diseases/TB,76.0,0.266,60.0000,0,1,3.9112
+1154,Critical Care/Sepsis,38.3,0.005,60.0000,0,1,13.6063
+1155,Internal Medicine/Nephrology,61.0,-1.416,60.0000,0,0,
+1156,Rheumatology,80.0,0.181,40.0515,1,1,5.0478
+1157,Oncology,92.0,-0.935,60.0000,0,0,
+1158,Acute Febrile Illness,77.1,0.171,30.4211,1,0,
+1159,Infectious Diseases/TB,66.5,-0.081,1.1439,1,0,
+1160,Critical Care/Sepsis,66.8,-2.553,60.0000,0,1,3.3963
+1161,Internal Medicine/Nephrology,73.7,-0.353,0.5942,1,0,
+1162,Rheumatology,66.9,-0.67,60.0000,0,1,11.0206
+1163,Oncology,60.6,-0.876,51.3841,1,1,25.7336
+1164,Acute Febrile Illness,53.4,1.005,23.8318,1,1,0.8316
+1165,Infectious Diseases/TB,67.4,-0.995,29.3444,1,1,5.3699
+1166,Critical Care/Sepsis,62.5,3.038,48.9869,1,1,19.5930
+1167,Internal Medicine/Nephrology,69.1,-0.271,30.1418,1,1,14.7701
+1168,Rheumatology,50.1,-0.035,59.3610,1,1,2.3521
+1169,Oncology,64.8,0.993,59.8807,1,1,8.9051
+1170,Acute Febrile Illness,65.6,-1.578,38.5830,1,1,8.4238
+1171,Infectious Diseases/TB,69.1,-0.482,60.0000,0,1,11.6995
+1172,Critical Care/Sepsis,44.8,1.195,34.1671,1,1,11.5515
+1173,Internal Medicine/Nephrology,55.0,1.133,45.8388,1,1,6.5971
+1174,Rheumatology,58.0,1.502,60.0000,0,0,
+1175,Oncology,72.7,0.508,7.1833,1,0,
+1176,Acute Febrile Illness,44.0,1.175,60.0000,0,1,1.5608
+1177,Infectious Diseases/TB,39.4,-0.606,60.0000,0,0,
+1178,Critical Care/Sepsis,64.9,-0.351,60.0000,0,1,2.9817
+1179,Internal Medicine/Nephrology,63.2,-0.471,60.0000,0,1,14.2701
+1180,Rheumatology,38.2,-0.015,3.7006,1,0,
+1181,Oncology,49.2,-0.906,60.0000,0,1,14.0927
+1182,Acute Febrile Illness,45.2,0.577,60.0000,0,0,
+1183,Infectious Diseases/TB,64.5,1.595,55.8059,1,1,9.8591
+1184,Critical Care/Sepsis,71.2,-0.297,60.0000,0,1,9.5396
+1185,Internal Medicine/Nephrology,51.7,0.88,60.0000,0,1,13.6833
+1186,Rheumatology,50.9,-1.898,35.3777,1,0,
+1187,Oncology,55.5,-0.567,60.0000,0,0,
+1188,Acute Febrile Illness,58.1,0.679,60.0000,0,1,5.0284
+1189,Infectious Diseases/TB,65.5,-1.944,60.0000,0,0,
+1190,Critical Care/Sepsis,58.0,-0.197,11.0583,1,1,2.2352
+1191,Internal Medicine/Nephrology,49.4,-2.338,60.0000,0,1,6.6854
+1192,Rheumatology,61.3,-0.674,22.7919,1,1,11.7788
+1193,Oncology,57.1,-0.993,60.0000,0,1,7.9976
+1194,Acute Febrile Illness,48.1,-0.296,33.9103,1,1,9.3496
+1195,Infectious Diseases/TB,63.0,-1.194,37.6137,1,0,
+1196,Critical Care/Sepsis,42.6,-0.59,60.0000,0,0,
+1197,Internal Medicine/Nephrology,73.3,-0.23,58.0411,1,1,17.5479
+1198,Rheumatology,65.4,2.061,60.0000,0,1,4.4031
+1199,Oncology,62.8,1.614,60.0000,0,1,8.7570
+1200,Acute Febrile Illness,42.8,0.197,19.2705,1,1,3.6268

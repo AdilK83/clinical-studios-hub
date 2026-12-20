@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -516,7 +512,10 @@ window.Quarto = {
   <li><a href="#pre-submission-manuscript-fallacy-audit-checklist" id="toc-pre-submission-manuscript-fallacy-audit-checklist" class="nav-link" data-scroll-target="#pre-submission-manuscript-fallacy-audit-checklist">Pre-Submission Manuscript Fallacy Audit Checklist</a></li>
   <li><a href="#assumptions-failure-modes-clinical-navigation-matrix" id="toc-assumptions-failure-modes-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-failure-modes-clinical-navigation-matrix">Assumptions, Failure Modes &amp; Clinical Navigation Matrix</a></li>
   </ul></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#event-driven-sample-size-for-time-to-event-trials-schoenfeld-freedman-formulas" id="toc-event-driven-sample-size-for-time-to-event-trials-schoenfeld-freedman-formulas" class="nav-link" data-scroll-target="#event-driven-sample-size-for-time-to-event-trials-schoenfeld-freedman-formulas">Event-Driven Sample Size for Time-to-Event Trials (Schoenfeld &amp; Freedman Formulas)</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a></li>
   </ul>
 </nav>
@@ -1511,6 +1510,22 @@ Warning
 </div>
 </div>
 <hr>
+<section id="event-driven-sample-size-for-time-to-event-trials-schoenfeld-freedman-formulas" class="level3">
+<h3 class="anchored" data-anchor-id="event-driven-sample-size-for-time-to-event-trials-schoenfeld-freedman-formulas">Event-Driven Sample Size for Time-to-Event Trials (Schoenfeld &amp; Freedman Formulas)</h3>
+<p>In survival trials, statistical information is governed by the <strong>number of observed events <span class="math inline">D</span></strong>, not total enrolled participants <span class="math inline">N</span>. Under proportional hazards with hazard ratio <span class="math inline">\mathrm{HR}</span> and randomization allocation proportions <span class="math inline">p_1</span> (treatment) and <span class="math inline">p_0 = 1 - p_1</span> (control), the <strong>Schoenfeld (1983)</strong> formula for required total events is:</p>
+<p><span class="math display">
+\begin{aligned}
+D_{\text{Schoenfeld}} &amp;= \frac{\left(z_{1-\alpha/2} + z_{1-\beta}\right)^2}{p_1 p_0 \, (\log \mathrm{HR})^2}
+\end{aligned}
+</span></p>
+<p>When <span class="math inline">\mathrm{HR}</span> departs substantially from <span class="math inline">1</span>, the <strong>Freedman (1982)</strong> formula provides a slightly more conservative event count:</p>
+<p><span class="math display">
+\begin{aligned}
+D_{\text{Freedman}} &amp;= \left(z_{1-\alpha/2} + z_{1-\beta}\right)^2 \frac{(p_0 + p_1 \mathrm{HR})^2}{p_1 p_0 (1 - \mathrm{HR})^2}
+\end{aligned}
+</span></p>
+<p>Total enrollment <span class="math inline">N = D / \bar{\pi}_{\text{event}}</span> then depends on accrual duration, follow-up window, and administrative censoring. Consequently, modern oncology and cardiovascular trials are <strong>event-driven</strong>: the primary analysis triggers when the prespecified number of adjudicated events <span class="math inline">D</span> accumulates, rather than on a fixed calendar date that risks severe underpowering if baseline event rates are lower than projected.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>
@@ -1526,6 +1541,8 @@ Warning
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference</em> (2nd ed.). Duxbury Press; 2002.</li>
 <li><strong>Wasserman L.</strong> <em>All of Statistics: A Concise Course in Statistical Inference</em>. Springer; 2004.</li>
 <li><strong>Senn S.</strong> <em>Statistical Issues in Drug Development</em> (3rd ed.). Wiley; 2021.</li>
+<li><strong>Schoenfeld DA.</strong> Sample-size formula for the proportional-hazards regression model. <em>Biometrics</em>. 1983;39(2):499–503.</li>
+<li><strong>Freedman LS.</strong> Tables of the number of patients required in clinical trials using the logrank test. <em>Statistics in Medicine</em>. 1982;1(2):121–129.</li>
 </ol>
 
 

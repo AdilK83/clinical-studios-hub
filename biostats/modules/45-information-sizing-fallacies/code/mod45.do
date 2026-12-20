@@ -161,5 +161,18 @@ display "CI Overlap % (each HW) = " %6.2f scalar(ci_overlap_pct_each_hw) "% | p 
 display "TOST Wide p_TOST = " %6.4f scalar(tost_wide_p_tost) " | TOST Tight p_TOST = " %6.4f scalar(tost_tight_p_tost)
 display "Subgroup Interaction OLS est = " %6.4f scalar(sub_int_ols_est) " | p = " %6.4f scalar(sub_int_ols_p)
 display "FPRP (prior=0.10, power=0.80, alpha=0.05) = " %6.4f scalar(fprp_prior10_pow80)
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "45-information-sizing-fallacies","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

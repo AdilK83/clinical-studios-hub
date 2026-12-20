@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -517,6 +513,7 @@ window.Quarto = {
   <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
   <ul class="collapse">
   <li><a href="#core-assumptions-breakdown-symptoms-clinical-navigation-matrix" id="toc-core-assumptions-breakdown-symptoms-clinical-navigation-matrix" class="nav-link" data-scroll-target="#core-assumptions-breakdown-symptoms-clinical-navigation-matrix">Core Assumptions, Breakdown Symptoms &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#huiwalter-identifiability-conditions-laplace-vs.-mcmc-posterior-geometry" id="toc-huiwalter-identifiability-conditions-laplace-vs.-mcmc-posterior-geometry" class="nav-link" data-scroll-target="#huiwalter-identifiability-conditions-laplace-vs.-mcmc-posterior-geometry">Hui–Walter Identifiability Conditions &amp; Laplace vs.&nbsp;MCMC Posterior Geometry</a></li>
   </ul></li>
   <li><a href="#consolidated-peer-reviewed-references" id="toc-consolidated-peer-reviewed-references" class="nav-link" data-scroll-target="#consolidated-peer-reviewed-references">Consolidated Peer-Reviewed References</a></li>
   </ul>
@@ -1548,6 +1545,29 @@ Note
 </div>
 <hr>
 </section>
+<section id="huiwalter-identifiability-conditions-laplace-vs.-mcmc-posterior-geometry" class="level3">
+<h3 class="anchored" data-anchor-id="huiwalter-identifiability-conditions-laplace-vs.-mcmc-posterior-geometry">Hui–Walter Identifiability Conditions &amp; Laplace vs.&nbsp;MCMC Posterior Geometry</h3>
+<p>For Bayesian Latent Class Analysis (BLCA) with <span class="math inline">T</span> conditionally independent binary tests across <span class="math inline">P</span> populations with distinct disease prevalences (<span class="math inline">\pi_1 \ne \pi_2 \ne \dots \ne \pi_P</span>), <strong>Hui and Walter (1980)</strong> established the classical degrees-of-freedom condition for frequentist identifiability:</p>
+<p><span class="math display">
+\begin{aligned}
+P(2^T - 1) &amp;\ge 2T + P
+\end{aligned}
+</span></p>
+<p>Thus, with <span class="math inline">T = 2</span> tests across <span class="math inline">P = 2</span> populations, there are <span class="math inline">2(3) = 6</span> degrees of freedom for <span class="math inline">2(2) + 2 = 6</span> parameters (just-identified); with <span class="math inline">T = 3</span> tests in a single population (<span class="math inline">P = 1</span>), there are <span class="math inline">2^3 - 1 = 7</span> degrees of freedom for <span class="math inline">2(3) + 1 = 7</span> parameters. When conditional dependence between tests (e.g., shared antigenic target or bacillary load covariance) is introduced, the model becomes non-identifiable without informative Beta priors or additional tests/populations, and posterior inferences remain sensitive to prior specification even as <span class="math inline">n \to \infty</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Algorithmic Note: Laplace Approximation vs.&nbsp;Full MCMC Near Boundary Parameters
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Our deterministic <code>mod49</code> engine uses a logit-scale Laplace (quadratic) approximation around the posterior mode for rapid cross-language reproducibility. When sensitivity or specificity approaches the boundary (<span class="math inline">\mathrm{Se} &gt; 0.95</span> or <span class="math inline">\mathrm{Sp} &gt; 0.98</span>) or sample size is modest, the exact posterior is strongly skewed and asymmetric; in publication-grade diagnostic validation, always confirm Laplace estimates against full <strong>Hamiltonian Monte Carlo (Stan/JAGS)</strong> with multiple chains, checking <span class="math inline">\hat{R} &lt; 1.01</span> and ruling out label-switching modes (<span class="math inline">\theta \leftrightarrow 1 - \theta</span>).</p>
+</div>
+</div>
+</section>
 </section>
 <section id="consolidated-peer-reviewed-references" class="level2">
 <h2 class="anchored" data-anchor-id="consolidated-peer-reviewed-references">Consolidated Peer-Reviewed References</h2>
@@ -1562,6 +1582,7 @@ Note
 <li><strong>Reitsma JB, Rutjes AWS, Khan KS, Coomarasamy A, Bossuyt PMM.</strong> A review of solutions for diagnostic accuracy studies with an imperfect or missing reference standard. <em>Journal of Clinical Epidemiology</em>. 2009;62(8):797–806.</li>
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference</em>, 2nd ed.&nbsp;Duxbury; 2002.</li>
 <li><strong>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB.</strong> <em>Bayesian Data Analysis</em>, 3rd ed.&nbsp;Chapman &amp; Hall/CRC; 2013.</li>
+<li><strong>Hui SL, Walter SD.</strong> Estimating the error rates of diagnostic tests. <em>Biometrics</em>. 1980;36(1):167–171.</li>
 </ol>
 
 

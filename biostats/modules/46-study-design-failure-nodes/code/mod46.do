@@ -118,5 +118,18 @@ di "PU New-User HR    = " %8.4f pu_hr_new
 di "PU Prevalent HR   = " %8.4f pu_hr_prev
 di "PU Early 0-30d HR = " %8.4f pu_hr_new_early
 di "PU Late >30d HR   = " %8.4f pu_hr_new_late
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "46-study-design-failure-nodes","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

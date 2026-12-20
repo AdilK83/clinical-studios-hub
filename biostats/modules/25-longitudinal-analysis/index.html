@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -520,6 +516,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#manuscript-excerpt-under-review" id="toc-manuscript-excerpt-under-review" class="nav-link" data-scroll-target="#manuscript-excerpt-under-review">Manuscript Excerpt Under Review</a></li>
   <li><a href="#assumptions-breakdown-symptoms-clinical-navigation-matrix" id="toc-assumptions-breakdown-symptoms-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdown-symptoms-clinical-navigation-matrix">Assumptions, Breakdown Symptoms &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#constrained-longitudinal-data-analysis-clda-for-randomized-trials" id="toc-constrained-longitudinal-data-analysis-clda-for-randomized-trials" class="nav-link" data-scroll-target="#constrained-longitudinal-data-analysis-clda-for-randomized-trials">Constrained Longitudinal Data Analysis (cLDA) for Randomized Trials</a></li>
   </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a></li>
   </ul>
@@ -1626,6 +1623,10 @@ Reporting only a pooled “28% dropout” hides differential attrition between p
 </div>
 <hr>
 </section>
+<section id="constrained-longitudinal-data-analysis-clda-for-randomized-trials" class="level3">
+<h3 class="anchored" data-anchor-id="constrained-longitudinal-data-analysis-clda-for-randomized-trials">Constrained Longitudinal Data Analysis (cLDA) for Randomized Trials</h3>
+<p>In randomized clinical trials, standard ANCOVA and MMRM condition on the observed baseline outcome <span class="math inline">Y_{i0}</span> as a covariate, which forces complete-case exclusion of randomized patients who are missing <span class="math inline">Y_{i0}</span> (violating strict intention-to-treat). <strong>Constrained Longitudinal Data Analysis (cLDA; Liang &amp; Zeger 2000; Lu 2010)</strong> includes <span class="math inline">Y_{i0}</span> inside the multivariate outcome vector <span class="math inline">\mathbf{Y}_i = (Y_{i0}, Y_{i1}, \dots, Y_{iT})^\top</span> while constraining the baseline mean to be identical across randomized arms (<span class="math inline">\mu_{0, \text{trt}} = \mu_{0, \text{ctl}}</span>), as guaranteed by randomization. Under complete baseline data, cLDA yields the same treatment-effect estimate and efficiency as ANCOVA/MMRM, while retaining patients with missing baseline or post-baseline measurements under MAR.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>
@@ -1641,6 +1642,8 @@ Reporting only a pooled “28% dropout” hides differential attrition between p
 <li><strong>ICH E9(R1) Expert Working Group.</strong> (2019). <em>Addendum on Estimands and Sensitivity Analysis in Clinical Trials to the Guideline on Statistical Principles for Clinical Trials</em>. International Council for Harmonisation.</li>
 <li><strong>Casella, G., &amp; Berger, R. L.</strong> (2002). <em>Statistical Inference</em> (2nd ed.). Duxbury.</li>
 <li><strong>Pinheiro, J. C., &amp; Bates, D. M.</strong> (2000). <em>Mixed-Effects Models in S and S-PLUS</em>. Springer.</li>
+<li>Liang KY, Zeger SL. Longitudinal data analysis of continuous and discrete responses for pre-post designs. <em>Sankhyā: Series B</em>. 2000;62(1):134–148.</li>
+<li>Lu K. On efficiency of constrained longitudinal data analysis versus longitudinal analysis of covariance. <em>Biometrics</em>. 2010;66(3):891–896.</li>
 </ol>
 
 

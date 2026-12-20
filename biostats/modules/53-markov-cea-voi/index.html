@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -511,7 +507,10 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#assumptions-breakdown-symptoms-clinical-navigation-matrix" id="toc-assumptions-breakdown-symptoms-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdown-symptoms-clinical-navigation-matrix">Assumptions, Breakdown Symptoms &amp; Clinical Navigation Matrix</a></li>
   </ul></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#advanced-value-of-information-evppi-evsi-and-jurisdictional-discounting-conventions" id="toc-advanced-value-of-information-evppi-evsi-and-jurisdictional-discounting-conventions" class="nav-link" data-scroll-target="#advanced-value-of-information-evppi-evsi-and-jurisdictional-discounting-conventions">Advanced Value of Information (EVPPI &amp; EVSI) and Jurisdictional Discounting Conventions</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a></li>
   </ul>
 </nav>
@@ -1495,6 +1494,19 @@ Tip
 </div>
 </div>
 <hr>
+<section id="advanced-value-of-information-evppi-evsi-and-jurisdictional-discounting-conventions" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-value-of-information-evppi-evsi-and-jurisdictional-discounting-conventions">Advanced Value of Information (EVPPI &amp; EVSI) and Jurisdictional Discounting Conventions</h3>
+<p>While <strong>EVPI</strong> establishes the upper bound on the societal value of eliminating <em>all</em> parameter uncertainty simultaneously, research funding decisions require decomposing uncertainty by specific parameters and finite study designs (see also Module 28):</p>
+<ul>
+<li><strong>Expected Value of Partial Perfect Information (EVPPI):</strong> Quantifies the expected net-benefit gain from learning a single parameter subset <span class="math inline">\theta_I</span> (e.g., long-term treatment hazard ratio or diagnostic specificity) with certainty while remaining parameters <span class="math inline">\theta_{-I}</span> stay uncertain: <span class="math display">
+\begin{aligned}
+\mathrm{EVPPI}(\theta_I) &amp;= \mathbb{E}_{\theta_I}\left[\max_{d} \mathbb{E}_{\theta_{-I}\mid \theta_I}[\mathrm{NB}(d, \theta)]\right] - \max_{d} \mathbb{E}_{\theta}[\mathrm{NB}(d, \theta)]
+\end{aligned}
+</span></li>
+<li><strong>Expected Value of Sample Information (EVSI):</strong> Quantifies the expected value of running a <em>real, finite</em> clinical study of sample size <span class="math inline">n</span> producing data <span class="math inline">X_n</span>; optimal trial sizing maximizes <strong>Expected Net Benefit of Sampling</strong> (<span class="math inline">\mathrm{ENBS}(n) = \mathrm{Pop} \cdot \mathrm{EVSI}(n) - C_{\text{trial}}(n)</span>).</li>
+</ul>
+<p>Finally, discounting rates are <strong>policy parameters</strong> set by the decision-making HTA agency rather than universal constants: <strong>US (ICER / Second Panel)</strong> and <strong>India (HTAIn)</strong> mandate <strong>3.0%</strong> annually for both costs and QALYs; <strong>UK (NICE)</strong> mandates <strong>3.5%</strong> for both (with 1.5% sensitivity for long-term curative therapies); and the <strong>Netherlands (ZIN)</strong> uses differential discounting (<strong>3.0%</strong> for costs, <strong>1.5%</strong> for health outcomes) to reflect the growing real value of health over time.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>
@@ -1509,6 +1521,7 @@ Tip
 <li><strong>Ross SM.</strong> <em>Introduction to Probability Models</em>, 12th ed.&nbsp;Academic Press; 2019. (Foundational discrete-time Markov chain theory and absorbing-state fundamental matrices.)</li>
 <li><strong>Grimmett GR, Stirzaker DR.</strong> <em>Probability and Random Processes</em>, 4th ed.&nbsp;Oxford University Press; 2020.</li>
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference</em>, 2nd ed.&nbsp;Duxbury; 2002.</li>
+<li><strong>Heath A, Kunst N, Jackson C, et al.</strong> Calculating the Expected Value of Sample Information in Practice: Considerations from 3 Case Studies. <em>Medical Decision Making</em>. 2020;40(3):314–326.</li>
 </ol>
 
 

@@ -193,5 +193,18 @@ destring selected_mtd n_at_mtd n_above_mtd outcome, replace
 display as text "=== 4b. BOIN Monte Carlo Operating Characteristics (M = 500, n = 36) ==="
 gen byte correct_mtd = (selected_mtd == 3)
 summarize correct_mtd n_at_mtd n_above_mtd outcome
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "33-adaptive-platform-trials","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -517,6 +513,7 @@ window.Quarto = {
   <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
   <ul class="collapse">
   <li><a href="#manuscript-excerpt-under-review" id="toc-manuscript-excerpt-under-review" class="nav-link" data-scroll-target="#manuscript-excerpt-under-review">Manuscript Excerpt Under Review</a></li>
+  <li><a href="#spectral-geometry-of-pca-and-asymmetric-kl-divergence-in-t-sne" id="toc-spectral-geometry-of-pca-and-asymmetric-kl-divergence-in-t-sne" class="nav-link" data-scroll-target="#spectral-geometry-of-pca-and-asymmetric-kl-divergence-in-t-sne">Spectral Geometry of PCA and Asymmetric KL Divergence in t-SNE</a></li>
   </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a></li>
   </ul>
@@ -1753,6 +1750,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk2
 </div>
 </div>
 <hr>
+</section>
+<section id="spectral-geometry-of-pca-and-asymmetric-kl-divergence-in-t-sne" class="level3">
+<h3 class="anchored" data-anchor-id="spectral-geometry-of-pca-and-asymmetric-kl-divergence-in-t-sne">Spectral Geometry of PCA and Asymmetric KL Divergence in t-SNE</h3>
+<p>For a column-centered clinical feature matrix <span class="math inline">\mathbf{X} \in \mathbb{R}^{n \times p}</span>, the sample covariance matrix <span class="math inline">\mathbf{S} = \frac{1}{n - 1}\mathbf{X}^\top \mathbf{X}</span> admits the spectral <strong>eigendecomposition</strong> <span class="math inline">\mathbf{S} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top</span>, whose eigenvectors <span class="math inline">\mathbf{v}_k</span> coincide with the right singular vectors of <span class="math inline">\mathbf{X}</span> and whose eigenvalues <span class="math inline">\lambda_k = \sigma_k^2 / (n - 1)</span> equal the variance captured by the <span class="math inline">k</span>-th principal component. By contrast, <strong>t-SNE</strong> minimizes the <em>asymmetric</em> Kullback–Leibler divergence from high-dimensional Gaussian affinities <span class="math inline">p_{ij}</span> to low-dimensional Student-<span class="math inline">t</span> (<span class="math inline">\nu = 1</span>) affinities <span class="math inline">q_{ij}</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+D_{\text{KL}}(P \parallel Q) = \sum_{i \neq j} p_{ij} \log \frac{p_{ij}}{q_{ij}}.
+\end{aligned}
+</span></p>
+<p>Because <span class="math inline">p_{ij}</span> multiplies <span class="math inline">\log(p_{ij}/q_{ij})</span>, placing true high-dimensional neighbors far apart (<span class="math inline">p_{ij}</span> large, <span class="math inline">q_{ij}</span> small) incurs a massive penalty, whereas placing distant clusters close together (<span class="math inline">p_{ij} \approx 0</span>, <span class="math inline">q_{ij}</span> moderate) incurs almost zero penalty. This mathematical asymmetry explains why t-SNE preserves local neighborhood structure while rendering global inter-cluster distances and relative cluster diameters uninterpretable.</p>
 </section>
 </section>
 <section id="sec-references" class="level2">

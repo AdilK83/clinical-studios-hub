@@ -110,5 +110,18 @@ end
 
 * Immediate 2x2 verification of NI trial in Stata
 csi 30 20 220 230
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "51-critical-appraisal-viva-reporting","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

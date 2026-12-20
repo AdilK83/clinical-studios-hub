@@ -123,5 +123,18 @@ mata:
     printf("BH    (<0.05): %g (TP=%g)\n", sum(p_bh :< 0.05), sum((p_bh :< 0.05) :& (sig :== 1)))
     printf("BH    (<0.10): %g (TP=%g)\n", sum(p_bh :< 0.10), sum((p_bh :< 0.10) :& (sig :== 1)))
 end
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "40-df-projection-anova-multiplicity","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

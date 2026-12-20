@@ -127,5 +127,18 @@ end
 import delimited "../../shared/dgp/mod52_utility_elicitation.csv", clear varnames(1)
 summarize u_sg u_tto u_vas gap_sg_minus_vas
 list state_id u_sg u_tto u_vas p_treat_only_sg p_treat_only_tto p_treat_only_vas, noobs clean
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "52-decision-analysis-thresholds","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

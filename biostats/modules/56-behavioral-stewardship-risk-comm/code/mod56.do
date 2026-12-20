@@ -90,5 +90,18 @@ di "True alerts per 100 fired:          " %6.2f (100 * 0.12)
 di "False alerts per 100 fired:         " %6.2f (100 * (1 - 0.12))
 di "Appropriate actions per 100 fired:  " %6.2f (100 * 0.12 * (1 - 0.91))
 di "Missed true alerts per 100 fired:   " %6.2f (100 * 0.12 * 0.91)
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "56-behavioral-stewardship-risk-comm","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -517,6 +513,7 @@ window.Quarto = {
   <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
   <ul class="collapse">
   <li><a href="#manuscript-excerpt-under-review" id="toc-manuscript-excerpt-under-review" class="nav-link" data-scroll-target="#manuscript-excerpt-under-review">Manuscript Excerpt Under Review</a></li>
+  <li><a href="#jamesstein-shrinkage-rope-and-bayes-factors-vs.-posterior-probabilities" id="toc-jamesstein-shrinkage-rope-and-bayes-factors-vs.-posterior-probabilities" class="nav-link" data-scroll-target="#jamesstein-shrinkage-rope-and-bayes-factors-vs.-posterior-probabilities">James–Stein Shrinkage, ROPE, and Bayes Factors vs.&nbsp;Posterior Probabilities</a></li>
   </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated Peer-Reviewed References</a></li>
   </ul>
@@ -1965,6 +1962,14 @@ When clinical covariates are partially missing alongside hierarchical or surviva
 </div>
 <hr>
 </section>
+<section id="jamesstein-shrinkage-rope-and-bayes-factors-vs.-posterior-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="jamesstein-shrinkage-rope-and-bayes-factors-vs.-posterior-probabilities">James–Stein Shrinkage, ROPE, and Bayes Factors vs.&nbsp;Posterior Probabilities</h3>
+<p>Hierarchical partial pooling connects directly to the <strong>James–Stein paradox</strong> (1961): when estimating <span class="math inline">J \ge 3</span> hospital or subgroup means simultaneously under squared-error loss, shrinking each noisy cluster estimate toward the grand mean strictly dominates the unpooled MLE in total risk. For clinical decision-making, distinguish three Bayesian summaries:</p>
+<ol type="1">
+<li><strong>Posterior Probability &amp; ROPE (Region of Practical Equivalence):</strong> Rather than testing a point null <span class="math inline">\theta = 0</span>, specify a clinically negligible interval <span class="math inline">[-\delta_{\text{ROPE}}, +\delta_{\text{ROPE}}]</span> (Kruschke 2018) and report <span class="math inline">P(\theta \in \text{ROPE} \mid \text{data})</span> alongside <span class="math inline">P(\theta &gt; \text{MCID} \mid \text{data})</span>.</li>
+<li><strong>Bayes Factors vs.&nbsp;Posterior Probabilities:</strong> The Bayes factor <span class="math inline">\text{BF}_{10} = p(\mathbf{y} \mid \mathcal{M}_1) / p(\mathbf{y} \mid \mathcal{M}_0)</span> measures relative predictive evidence across models, but under diffuse priors on <span class="math inline">\mathcal{M}_1</span> it exhibits <strong>Lindley’s paradox</strong> (favoring the point null even when frequentist <span class="math inline">p</span> is tiny) and is far more sensitive to prior width than posterior parameter intervals.</li>
+</ol>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated Peer-Reviewed References</h2>
@@ -1981,6 +1986,8 @@ When clinical covariates are partially missing alongside hierarchical or surviva
 <li><strong>Rubin DB.</strong> Inference and missing data. <em>Biometrika</em>. 1976;63(3):581–592. (Foundational MAR/MNAR ignorability conditions for joint Bayesian missing-data likelihoods.)</li>
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference</em>. 2nd ed.&nbsp;Duxbury; 2002. (Decision theory, Bayes estimators, and parametric survival likelihoods.)</li>
 <li><strong>Blitzstein JK, Hwang J.</strong> <em>Introduction to Probability</em>. 2nd ed.&nbsp;Chapman &amp; Hall/CRC; 2019; and <strong>Feller W.</strong> <em>An Introduction to Probability Theory and Its Applications</em>, Vol. 1. 3rd ed.&nbsp;Wiley; 1968. (Law of total probability, Beta-Binomial conjugacy, and conditional expectation identities.)</li>
+<li>James W, Stein C. Estimation with quadratic loss. <em>Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability</em>. 1961;1:361–379.</li>
+<li>Kruschke JK. Rejecting or accepting parameter values in Bayesian estimation. <em>Advances in Methods and Practices in Psychological Science</em>. 2018;1(2):270–280.</li>
 </ol>
 
 

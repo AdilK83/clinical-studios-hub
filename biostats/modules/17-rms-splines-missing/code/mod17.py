@@ -314,7 +314,7 @@ def run_mi_normal(
     rows: list[dict],
     col: str,
     knots: list[float],
-    m: int = 10,
+    m: int = 50,
     seed: int = 2026,
     delta_shift: float = 0.0,
 ) -> dict:
@@ -526,10 +526,10 @@ def main() -> None:
     mar_base = eval_cc_and_single("egfr_mar")
     mnar_base = eval_cc_and_single("egfr_mnar")
 
-    mi_mcar = run_mi_normal(mrows, "egfr_mcar", knots, m=10, seed=2026)
-    mi_mar = run_mi_normal(mrows, "egfr_mar", knots, m=10, seed=2027)
-    mi_mnar = run_mi_normal(mrows, "egfr_mnar", knots, m=10, seed=2028)
-    mi_mnar_tip15 = run_mi_normal(mrows, "egfr_mnar", knots, m=10, seed=2028, delta_shift=15.0)
+    mi_mcar = run_mi_normal(mrows, "egfr_mcar", knots, m=50, seed=2026)
+    mi_mar = run_mi_normal(mrows, "egfr_mar", knots, m=50, seed=2027)
+    mi_mnar = run_mi_normal(mrows, "egfr_mnar", knots, m=50, seed=2028)
+    mi_mnar_tip15 = run_mi_normal(mrows, "egfr_mnar", knots, m=50, seed=2028, delta_shift=15.0)
 
     out = {
         "_tolerances": {
@@ -540,22 +540,22 @@ def main() -> None:
             "boot_cal_slope": 0.03,
             "mi_mcar_mean": 0.8,
             "mi_mcar_se_mean": 0.15,
-            "mi_mcar_fmi_mean": 0.15,
+            "mi_mcar_fmi_mean": 0.10,
             "mi_mcar_beta": 0.035,
             "mi_mcar_se_beta": 0.015,
             "mi_mcar_W_beta": 0.002,
             "mi_mcar_B_beta": 0.002,
             "mi_mcar_T_beta": 0.002,
-            "mi_mcar_fmi_beta": 0.30,
+            "mi_mcar_fmi_beta": 0.12,
             "mi_mar_mean": 0.8,
             "mi_mar_se_mean": 0.15,
-            "mi_mar_fmi_mean": 0.15,
+            "mi_mar_fmi_mean": 0.10,
             "mi_mar_beta": 0.035,
             "mi_mar_se_beta": 0.015,
             "mi_mar_W_beta": 0.002,
             "mi_mar_B_beta": 0.002,
             "mi_mar_T_beta": 0.002,
-            "mi_mar_fmi_beta": 0.30,
+            "mi_mar_fmi_beta": 0.12,
             "mi_mnar_mean": 0.8,
             "mi_mnar_se_mean": 0.15,
             "mi_mnar_beta": 0.035,

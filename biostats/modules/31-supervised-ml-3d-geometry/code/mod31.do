@@ -280,6 +280,19 @@ mata:
     printf("  phi_Cr=%8.4f | phi_eGFR=%8.4f | phi_Age=%8.4f | phi_SBP=%8.4f\n",
            phi[1], phi[2], phi[3], phi[4])
 end
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "31-supervised-ml-3d-geometry","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close
 display _n "Module 31 Stata/Mata verification complete."

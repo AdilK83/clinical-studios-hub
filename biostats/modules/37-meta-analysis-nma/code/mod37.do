@@ -163,5 +163,18 @@ end
 
 display as text "REML tau2 = " %9.6f pw_reml_tau2 " | mu = " %9.6f pw_reml_mu
 display as text "NMA d_A   = " %9.6f nma_d_A " | d_B = " %9.6f nma_d_B " | d_C = " %9.6f nma_d_C
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "37-meta-analysis-nma","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

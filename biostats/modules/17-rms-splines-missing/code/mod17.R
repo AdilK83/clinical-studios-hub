@@ -207,7 +207,7 @@ eval_cc_and_single <- function(col_name) {
   )
 }
 
-run_mi_normal <- function(col_name, m = 10, seed = 2026, delta_shift = 0.0) {
+run_mi_normal <- function(col_name, m = 50, seed = 2026, delta_shift = 0.0) {
   set.seed(seed)
   vals <- mdf[[col_name]]
   obs_idx <- which(!is.na(vals))
@@ -258,10 +258,10 @@ mcar_base <- eval_cc_and_single("egfr_mcar")
 mar_base  <- eval_cc_and_single("egfr_mar")
 mnar_base <- eval_cc_and_single("egfr_mnar")
 
-mi_mcar <- run_mi_normal("egfr_mcar", m = 10, seed = 2026)
-mi_mar  <- run_mi_normal("egfr_mar",  m = 10, seed = 2027)
-mi_mnar <- run_mi_normal("egfr_mnar", m = 10, seed = 2028)
-mi_mnar_tip15 <- run_mi_normal("egfr_mnar", m = 10, seed = 2028, delta_shift = 15.0)
+mi_mcar <- run_mi_normal("egfr_mcar", m = 50, seed = 2026)
+mi_mar  <- run_mi_normal("egfr_mar",  m = 50, seed = 2027)
+mi_mnar <- run_mi_normal("egfr_mnar", m = 50, seed = 2028)
+mi_mnar_tip15 <- run_mi_normal("egfr_mnar", m = 50, seed = 2028, delta_shift = 15.0)
 
 out <- list(
   n = n,

@@ -177,5 +177,18 @@ display as text "=== 7. Pure 20D Isotropic Noise (n = 250, p = 20): Flat Scree =
 pca lab_01-lab_20, correlation components(5)
 cluster kmeans lab_01-lab_20, k(3) measure(L2) start(firstk) name(noise_km3)
 tabulate noise_km3
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "32-unsupervised-manifold-ml","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

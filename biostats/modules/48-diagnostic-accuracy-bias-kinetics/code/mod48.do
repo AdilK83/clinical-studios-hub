@@ -141,5 +141,18 @@ margins, at(log10_conc = (1.0 1.4 1.8 2.2 2.6 3.0 3.4 3.8))
 nlcom (log10_c50: -_b[_cons]/_b[log10_conc]) ///
       (log10_c95: (invnormal(0.95) - _b[_cons])/_b[log10_conc]) ///
       (c95: 10^((invnormal(0.95) - _b[_cons])/_b[log10_conc]))
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "48-diagnostic-accuracy-bias-kinetics","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

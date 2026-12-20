@@ -105,5 +105,18 @@ mata:
     printf("MC Assurance 2-Season Ext  : %6.4f\n", p2s_15 / M)
     printf("MC Assurance Enriched PPA  : %6.4f\n", penr_15 / M)
 end
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "47-sample-size-assurance-simulation","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

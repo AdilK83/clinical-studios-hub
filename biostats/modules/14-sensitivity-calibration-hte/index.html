@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -514,7 +510,10 @@ window.Quarto = {
   <li><a href="#cross-engine-parity-summary-outputsparity_report.json" id="toc-cross-engine-parity-summary-outputsparity_report.json" class="nav-link" data-scroll-target="#cross-engine-parity-summary-outputsparity_report.json">Cross-Engine Parity Summary (<code>outputs/parity_report.json</code>)</a></li>
   </ul></li>
   <li><a href="#sec-stage5" id="toc-sec-stage5" class="nav-link" data-scroll-target="#sec-stage5">Stage 5: Diagnostic Stress-Test</a></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#common-outcome-trap-e-values-for-odds-ratios-and-hazard-ratios" id="toc-common-outcome-trap-e-values-for-odds-ratios-and-hazard-ratios" class="nav-link" data-scroll-target="#common-outcome-trap-e-values-for-odds-ratios-and-hazard-ratios">Common-Outcome Trap: E-Values for Odds Ratios and Hazard Ratios</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a>
   <ul class="collapse">
   <li><a href="#foundational-probability-statistical-decision-theory-causal-inference" id="toc-foundational-probability-statistical-decision-theory-causal-inference" class="nav-link" data-scroll-target="#foundational-probability-statistical-decision-theory-causal-inference">Foundational Probability, Statistical Decision Theory &amp; Causal Inference</a></li>
@@ -2089,6 +2088,17 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk4
 </div>
 </div>
 <hr>
+<section id="common-outcome-trap-e-values-for-odds-ratios-and-hazard-ratios" class="level3">
+<h3 class="anchored" data-anchor-id="common-outcome-trap-e-values-for-odds-ratios-and-hazard-ratios">Common-Outcome Trap: E-Values for Odds Ratios and Hazard Ratios</h3>
+<p>The closed-form E-value formula <span class="math inline">E = \text{RR} + \sqrt{\text{RR}(\text{RR} - 1)}</span> applies directly only to the <strong>risk ratio</strong> scale (or to an OR/HR when outcome incidence is rare, <span class="math inline">&lt; 15\%</span>). Plugging a common-outcome odds ratio or Cox hazard ratio directly into the risk-ratio formula systematically overstates robustness to unmeasured confounding. Following VanderWeele &amp; Ding (2017), convert common-outcome measures (cumulative incidence <span class="math inline">&gt; 15\%</span>) before computing the E-value:</p>
+<p><span class="math display">
+\begin{aligned}
+\text{RR}_{\text{approx}}(\text{OR}) &amp;\approx \sqrt{\text{OR}}, \\
+\text{RR}_{\text{approx}}(\text{HR}) &amp;\approx \frac{1 - 0.5^{\sqrt{\text{HR}}}}{1 - 0.5^{\sqrt{1/\text{HR}}}},
+\end{aligned}
+</span></p>
+<p>and apply the same conversion to the confidence-interval limit closest to the null (taking <span class="math inline">1/\text{OR}</span> or <span class="math inline">1/\text{HR}</span> first when the estimate is <span class="math inline">&lt; 1</span>).</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>

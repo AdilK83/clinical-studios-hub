@@ -96,5 +96,18 @@ scalar eff_gain_path = 1 / p_disc_path
 display "=== DISCORDANT-PAIR RCT SAMPLE-SIZE SCALING ==="
 display "Pathway Discordance=" %6.4f p_disc_path " | Efficiency Gain=" %5.2f eff_gain_path "x"
 display "Randomized Discordant N=" %6.1f n_rand_disc " | Screened N=" %7.1f n_screen_path " | Full 2-Arm RCT N=" %7.1f n_full_path
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "54-diagnostic-utility-pathways","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

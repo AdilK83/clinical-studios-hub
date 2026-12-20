@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -511,6 +507,7 @@ window.Quarto = {
   <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
   <ul class="collapse">
   <li><a href="#assumptions-breakdown-symptoms-clinical-navigation-matrix" id="toc-assumptions-breakdown-symptoms-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdown-symptoms-clinical-navigation-matrix">Assumptions, Breakdown Symptoms &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#modified-knapphartung-mkh-truncation-and-prediction-interval-se-consistency" id="toc-modified-knapphartung-mkh-truncation-and-prediction-interval-se-consistency" class="nav-link" data-scroll-target="#modified-knapphartung-mkh-truncation-and-prediction-interval-se-consistency">Modified Knapp–Hartung (<code>mKH</code>) Truncation and Prediction Interval SE Consistency</a></li>
   </ul></li>
   <li><a href="#consolidated-references" id="toc-consolidated-references" class="nav-link" data-scroll-target="#consolidated-references">Consolidated References</a></li>
   </ul>
@@ -1630,6 +1627,17 @@ Never report NMA P-scores or SUCRA rankings in isolation. Evaluate every network
 </div>
 <hr>
 </section>
+<section id="modified-knapphartung-mkh-truncation-and-prediction-interval-se-consistency" class="level3">
+<h3 class="anchored" data-anchor-id="modified-knapphartung-mkh-truncation-and-prediction-interval-se-consistency">Modified Knapp–Hartung (<code>mKH</code>) Truncation and Prediction Interval SE Consistency</h3>
+<p>Standard (untruncated) Hartung–Knapp–Sidik–Jonkman (HKSJ) multiplies the random-effects Wald standard error by <span class="math inline">\sqrt{q_{\text{HKSJ}}}</span> where <span class="math inline">q_{\text{HKSJ}} = Q^* / (k - 1)</span>. Whenever <span class="math inline">k</span> is small and observed heterogeneity is low, <span class="math inline">q_{\text{HKSJ}}</span> can fall below <span class="math inline">1.0</span>, causing untruncated HKSJ to produce an <strong>anti-conservative</strong> confidence interval narrower than the Wald—or even fixed-effect—interval (Röver, Knapp &amp; Friede 2015; Wiksten, Rücker &amp; Schwarzer 2016). The <strong>modified Knapp–Hartung (<code>mKH</code>)</strong> estimator enforces a lower floor at unity:</p>
+<p><span class="math display">
+\begin{aligned}
+q_{\text{mKH}} &amp;= \max\!\left(1,\; \frac{Q^*}{k - 1}\right), \qquad \text{SE}_{\text{mKH}} = \sqrt{q_{\text{mKH}}}\,\text{SE}_{\text{Wald}}, \\
+\text{PI}_{\text{mKH}} &amp;= \hat{\mu} \pm t_{k - 2,\, 0.975}\,\sqrt{\hat{\tau}^2 + \text{SE}_{\text{mKH}}^2}.
+\end{aligned}
+</span></p>
+<p>On our frozen pairwise REML benchmark (<code>q_hksj = 1.2461 &gt; 1</code>), <code>mKH</code> preserves <code>SE_mKH = 0.1414</code> and 95% CI <code>[-0.9211, -0.3099]</code>, while substituting <span class="math inline">\text{SE}_{\text{mKH}}^2</span> into the Higgins–Thompson–Spiegelhalter prediction interval widens the 95% PI slightly from <code>[-1.5138, 0.2828]</code> (Wald SE) to <code>[-1.5242, 0.2932]</code> (<code>mKH</code> SE), matching <code>metafor::predict.rma(..., test = "knha")</code> across both R and Python.</p>
+</section>
 </section>
 <section id="consolidated-references" class="level2">
 <h2 class="anchored" data-anchor-id="consolidated-references">Consolidated References</h2>
@@ -1651,6 +1659,8 @@ Never report NMA P-scores or SUCRA rankings in isolation. Evaluate every network
 <li>Rücker, G., &amp; Schwarzer, G. (2015). Ranking treatments in frequentist network meta-analysis works without resampling methods. <em>BMC Medical Research Methodology</em>, 15, 58.</li>
 <li>Sterne, J. A. C., Sutton, A. J., Ioannidis, J. P. A., et al.&nbsp;(2011). Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. <em>BMJ</em>, 343, d4002.</li>
 <li>Viechtbauer, W. (2005). Bias and efficiency of meta-analytic variance estimators in the random-effects model. <em>Journal of Educational and Behavioral Statistics</em>, 30(3), 261–293.</li>
+<li>Röver C, Knapp G, Friede T. Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies. <em>BMC Medical Research Methodology</em>. 2015;15:99.</li>
+<li>Wiksten A, Rücker G, Schwarzer G. Hartung-Knapp method is not always conservative compared with fixed-effect meta-analysis. <em>Statistics in Medicine</em>. 2016;35(15):2503–2515.</li>
 </ol>
 
 

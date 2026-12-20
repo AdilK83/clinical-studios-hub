@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -516,7 +512,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#assumptions-breakdown-symptoms-clinical-navigation-matrix" id="toc-assumptions-breakdown-symptoms-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdown-symptoms-clinical-navigation-matrix">Assumptions, Breakdown Symptoms &amp; Clinical Navigation Matrix</a></li>
   </ul></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#asymptotic-variance-of-the-unmatched-win-ratio-and-net-treatment-benefit-u-statistic-theory" id="toc-asymptotic-variance-of-the-unmatched-win-ratio-and-net-treatment-benefit-u-statistic-theory" class="nav-link" data-scroll-target="#asymptotic-variance-of-the-unmatched-win-ratio-and-net-treatment-benefit-u-statistic-theory">Asymptotic Variance of the Unmatched Win Ratio and Net Treatment Benefit (U-Statistic Theory)</a></li>
+  <li><a href="#excess-zero-count-processes-zero-inflated-zipzinb-vs.-hurdle-models" id="toc-excess-zero-count-processes-zero-inflated-zipzinb-vs.-hurdle-models" class="nav-link" data-scroll-target="#excess-zero-count-processes-zero-inflated-zipzinb-vs.-hurdle-models">Excess-Zero Count Processes: Zero-Inflated (ZIP/ZINB) vs.&nbsp;Hurdle Models</a></li>
+  </ul></li>
   <li><a href="#consolidated-references" id="toc-consolidated-references" class="nav-link" data-scroll-target="#consolidated-references">Consolidated References</a></li>
   </ul>
 </nav>
@@ -1617,6 +1617,32 @@ Warning
 </ol>
 </details>
 <hr>
+<section id="asymptotic-variance-of-the-unmatched-win-ratio-and-net-treatment-benefit-u-statistic-theory" class="level3">
+<h3 class="anchored" data-anchor-id="asymptotic-variance-of-the-unmatched-win-ratio-and-net-treatment-benefit-u-statistic-theory">Asymptotic Variance of the Unmatched Win Ratio and Net Treatment Benefit (U-Statistic Theory)</h3>
+<p>Because every treated patient <span class="math inline">i \in \{1,\dots,n_1\}</span> is paired against every control patient <span class="math inline">j \in \{1,\dots,n_0\}</span>, the <span class="math inline">n_1 n_0</span> pairwise comparisons are <strong>not independent</strong>; naive binomial variance treating <span class="math inline">n_1 n_0</span> as independent trials severely underestimates standard errors. Under two-sample U-statistic theory (Bebchuk &amp; Lachin, 2016; Dong et al., 2016), define the indicator kernels <span class="math inline">K_{ij} = \mathbb{I}(\text{treated } i \text{ wins over control } j)</span> and <span class="math inline">L_{ij} = \mathbb{I}(\text{control } j \text{ wins over treated } i)</span>, with U-statistics <span class="math inline">P_W = \frac{1}{n_1 n_0}\sum_{i,j} K_{ij}</span> and <span class="math inline">P_L = \frac{1}{n_1 n_0}\sum_{i,j} L_{ij}</span>. Defining the first-order projections (row and column means) <span class="math inline">\bar{K}_{i\cdot} = \frac{1}{n_0}\sum_j K_{ij}</span>, <span class="math inline">\bar{K}_{\cdot j} = \frac{1}{n_1}\sum_i K_{ij}</span> (and analogously for <span class="math inline">L</span>), the Hájek projection covariance matrix <span class="math inline">\widehat{\Sigma}</span> of <span class="math inline">(P_W, P_L)^\top</span> has components:</p>
+<p><span class="math display">
+\begin{aligned}
+\widehat{\mathrm{Var}}(P_W) &amp;= \frac{1}{n_1(n_1-1)}\sum_{i=1}^{n_1}(\bar{K}_{i\cdot} - P_W)^2 + \frac{1}{n_0(n_0-1)}\sum_{j=1}^{n_0}(\bar{K}_{\cdot j} - P_W)^2 \\
+\widehat{\mathrm{Cov}}(P_W, P_L) &amp;= \frac{1}{n_1(n_1-1)}\sum_{i=1}^{n_1}(\bar{K}_{i\cdot} - P_W)(\bar{L}_{i\cdot} - P_L) + \frac{1}{n_0(n_0-1)}\sum_{j=1}^{n_0}(\bar{K}_{\cdot j} - P_W)(\bar{L}_{\cdot j} - P_L)
+\end{aligned}
+</span></p>
+<p>Applying the delta method to <span class="math inline">\log(\mathrm{WR}) = \log(P_W) - \log(P_L)</span> and <span class="math inline">\mathrm{NTB} = P_W - P_L</span> yields:</p>
+<p><span class="math display">
+\begin{aligned}
+\widehat{\mathrm{Var}}(\log \mathrm{WR}) &amp;= \frac{\widehat{\mathrm{Var}}(P_W)}{P_W^2} + \frac{\widehat{\mathrm{Var}}(P_L)}{P_L^2} - \frac{2\,\widehat{\mathrm{Cov}}(P_W, P_L)}{P_W P_L} \\
+\widehat{\mathrm{Var}}(\mathrm{NTB}) &amp;= \widehat{\mathrm{Var}}(P_W) + \widehat{\mathrm{Var}}(P_L) - 2\,\widehat{\mathrm{Cov}}(P_W, P_L)
+\end{aligned}
+</span></p>
+<p>In our verified Heart Failure Hierarchy Trial (<code>mod42.R</code> and <code>mod42.py</code>, <span class="math inline">n_1 = n_0 = 250</span>), this U-statistic variance yields <span class="math inline">\mathrm{WR} = 1.3311</span> with <span class="math inline">\widehat{\mathrm{SE}}(\log \mathrm{WR}) = 0.1210</span>, 95% CI <span class="math inline">[1.0501, 1.6874]</span>, two-sided <span class="math inline">p = 0.0181</span>, <span class="math inline">\mathrm{WO} = 1.2719</span>, and <span class="math inline">\mathrm{NTB} = 0.1197</span> (<span class="math inline">\widehat{\mathrm{SE}} = 0.0500</span>).</p>
+</section>
+<section id="excess-zero-count-processes-zero-inflated-zipzinb-vs.-hurdle-models" class="level3">
+<h3 class="anchored" data-anchor-id="excess-zero-count-processes-zero-inflated-zipzinb-vs.-hurdle-models">Excess-Zero Count Processes: Zero-Inflated (ZIP/ZINB) vs.&nbsp;Hurdle Models</h3>
+<p>When clinical count outcomes (hospital readmissions, asthma exacerbations, antibiotic days) exhibit far more zeros than a standard Poisson or Negative Binomial distribution predicts, two structurally distinct two-part models apply:</p>
+<ul>
+<li><strong>Zero-Inflated Models (ZIP / ZINB; Lambert, 1992):</strong> A latent two-class mixture assumes that a proportion <span class="math inline">\pi_i</span> of subjects are <strong>structural (“always”) zeros</strong> who cannot experience the event, while the remaining <span class="math inline">1 - \pi_i</span> belong to a standard count distribution that can <em>also</em> generate sampling zeros: <span class="math inline">P(Y_i = 0) = \pi_i + (1 - \pi_i) f_{\text{count}}(0 \mid \mu_i)</span>.</li>
+<li><strong>Hurdle Models (Mullahy, 1986):</strong> A two-stage conditional process separates crossing the zero threshold (<span class="math inline">P(Y_i &gt; 0) = 1 - \pi_i</span>) from a <strong>zero-truncated</strong> count model for positive counts (<span class="math inline">Y_i \mid Y_i &gt; 0</span>). All zeros arise from a single mechanism, making Hurdle models directly interpretable when healthcare utilization requires an initial clinical encounter (e.g., index admission) before subsequent count intensity accrues.</li>
+</ul>
+</section>
 </section>
 <section id="consolidated-references" class="level2">
 <h2 class="anchored" data-anchor-id="consolidated-references">Consolidated References</h2>
@@ -1636,6 +1662,9 @@ Warning
 <li><strong>Peterson, B., &amp; Harrell, F. E.</strong> (1990). Partial proportional odds models for ordinal response variables. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em>, 39(2), 205–217.</li>
 <li><strong>Pocock, S. J., Ariti, C. A., Collier, T. J., &amp; Wang, D.</strong> (2012). The win ratio: A new approach to the analysis of composite endpoints in clinical trials based on clinical priorities. <em>European Heart Journal</em>, 33(2), 176–182.</li>
 <li><strong>Redfors, B., Gregson, J., Crowley, A., et al.</strong> (2020). The win ratio approach for composite endpoints: Practical guidance based on previous experience. <em>European Heart Journal</em>, 41(46), 4391–4399.</li>
+<li><strong>Bebchuk, J. D., &amp; Lachin, J. M.</strong> (2016). A simple test for the win ratio. <em>Pharmaceutical Statistics</em>, 15(5), 401–407.</li>
+<li><strong>Dong, G., Li, D., Ballerstedt, S., &amp; Vandemeulebroecke, M.</strong> (2016). A generalized analytic solution to the win ratio to analyze a composite endpoint considering the clinical importance order among components. <em>Pharmaceutical Statistics</em>, 15(5), 430–437.</li>
+<li><strong>Lambert, D.</strong> (1992). Zero-inflated Poisson regression, with an application to defects in manufacturing. <em>Technometrics</em>, 34(1), 1–14.</li>
 </ol>
 
 

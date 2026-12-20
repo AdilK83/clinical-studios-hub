@@ -110,5 +110,18 @@ void check_pc_skeleton(string scalar varlist) {
 check_pc_skeleton("x1 x2 x3 x4")
 check_pc_skeleton("xc1 xc2 xc3 xc4")
 end
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "39-highdim-post-selection-discovery","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

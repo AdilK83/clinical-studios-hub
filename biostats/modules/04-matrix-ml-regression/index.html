@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -516,7 +512,10 @@ window.Quarto = {
   <li><a href="#cross-engine-parity-summary-outputsparity_report.json" id="toc-cross-engine-parity-summary-outputsparity_report.json" class="nav-link" data-scroll-target="#cross-engine-parity-summary-outputsparity_report.json">Cross-Engine Parity Summary (<code>outputs/parity_report.json</code>)</a></li>
   </ul></li>
   <li><a href="#sec-stage5" id="toc-sec-stage5" class="nav-link" data-scroll-target="#sec-stage5">Stage 5: Diagnostic Stress-Test</a></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#gaussmarkov-theorem-blue-optimality" id="toc-gaussmarkov-theorem-blue-optimality" class="nav-link" data-scroll-target="#gaussmarkov-theorem-blue-optimality">Gauss–Markov Theorem (BLUE Optimality)</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a>
   <ul class="collapse">
   <li><a href="#foundational-linear-algebra-matrix-calculus-convex-optimization" id="toc-foundational-linear-algebra-matrix-calculus-convex-optimization" class="nav-link" data-scroll-target="#foundational-linear-algebra-matrix-calculus-convex-optimization">Foundational Linear Algebra, Matrix Calculus &amp; Convex Optimization</a></li>
@@ -2157,6 +2156,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 </div>
 </div>
 <hr>
+<section id="gaussmarkov-theorem-blue-optimality" class="level3">
+<h3 class="anchored" data-anchor-id="gaussmarkov-theorem-blue-optimality">Gauss–Markov Theorem (BLUE Optimality)</h3>
+<p>The covariance decomposition derived above establishes the <strong>Gauss–Markov Theorem</strong>: under linearity (<span class="math inline">\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}</span>), full column rank of <span class="math inline">\mathbf{X}</span>, zero conditional mean (<span class="math inline">\mathbb{E}[\boldsymbol{\varepsilon} \mid \mathbf{X}] = \mathbf{0}</span>), and spherical errors (<span class="math inline">\text{Cov}(\boldsymbol{\varepsilon} \mid \mathbf{X}) = \sigma^2 \mathbf{I}_n</span>), the OLS estimator <span class="math inline">\hat{\boldsymbol{\beta}}_{\text{OLS}} = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}</span> is the <strong>Best Linear Unbiased Estimator (BLUE)</strong>. For any competing linear unbiased estimator <span class="math inline">\tilde{\boldsymbol{\beta}} = \mathbf{C}\mathbf{y}</span> with <span class="math inline">\mathbf{C} = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top + \mathbf{D}</span> and <span class="math inline">\mathbf{D}\mathbf{X} = \mathbf{0}</span>,</p>
+<p><span class="math display">
+\begin{aligned}
+\text{Cov}(\tilde{\boldsymbol{\beta}}) - \text{Cov}(\hat{\boldsymbol{\beta}}_{\text{OLS}}) = \sigma^2 \mathbf{D}\mathbf{D}^\top \succeq \mathbf{0},
+\end{aligned}
+</span></p>
+<p>which is positive semidefinite for every nonzero perturbation <span class="math inline">\mathbf{D}</span>. Notice two clinical boundaries of this theorem: it requires neither Gaussianity of <span class="math inline">\boldsymbol{\varepsilon}</span> nor optimality among <em>biased</em> estimators—which is precisely why Ridge and Lasso can achieve strictly lower mean squared error than OLS under collinearity or high dimensionality by trading a small squared bias for a large variance reduction.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>

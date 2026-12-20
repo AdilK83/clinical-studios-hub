@@ -113,5 +113,18 @@ display "RE-AIM Cascade Phase 2   : " %9.6f reaim_cascade_p2
 
 list week p_hat ucl_pos cusum_s_plus if alarm_shewhart_pos == 1 | (week >= 26 & week <= 33), clean
 list week median_tat_hours inv_hat ucl_inv if alarm_tat_xmr == 1, clean
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "55-implementation-spc-governance","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

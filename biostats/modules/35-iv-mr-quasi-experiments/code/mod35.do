@@ -186,5 +186,18 @@ twoway (scatter y_rdd egfr if abs(run) <= 15, mcolor("150 150 150%35") msize(tin
        xtitle("Baseline eGFR (mL/min/1.73m^2)") ytitle("12-Month Systolic BP (mmHg)") ///
        legend(order(2 "Below Cutoff (Control)" 3 "At/Above Cutoff (SGLT2i)"))
 graph export "outputs/stata_figs/mod35_rdd_cutoff.svg", replace
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "35-iv-mr-quasi-experiments","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

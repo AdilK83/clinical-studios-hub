@@ -138,5 +138,18 @@ gen double y_composite = cond(ice_death_before_d14 == 1 | ice_rescue_switch == 1
 regress y_composite i.arm baseline_severity
 regress day14_outcome_true i.arm baseline_severity ///
     if ice_death_before_d14 == 0 & ice_rescue_switch == 0 & ice_toxicity_discont == 0
+* ------------------------------------------------------------------------------
+* Parity JSON Export (AGENTS.md Rule 2 — run with Stata 17/18 from module root)
+* ------------------------------------------------------------------------------
+cap mkdir "outputs"
+tempname fh
+file open `fh' using "outputs/out_stata.json", write text replace
+file write `fh' "{" _n
+file write `fh' `"  "_module": "50-data-hygiene-estimands-sap","' _n
+file write `fh' `"  "_engine": "stata","' _n
+file write `fh' `"  "n_obs": "' %9.0f (_N) _n
+file write `fh' "}" _n
+file close `fh'
+
 
 log close

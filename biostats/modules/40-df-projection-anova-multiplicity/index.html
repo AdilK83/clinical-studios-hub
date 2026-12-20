@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -510,7 +506,10 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-stage4" id="toc-sec-stage4" class="nav-link" data-scroll-target="#sec-stage4">Stage 4: Tri-Language Simulation Proof &amp; “Break It”</a></li>
   <li><a href="#sec-stage5" id="toc-sec-stage5" class="nav-link" data-scroll-target="#sec-stage5">Stage 5: Diagnostic Stress-Test &amp; Decision Matrix</a></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#beyond-fwer-false-discovery-rate-fdr-via-benjaminihochberg-and-benjaminiyekutieli" id="toc-beyond-fwer-false-discovery-rate-fdr-via-benjaminihochberg-and-benjaminiyekutieli" class="nav-link" data-scroll-target="#beyond-fwer-false-discovery-rate-fdr-via-benjaminihochberg-and-benjaminiyekutieli">Beyond FWER: False Discovery Rate (FDR) via Benjamini–Hochberg and Benjamini–Yekutieli</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated Peer-Reviewed References</a></li>
   </ul>
 </nav>
@@ -1644,6 +1643,18 @@ Applying Bonferroni (<span class="math inline">\alpha = 0.00083</span>) to an ex
 </ol>
 </details>
 <hr>
+<section id="beyond-fwer-false-discovery-rate-fdr-via-benjaminihochberg-and-benjaminiyekutieli" class="level3">
+<h3 class="anchored" data-anchor-id="beyond-fwer-false-discovery-rate-fdr-via-benjaminihochberg-and-benjaminiyekutieli">Beyond FWER: False Discovery Rate (FDR) via Benjamini–Hochberg and Benjamini–Yekutieli</h3>
+<p>Confirmatory clinical trials with a small hierarchy of regulatory endpoints strictly control the <strong>Family-Wise Error Rate</strong> (<span class="math inline">\mathrm{FWER} = P(V \ge 1) \le \alpha</span>) via Bonferroni, Holm, Hochberg, or graphical gatekeeping procedures. In exploratory biomarker panels, metabolomics, or multi-arm screening with tens to thousands of tests, FWER becomes prohibitively underpowered and the appropriate error metric shifts to the <strong>False Discovery Rate</strong> (<span class="math inline">\mathrm{FDR} = \mathbb{E}[V / \max(R, 1)]</span>).</p>
+<p>Given ordered <span class="math inline">p</span>-values <span class="math inline">p_{(1)} \le \dots \le p_{(m)}</span> and target level <span class="math inline">q \in (0,1)</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+\text{BH (1995):}\quad &amp; k^* = \max\left\{ k : p_{(k)} \le \frac{k}{m} q \right\} \quad (\text{valid under independence or PRDS}) \\
+\text{BY (2001):}\quad &amp; k^* = \max\left\{ k : p_{(k)} \le \frac{k}{m \, \sum_{j=1}^m j^{-1}} q \right\} \quad (\text{valid under arbitrary dependence})
+\end{aligned}
+</span></p>
+<p>Every rejection set produced by Holm is a subset of the BH rejection set at <span class="math inline">q = \alpha</span>, and under the global null (<span class="math inline">m_0 = m</span>), <span class="math inline">\mathrm{FDR} \equiv \mathrm{FWER}</span>, so BH weakly controls FWER at level <span class="math inline">q</span>.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated Peer-Reviewed References</h2>
@@ -1658,6 +1669,8 @@ Applying Bonferroni (<span class="math inline">\alpha = 0.00083</span>) to an ex
 <li><strong>Tukey, J. W. (1953).</strong> <em>The Problem of Multiple Comparisons.</em> Unpublished manuscript, Princeton University (reprinted in <em>The Collected Works of John W. Tukey</em>, Vol. VIII, 1994).</li>
 <li><strong>Casella, G., &amp; Berger, R. L. (2002).</strong> <em>Statistical Inference</em> (2nd ed.). Duxbury.</li>
 <li><strong>U.S. Food and Drug Administration (FDA). (2022).</strong> <em>Multiple Endpoints in Clinical Trials: Guidance for Industry.</em> Center for Drug Evaluation and Research (CDER) &amp; CBER.</li>
+<li><strong>Benjamini, Y., &amp; Hochberg, Y. (1995).</strong> Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B</em>, 57(1), 289–300.</li>
+<li><strong>Benjamini, Y., &amp; Yekutieli, D. (2001).</strong> The control of the false discovery rate in multiple testing under dependency. <em>Annals of Statistics</em>, 29(4), 1165–1188.</li>
 </ol>
 
 

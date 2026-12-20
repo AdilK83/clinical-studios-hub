@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -512,6 +508,7 @@ window.Quarto = {
   <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
   <ul class="collapse">
   <li><a href="#assumptions-breakdowns-clinical-navigation-matrix" id="toc-assumptions-breakdowns-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdowns-clinical-navigation-matrix">Assumptions, Breakdowns &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#complete-five-strategy-ich-e9r1-intercurrent-event-taxonomy" id="toc-complete-five-strategy-ich-e9r1-intercurrent-event-taxonomy" class="nav-link" data-scroll-target="#complete-five-strategy-ich-e9r1-intercurrent-event-taxonomy">Complete Five-Strategy ICH E9(R1) Intercurrent-Event Taxonomy</a></li>
   </ul></li>
   <li><a href="#consolidated-references" id="toc-consolidated-references" class="nav-link" data-scroll-target="#consolidated-references">Consolidated References</a></li>
   </ul>
@@ -1523,6 +1520,17 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 </div>
 <hr>
 </section>
+<section id="complete-five-strategy-ich-e9r1-intercurrent-event-taxonomy" class="level3">
+<h3 class="anchored" data-anchor-id="complete-five-strategy-ich-e9r1-intercurrent-event-taxonomy">Complete Five-Strategy ICH E9(R1) Intercurrent-Event Taxonomy</h3>
+<p>To maintain exact alignment between the protocol, Statistical Analysis Plan (SAP), and Lab 3 above, every anticipated intercurrent event (ICE) must be explicitly mapped to one of the <strong>five canonical ICH E9(R1) (2019) strategies</strong>:</p>
+<ol type="1">
+<li><strong>Treatment Policy:</strong> The occurrence of the ICE is irrelevant to the estimand; outcome values are analyzed regardless of rescue medication or treatment discontinuation (aligned with ITT for non-terminal ICEs, but undefined when death truncates a continuous laboratory endpoint).</li>
+<li><strong>Composite:</strong> The ICE itself is incorporated into the outcome definition (e.g., assigning death or treatment failure to the worst ordinal rank or binary non-responder status).</li>
+<li><strong>Hypothetical:</strong> Targets the treatment effect in a counterfactual scenario where the ICE did not occur (e.g., had rescue therapy not been available), estimated via G-computation, IPCW, or MMRM under explicit untestable assumptions.</li>
+<li><strong>Principal Stratum:</strong> Restricts the target population to the latent subgroup of patients who would not experience the ICE under one or both randomized assignments (requiring strong monotonicity or principal ignorability assumptions).</li>
+<li><strong>While-on-Treatment:</strong> Evaluates the patient’s outcome trajectory <strong>strictly prior to the occurrence of the ICE</strong> (for example, mean symptom burden, cumulative adverse-event rate per person-month on therapy, or last value prior to discontinuation or death). This strategy is particularly appropriate in palliative care, oncology symptom control, or tolerability endpoints where outcome measurement is clinically meaningful only while the patient remains alive and receiving therapy.</li>
+</ol>
+</section>
 </section>
 <section id="consolidated-references" class="level2">
 <h2 class="anchored" data-anchor-id="consolidated-references">Consolidated References</h2>
@@ -1537,6 +1545,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 <li><strong>Gamble C, Krishan A, Stocken D, et al.&nbsp;(with Altman DG, Moher D).</strong> Guidelines for the content of statistical analysis plans in clinical trials. <em>JAMA</em> 2017;318(23):2337–2343.</li>
 <li><strong>Harrell FE Jr.</strong> <em>Regression Modeling Strategies: With Applications to Linear Models, Logistic and Ordinal Regression, and Survival Analysis.</em> 2nd ed.&nbsp;Springer (2015).</li>
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference.</em> 2nd ed.&nbsp;Duxbury (2002).</li>
+<li><strong>ICH Harmonised Guideline E9(R1).</strong> <em>Addendum on Estimands and Sensitivity Analysis in Clinical Trials to the Guideline on Statistical Principles for Clinical Trials.</em> International Council for Harmonisation (2019).</li>
 </ol>
 
 

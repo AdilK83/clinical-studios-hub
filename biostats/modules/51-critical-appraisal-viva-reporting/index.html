@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -514,6 +510,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#mock-letter-to-the-editor-target-manuscript-critique" id="toc-mock-letter-to-the-editor-target-manuscript-critique" class="nav-link" data-scroll-target="#mock-letter-to-the-editor-target-manuscript-critique">Mock Letter to the Editor (Target Manuscript Critique)</a></li>
   <li><a href="#assumptions-breakdowns-clinical-navigation-matrix" id="toc-assumptions-breakdowns-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdowns-clinical-navigation-matrix">Assumptions, Breakdowns &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#structured-evidence-appraisal-frameworks-rob-2-robins-i-v2-grade-and-fragility-metrics" id="toc-structured-evidence-appraisal-frameworks-rob-2-robins-i-v2-grade-and-fragility-metrics" class="nav-link" data-scroll-target="#structured-evidence-appraisal-frameworks-rob-2-robins-i-v2-grade-and-fragility-metrics">Structured Evidence Appraisal Frameworks: RoB 2, ROBINS-I v2, GRADE, and Fragility Metrics</a></li>
   </ul></li>
   <li><a href="#sec-refs" id="toc-sec-refs" class="nav-link" data-scroll-target="#sec-refs">Consolidated References</a></li>
   </ul>
@@ -1505,6 +1502,16 @@ Warning
 </div>
 <hr>
 </section>
+<section id="structured-evidence-appraisal-frameworks-rob-2-robins-i-v2-grade-and-fragility-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="structured-evidence-appraisal-frameworks-rob-2-robins-i-v2-grade-and-fragility-metrics">Structured Evidence Appraisal Frameworks: RoB 2, ROBINS-I v2, GRADE, and Fragility Metrics</h3>
+<p>High-level critical appraisal pairs design-specific reporting checklists—updated to <strong>CONSORT 2025</strong> (Hopewell et al., 2025) and <strong>SPIRIT 2025</strong> (Chan et al., 2025)—with formal bias and certainty instruments:</p>
+<ul>
+<li><strong>RoB 2 (Sterne et al., 2019):</strong> Evaluates randomized trials at the <em>result</em> (outcome) level across five domains: randomization process, deviations from intended interventions (effect of assignment vs.&nbsp;adherence), missing outcome data, outcome measurement, and selective reporting.</li>
+<li><strong>ROBINS-I v2 (Sterne et al., 2016; updated v2 guidance):</strong> Appraises non-randomized studies of interventions against an explicitly specified <strong>target trial</strong> across seven domains (confounding, selection into the study, classification of interventions, deviations, missing data, outcome measurement, and selection of reported results).</li>
+<li><strong>GRADE (Guyatt et al., 2008):</strong> Rates certainty of a body of evidence across outcomes (<code>High</code>, <code>Moderate</code>, <code>Low</code>, <code>Very Low</code>), downgrading for risk of bias, inconsistency, indirectness, imprecision, and publication bias, and upgrading observational evidence only for large effects, dose–response gradients, or plausible opposing residual confounding.</li>
+<li><strong>Fragility Index (FI) &amp; Reverse Fragility Index (RFI):</strong> For statistically significant binary RCTs, the <strong>Fragility Index</strong> (Walsh et al., 2014) counts the minimum number of patients in the intervention arm whose status would need to flip from non-event to event to move a two-sided Fisher’s exact test to <span class="math inline">p \ge 0.05</span>; for neutral trials (<span class="math inline">p \ge 0.05</span>), the <strong>Reverse Fragility Index</strong> counts the flips required to reach <span class="math inline">p &lt; 0.05</span>. Because FI scales with sample size and event rate, always interpret FI alongside the <strong>Fragility Quotient</strong> (<span class="math inline">\mathrm{FQ} = \mathrm{FI} / N</span>) and the number of patients lost to follow-up: whenever loss to follow-up exceeds FI, statistical significance is fragile to unobserved outcomes.</li>
+</ul>
+</section>
 </section>
 <section id="sec-refs" class="level2">
 <h2 class="anchored" data-anchor-id="sec-refs">Consolidated References</h2>
@@ -1523,6 +1530,9 @@ Warning
 <li><strong>Ogrinc G, Davies L, Goodman D, Batalden P, Davidoff F, Stevens D.</strong> SQUIRE 2.0 (Standards for QUality Improvement Reporting Excellence): revised publication guidelines from a detailed consensus process. <em>BMJ Quality &amp; Safety</em>. 2016;25(12):986–992.</li>
 <li><strong>Rothman KJ, Lash TL, VanderWeele TJ, Haneuse S.</strong> <em>Modern Epidemiology</em>. 4th ed.&nbsp;Wolters Kluwer; 2021.</li>
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference</em>. 2nd ed.&nbsp;Duxbury; 2002.</li>
+<li><strong>Sterne JAC, Savović J, Page MJ, et al.</strong> RoB 2: a revised tool for assessing risk of bias in randomised trials. <em>BMJ</em>. 2019;366:l4898.</li>
+<li><strong>Walsh M, Srinathan SK, McAuley DF, et al.</strong> The statistical significance of randomized controlled trial results is frequently fragile: a case for a Fragility Index. <em>Journal of Clinical Epidemiology</em>. 2014;67(6):622–628.</li>
+<li><strong>Hopewell S, Chan A-W, Collins GS, et al.</strong> CONSORT 2025 statement: updated guideline for reporting randomised trials. <em>BMJ</em>. 2025;389:e081123.</li>
 </ol>
 
 

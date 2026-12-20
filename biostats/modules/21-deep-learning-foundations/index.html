@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -514,7 +510,10 @@ window.Quarto = {
   <li><a href="#cross-engine-parity-summary-outputsparity_report.json" id="toc-cross-engine-parity-summary-outputsparity_report.json" class="nav-link" data-scroll-target="#cross-engine-parity-summary-outputsparity_report.json">Cross-Engine Parity Summary (<code>outputs/parity_report.json</code>)</a></li>
   </ul></li>
   <li><a href="#sec-stage5" id="toc-sec-stage5" class="nav-link" data-scroll-target="#sec-stage5">Stage 5: Diagnostic Stress-Test</a></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#normalization-under-small-clinical-batches-batchnorm-vs.-layernorm" id="toc-normalization-under-small-clinical-batches-batchnorm-vs.-layernorm" class="nav-link" data-scroll-target="#normalization-under-small-clinical-batches-batchnorm-vs.-layernorm">Normalization Under Small Clinical Batches: BatchNorm vs.&nbsp;LayerNorm</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a>
   <ul class="collapse">
   <li><a href="#foundational-deep-learning-probability-statistical-learning" id="toc-foundational-deep-learning-probability-statistical-learning" class="nav-link" data-scroll-target="#foundational-deep-learning-probability-statistical-learning">Foundational Deep Learning, Probability &amp; Statistical Learning</a></li>
@@ -1569,6 +1568,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY2FuZGlkYXRlcyA8LSBjKFxu
 </div>
 </div>
 <hr>
+<section id="normalization-under-small-clinical-batches-batchnorm-vs.-layernorm" class="level3">
+<h3 class="anchored" data-anchor-id="normalization-under-small-clinical-batches-batchnorm-vs.-layernorm">Normalization Under Small Clinical Batches: BatchNorm vs.&nbsp;LayerNorm</h3>
+<p><strong>Batch Normalization (BatchNorm)</strong> standardizes activations using mini-batch mean and variance during training and exponential moving averages at inference. In clinical deep learning—such as 3D volumetric radiology with tiny batch sizes (<span class="math inline">B \le 4</span>) or multi-hospital EHR deployments with site-level covariate shift—noisy batch statistics and train-vs-deployment distribution drift degrade both discrimination and calibration. <strong>Layer Normalization (LayerNorm)</strong> and <strong>Group Normalization (GroupNorm)</strong> normalize across features within each individual patient rather than across patients in a batch, eliminating batch-size dependence and cross-patient leakage at inference.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>
@@ -1600,6 +1603,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY2FuZGlkYXRlcyA8LSBjKFxu
 <li><strong>Harrell, F. E., Jr.</strong> (2015). <em>Regression Modeling Strategies</em> (2nd ed.). Springer. (Restricted cubic splines, calibration plots, and clinical prediction modeling.)</li>
 <li><strong>Van Calster, B., McLernon, D. J., van Smeden, M., Wynants, L., &amp; Steyerberg, E. W.</strong> (2019). Calibration: the Achilles heel of predictive analytics. <em>BMC Medicine</em>, 17, 230. (Clinical calibration hierarchy and bedside deployment safeguards.)</li>
 <li><strong>Attia, Z. I., Kapa, S., Lopez-Jimenez, F., et al.</strong> (2019). Screening for cardiac contractile dysfunction using an artificial intelligence-enabled electrocardiogram. <em>Nature Medicine</em>, 25, 70–74. (Landmark clinical deep learning deployment on high-dimensional ECG waveforms.)</li>
+<li>Wu Y, He K. Group Normalization. <em>Proceedings of the European Conference on Computer Vision (ECCV)</em>. 2018:3–19.</li>
 </ol>
 
 

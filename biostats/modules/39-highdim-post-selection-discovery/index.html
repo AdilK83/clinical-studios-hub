@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -518,6 +514,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#manuscript-excerpt-under-review" id="toc-manuscript-excerpt-under-review" class="nav-link" data-scroll-target="#manuscript-excerpt-under-review">Manuscript Excerpt Under Review</a></li>
   <li><a href="#task-for-the-fellow" id="toc-task-for-the-fellow" class="nav-link" data-scroll-target="#task-for-the-fellow">Task for the Fellow</a></li>
+  <li><a href="#classical-step-up-fdr-control-benjaminihochberg-bh-and-benjaminiyekutieli-by" id="toc-classical-step-up-fdr-control-benjaminihochberg-bh-and-benjaminiyekutieli-by" class="nav-link" data-scroll-target="#classical-step-up-fdr-control-benjaminihochberg-bh-and-benjaminiyekutieli-by">Classical Step-Up FDR Control: Benjamini–Hochberg (BH) and Benjamini–Yekutieli (BY)</a></li>
   </ul></li>
   <li><a href="#consolidated-references" id="toc-consolidated-references" class="nav-link" data-scroll-target="#consolidated-references">Consolidated References</a></li>
   </ul>
@@ -1528,6 +1525,22 @@ Running PC on <code>n = 120</code> patients with <code>8</code> post-selected pr
 </div>
 <hr>
 </section>
+<section id="classical-step-up-fdr-control-benjaminihochberg-bh-and-benjaminiyekutieli-by" class="level3">
+<h3 class="anchored" data-anchor-id="classical-step-up-fdr-control-benjaminihochberg-bh-and-benjaminiyekutieli-by">Classical Step-Up FDR Control: Benjamini–Hochberg (BH) and Benjamini–Yekutieli (BY)</h3>
+<p>Model-X Knockoffs control the finite-sample False Discovery Rate without <span class="math inline">p</span>-values by exploiting known or well-estimated covariate joint distributions <span class="math inline">P(X)</span>. When valid marginal <span class="math inline">p</span>-values <span class="math inline">p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}</span> are available across <span class="math inline">m</span> hypotheses, the classical benchmark is the <strong>Benjamini–Hochberg (BH)</strong> step-up procedure (1995), which finds the largest index <span class="math inline">k^*</span> satisfying:</p>
+<p><span class="math display">
+\begin{aligned}
+k^* &amp;= \max \left\{ k \in \{1,\dots,m\} : p_{(k)} \le \frac{k}{m} q \right\}
+\end{aligned}
+</span></p>
+<p>and rejects <span class="math inline">H_{0,(1)},\dots,H_{0,(k^*)}</span>. BH guarantees <span class="math inline">\mathrm{FDR} \le \frac{m_0}{m} q \le q</span> under independence or <strong>Positive Regression Dependence on a Subset (PRDS)</strong>. Under arbitrary (including negative) dependence across correlated genomic or biomarker features, the <strong>Benjamini–Yekutieli (BY)</strong> procedure (2001) replaces <span class="math inline">q</span> by <span class="math inline">q / c(m)</span> where <span class="math inline">c(m) = \sum_{j=1}^m j^{-1} \approx \ln m + \gamma</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+k^*_{\text{BY}} &amp;= \max \left\{ k \in \{1,\dots,m\} : p_{(k)} \le \frac{k}{m \, c(m)} q \right\}
+\end{aligned}
+</span></p>
+<p>Because <span class="math inline">c(m) \approx 7.5</span> at <span class="math inline">m = 1{,}000</span> and <span class="math inline">\approx 9.8</span> at <span class="math inline">m = 10{,}000</span>, BY is substantially more conservative than BH. In high-dimensional correlated regression, Model-X Knockoffs bridge this gap by conditioning on the covariance structure directly rather than paying the harmonic penalty <span class="math inline">c(m)</span>.</p>
+</section>
 </section>
 <section id="consolidated-references" class="level2">
 <h2 class="anchored" data-anchor-id="consolidated-references">Consolidated References</h2>
@@ -1546,6 +1559,8 @@ Running PC on <code>n = 120</code> patients with <code>8</code> post-selected pr
 <li><strong>Verma, T., &amp; Pearl, J.</strong> (1990). Equivalence and synthesis of causal models. <em>Proceedings of the 6th Conference on Uncertainty in Artificial Intelligence (UAI)</em>, 255–270.</li>
 <li><strong>Glymour, C., Zhang, K., &amp; Spirtes, P.</strong> (2019). Review of causal discovery methods based on graphical models. <em>Frontiers in Genetics</em>, 10, 524.</li>
 <li><strong>Casella, G., &amp; Berger, R. L.</strong> (2002). <em>Statistical Inference</em> (2nd ed.). Duxbury.</li>
+<li><strong>Benjamini, Y., &amp; Hochberg, Y.</strong> (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B</em>, 57(1), 289–300.</li>
+<li><strong>Benjamini, Y., &amp; Yekutieli, D.</strong> (2001). The control of the false discovery rate in multiple testing under dependency. <em>Annals of Statistics</em>, 29(4), 1165–1188.</li>
 </ol>
 
 

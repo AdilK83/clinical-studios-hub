@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -512,7 +508,10 @@ window.Quarto = {
   <li><a href="#cross-engine-parity-summary-outputsparity_report.json" id="toc-cross-engine-parity-summary-outputsparity_report.json" class="nav-link" data-scroll-target="#cross-engine-parity-summary-outputsparity_report.json">Cross-Engine Parity Summary (<code>outputs/parity_report.json</code>)</a></li>
   </ul></li>
   <li><a href="#sec-stage5" id="toc-sec-stage5" class="nav-link" data-scroll-target="#sec-stage5">Stage 5: Diagnostic Stress-Test</a></li>
-  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
+  <ul class="collapse">
+  <li><a href="#bridging-dags-and-potential-outcomes-single-world-intervention-graphs-swigs" id="toc-bridging-dags-and-potential-outcomes-single-world-intervention-graphs-swigs" class="nav-link" data-scroll-target="#bridging-dags-and-potential-outcomes-single-world-intervention-graphs-swigs">Bridging DAGs and Potential Outcomes: Single World Intervention Graphs (SWIGs)</a></li>
+  </ul></li>
   <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a>
   <ul class="collapse">
   <li><a href="#foundational-causal-inference-graphical-models" id="toc-foundational-causal-inference-graphical-models" class="nav-link" data-scroll-target="#foundational-causal-inference-graphical-models">Foundational Causal Inference &amp; Graphical Models</a></li>
@@ -1787,6 +1786,16 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 </div>
 </div>
 <hr>
+<section id="bridging-dags-and-potential-outcomes-single-world-intervention-graphs-swigs" class="level3">
+<h3 class="anchored" data-anchor-id="bridging-dags-and-potential-outcomes-single-world-intervention-graphs-swigs">Bridging DAGs and Potential Outcomes: Single World Intervention Graphs (SWIGs)</h3>
+<p>Standard causal DAGs encode conditional independencies among <em>factual</em> variables, whereas clinical trial and observational estimands are defined via <em>counterfactual</em> potential outcomes <span class="math inline">Y(a)</span>. <strong>Single World Intervention Graphs (SWIGs; Richardson &amp; Robins 2013)</strong> unify both frameworks by splitting each intervened node <span class="math inline">A</span> into a random factual half <span class="math inline">A</span> (retaining incoming arrows) and a fixed interventional half <span class="math inline">a</span> (retaining outgoing arrows) while relabeling every descendant <span class="math inline">V</span> as its counterfactual <span class="math inline">V(a)</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+L \to A \to Y \quad \xrightarrow{\text{node-split } \text{do}(A=a)} \quad L \to A \;\big|\; a \to Y(a).
+\end{aligned}
+</span></p>
+<p>Standard <span class="math inline">d</span>-separation applied directly to the SWIG reads off counterfactual exchangeability <span class="math inline">Y(a) \perp A \mid L</span> without invoking cross-world assumptions, making SWIGs the preferred graphical bridge between Pearl’s structural causal models and Robins’ g-methods.</p>
+</section>
 </section>
 <section id="sec-references" class="level2">
 <h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>
@@ -1809,6 +1818,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 <li><strong>Cole, S. R., Platt, R. W., Schisterman, E. F., Chu, H., Westreich, D., Richardson, D., &amp; Poole, C.</strong> (2010). Illustrating bias due to conditioning on a collider. <em>International Journal of Epidemiology</em>, 39(2), 417–420. (Clinical illustrations of hospitalization and low-birth-weight collider paradoxes.)</li>
 <li><strong>Lipsitch, M., Tchetgen Tchetgen, E., &amp; Cohen, T.</strong> (2010). Negative controls: A tool for detecting confounding and bias in observational studies. <em>Epidemiology</em>, 21(3), 383–388. (Formal DAG-based framework for negative control outcomes and exposures.)</li>
 <li><strong>Shpitser, I., &amp; Pearl, J.</strong> (2006). Identification of joint interventional distributions in recursive semi-Markovian causal models. <em>Proceedings of the 21st National Conference on Artificial Intelligence (AAAI)</em>, 1219–1226. (Soundness and completeness of Pearl’s do-calculus.)</li>
+<li>Richardson TS, Robins JM. Single World Intervention Graphs (SWIGs): A Unification of the Counterfactual and Graphical Approaches to Causality. <em>Center for Statistics and the Social Sciences Working Paper</em> 128, University of Washington; 2013.</li>
 </ol>
 
 

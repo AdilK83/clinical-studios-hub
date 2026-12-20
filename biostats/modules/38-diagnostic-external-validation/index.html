@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -522,6 +518,7 @@ window.Quarto = {
   <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a>
   <ul class="collapse">
   <li><a href="#assumptions-breakdown-clinical-navigation-matrix" id="toc-assumptions-breakdown-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdown-clinical-navigation-matrix">Assumptions, Breakdown &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#risk-of-bias-appraisal-for-prediction-models-probast-probastai" id="toc-risk-of-bias-appraisal-for-prediction-models-probast-probastai" class="nav-link" data-scroll-target="#risk-of-bias-appraisal-for-prediction-models-probast-probastai">Risk-of-Bias Appraisal for Prediction Models: PROBAST &amp; PROBAST+AI</a></li>
   <li><a href="#consolidated-references" id="toc-consolidated-references" class="nav-link" data-scroll-target="#consolidated-references">Consolidated References</a></li>
   </ul></li>
   </ul>
@@ -1887,6 +1884,17 @@ Abandon case oversampling; restrict predictor degrees of freedom via pre-specifi
 </div>
 <hr>
 </section>
+<section id="risk-of-bias-appraisal-for-prediction-models-probast-probastai" class="level3">
+<h3 class="anchored" data-anchor-id="risk-of-bias-appraisal-for-prediction-models-probast-probastai">Risk-of-Bias Appraisal for Prediction Models: PROBAST &amp; PROBAST+AI</h3>
+<p>External discrimination and calibration metrics cannot rescue a clinical prediction model whose development or validation cohort suffers from structural bias. Systematic appraisal of multivariable prediction models uses <strong>PROBAST</strong> (Prediction model Risk Of Bias Assessment Tool; Wolff et al., 2019) and its modern extension <strong>PROBAST+AI</strong> (Moons et al., 2025) for regression and machine-learning algorithms. Both frameworks evaluate <strong>Risk of Bias (RoB)</strong> and <strong>Applicability</strong> across four mandatory domains:</p>
+<ol type="1">
+<li><strong>Participants:</strong> Appropriateness of data sources (prospective cohort or nested case–control vs.&nbsp;convenience case–control sampling that distorts baseline prevalence and calibration-in-the-large) and eligibility criteria.</li>
+<li><strong>Predictors:</strong> Whether predictors are measured uniformly, blinded to outcome status, and available at the exact clinical decision point (preventing temporal leakage).</li>
+<li><strong>Outcome:</strong> Standardized outcome definition determined independently of predictor values (preventing incorporation bias) and over a clinically relevant prediction horizon.</li>
+<li><strong>Analysis:</strong> Adequate effective sample size (Riley et al., 2020 criteria), avoidance of univariate pre-screening or dichotomization of continuous predictors, appropriate handling of missing data and competing risks, internal validation with optimism correction, and reporting of both discrimination (<span class="math inline">C</span>-statistic) and calibration (slope, intercept, flexible curve).</li>
+</ol>
+<p>In <strong>PROBAST+AI</strong>, the Analysis domain explicitly audits algorithmic fairness across demographic subgroups, hyperparameter-tuning leakage inside cross-validation folds, and post-deployment distribution shift. A single high-risk judgment in any domain renders the overall RoB <strong>High</strong>, regardless of headline AUROC.</p>
+</section>
 <section id="consolidated-references" class="level3">
 <h3 class="anchored" data-anchor-id="consolidated-references">Consolidated References</h3>
 <ol type="1">
@@ -1905,6 +1913,8 @@ Abandon case oversampling; restrict predictor degrees of freedom via pre-specifi
 <li><strong>Pepe, M. S. (2003).</strong> <em>The Statistical Evaluation of Medical Tests for Classification and Prediction</em>. Oxford University Press.</li>
 <li><strong>Casella, G., &amp; Berger, R. L. (2002).</strong> <em>Statistical Inference</em> (2nd ed.). Duxbury.</li>
 <li><strong>Blitzstein, J. K., &amp; Hwang, J. (2019).</strong> <em>Introduction to Probability</em> (2nd ed.). Chapman &amp; Hall/CRC.</li>
+<li><strong>Wolff, R. F., Moons, K. G. M., Riley, R. D., et al.&nbsp;(2019).</strong> PROBAST: A tool to assess the risk of bias and applicability of prediction model studies. <em>Annals of Internal Medicine</em>, 170(1), 51–58.</li>
+<li><strong>Moons, K. G. M., Damen, J. A. A., Kaul, T., et al.&nbsp;(2025).</strong> PROBAST+AI: An updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods. <em>BMJ</em>, 388, e082505.</li>
 </ol>
 
 

@@ -290,10 +290,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../../modules/21-deep-learning-foundations/index.html">
  <span class="dropdown-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../modules/23-nonparametrics-rank-resampling/index.html">
- <span class="dropdown-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -515,6 +511,7 @@ window.Quarto = {
   <li><a href="#realistic-hospital-quality-improvement-report-snippet" id="toc-realistic-hospital-quality-improvement-report-snippet" class="nav-link" data-scroll-target="#realistic-hospital-quality-improvement-report-snippet">Realistic Hospital Quality-Improvement Report Snippet</a></li>
   <li><a href="#real-world-clinical-applications" id="toc-real-world-clinical-applications" class="nav-link" data-scroll-target="#real-world-clinical-applications">Real-World Clinical Applications</a></li>
   <li><a href="#assumptions-breakdown-clinical-navigation-matrix" id="toc-assumptions-breakdown-clinical-navigation-matrix" class="nav-link" data-scroll-target="#assumptions-breakdown-clinical-navigation-matrix">Assumptions, Breakdown &amp; Clinical Navigation Matrix</a></li>
+  <li><a href="#modern-healthcare-spc-extensions-ewma-funnel-plots-and-risk-adjusted-monitoring-ra-cusum-vlad" id="toc-modern-healthcare-spc-extensions-ewma-funnel-plots-and-risk-adjusted-monitoring-ra-cusum-vlad" class="nav-link" data-scroll-target="#modern-healthcare-spc-extensions-ewma-funnel-plots-and-risk-adjusted-monitoring-ra-cusum-vlad">Modern Healthcare SPC Extensions: EWMA, Funnel Plots, and Risk-Adjusted Monitoring (RA-CUSUM / VLAD)</a></li>
   <li><a href="#consolidated-references" id="toc-consolidated-references" class="nav-link" data-scroll-target="#consolidated-references">Consolidated References</a></li>
   </ul></li>
   </ul>
@@ -1481,6 +1478,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 </div>
 <hr>
 </section>
+<section id="modern-healthcare-spc-extensions-ewma-funnel-plots-and-risk-adjusted-monitoring-ra-cusum-vlad" class="level3">
+<h3 class="anchored" data-anchor-id="modern-healthcare-spc-extensions-ewma-funnel-plots-and-risk-adjusted-monitoring-ra-cusum-vlad">Modern Healthcare SPC Extensions: EWMA, Funnel Plots, and Risk-Adjusted Monitoring (RA-CUSUM / VLAD)</h3>
+<p>Standard Shewhart charts (<span class="math inline">p</span>, <span class="math inline">u</span>, <span class="math inline">\bar{X}</span>-<span class="math inline">S</span>) excel at detecting large abrupt shifts (<span class="math inline">\ge 2\text{--}3\sigma</span>) but are slow to detect sustained small drifts (<span class="math inline">0.5\text{--}1.5\sigma</span>) and can produce misleading rankings when comparing hospitals of unequal volume or case-mix. Modern clinical governance supplements Shewhart charts with three specialized tools:</p>
+<ol type="1">
+<li><strong>Exponentially Weighted Moving Average (EWMA):</strong> Smooths sequential observations <span class="math inline">z_t = \lambda x_t + (1 - \lambda) z_{t-1}</span> (typically <span class="math inline">\lambda \in [0.05, 0.25]</span>), achieving substantially shorter Average Run Lengths (<span class="math inline">\mathrm{ARL}_1</span>) than Shewhart charts for small persistent drifts in sepsis mortality or antimicrobial resistance.</li>
+<li><strong>Spiegelhalter Funnel Plots (2005):</strong> Plot each institution’s outcome rate against its sample volume <span class="math inline">n_i</span> with exact 95% and 99.8% control limits narrowing as <span class="math inline">1/\sqrt{n_i}</span>, eliminating the small-sample league-table fallacy where low-volume clinics falsely appear at the top and bottom of hospital rankings.</li>
+<li><strong>Risk-Adjusted CUSUM (RA-CUSUM) &amp; Variable Life-Adjusted Display (VLAD):</strong> In surgery and ICU governance, raw mortality rates confound surgical quality with patient acuity. <strong>VLAD</strong> plots cumulative expected minus observed deaths <span class="math inline">\sum_{t=1}^k (\hat{p}_t - y_t)</span> using a validated preoperative risk model (e.g., EuroSCORE or APACHE), while <strong>RA-CUSUM</strong> accumulates log-likelihood ratios for a prespecified odds-ratio deterioration (e.g., <span class="math inline">\mathrm{OR} = 2.0</span>), triggering an objective governance audit when the log-likelihood barrier is crossed.</li>
+</ol>
+</section>
 <section id="consolidated-references" class="level3">
 <h3 class="anchored" data-anchor-id="consolidated-references">Consolidated References</h3>
 <ol type="1">
@@ -1496,6 +1502,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1
 <li><strong>Laney DB.</strong> Improved control charts for attributes. <em>Quality Engineering</em>. 2002;14(4):531–537.</li>
 <li><strong>Ogrinc G, Davies L, Goodman D, Batalden P, Davidoff F, Stevens D.</strong> SQUIRE 2.0 (Standards for Quality Improvement Reporting Excellence): revised publication guidelines from a detailed consensus process. <em>BMJ Quality &amp; Safety</em>. 2016;25(12):986–992.</li>
 <li><strong>Casella G, Berger RL.</strong> <em>Statistical Inference</em>. 2nd ed.&nbsp;Pacific Grove, CA: Duxbury; 2002.</li>
+<li><strong>Spiegelhalter DJ.</strong> Funnel plots for comparing institutional performance. <em>Statistics in Medicine</em>. 2005;24(8):1185–1202.</li>
+<li><strong>Steiner SH, Cook RJ, Farewell VT, Treasure T.</strong> Monitoring surgical performance using risk-adjusted cumulative sum charts. <em>Biostatistics</em>. 2000;1(4):441–452.</li>
 </ol>
 
 

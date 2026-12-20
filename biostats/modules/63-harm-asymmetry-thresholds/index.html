@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (π_min) – Quantitative Medicine &amp; Causal Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-dba3bc9a00fa824f52e89a8669ca82e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Quantitative Medicine &amp; Causal Statistics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
+<span class="menu-text">Course Hub</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-diagnostic-evaluation--validation-track" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Diagnostic Evaluation &amp; Validation Track</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-diagnostic-evaluation--validation-track">    
+        <li>
+    <a class="dropdown-item" href="../../modules/63-harm-asymmetry-thresholds/index.html">
+ <span class="dropdown-text">Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (π_min)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/64-spectrum-verification-bias/index.html">
+ <span class="dropdown-text">Module 64: Spectrum Bias &amp; Partial Verification Bias</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/65-imperfect-reference-crs/index.html">
+ <span class="dropdown-text">Module 65: Imperfect Reference Standards &amp; Composite Reference Standard (CRS) Traps</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/66-conditional-dependence-blca/index.html">
+ <span class="dropdown-text">Module 66: Conditional-Dependence Bayesian Latent Class Analysis (BLCA)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/67-matrix-matched-probit-lod/index.html">
+ <span class="dropdown-text">Module 67: Matrix-Matched Probit Regression &amp; Analytical LoD (CLSI EP12-Ed3)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/68-joint-accrual-stopping/index.html">
+ <span class="dropdown-text">Module 68: Joint Accrual Stopping Rules &amp; Monte Carlo Assurance</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/63-harm-asymmetry-thresholds/index.html">Diagnostic Evaluation &amp; Validation Track</a></li><li class="breadcrumb-item"><a href="../../modules/63-harm-asymmetry-thresholds/index.html">Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (π_min)</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Hub (68 Modules)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/01-discrete-urn-models/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 01: Discrete &amp; Urn Probability Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/02-continuous-conjugate-3d/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 02: Continuous, Conjugate &amp; Survival Distributions (+ 3D Surfaces)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/03-normal-geometry-sampling/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 03: Normal Geometry &amp; Derived Sampling Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/04-matrix-ml-regression/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 04: Vector &amp; Matrix Derivations of Regression &amp; ML Models</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Inference &amp; Estimands</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/05-likelihood-geometry/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 05: Geometry of Likelihood, Information &amp; Misspecification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/06-pvalue-svalue-functions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 06: P-Value Functions, S-Value Functions &amp; Compatibility Curves</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/07-rr-or-hr-collapsibility/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 07: Non-Collapsibility &amp; Interactive RR vs. OR vs. HR</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/08-power-precision-typems/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 08: Power, Precision &amp; Type M/S Error Planning</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Causal, Survival &amp; Bayes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/09-scm-docalculus/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 09: Structural Causal Models, Do-Calculus &amp; Identification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/10-gmethods-target-trial/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 10: Time-Varying Confounding, G-Methods &amp; Target Trial Emulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/11-dml-semiparametric/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 11: Semiparametric Efficiency &amp; Double/Debiased ML</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/12-survival-competing-risks/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 12: Counting Processes, Survival Martingales &amp; Competing Risks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/13-bayesian-hmc-geometry/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 13: Bayesian Hierarchical Modeling, Geometry &amp; HMC/NUTS Diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/14-sensitivity-calibration-hte/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 14: Sensitivity Analysis, Calibration, Distribution Shift &amp; HTE Policy Learning</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV: Applied Craft</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/15-epi-design-interaction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 15: Epidemiologic Study Design, Measurement Error &amp; Interaction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/16-trial-design-sequential/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 16: Clinical Trial Architecture, Baseline Adjustment &amp; Sequential Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/17-rms-splines-missing/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 17: Regression Modeling Strategy, Splines &amp; Missing Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/18-glmm-multilevel/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 18: Generalized Linear Mixed Models (GLMMs) &amp; Multilevel Variance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/19-bayesian-prior-workflow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 19: Applied Bayesian Workflow &amp; Clinical Prior Engineering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/20-probabilistic-ml/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 20: Probabilistic Machine Learning &amp; Uncertainty Quantification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/21-deep-learning-foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 21: Deep Learning Foundations for Clinical Data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V: Deep Theory &amp; ML</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/22-sufficiency-likelihood-variants/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 22: Sufficient Statistics, Exponential Families &amp; Likelihood Variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/23-nonparametrics-rank-resampling/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 23: Non-Parametric Counterparts, Rank Theory &amp; Resampling Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/24-advanced-survival/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 24: Applied &amp; Advanced Survival Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/25-longitudinal-analysis/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 25: Longitudinal Data Analysis &amp; Repeated Measures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/26-glmm-estimation-engines/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 26: Deep-Dive GLMMs &amp; Hierarchical Estimation Engines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/27-bayesian-foundations-engines/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 27: Bayesian Foundations, Conjugacy &amp; Computational Engines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/28-bayesian-hierarchical-decision/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 28: Bayesian Hierarchical, Measurement-Error &amp; Decision Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/29-prob-ml-generative-gp/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 29: Probabilistic Machine Learning I: Generative, Latent &amp; Kernel Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/30-prob-ml-vi-uncertainty/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 30: Probabilistic Machine Learning II: Variational Inference &amp; Uncertainty</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/31-supervised-ml-3d-geometry/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 31: Supervised ML Models: 3D Geometry, When/Where/Why &amp; Opening the Black Box</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/32-unsupervised-manifold-ml/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 32: Unsupervised Structure, Manifold Learning &amp; High-Dimensional Clinical ML</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Part VI: Frontier &amp; Trials</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/33-adaptive-platform-trials/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 33: Adaptive, Platform &amp; Bayesian Clinical Trials</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/34-causal-mediation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 34: Causal Mediation Analysis &amp; Path-Specific Effects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/35-iv-mr-quasi-experiments/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 35: Instrumental Variables, Mendelian Randomization &amp; Quasi-Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/36-joint-longitudinal-survival/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 36: Joint Modeling of Longitudinal Biomarkers &amp; Time-to-Event Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/37-meta-analysis-nma/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 37: Evidence Synthesis: Meta-Analysis &amp; Network Meta-Analysis (NMA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/38-diagnostic-external-validation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 38: Diagnostic Accuracy &amp; Clinical Prediction Model Validation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/39-highdim-post-selection-discovery/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 39: High-Dimensional Inference, Post-Selection Pitfalls &amp; Causal Discovery</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Part VII: Under-the-Rug Core</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/40-df-projection-anova-multiplicity/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 40: Degrees of Freedom, Projection Geometry, ANOVA Types I–III, Contrasts &amp; Multiplicity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/41-diagnostics-scales-change-ps/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 41: Regression Diagnostics, Scale Transformations, Change Scores &amp; Propensity-Score Myths</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/42-categorical-count-po-winratio/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 42: Categorical, Exact, Count, Ordinal (PO) &amp; Composite Trial Endpoints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/43-agreement-icc-kappa-correlation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 43: Measurement Agreement, Reliability, Correlation Traps &amp; Reverse-Time Diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/44-sampling-weights-cluster-steppedwedge/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 44: Sampling Theory, Survey Weights, Cluster RCTs &amp; Stepped-Wedge Mechanics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/45-information-sizing-fallacies/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 45: Information Content, Precision Sizing &amp; Everyday Inference Fallacies</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Part VIII: Thesis &amp; Diagnostics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/46-study-design-failure-nodes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 46: Universal Study Design Architecture, Target-Trial Thinking &amp; Failure-Node Mapping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/47-sample-size-assurance-simulation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 47: Feasibility, Precision Sizing &amp; End-to-End Monte Carlo Assurance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/48-diagnostic-accuracy-bias-kinetics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 48: Diagnostic Accuracy Studies — Full Taxonomy of Bias, Kinetics &amp; Analytical Validation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/49-imperfect-reference-crs-blca/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 49: Imperfect Reference Standards, Composite Reference Standards (CRS) &amp; Bayesian Latent Class Analysis (BLCA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/50-data-hygiene-estimands-sap/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 50: Protocol-to-Dataset Engineering, Missingness &amp; Pre-Specified SAPs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/51-critical-appraisal-viva-reporting/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 51: Critical Appraisal, Viva Defense &amp; High-Impact Reporting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Part IX: Decision &amp; Implementation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/52-decision-analysis-thresholds/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 52: Clinical Decision Analysis, Utility Elicitation &amp; Threshold Modeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/53-markov-cea-voi/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 53: Markov Models, Cost-Effectiveness Analysis (CEA) &amp; Value of Information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/54-diagnostic-utility-pathways/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 54: From Diagnostic Accuracy to Clinical Utility: Test–Treatment Pathways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/55-implementation-spc-governance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 55: Implementation Science, Workflow Integration &amp; Post-Deployment Governance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/56-behavioral-stewardship-risk-comm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 56: Behavioral Decision Making, Diagnostic Stewardship &amp; Bedside Communication</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Part X: Specialized Designs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/57-case-control-sccs-matching/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 57: Case–Control Variants, Self-Controlled Designs &amp; The Complete Taxonomy of Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/58-crossover-factorial-paired-organ/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 58: Crossover, Factorial (2x2) &amp; Paired-Organ / Split-Body Designs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/59-noninferiority-equivalence-be/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 59: Non-Inferiority, Equivalence &amp; Bioequivalence Trials</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/60-competing-risks-recurrent-multistate/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 60: Competing Risks, Recurrent Events &amp; Multi-State Illness–Death Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/61-mice-rubin-truncation-death/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 61: Multiple Imputation (MICE), Rubin's Rules &amp; Truncation by Death</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/62-hte-subgroups-path-iceman/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 62: Heterogeneous Treatment Effects (HTE), Subgroup Design &amp; Predictive Markers (PATH)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Diagnostic Evaluation &amp; Validation Track</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/63-harm-asymmetry-thresholds/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (π_min)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/64-spectrum-verification-bias/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 64: Spectrum Bias &amp; Partial Verification Bias</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/65-imperfect-reference-crs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 65: Imperfect Reference Standards &amp; Composite Reference Standard (CRS) Traps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/66-conditional-dependence-blca/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 66: Conditional-Dependence Bayesian Latent Class Analysis (BLCA)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/67-matrix-matched-probit-lod/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 67: Matrix-Matched Probit Regression &amp; Analytical LoD (CLSI EP12-Ed3)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/68-joint-accrual-stopping/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 68: Joint Accrual Stopping Rules &amp; Monte Carlo Assurance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-stage1" id="toc-sec-stage1" class="nav-link active" data-scroll-target="#sec-stage1">Stage 1: Clinical Hook &amp; Paradox</a>
+  <ul class="collapse">
+  <li><a href="#why-one-sensitivityspecificity-gate-cannot-fit-every-clinical-role" id="toc-why-one-sensitivityspecificity-gate-cannot-fit-every-clinical-role" class="nav-link" data-scroll-target="#why-one-sensitivityspecificity-gate-cannot-fit-every-clinical-role">Why One Sensitivity/Specificity Gate Cannot Fit Every Clinical Role</a></li>
+  <li><a href="#the-rr-tb-ppv-trap-when-98-specificity-fails-nearly-half-the-time" id="toc-the-rr-tb-ppv-trap-when-98-specificity-fails-nearly-half-the-time" class="nav-link" data-scroll-target="#the-rr-tb-ppv-trap-when-98-specificity-fails-nearly-half-the-time">The RR-TB PPV Trap: When 98% Specificity Fails Nearly Half the Time</a></li>
+  </ul></li>
+  <li><a href="#sec-stage2" id="toc-sec-stage2" class="nav-link" data-scroll-target="#sec-stage2">Stage 2: Visual Apparatus &amp; Interactive Labs</a></li>
+  <li><a href="#sec-stage3" id="toc-sec-stage3" class="nav-link" data-scroll-target="#sec-stage3">Stage 3: Ground-Up Mathematical Proofs</a>
+  <ul class="collapse">
+  <li><a href="#sec-proof-bayes" id="toc-sec-proof-bayes" class="nav-link" data-scroll-target="#sec-proof-bayes">3.1 Bayes’ Rule for <span class="math inline">\text{PPV}(\pi)</span> and <span class="math inline">\text{NPV}(\pi)</span> via Likelihood Ratios</a></li>
+  <li><a href="#sec-proof-pimin" id="toc-sec-proof-pimin" class="nav-link" data-scroll-target="#sec-proof-pimin">3.2 Closed-Form Minimum Deployment Prevalence Threshold (<span class="math inline">\pi_{\min}</span>)</a></li>
+  <li><a href="#sec-proof-harm" id="toc-sec-proof-harm" class="nav-link" data-scroll-target="#sec-proof-harm">3.3 Expected Net Clinical Harm <span class="math inline">H(\pi)</span> &amp; Optimal Harm-Ratio Decision Cutoff</a></li>
+  </ul></li>
+  <li><a href="#sec-stage4" id="toc-sec-stage4" class="nav-link" data-scroll-target="#sec-stage4">Stage 4: Tri-Language Simulation Proof &amp; “Break It” Lab</a>
+  <ul class="collapse">
+  <li><a href="#sec-break-it" id="toc-sec-break-it" class="nav-link" data-scroll-target="#sec-break-it">“Break It” — How Much Specificity Does RR-TB Really Need at 2.5% Prevalence?</a></li>
+  </ul></li>
+  <li><a href="#sec-stage5" id="toc-sec-stage5" class="nav-link" data-scroll-target="#sec-stage5">Stage 5: Diagnostic Stress-Test</a></li>
+  <li><a href="#sec-stage6" id="toc-sec-stage6" class="nav-link" data-scroll-target="#sec-stage6">Stage 6: Peer-Review Audit Lab</a></li>
+  <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Consolidated References</a>
+  <ul class="collapse">
+  <li><a href="#diagnostic-decision-theory-likelihood-ratios-harm-asymmetry" id="toc-diagnostic-decision-theory-likelihood-ratios-harm-asymmetry" class="nav-link" data-scroll-target="#diagnostic-decision-theory-likelihood-ratios-harm-asymmetry">Diagnostic Decision Theory, Likelihood Ratios &amp; Harm Asymmetry</a></li>
+  <li><a href="#tb-aufi-target-product-profiles-and-clinical-deployment" id="toc-tb-aufi-target-product-profiles-and-clinical-deployment" class="nav-link" data-scroll-target="#tb-aufi-target-product-profiles-and-clinical-deployment">TB &amp; AUFI Target Product Profiles and Clinical Deployment</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/63-harm-asymmetry-thresholds/index.html">Diagnostic Evaluation &amp; Validation Track</a></li><li class="breadcrumb-item"><a href="../../modules/63-harm-asymmetry-thresholds/index.html">Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (π_min)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (π_min)</h1>
+<p class="subtitle lead">Why triage, rule-in, and therapy-accelerator assays require different Se/Sp gates</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../index.html" class="btn btn-outline-secondary btn-sm mb-3">← Back to Course Hub</a></p>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Module Overview &amp; Reproducibility Contract</strong><br>
+All analytic quantities in this module—<span class="math inline">\text{PPV}(\pi)</span>, <span class="math inline">\text{NPV}(\pi)</span>, <span class="math inline">\text{LR}^+</span>, <span class="math inline">\text{LR}^-</span>, minimum deployment prevalence <span class="math inline">\pi_{\min}</span>, false-positive burden (<span class="math inline">\text{FP}/\text{TP}</span>), and expected clinical harm <span class="math inline">H_{1000}(\pi)</span>—are derived in closed form and cross-verified across <strong>R (<code>webr</code>)</strong>, <strong>Python (<code>pyodide</code>)</strong>, and <strong>Stata 17/18 (<code>.do</code>)</strong> across four canonical TB and Acute Undifferentiated Febrile Illness (AUFI) deployment presets.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="sec-stage1" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stage1">Stage 1: Clinical Hook &amp; Paradox</h2>
+<section id="why-one-sensitivityspecificity-gate-cannot-fit-every-clinical-role" class="level3">
+<h3 class="anchored" data-anchor-id="why-one-sensitivityspecificity-gate-cannot-fit-every-clinical-role">Why One Sensitivity/Specificity Gate Cannot Fit Every Clinical Role</h3>
+<p>A common error in diagnostic evaluation is treating sensitivity (<span class="math inline">\text{Se}</span>) and specificity (<span class="math inline">\text{Sp}</span>) as universal quality badges—assuming that an assay with <span class="math inline">\text{Sp} = 98\%</span> is always “confirmatory” and an assay with <span class="math inline">\text{Se} = 50\%</span> is always “useless.” In clinical practice, <strong>asymmetric error harms</strong> (<span class="math inline">C_{\text{FN}}</span> vs.&nbsp;<span class="math inline">C_{\text{FP}}</span>) and <strong>pre-test disease prevalence</strong> (<span class="math inline">\pi</span>) determine whether a test saves lives or inflicts net harm.</p>
+<p>Comparing the <strong>Tuberculosis (TB) diagnostic cascade</strong> against <strong>Acute Undifferentiated Febrile Illness (AUFI)</strong> in tropical medicine reveals three structurally distinct clinical roles, each demanding its own <span class="math inline">\text{Se}/\text{Sp}</span> gate:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Clinical Role</th>
+<th style="text-align: left;">Harm Asymmetry (<span class="math inline">C_{\text{FN}}</span> vs.&nbsp;<span class="math inline">C_{\text{FP}}</span>)</th>
+<th style="text-align: left;">TB Spine Exemplar &amp; Target Gate</th>
+<th style="text-align: left;">AUFI Comparison Exemplar &amp; Target Gate</th>
+<th style="text-align: left;">Operational Meaning of Positive / Negative Call</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. High-Sensitivity Triage</strong></td>
+<td style="text-align: left;"><span class="math inline">C_{\text{FN}} \gg C_{\text{FP}}</span> (missed case = ongoing transmission or death; FP = cheap confirmatory test)</td>
+<td style="text-align: left;"><strong>CXR-CAD / CRP / Tongue Swab</strong> — WHO TPP: <span class="math inline">\text{Se} \ge 90\%</span>, <span class="math inline">\text{Sp} \ge 70\%</span></td>
+<td style="text-align: left;"><strong>Malaria <em>P. falciparum</em> (<span class="math inline">\ge 200</span> p/<span class="math inline">\mu</span>L) RDT</strong> — high <span class="math inline">\text{Se}</span> to avoid fatal missed <em>Pf</em> malaria</td>
+<td style="text-align: left;">Negative safely <strong>rules out</strong> disease (low <span class="math inline">\text{LR}^-</span>); positive triggers confirmatory testing or rapid escalation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. High-Specificity Rule-In</strong></td>
+<td style="text-align: left;"><span class="math inline">C_{\text{FP}}</span> is severe (toxic multi-drug regimen, prolonged isolation, or withholding life-saving antibacterials)</td>
+<td style="text-align: left;"><strong>Xpert MTB/RIF Ultra / Truenat</strong> — <span class="math inline">\text{Sp} \ge 98\%</span></td>
+<td style="text-align: left;"><strong>Dengue NS1 / IgM</strong> — <span class="math inline">\text{Sp}</span> lower 95% CI (LCI) <span class="math inline">\ge 95\%</span></td>
+<td style="text-align: left;">Positive safely <strong>rules in</strong> definitive therapy (high <span class="math inline">\text{LR}^+</span>); prevents mislabeling treatable bacterial AUFI as viral dengue</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Early Therapy Accelerator</strong></td>
+<td style="text-align: left;">Extreme early mortality if delayed; positive call accelerates safe, high-benefit therapy</td>
+<td style="text-align: left;"><strong>Urine LF-LAM</strong> in hospitalized HIV (<span class="math inline">\text{CD4} &lt; 200\text{ cells}/\mu\text{L}</span>; <span class="math inline">\text{Se} \approx 45\text{--}55\%</span>, <span class="math inline">\text{Sp} \ge 95\%</span>)</td>
+<td style="text-align: left;"><strong>Scrub Typhus / Leptospirosis RDTs</strong> (moderate early <span class="math inline">\text{Se}</span>, high <span class="math inline">\text{Sp}</span>)</td>
+<td style="text-align: left;">Positive triggers <strong>same-day therapy</strong> (anti-TB or doxycycline/ceftriaxone); negative <strong>never</strong> excludes disease</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-rr-tb-ppv-trap-when-98-specificity-fails-nearly-half-the-time" class="level3">
+<h3 class="anchored" data-anchor-id="the-rr-tb-ppv-trap-when-98-specificity-fails-nearly-half-the-time">The RR-TB PPV Trap: When 98% Specificity Fails Nearly Half the Time</h3>
+<p>Consider a WHO-endorsed molecular <em>rpoB</em> assay for rifampicin-resistant TB (RR-TB) with <strong><span class="math inline">\text{Se} = 95\%</span></strong> and <strong><span class="math inline">\text{Sp} = 98\%</span></strong> (<span class="math inline">\text{LR}^+ = 47.50</span>). In a retreatment cohort where true RR-TB prevalence is <span class="math inline">\pi = 20\%</span>, this assay performs brilliantly: <span class="math inline">\text{PPV} = 92.23\%</span> (only <code>0.08</code> false positives per true positive).</p>
+<p>Now deploy that <strong>exact same 98%-specific assay</strong> in newly diagnosed TB patients where true RR-TB prevalence is <span class="math inline">\pi = 2.0\%\text{--}3.0\%</span> (with <span class="math inline">\pi = 2.5\%</span> as our benchmark):</p>
+<ul>
+<li>Among <code>1,000</code> tested patients at <span class="math inline">\pi = 2.5\%</span>:
+<ul>
+<li><strong>25 true RR-TB cases</strong> <span class="math inline">\times 0.95 = 23.75</span> true positives (<span class="math inline">\text{TP}</span>).</li>
+<li><strong>975 rifampicin-susceptible cases</strong> <span class="math inline">\times (1 - 0.98) = 19.50</span> false positives (<span class="math inline">\text{FP}</span>).</li>
+</ul></li>
+<li>The positive predictive value collapses to: <span class="math display">
+\text{PPV}(2.5\%) = \frac{23.75}{23.75 + 19.50} = 54.91\%
+</span> (ranging from <code>49.22%</code> at <span class="math inline">\pi = 2.0\%</span> to <code>59.50%</code> at <span class="math inline">\pi = 3.0\%</span>).</li>
+</ul>
+<p>Nearly <strong>half of all rifampicin-resistant calls are false positives</strong> (<code>0.82</code> false positives per 1 true positive at <span class="math inline">\pi = 2.5\%</span>). Acting uncritically on an unconfirmed <em>rpoB</em> call in a low-prevalence setting exposes rifampicin-susceptible patients to prolonged, more toxic, and costlier second-line MDR/RR-TB regimens—which is precisely why WHO guidelines mandate <strong>confirmatory repeat molecular testing, phenotypic DST, or targeted NGS</strong> whenever deployment prevalence falls below the assay’s <span class="math inline">\pi_{\min}</span> gate.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The Core Deployment Paradox
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sensitivity and specificity are <strong>intrinsic test properties</strong> conditioned on true disease status, but clinical decisions are conditioned on the <strong>test result</strong>. When prevalence <span class="math inline">\pi</span> drops below the minimum deployment threshold <span class="math inline">\pi_{\min}</span>, even a 98%-specific rule-in assay generates nearly as many false positives as true positives—inverting the harm-benefit balance unless either prevalence is enriched (via a high-sensitivity triage step) or specificity is pushed above <span class="math inline">99.4\%</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="sec-stage2" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stage2">Stage 2: Visual Apparatus &amp; Interactive Labs</h2>
+<p>Explore how <span class="math inline">\text{Se}</span>, <span class="math inline">\text{Sp}</span>, <span class="math inline">\text{PPV}_{\text{target}}</span>, prevalence <span class="math inline">\pi</span>, and harm weights (<span class="math inline">C_{\text{FN}}, C_{\text{FP}}</span>) jointly govern predictive values, false-positive burden, and expected clinical harm. Click any <strong>clinical preset</strong> or adjust the sliders directly.</p>
+<div class="apparatus-card">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="61" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 60;"><span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>presetsData <span class="op">=</span> ({</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">TB_ACF</span><span class="op">:</span>    { <span class="dt">label</span><span class="op">:</span> <span class="st">"TB ACF (1%)"</span><span class="op">,</span>           <span class="dt">pi</span><span class="op">:</span> <span class="fl">0.010</span><span class="op">,</span> <span class="dt">se</span><span class="op">:</span> <span class="fl">0.90</span><span class="op">,</span> <span class="dt">sp</span><span class="op">:</span> <span class="fl">0.70</span><span class="op">,</span> <span class="dt">ppvTarget</span><span class="op">:</span> <span class="fl">0.10</span><span class="op">,</span> <span class="dt">cFN</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">cFP</span><span class="op">:</span> <span class="dv">1</span>  }<span class="op">,</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="dt">TB_Chest</span><span class="op">:</span>  { <span class="dt">label</span><span class="op">:</span> <span class="st">"TB Chest Clinic (20%)"</span><span class="op">,</span> <span class="dt">pi</span><span class="op">:</span> <span class="fl">0.200</span><span class="op">,</span> <span class="dt">se</span><span class="op">:</span> <span class="fl">0.90</span><span class="op">,</span> <span class="dt">sp</span><span class="op">:</span> <span class="fl">0.98</span><span class="op">,</span> <span class="dt">ppvTarget</span><span class="op">:</span> <span class="fl">0.80</span><span class="op">,</span> <span class="dt">cFN</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">cFP</span><span class="op">:</span> <span class="dv">2</span>  }<span class="op">,</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="dt">RR_TB</span><span class="op">:</span>     { <span class="dt">label</span><span class="op">:</span> <span class="st">"RR-TB (2.5%)"</span><span class="op">,</span>          <span class="dt">pi</span><span class="op">:</span> <span class="fl">0.025</span><span class="op">,</span> <span class="dt">se</span><span class="op">:</span> <span class="fl">0.95</span><span class="op">,</span> <span class="dt">sp</span><span class="op">:</span> <span class="fl">0.98</span><span class="op">,</span> <span class="dt">ppvTarget</span><span class="op">:</span> <span class="fl">0.80</span><span class="op">,</span> <span class="dt">cFN</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">cFP</span><span class="op">:</span> <span class="dv">10</span> }<span class="op">,</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Dengue</span><span class="op">:</span>    { <span class="dt">label</span><span class="op">:</span> <span class="st">"Dengue (30%)"</span><span class="op">,</span>          <span class="dt">pi</span><span class="op">:</span> <span class="fl">0.300</span><span class="op">,</span> <span class="dt">se</span><span class="op">:</span> <span class="fl">0.85</span><span class="op">,</span> <span class="dt">sp</span><span class="op">:</span> <span class="fl">0.95</span><span class="op">,</span> <span class="dt">ppvTarget</span><span class="op">:</span> <span class="fl">0.80</span><span class="op">,</span> <span class="dt">cFN</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span>  <span class="dt">cFP</span><span class="op">:</span> <span class="dv">8</span>  }</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="71" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 70;"><span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>viewof controls <span class="op">=</span> {</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> form <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;form style="font-family: system-ui, -apple-system, sans-serif;"&gt;</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.9rem;"&gt;</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;button type="button" data-preset="TB_ACF"   style="padding:0.38rem 0.75rem; border:1px solid #0072B2; border-radius:6px; background:#EFF6FF; color:#005A8D; font-weight:600; cursor:pointer; font-size:0.84rem;"&gt;TB ACF (1%)&lt;/button&gt;</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;button type="button" data-preset="TB_Chest" style="padding:0.38rem 0.75rem; border:1px solid #009E73; border-radius:6px; background:#ECFDF5; color:#047857; font-weight:600; cursor:pointer; font-size:0.84rem;"&gt;TB Chest Clinic (20%)&lt;/button&gt;</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;button type="button" data-preset="RR_TB"    style="padding:0.38rem 0.75rem; border:1px solid #D55E00; border-radius:6px; background:#FFF7ED; color:#C2410C; font-weight:600; cursor:pointer; font-size:0.84rem;"&gt;RR-TB (2.5%)&lt;/button&gt;</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;button type="button" data-preset="Dengue"   style="padding:0.38rem 0.75rem; border:1px solid #7C3AED; border-radius:6px; background:#F5F3FF; color:#6D28D9; font-weight:600; cursor:pointer; font-size:0.84rem;"&gt;Dengue (30%)&lt;/button&gt;</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem;"&gt;</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;label style="font-size:0.84rem; font-weight:600; color:#1E293B;"&gt;</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="vs">        Sensitivity (Se): &lt;span id="v-se" style="color:#0072B2;"&gt;95.0%&lt;/span&gt;</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;input type="range" name="se" min="0.40" max="0.995" step="0.005" value="0.95" style="width:100%; accent-color:#0072B2;"&gt;</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/label&gt;</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;label style="font-size:0.84rem; font-weight:600; color:#1E293B;"&gt;</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="vs">        Specificity (Sp): &lt;span id="v-sp" style="color:#009E73;"&gt;98.0%&lt;/span&gt;</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;input type="range" name="sp" min="0.60" max="0.999" step="0.001" value="0.98" style="width:100%; accent-color:#009E73;"&gt;</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/label&gt;</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;label style="font-size:0.84rem; font-weight:600; color:#1E293B;"&gt;</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="vs">        Prevalence (π): &lt;span id="v-pi" style="color:#D55E00;"&gt;2.5%&lt;/span&gt;</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;input type="range" name="pi" min="0.005" max="0.50" step="0.005" value="0.025" style="width:100%; accent-color:#D55E00;"&gt;</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/label&gt;</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;label style="font-size:0.84rem; font-weight:600; color:#1E293B;"&gt;</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="vs">        Target PPV: &lt;span id="v-ppvt" style="color:#7C3AED;"&gt;80.0%&lt;/span&gt;</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;input type="range" name="ppvTarget" min="0.10" max="0.95" step="0.05" value="0.80" style="width:100%; accent-color:#7C3AED;"&gt;</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/label&gt;</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;label style="font-size:0.84rem; font-weight:600; color:#1E293B;"&gt;</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="vs">        Missed-Case Harm (C_FN): &lt;span id="v-cfn" style="color:#B91C1C;"&gt;15&lt;/span&gt;</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;input type="range" name="cFN" min="1" max="50" step="1" value="15" style="width:100%; accent-color:#B91C1C;"&gt;</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/label&gt;</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;label style="font-size:0.84rem; font-weight:600; color:#1E293B;"&gt;</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="vs">        False-Positive Harm (C_FP): &lt;span id="v-cfp" style="color:#B45309;"&gt;10&lt;/span&gt;</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;input type="range" name="cFP" min="1" max="30" step="1" value="10" style="width:100%; accent-color:#B45309;"&gt;</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/label&gt;</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/form&gt;`</span><span class="op">;</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> sync <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> se <span class="op">=</span> <span class="bu">Number</span>(form<span class="op">.</span><span class="at">se</span><span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> sp <span class="op">=</span> <span class="bu">Number</span>(form<span class="op">.</span><span class="at">sp</span><span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> pi <span class="op">=</span> <span class="bu">Number</span>(form<span class="op">.</span><span class="at">pi</span><span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> ppvTarget <span class="op">=</span> <span class="bu">Number</span>(form<span class="op">.</span><span class="at">ppvTarget</span><span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> cFN <span class="op">=</span> <span class="bu">Number</span>(form<span class="op">.</span><span class="at">cFN</span><span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> cFP <span class="op">=</span> <span class="bu">Number</span>(form<span class="op">.</span><span class="at">cFP</span><span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#v-se"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>(se <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">;</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#v-sp"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>(sp <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">;</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#v-pi"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>(pi <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">;</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#v-ppvt"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>(ppvTarget <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">;</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#v-cfn"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>cFN<span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#v-cfp"</span>)<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>cFP<span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="at">value</span> <span class="op">=</span> { se<span class="op">,</span> sp<span class="op">,</span> pi<span class="op">,</span> ppvTarget<span class="op">,</span> cFN<span class="op">,</span> cFP }<span class="op">;</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">CustomEvent</span>(<span class="st">"input"</span>))<span class="op">;</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>  form<span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">"button[data-preset]"</span>)<span class="op">.</span><span class="fu">forEach</span>((btn) <span class="kw">=&gt;</span> {</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>    btn<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"click"</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> p <span class="op">=</span> presetsData[btn<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">preset</span>]<span class="op">;</span></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="at">se</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> p<span class="op">.</span><span class="at">se</span><span class="op">;</span></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="at">sp</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> p<span class="op">.</span><span class="at">sp</span><span class="op">;</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="at">pi</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> p<span class="op">.</span><span class="at">pi</span><span class="op">;</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="at">ppvTarget</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> p<span class="op">.</span><span class="at">ppvTarget</span><span class="op">;</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="at">cFN</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> p<span class="op">.</span><span class="at">cFN</span><span class="op">;</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="at">cFP</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> p<span class="op">.</span><span class="at">cFP</span><span class="op">;</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sync</span>()<span class="op">;</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>      form<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">CustomEvent</span>(<span class="st">"input"</span><span class="op">,</span> { <span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span> }))<span class="op">;</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>  form<span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">"input"</span>)<span class="op">.</span><span class="fu">forEach</span>((inp) <span class="kw">=&gt;</span> inp<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> sync))<span class="op">;</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sync</span>()<span class="op">;</span></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> form<span class="op">;</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="146" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 145;"><span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>kpiSummary <span class="op">=</span> {</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> { se<span class="op">,</span> sp<span class="op">,</span> pi<span class="op">,</span> ppvTarget<span class="op">,</span> cFN<span class="op">,</span> cFP } <span class="op">=</span> controls<span class="op">;</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lrPos <span class="op">=</span> se <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> sp)<span class="op">;</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lrNeg <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> se) <span class="op">/</span> sp<span class="op">;</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ppv <span class="op">=</span> (pi <span class="op">*</span> se) <span class="op">/</span> (pi <span class="op">*</span> se <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> pi) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> sp))<span class="op">;</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> npv <span class="op">=</span> ((<span class="dv">1</span> <span class="op">-</span> pi) <span class="op">*</span> sp) <span class="op">/</span> ((<span class="dv">1</span> <span class="op">-</span> pi) <span class="op">*</span> sp <span class="op">+</span> pi <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> se))<span class="op">;</span></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> piMin <span class="op">=</span> ((<span class="dv">1</span> <span class="op">-</span> sp) <span class="op">*</span> ppvTarget) <span class="op">/</span> (se <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> ppvTarget) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> sp) <span class="op">*</span> ppvTarget)<span class="op">;</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fpPerTp <span class="op">=</span> ((<span class="dv">1</span> <span class="op">-</span> pi) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> sp)) <span class="op">/</span> (pi <span class="op">*</span> se)<span class="op">;</span></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> harm1000 <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> (pi <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> se) <span class="op">*</span> cFN <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> pi) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> sp) <span class="op">*</span> cFP)<span class="op">;</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> harmRatioPt <span class="op">=</span> cFP <span class="op">/</span> (cFP <span class="op">+</span> cFN)<span class="op">;</span></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> gatePass <span class="op">=</span> pi <span class="op">&gt;=</span> piMin<span class="op">;</span></span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:0.7rem; margin-top:0.9rem;"&gt;</span></span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.65rem;"&gt;</span></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.75rem; color:#64748B; font-weight:600;"&gt;PPV at π = </span><span class="sc">${</span>(pi<span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%&lt;/div&gt;</span></span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:1.25rem; font-weight:700; color:</span><span class="sc">${</span>gatePass <span class="op">?</span> <span class="st">"#047857"</span> <span class="op">:</span> <span class="st">"#C2410C"</span><span class="sc">}</span><span class="vs">;"&gt;</span><span class="sc">${</span>(ppv<span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">%&lt;/div&gt;</span></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.74rem; color:#475569;"&gt;NPV: </span><span class="sc">${</span>(npv<span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">%&lt;/div&gt;</span></span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.65rem;"&gt;</span></span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.75rem; color:#64748B; font-weight:600;"&gt;Minimum Prevalence π_min&lt;/div&gt;</span></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:1.25rem; font-weight:700; color:#D55E00;"&gt;</span><span class="sc">${</span>(piMin<span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">%&lt;/div&gt;</span></span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.74rem; color:</span><span class="sc">${</span>gatePass <span class="op">?</span> <span class="st">"#047857"</span> <span class="op">:</span> <span class="st">"#B91C1C"</span><span class="sc">}</span><span class="vs">; font-weight:600;"&gt;</span><span class="sc">${</span>gatePass <span class="op">?</span> <span class="st">"PASS (π ≥ π_min)"</span> <span class="op">:</span> <span class="st">"BELOW GATE (π &lt; π_min)"</span><span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.65rem;"&gt;</span></span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.75rem; color:#64748B; font-weight:600;"&gt;Likelihood Ratios&lt;/div&gt;</span></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:1.15rem; font-weight:700; color:#0072B2;"&gt;LR+ = </span><span class="sc">${</span>lrPos<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.74rem; color:#475569;"&gt;LR− = </span><span class="sc">${</span>lrNeg<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">4</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.65rem;"&gt;</span></span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.75rem; color:#64748B; font-weight:600;"&gt;FP per 1 TP Detected&lt;/div&gt;</span></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:1.25rem; font-weight:700; color:#7C3AED;"&gt;</span><span class="sc">${</span>fpPerTp<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="font-size:0.74rem; color:#475569;"&gt;Harm/1,000: </span><span class="sc">${</span>harm1000<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> (p_t = </span><span class="sc">${</span>(harmRatioPt<span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%)&lt;/div&gt;</span></span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="sec-stage3" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stage3">Stage 3: Ground-Up Mathematical Proofs</h2>
+<section id="sec-proof-bayes" class="level3">
+<h3 class="anchored" data-anchor-id="sec-proof-bayes">3.1 Bayes’ Rule for <span class="math inline">\text{PPV}(\pi)</span> and <span class="math inline">\text{NPV}(\pi)</span> via Likelihood Ratios</h3>
+<p>Let <span class="math inline">D \in \{0, 1\}</span> denote true disease status with prevalence <span class="math inline">\pi = P(D = 1) \in (0, 1)</span>, and let <span class="math inline">T \in \{0, 1\}</span> denote the binary test result with sensitivity <span class="math inline">\text{Se} = P(T = 1 \mid D = 1)</span> and specificity <span class="math inline">\text{Sp} = P(T = 0 \mid D = 0)</span>.</p>
+<p>Define the <strong>pre-test odds</strong> <span class="math inline">O_{\text{pre}} = \frac{\pi}{1 - \pi}</span> and the <strong>positive and negative likelihood ratios</strong>:</p>
+<p><span class="math display">
+\text{LR}^+ = \frac{P(T = 1 \mid D = 1)}{P(T = 1 \mid D = 0)} = \frac{\text{Se}}{1 - \text{Sp}}, \qquad
+\text{LR}^- = \frac{P(T = 0 \mid D = 1)}{P(T = 0 \mid D = 0)} = \frac{1 - \text{Se}}{\text{Sp}}.
+</span></p>
+<p>Applying Bayes’ theorem directly to <span class="math inline">P(D = 1 \mid T = 1)</span> and <span class="math inline">P(D = 0 \mid T = 0)</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+\text{PPV}(\pi) &amp;= \frac{\pi \cdot \text{Se}}{\pi \cdot \text{Se} + (1 - \pi)(1 - \text{Sp})}
+= \frac{\frac{\pi}{1 - \pi} \cdot \frac{\text{Se}}{1 - \text{Sp}}}{1 + \frac{\pi}{1 - \pi} \cdot \frac{\text{Se}}{1 - \text{Sp}}}
+= \frac{O_{\text{pre}} \cdot \text{LR}^+}{1 + O_{\text{pre}} \cdot \text{LR}^+}, \\[8pt]
+\text{NPV}(\pi) &amp;= \frac{(1 - \pi) \cdot \text{Sp}}{(1 - \pi) \cdot \text{Sp} + \pi(1 - \text{Se})}
+= \frac{1}{1 + \frac{\pi}{1 - \pi} \cdot \frac{1 - \text{Se}}{\text{Sp}}}
+= \frac{1}{1 + O_{\text{pre}} \cdot \text{LR}^-}.
+\end{aligned}
+</span></p>
+<p>Equivalently, the <strong>false-positive-to-true-positive burden</strong>—the exact number of false positives generated for every single true case detected—is the inverse post-test odds:</p>
+<p><span class="math display">
+\frac{\text{FP}}{\text{TP}} = \frac{(1 - \pi)(1 - \text{Sp})}{\pi \cdot \text{Se}} = \frac{1 - \text{PPV}(\pi)}{\text{PPV}(\pi)} = \frac{1}{O_{\text{pre}} \cdot \text{LR}^+}.
+</span></p>
+<hr>
+</section>
+<section id="sec-proof-pimin" class="level3">
+<h3 class="anchored" data-anchor-id="sec-proof-pimin">3.2 Closed-Form Minimum Deployment Prevalence Threshold (<span class="math inline">\pi_{\min}</span>)</h3>
+<p>Suppose clinical governance requires that a positive test achieve at least a target positive predictive value <span class="math inline">\text{PPV}_{\text{target}} \in (0, 1)</span> (for example, <span class="math inline">\text{PPV}_{\text{target}} = 0.80</span> before initiating toxic second-line RR-TB therapy or withholding antibacterials in suspected dengue).</p>
+<p>Setting <span class="math inline">\text{PPV}(\pi) \ge \text{PPV}_{\text{target}}</span>:</p>
+<p><span class="math display">
+\frac{\pi \cdot \text{Se}}{\pi \cdot \text{Se} + (1 - \pi)(1 - \text{Sp})} \ge \text{PPV}_{\text{target}}.
+</span></p>
+<p>Because the denominator is strictly positive for <span class="math inline">\pi \in (0, 1)</span>, cross-multiplying preserves the inequality:</p>
+<p><span class="math display">
+\begin{aligned}
+\pi \cdot \text{Se} &amp;\ge \text{PPV}_{\text{target}} \cdot \pi \cdot \text{Se} + \text{PPV}_{\text{target}}(1 - \text{Sp}) - \text{PPV}_{\text{target}} \cdot \pi(1 - \text{Sp}) \\
+\pi \Big[\text{Se}(1 - \text{PPV}_{\text{target}}) + (1 - \text{Sp})\text{PPV}_{\text{target}}\Big] &amp;\ge (1 - \text{Sp})\text{PPV}_{\text{target}}.
+\end{aligned}
+</span></p>
+<p>Dividing by the strictly positive bracketed term yields the exact <strong>closed-form minimum deployment prevalence</strong>:</p>
+<p><span class="math display">
+\pi_{\min} = \frac{(1 - \text{Sp}) \cdot \text{PPV}_{\text{target}}}{\text{Se} \cdot (1 - \text{PPV}_{\text{target}}) + (1 - \text{Sp}) \cdot \text{PPV}_{\text{target}}}
+= \frac{O_{\text{target}}}{\text{LR}^+ + O_{\text{target}}}, \qquad O_{\text{target}} = \frac{\text{PPV}_{\text{target}}}{1 - \text{PPV}_{\text{target}}}.
+</span></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Clinical &amp; Statistical Pearl: Inverting <span class="math inline">\pi_{\min}</span> for Minimum Required Specificity
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When deployment prevalence <span class="math inline">\pi</span> is fixed by epidemiology (e.g., <span class="math inline">\pi = 2.5\%</span> RR-TB in new cases), solving the same inequality for <span class="math inline">\text{Sp}</span> gives the minimum specificity gate required to hit <span class="math inline">\text{PPV}_{\text{target}}</span>: <span class="math display">
+\text{Sp}_{\min} = 1 - \frac{\pi \cdot \text{Se} \cdot (1 - \text{PPV}_{\text{target}})}{(1 - \pi) \cdot \text{PPV}_{\text{target}}}.
+</span> At <span class="math inline">\pi = 2.5\%</span>, <span class="math inline">\text{Se} = 0.95</span>, and <span class="math inline">\text{PPV}_{\text{target}} = 0.80</span>, we obtain <span class="math inline">\text{Sp}_{\min} = 1 - \frac{0.025 \times 0.95 \times 0.20}{0.975 \times 0.80} = 99.39\%</span>. That is why a 98%-specific <em>rpoB</em> assay cannot serve as a standalone rule-in test at 2.5% prevalence.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="sec-proof-harm" class="level3">
+<h3 class="anchored" data-anchor-id="sec-proof-harm">3.3 Expected Net Clinical Harm <span class="math inline">H(\pi)</span> &amp; Optimal Harm-Ratio Decision Cutoff</h3>
+<p>Assign explicit clinical harm weights <span class="math inline">C_{\text{FN}} &gt; 0</span> to each false negative (missed case) and <span class="math inline">C_{\text{FP}} &gt; 0</span> to each false positive (unnecessary or misdirected treatment). For a population with disease prevalence <span class="math inline">\pi</span>, the <strong>expected clinical harm per patient tested</strong> is:</p>
+<p><span class="math display">
+H(\pi) = \pi(1 - \text{Se}) C_{\text{FN}} + (1 - \pi)(1 - \text{Sp}) C_{\text{FP}},
+</span></p>
+<p>and the <strong>expected net clinical harm per 1,000 tested</strong> is <span class="math inline">H_{1000}(\pi) = 1000 \cdot H(\pi)</span>.</p>
+<p>Now compare test-guided management against the two zero-test defaults:</p>
+<ul>
+<li><strong>Treat-None:</strong> <span class="math inline">H_{\text{none}}(\pi) = \pi C_{\text{FN}}</span> (all diseased patients are missed).</li>
+<li><strong>Treat-All:</strong> <span class="math inline">H_{\text{all}}(\pi) = (1 - \pi) C_{\text{FP}}</span> (all non-diseased patients are overtreated).</li>
+</ul>
+<p>Testing strictly reduces expected clinical harm relative to <strong>Treat-None</strong> if and only if:</p>
+<p><span class="math display">
+\pi(1 - \text{Se}) C_{\text{FN}} + (1 - \pi)(1 - \text{Sp}) C_{\text{FP}} &lt; \pi C_{\text{FN}}
+\iff (1 - \pi)(1 - \text{Sp}) C_{\text{FP}} &lt; \pi \cdot \text{Se} \cdot C_{\text{FN}},
+</span></p>
+<p>which rearranges to the <strong>harm-ratio test-vs-treat-none threshold</strong>:</p>
+<p><span class="math display">
+\frac{\pi}{1 - \pi} &gt; \frac{1}{\text{LR}^+} \cdot \frac{C_{\text{FP}}}{C_{\text{FN}}}
+\iff \pi &gt; \pi_{\text{harm,lo}} = \frac{(1 - \text{Sp}) C_{\text{FP}}}{\text{Se} \cdot C_{\text{FN}} + (1 - \text{Sp}) C_{\text{FP}}}.
+</span></p>
+<p>Comparing this expression directly to <span class="math inline">\pi_{\min}</span> from <a href="#sec-proof-pimin" class="quarto-xref">Section&nbsp;3.2</a> reveals an exact <strong>decision-theoretic unification</strong>: <span class="math inline">\pi_{\text{harm,lo}} \equiv \pi_{\min}</span> when the target positive predictive value is set to the <strong>Pauker–Kassirer harm-ratio treatment threshold</strong>:</p>
+<p><span class="math display">
+\text{PPV}_{\text{target}} = p_t = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}} = \frac{r}{1 + r}, \qquad r = \frac{C_{\text{FP}}}{C_{\text{FN}}}.
+</span></p>
+<p>Similarly, testing strictly beats <strong>Treat-All</strong> if and only if <span class="math inline">\frac{\pi}{1 - \pi} &lt; \frac{1}{\text{LR}^-} \cdot \frac{C_{\text{FP}}}{C_{\text{FN}}}</span>, defining the upper prevalence bound <span class="math inline">\pi_{\text{harm,hi}} = \frac{\text{Sp} \cdot C_{\text{FP}}}{(1 - \text{Se}) C_{\text{FN}} + \text{Sp} \cdot C_{\text{FP}}}</span>. On a continuous ROC curve, minimizing <span class="math inline">H(\pi)</span> selects the operating point whose tangent slope equals:</p>
+<p><span class="math display">
+\frac{d\,\text{Se}}{d(1 - \text{Sp})} = \frac{1 - \pi}{\pi} \cdot \frac{C_{\text{FP}}}{C_{\text{FN}}}.
+</span></p>
+<p>This single equation explains all three clinical roles:</p>
+<ol type="1">
+<li><strong>Triage (<span class="math inline">r = C_{\text{FP}}/C_{\text{FN}} \ll 1</span>):</strong> Shallow ROC slope <span class="math inline">\implies</span> operate at high <span class="math inline">\text{Se} \ge 90\%</span> with modest <span class="math inline">\text{Sp} \ge 70\%</span>.</li>
+<li><strong>Rule-In (<span class="math inline">r</span> moderate-to-high and/or low <span class="math inline">\pi</span>):</strong> Steep ROC slope <span class="math inline">\implies</span> operate at <span class="math inline">\text{Sp} \ge 95\text{--}98\%+</span>.</li>
+<li><strong>Therapy Accelerator (severe hospitalized HIV/AUFI):</strong> High <span class="math inline">\text{LR}^+</span> guarantees immediate actionable <span class="math inline">\text{PPV} &gt; p_t</span> when positive, even when <span class="math inline">\text{Se}</span> is <span class="math inline">45\text{--}55\%</span>.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="sec-stage4" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stage4">Stage 4: Tri-Language Simulation Proof &amp; “Break It” Lab</h2>
+<p>All three engines below compute the exact same analytical quantities across the four canonical clinical presets (<strong>TB ACF 1%</strong>, <strong>TB Chest Clinic 20%</strong>, <strong>RR-TB 2.5%</strong>, and <strong>Dengue 30%</strong>), with live adjustable parameters in R (<code>webr</code>) and exact numerical parity in Python (<code>pyodide</code>) and Stata (<code>.do</code>).</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (Live <code>webr</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (Live <code>pyodide</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Stata (Verified <code>.do</code> Parity Script)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Edit <code>preset</code> (choose <code>"TB_ACF_1pct"</code>, <code>"TB_Chest_20pct"</code>, <code>"RR_TB_2.5pct"</code>, <code>"Dengue_30pct"</code>, or <code>"Custom"</code>) or customize <code>Se</code>, <code>Sp</code>, <code>PPV_target</code>, <code>C_FN</code>, and <code>C_FP</code> directly and re-run.</p>
+<div>
+<div id="webr-1" class="exercise-cell">
+
+</div>
+<script type="webr-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDEyMClcbmxpYnJhcnkoZ2dwbG90MilcblxuIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cbiMgMS4gQWRqdXN0YWJsZSBQYXJhbWV0ZXJzICYgUHJlc2V0IFRvZ2dsZVxuIyAgICBTZXQgcHJlc2V0IHRvOiBcIlJSX1RCXzIuNXBjdFwiLCBcIlRCX0FDRl8xcGN0XCIsIFwiVEJfQ2hlc3RfMjBwY3RcIixcbiMgICAgICAgICAgICAgICAgICAgXCJEZW5ndWVfMzBwY3RcIiwgb3IgXCJDdXN0b21cIlxuIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cbnByZXNldCA8LSBcIlJSX1RCXzIuNXBjdFwiXG5cbnByZXNldHMgPC0gbGlzdChcbiAgVEJfQUNGXzFwY3QgICAgPSBsaXN0KGxhYmVsID0gXCJUQiBBQ0YgKDElIOKAlCBUcmlhZ2UgVFBQKVwiLCAgICAgcGkgPSAwLjAxMCwgU2UgPSAwLjkwLCBTcCA9IDAuNzAsIFBQVl90YXJnZXQgPSAwLjEwLCBDX0ZOID0gMjAsIENfRlAgPSAxKSxcbiAgVEJfQ2hlc3RfMjBwY3QgPSBsaXN0KGxhYmVsID0gXCJUQiBDaGVzdCBDbGluaWMgKDIwJSDigJQgWHBlcnQpXCIsIHBpID0gMC4yMDAsIFNlID0gMC45MCwgU3AgPSAwLjk4LCBQUFZfdGFyZ2V0ID0gMC44MCwgQ19GTiA9IDEwLCBDX0ZQID0gMiksXG4gIFJSX1RCXzIuNXBjdCAgID0gbGlzdChsYWJlbCA9IFwiUlItVEIgKDIuNSUg4oCUIHJwb0IgQXNzYXkpXCIsICAgICBwaSA9IDAuMDI1LCBTZSA9IDAuOTUsIFNwID0gMC45OCwgUFBWX3RhcmdldCA9IDAuODAsIENfRk4gPSAxNSwgQ19GUCA9IDEwKSxcbiAgRGVuZ3VlXzMwcGN0ICAgPSBsaXN0KGxhYmVsID0gXCJEZW5ndWUgKDMwJSDigJQgTlMxL0lnTSBBVUZJKVwiLCAgIHBpID0gMC4zMDAsIFNlID0gMC44NSwgU3AgPSAwLjk1LCBQUFZfdGFyZ2V0ID0gMC44MCwgQ19GTiA9IDUsICBDX0ZQID0gOClcbilcblxuIyBDdXN0b20gZmFsbGJhY2sgcGFyYW1ldGVycyAodXNlZCB3aGVuIHByZXNldCA9PSBcIkN1c3RvbVwiKVxuU2UgPC0gMC45NTsgU3AgPC0gMC45ODsgUFBWX3RhcmdldCA8LSAwLjgwOyBDX0ZOIDwtIDE1OyBDX0ZQIDwtIDEwOyBwaV9jdXJyIDwtIDAuMDI1XG5hY3RpdmVfbGFiZWwgPC0gXCJDdXN0b20gQXNzYXlcIlxuXG5pZiAocHJlc2V0ICVpbiUgbmFtZXMocHJlc2V0cykpIHtcbiAgcCA8LSBwcmVzZXRzW1twcmVzZXRdXVxuICBTZSA8LSBwJFNlOyBTcCA8LSBwJFNwOyBQUFZfdGFyZ2V0IDwtIHAkUFBWX3RhcmdldFxuICBDX0ZOIDwtIHAkQ19GTjsgQ19GUCA8LSBwJENfRlA7IHBpX2N1cnIgPC0gcCRwaVxuICBhY3RpdmVfbGFiZWwgPC0gcCRsYWJlbFxufVxuXG4jIENvcmUgY2xvc2VkLWZvcm0gZGlhZ25vc3RpYyAmIGhhcm0gZnVuY3Rpb25zXG5jYWxjX21ldHJpY3MgPC0gZnVuY3Rpb24ocGksIFNlLCBTcCwgUFBWX3RhcmdldCwgQ19GTiwgQ19GUCkge1xuICBscl9wb3MgPC0gU2UgLyAoMSAtIFNwKVxuICBscl9uZWcgPC0gKDEgLSBTZSkgLyBTcFxuICBwcHYgPC0gKHBpICogU2UpIC8gKHBpICogU2UgKyAoMSAtIHBpKSAqICgxIC0gU3ApKVxuICBucHYgPC0gKCgxIC0gcGkpICogU3ApIC8gKCgxIC0gcGkpICogU3AgKyBwaSAqICgxIC0gU2UpKVxuICBwaV9taW4gPC0gKCgxIC0gU3ApICogUFBWX3RhcmdldCkgLyAoU2UgKiAoMSAtIFBQVl90YXJnZXQpICsgKDEgLSBTcCkgKiBQUFZfdGFyZ2V0KVxuICBmcF9wZXJfdHAgPC0gKCgxIC0gcGkpICogKDEgLSBTcCkpIC8gKHBpICogU2UpXG4gIGhhcm1fMTAwMCA8LSAxMDAwICogKHBpICogKDEgLSBTZSkgKiBDX0ZOICsgKDEgLSBwaSkgKiAoMSAtIFNwKSAqIENfRlApXG4gIHBfdCA8LSBDX0ZQIC8gKENfRlAgKyBDX0ZOKVxuICBsaXN0KFxuICAgIFBQViA9IHBwdiwgTlBWID0gbnB2LCBMUl9wb3MgPSBscl9wb3MsIExSX25lZyA9IGxyX25lZyxcbiAgICBwaV9taW4gPSBwaV9taW4sIEZQX3Blcl9UUCA9IGZwX3Blcl90cCxcbiAgICBIYXJtX3Blcl8xMDAwID0gaGFybV8xMDAwLCBwX3QgPSBwX3RcbiAgKVxufVxuXG4jIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLVxuIyAyLiBTdW1tYXJ5IFRhYmxlIEFjcm9zcyBUQiBBQ0YsIENoZXN0IENsaW5pYywgUlItVEIsIGFuZCBEZW5ndWUgUHJlc2V0c1xuIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cbnByZXNldF9yb3dzIDwtIGxhcHBseShuYW1lcyhwcmVzZXRzKSwgZnVuY3Rpb24obm0pIHtcbiAgcCA8LSBwcmVzZXRzW1tubV1dXG4gIG0gPC0gY2FsY19tZXRyaWNzKHAkcGksIHAkU2UsIHAkU3AsIHAkUFBWX3RhcmdldCwgcCRDX0ZOLCBwJENfRlApXG4gIGRhdGEuZnJhbWUoXG4gICAgU2V0dGluZyAgICAgID0gcCRsYWJlbCxcbiAgICBQcmV2X3BjdCAgICAgPSByb3VuZChwJHBpICogMTAwLCAxKSxcbiAgICBTZV9TcCAgICAgICAgPSBzcHJpbnRmKFwiJS4wZi8lLjBmJSVcIiwgcCRTZSAqIDEwMCwgcCRTcCAqIDEwMCksXG4gICAgTFJfcG9zICAgICAgID0gcm91bmQobSRMUl9wb3MsIDIpLFxuICAgIExSX25lZyAgICAgICA9IHJvdW5kKG0kTFJfbmVnLCA0KSxcbiAgICBQUFZfcGN0ICAgICAgPSByb3VuZChtJFBQViAqIDEwMCwgMiksXG4gICAgTlBWX3BjdCAgICAgID0gcm91bmQobSROUFYgKiAxMDAsIDIpLFxuICAgIHBpX21pbl9wY3QgICA9IHJvdW5kKG0kcGlfbWluICogMTAwLCAyKSxcbiAgICBGUF9wZXJfVFAgICAgPSByb3VuZChtJEZQX3Blcl9UUCwgMiksXG4gICAgSGFybV8xMDAwICAgID0gcm91bmQobSRIYXJtX3Blcl8xMDAwLCAxKSxcbiAgICBzdHJpbmdzQXNGYWN0b3JzID0gRkFMU0VcbiAgKVxufSlcbnN1bW1hcnlfdGJsIDwtIGRvLmNhbGwocmJpbmQsIHByZXNldF9yb3dzKVxuY2F0KFwiPT09IENyb3NzLVNldHRpbmcgU3VtbWFyeSBUYWJsZSAoVEIgU3BpbmUgJiBBVUZJIFByZXNldHMpID09PVxcblwiKVxucHJpbnQoc3VtbWFyeV90YmwsIHJvdy5uYW1lcyA9IEZBTFNFKVxuXG4jIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLVxuIyAzLiBQbG90IDE6IFBQViAmIE5QViB2cy4gUHJldmFsZW5jZSAoMC41JSB0byA1MCUpIHdpdGggcGlfbWluIENyb3Nzb3ZlclxuIyAgICBDbGVhbiBob3Jpem9udGFsIGxlZ2VuZCBBQk9WRSBwbG90OyBaRVJPIGNvbGxpZGluZyByaWdodC1lbmQgY3VydmUgbGFiZWxzXG4jIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLVxubV9hY3QgPC0gY2FsY19tZXRyaWNzKHBpX2N1cnIsIFNlLCBTcCwgUFBWX3RhcmdldCwgQ19GTiwgQ19GUClcbnByZXZfZ3JpZCA8LSBzZXEoMC4wMDUsIDAuNTAsIGJ5ID0gMC4wMDI1KVxuY3VydmVfZGYgPC0gcmJpbmQoXG4gIGRhdGEuZnJhbWUoXG4gICAgcHJldl9wY3QgPSBwcmV2X2dyaWQgKiAxMDAsXG4gICAgdmFsdWVfcGN0ID0gMTAwICogKHByZXZfZ3JpZCAqIFNlKSAvIChwcmV2X2dyaWQgKiBTZSArICgxIC0gcHJldl9ncmlkKSAqICgxIC0gU3ApKSxcbiAgICBNZXRyaWMgPSBcIlBvc2l0aXZlIFByZWRpY3RpdmUgVmFsdWUgKFBQVilcIlxuICApLFxuICBkYXRhLmZyYW1lKFxuICAgIHByZXZfcGN0ID0gcHJldl9ncmlkICogMTAwLFxuICAgIHZhbHVlX3BjdCA9IDEwMCAqICgoMSAtIHByZXZfZ3JpZCkgKiBTcCkgLyAoKDEgLSBwcmV2X2dyaWQpICogU3AgKyBwcmV2X2dyaWQgKiAoMSAtIFNlKSksXG4gICAgTWV0cmljID0gXCJOZWdhdGl2ZSBQcmVkaWN0aXZlIFZhbHVlIChOUFYpXCJcbiAgKVxuKVxuXG5waV9taW5fcGN0IDwtIG1fYWN0JHBpX21pbiAqIDEwMFxucHB2X3RndF9wY3QgPC0gUFBWX3RhcmdldCAqIDEwMFxuYW5uX3ggPC0gaWYgKHBpX21pbl9wY3QgPiAzMCkgcGlfbWluX3BjdCAtIDEuMiBlbHNlIHBpX21pbl9wY3QgKyAxLjJcbmFubl9oanVzdCA8LSBpZiAocGlfbWluX3BjdCA+IDMwKSAxIGVsc2UgMFxuYW5uX3kgPC0gaWYgKHBwdl90Z3RfcGN0ID4gNDUpIDI4IGVsc2UgNjVcblxucDEgPC0gZ2dwbG90KGN1cnZlX2RmLCBhZXMoeCA9IHByZXZfcGN0LCB5ID0gdmFsdWVfcGN0LCBjb2xvciA9IE1ldHJpYywgbGluZXR5cGUgPSBNZXRyaWMpKSArXG4gIGdlb21fbGluZShsaW5ld2lkdGggPSAxLjE1KSArXG4gIGdlb21faGxpbmUoeWludGVyY2VwdCA9IHBwdl90Z3RfcGN0LCBsaW5ldHlwZSA9IFwiZG90dGVkXCIsIGNvbG9yID0gXCIjNDc1NTY5XCIsIGxpbmV3aWR0aCA9IDAuNykgK1xuICBnZW9tX3ZsaW5lKHhpbnRlcmNlcHQgPSBwaV9taW5fcGN0LCBsaW5ldHlwZSA9IFwiZGFzaGVkXCIsIGNvbG9yID0gXCIjRDU1RTAwXCIsIGxpbmV3aWR0aCA9IDAuODUpICtcbiAgYW5ub3RhdGUoXCJwb2ludFwiLCB4ID0gcGlfbWluX3BjdCwgeSA9IHBwdl90Z3RfcGN0LCBjb2xvciA9IFwiI0Q1NUUwMFwiLCBzaXplID0gMy4yKSArXG4gIGFubm90YXRlKFxuICAgIFwibGFiZWxcIixcbiAgICB4ID0gYW5uX3gsIHkgPSBhbm5feSwgaGp1c3QgPSBhbm5faGp1c3QsXG4gICAgbGFiZWwgPSBzcHJpbnRmKFwicGlfbWluID0gJS4yZiUlXFxuKFRhcmdldCBQUFYgPSAlLjBmJSUpXCIsIHBpX21pbl9wY3QsIHBwdl90Z3RfcGN0KSxcbiAgICBzaXplID0gMy40LCBmaWxsID0gXCIjRkZGN0VEXCIsIGNvbG9yID0gXCIjOUEzNDEyXCIsIGxhYmVsLnNpemUgPSAwLjM1XG4gICkgK1xuICBzY2FsZV9jb2xvcl9tYW51YWwodmFsdWVzID0gYyhcbiAgICBcIlBvc2l0aXZlIFByZWRpY3RpdmUgVmFsdWUgKFBQVilcIiA9IFwiIzAwNzJCMlwiLFxuICAgIFwiTmVnYXRpdmUgUHJlZGljdGl2ZSBWYWx1ZSAoTlBWKVwiID0gXCIjMDA5RTczXCJcbiAgKSkgK1xuICBzY2FsZV9saW5ldHlwZV9tYW51YWwodmFsdWVzID0gYyhcbiAgICBcIlBvc2l0aXZlIFByZWRpY3RpdmUgVmFsdWUgKFBQVilcIiA9IFwic29saWRcIixcbiAgICBcIk5lZ2F0aXZlIFByZWRpY3RpdmUgVmFsdWUgKE5QVilcIiA9IFwibG9uZ2Rhc2hcIlxuICApKSArXG4gIHNjYWxlX3hfY29udGludW91cyhicmVha3MgPSBzZXEoMCwgNTAsIGJ5ID0gMTApLCBsYWJlbHMgPSBmdW5jdGlvbih4KSBwYXN0ZTAoeCwgXCIlXCIpKSArXG4gIHNjYWxlX3lfY29udGludW91cyhicmVha3MgPSBzZXEoMCwgMTAwLCBieSA9IDIwKSwgbGltaXRzID0gYygwLCAxMDQpLCBsYWJlbHMgPSBmdW5jdGlvbih4KSBwYXN0ZTAoeCwgXCIlXCIpKSArXG4gIGxhYnMoXG4gICAgdGl0bGUgPSBzcHJpbnRmKFwiUFBWICYgTlBWIHZzLiBQcmV2YWxlbmNlOiAlc1wiLCBhY3RpdmVfbGFiZWwpLFxuICAgIHN1YnRpdGxlID0gc3ByaW50ZihcIlNlID0gJS4xZiUlLCBTcCA9ICUuMWYlJSB8IExSKyA9ICUuMmYsIExSLSA9ICUuNGYgfCBBdCBwaSA9ICUuMWYlJTogUFBWID0gJS4yZiUlLCBGUC9UUCA9ICUuMmZcIixcbiAgICAgICAgICAgICAgICAgICAgICAgU2UgKiAxMDAsIFNwICogMTAwLCBtX2FjdCRMUl9wb3MsIG1fYWN0JExSX25lZyxcbiAgICAgICAgICAgICAgICAgICAgICAgcGlfY3VyciAqIDEwMCwgbV9hY3QkUFBWICogMTAwLCBtX2FjdCRGUF9wZXJfVFApLFxuICAgIHggPSBcIlByZS1UZXN0IERpc2Vhc2UgUHJldmFsZW5jZSAoJSlcIixcbiAgICB5ID0gXCJQcmVkaWN0aXZlIFZhbHVlICglKVwiLFxuICAgIGNvbG9yID0gTlVMTCwgbGluZXR5cGUgPSBOVUxMXG4gICkgK1xuICB0aGVtZV9taW5pbWFsKGJhc2Vfc2l6ZSA9IDEyKSArXG4gIHRoZW1lKFxuICAgIHBhbmVsLmJhY2tncm91bmQgPSBlbGVtZW50X3JlY3QoZmlsbCA9IFwiI0ZGRkZGRlwiLCBjb2xvciA9IE5BKSxcbiAgICBwbG90LmJhY2tncm91bmQgPSBlbGVtZW50X3JlY3QoZmlsbCA9IFwiI0ZGRkZGRlwiLCBjb2xvciA9IE5BKSxcbiAgICBsZWdlbmQucG9zaXRpb24gPSBcInRvcFwiLFxuICAgIGxlZ2VuZC5kaXJlY3Rpb24gPSBcImhvcml6b250YWxcIixcbiAgICBsZWdlbmQuYm94Lm1hcmdpbiA9IG1hcmdpbihiID0gNCksXG4gICAgcGxvdC50aXRsZSA9IGVsZW1lbnRfdGV4dChmYWNlID0gXCJib2xkXCIsIHNpemUgPSAxMyksXG4gICAgcGxvdC5zdWJ0aXRsZSA9IGVsZW1lbnRfdGV4dChzaXplID0gOS41LCBjb2xvciA9IFwiIzQ3NTU2OVwiKVxuICApXG5wcmludChwMSlcblxuIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cbiMgNC4gUGxvdCAyOiBGYWxzZSBQb3NpdGl2ZXMgcGVyIDEgVHJ1ZSBQb3NpdGl2ZSBEZXRlY3RlZCBBY3Jvc3MgU2V0dGluZ3NcbiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tXG5mcF9kZiA8LSByYmluZChcbiAgZGF0YS5mcmFtZShcbiAgICBTY2VuYXJpbyA9IGMoXG4gICAgICBcIlRCIEFDRiAoMSUpXFxuVHJpYWdlIFNlOTAvU3A3MFwiLFxuICAgICAgXCJUQiBBQ0YgKDElKVxcblhwZXJ0IFNlOTAvU3A5OFwiLFxuICAgICAgXCJSUi1UQiAoMi41JSlcXG5ycG9CIFNlOTUvU3A5OFwiLFxuICAgICAgXCJEZW5ndWUgKDMwJSlcXG5OUzEvSWdNIFNlODUvU3A5NVwiLFxuICAgICAgXCJUQiBDaGVzdCBDbGluaWMgKDIwJSlcXG5YcGVydCBTZTkwL1NwOThcIlxuICAgICksXG4gICAgRlBfcGVyX1RQID0gYyhcbiAgICAgICgoMSAtIDAuMDEwKSAqIDAuMzApIC8gKDAuMDEwICogMC45MCksXG4gICAgICAoKDEgLSAwLjAxMCkgKiAwLjAyKSAvICgwLjAxMCAqIDAuOTApLFxuICAgICAgKCgxIC0gMC4wMjUpICogMC4wMikgLyAoMC4wMjUgKiAwLjk1KSxcbiAgICAgICgoMSAtIDAuMzAwKSAqIDAuMDUpIC8gKDAuMzAwICogMC44NSksXG4gICAgICAoKDEgLSAwLjIwMCkgKiAwLjAyKSAvICgwLjIwMCAqIDAuOTApXG4gICAgKSxcbiAgICBSb2xlID0gYyhcIlRyaWFnZVwiLCBcIlJ1bGUtSW4gKExvdyBQcmV2KVwiLCBcIlJ1bGUtSW4gKFJSLVRCIFRyYXApXCIsIFwiUnVsZS1JbiAoQVVGSSlcIiwgXCJSdWxlLUluIChFbnJpY2hlZClcIilcbiAgKVxuKVxuZnBfZGYkU2NlbmFyaW8gPC0gZmFjdG9yKGZwX2RmJFNjZW5hcmlvLCBsZXZlbHMgPSByZXYoZnBfZGYkU2NlbmFyaW8pKVxuXG5wMiA8LSBnZ3Bsb3QoZnBfZGYsIGFlcyh4ID0gU2NlbmFyaW8sIHkgPSBGUF9wZXJfVFAsIGNvbG9yID0gUm9sZSkpICtcbiAgZ2VvbV9obGluZSh5aW50ZXJjZXB0ID0gMS4wLCBsaW5ldHlwZSA9IFwiZGFzaGVkXCIsIGNvbG9yID0gXCIjQjkxQzFDXCIsIGxpbmV3aWR0aCA9IDAuNzUpICtcbiAgZ2VvbV9zZWdtZW50KGFlcyh4ZW5kID0gU2NlbmFyaW8sIHkgPSAwLjA1LCB5ZW5kID0gRlBfcGVyX1RQKSwgbGluZXdpZHRoID0gMi4yLCBhbHBoYSA9IDAuODUpICtcbiAgZ2VvbV9wb2ludChzaXplID0gNC4yKSArXG4gIGdlb21fdGV4dChcbiAgICBhZXMobGFiZWwgPSBzcHJpbnRmKFwiJS4yZiBGUCAvIFRQXCIsIEZQX3Blcl9UUCkpLFxuICAgIGhqdXN0ID0gLTAuMjIsIHNpemUgPSAzLjUsIGZvbnRmYWNlID0gXCJib2xkXCIsIGNvbG9yID0gXCIjMUUyOTNCXCIsIHNob3cubGVnZW5kID0gRkFMU0VcbiAgKSArXG4gIGNvb3JkX2ZsaXAoKSArXG4gIHNjYWxlX3lfbG9nMTAoXG4gICAgYnJlYWtzID0gYygwLjEsIDAuNSwgMSwgNSwgMTAsIDUwKSxcbiAgICBsYWJlbHMgPSBjKFwiMC4xXCIsIFwiMC41XCIsIFwiMS4wXCIsIFwiNVwiLCBcIjEwXCIsIFwiNTBcIiksXG4gICAgbGltaXRzID0gYygwLjA1LCAxODApXG4gICkgK1xuICBzY2FsZV9jb2xvcl9tYW51YWwodmFsdWVzID0gYyhcbiAgICBcIlRyaWFnZVwiICAgICAgICAgICAgICAgPSBcIiMwMDcyQjJcIixcbiAgICBcIlJ1bGUtSW4gKExvdyBQcmV2KVwiICAgPSBcIiNFNjlGMDBcIixcbiAgICBcIlJ1bGUtSW4gKFJSLVRCIFRyYXApXCIgPSBcIiNENTVFMDBcIixcbiAgICBcIlJ1bGUtSW4gKEFVRkkpXCIgICAgICAgPSBcIiM3QzNBRURcIixcbiAgICBcIlJ1bGUtSW4gKEVucmljaGVkKVwiICAgPSBcIiMwMDlFNzNcIlxuICApKSArXG4gIGxhYnMoXG4gICAgdGl0bGUgPSBcIkZhbHNlLVBvc2l0aXZlIEJ1cmRlbiBBY3Jvc3MgUHJldmFsZW5jZSBTZXR0aW5ncyAoTG9nIFNjYWxlKVwiLFxuICAgIHN1YnRpdGxlID0gXCJSZWQgZGFzaGVkIGxpbmUgbWFya3MgRlAvVFAgPSAxLjAgKFBQViA9IDUwJSBib3VuZGFyeSk7IG5vdGUgdGhlIDI0eCBqdW1wIGZyb20gQ2hlc3QgQ2xpbmljIHRvIEFDRlwiLFxuICAgIHggPSBOVUxMLFxuICAgIHkgPSBcIkZhbHNlIFBvc2l0aXZlcyBwZXIgMSBUcnVlIFBvc2l0aXZlIERldGVjdGVkIChGUCAvIFRQLCBsb2cxMCBzY2FsZSlcIixcbiAgICBjb2xvciA9IE5VTExcbiAgKSArXG4gIHRoZW1lX21pbmltYWwoYmFzZV9zaXplID0gMTEuNSkgK1xuICB0aGVtZShcbiAgICBwYW5lbC5iYWNrZ3JvdW5kID0gZWxlbWVudF9yZWN0KGZpbGwgPSBcIiNGRkZGRkZcIiwgY29sb3IgPSBOQSksXG4gICAgcGxvdC5iYWNrZ3JvdW5kID0gZWxlbWVudF9yZWN0KGZpbGwgPSBcIiNGRkZGRkZcIiwgY29sb3IgPSBOQSksXG4gICAgbGVnZW5kLnBvc2l0aW9uID0gXCJ0b3BcIixcbiAgICBsZWdlbmQuZGlyZWN0aW9uID0gXCJob3Jpem9udGFsXCIsXG4gICAgcGxvdC50aXRsZSA9IGVsZW1lbnRfdGV4dChmYWNlID0gXCJib2xkXCIsIHNpemUgPSAxMyksXG4gICAgcGxvdC5zdWJ0aXRsZSA9IGVsZW1lbnRfdGV4dChzaXplID0gOS41LCBjb2xvciA9IFwiIzQ3NTU2OVwiKVxuICApXG5wcmludChwMikifQ==
+</script>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Pure standard-library Python reproducing exact <span class="math inline">\text{PPV}</span>, <span class="math inline">\text{NPV}</span>, <span class="math inline">\pi_{\min}</span>, <span class="math inline">\text{LR}^+</span>, <span class="math inline">\text{LR}^-</span>, <span class="math inline">\text{FP}/\text{TP}</span>, and <span class="math inline">H_{1000}(\pi)</span> across all four presets with automated parity assertions.</p>
+<div>
+<div id="pyodide-2" class="exercise-cell">
+
+</div>
+<script type="pyodide-2-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IG1hdGhcblxucHJlc2V0cyA9IFtcbiAgICB7XCJuYW1lXCI6IFwiVEIgQUNGICgxJSDigJQgVHJpYWdlIFRQUClcIiwgICAgIFwicGlcIjogMC4wMTAsIFwiU2VcIjogMC45MCwgXCJTcFwiOiAwLjcwLCBcIlBQVl90YXJnZXRcIjogMC4xMCwgXCJDX0ZOXCI6IDIwLjAsIFwiQ19GUFwiOiAxLjB9LFxuICAgIHtcIm5hbWVcIjogXCJUQiBDaGVzdCBDbGluaWMgKDIwJSDigJQgWHBlcnQpXCIsIFwicGlcIjogMC4yMDAsIFwiU2VcIjogMC45MCwgXCJTcFwiOiAwLjk4LCBcIlBQVl90YXJnZXRcIjogMC44MCwgXCJDX0ZOXCI6IDEwLjAsIFwiQ19GUFwiOiAyLjB9LFxuICAgIHtcIm5hbWVcIjogXCJSUi1UQiAoMi41JSDigJQgcnBvQiBBc3NheSlcIiwgICAgIFwicGlcIjogMC4wMjUsIFwiU2VcIjogMC45NSwgXCJTcFwiOiAwLjk4LCBcIlBQVl90YXJnZXRcIjogMC44MCwgXCJDX0ZOXCI6IDE1LjAsIFwiQ19GUFwiOiAxMC4wfSxcbiAgICB7XCJuYW1lXCI6IFwiRGVuZ3VlICgzMCUg4oCUIE5TMS9JZ00gQVVGSSlcIiwgICBcInBpXCI6IDAuMzAwLCBcIlNlXCI6IDAuODUsIFwiU3BcIjogMC45NSwgXCJQUFZfdGFyZ2V0XCI6IDAuODAsIFwiQ19GTlwiOiA1LjAsICBcIkNfRlBcIjogOC4wfSxcbl1cblxuZGVmIGNvbXB1dGVfbWV0cmljcyhwaSwgc2UsIHNwLCBwcHZfdGFyZ2V0LCBjX2ZuLCBjX2ZwKTpcbiAgICBscl9wb3MgPSBzZSAvICgxLjAgLSBzcClcbiAgICBscl9uZWcgPSAoMS4wIC0gc2UpIC8gc3BcbiAgICBvX3ByZSA9IHBpIC8gKDEuMCAtIHBpKVxuICAgIHBwdiA9IChwaSAqIHNlKSAvIChwaSAqIHNlICsgKDEuMCAtIHBpKSAqICgxLjAgLSBzcCkpXG4gICAgbnB2ID0gKCgxLjAgLSBwaSkgKiBzcCkgLyAoKDEuMCAtIHBpKSAqIHNwICsgcGkgKiAoMS4wIC0gc2UpKVxuICAgIHBpX21pbiA9ICgoMS4wIC0gc3ApICogcHB2X3RhcmdldCkgLyAoc2UgKiAoMS4wIC0gcHB2X3RhcmdldCkgKyAoMS4wIC0gc3ApICogcHB2X3RhcmdldClcbiAgICBmcF9wZXJfdHAgPSAoKDEuMCAtIHBpKSAqICgxLjAgLSBzcCkpIC8gKHBpICogc2UpXG4gICAgaGFybV8xMDAwID0gMTAwMC4wICogKHBpICogKDEuMCAtIHNlKSAqIGNfZm4gKyAoMS4wIC0gcGkpICogKDEuMCAtIHNwKSAqIGNfZnApXG4gICAgcF90ID0gY19mcCAvIChjX2ZwICsgY19mbilcblxuICAgICMgRXhhY3QgYWxnZWJyYWljIHBhcml0eSBhc3NlcnRpb25zXG4gICAgYXNzZXJ0IG1hdGguaXNjbG9zZShwcHYsIChvX3ByZSAqIGxyX3BvcykgLyAoMS4wICsgb19wcmUgKiBscl9wb3MpLCByZWxfdG9sPTFlLTEyKVxuICAgIGFzc2VydCBtYXRoLmlzY2xvc2UobnB2LCAxLjAgLyAoMS4wICsgb19wcmUgKiBscl9uZWcpLCByZWxfdG9sPTFlLTEyKVxuICAgIGFzc2VydCBtYXRoLmlzY2xvc2UoZnBfcGVyX3RwLCAoMS4wIC0gcHB2KSAvIHBwdiwgcmVsX3RvbD0xZS0xMilcbiAgICByZXR1cm4ge1xuICAgICAgICBcIkxSX3Bvc1wiOiBscl9wb3MsIFwiTFJfbmVnXCI6IGxyX25lZywgXCJQUFZcIjogcHB2LCBcIk5QVlwiOiBucHYsXG4gICAgICAgIFwicGlfbWluXCI6IHBpX21pbiwgXCJGUF9wZXJfVFBcIjogZnBfcGVyX3RwLCBcIkhhcm1fMTAwMFwiOiBoYXJtXzEwMDAsIFwicF90XCI6IHBfdFxuICAgIH1cblxuaGVhZGVyID0gZlwieydTZXR0aW5nJzo8MzB9IHsnUHJldic6PjZ9IHsnTFIrJzo+N30geydMUi0nOj44fSB7J1BQVic6Pjh9IHsnTlBWJzo+OH0geydwaV9taW4nOj44fSB7J0ZQL1RQJzo+N30geydIXzEwMDAnOj44fVwiXG5wcmludChcIj09PSBQeXRob24gUGFyaXR5IFZlcmlmaWNhdGlvbiAoTW9kdWxlIDYzIFByZXNldHMpID09PVwiKVxucHJpbnQoaGVhZGVyKVxucHJpbnQoXCItXCIgKiBsZW4oaGVhZGVyKSlcbmZvciBwIGluIHByZXNldHM6XG4gICAgbSA9IGNvbXB1dGVfbWV0cmljcyhwW1wicGlcIl0sIHBbXCJTZVwiXSwgcFtcIlNwXCJdLCBwW1wiUFBWX3RhcmdldFwiXSwgcFtcIkNfRk5cIl0sIHBbXCJDX0ZQXCJdKVxuICAgIHByaW50KFxuICAgICAgICBmXCJ7cFsnbmFtZSddOjwzMH0gXCJcbiAgICAgICAgZlwie3BbJ3BpJ10qMTAwOj41LjFmfSUgXCJcbiAgICAgICAgZlwie21bJ0xSX3BvcyddOj43LjJmfSBcIlxuICAgICAgICBmXCJ7bVsnTFJfbmVnJ106PjguNGZ9IFwiXG4gICAgICAgIGZcInttWydQUFYnXSoxMDA6PjcuMmZ9JSBcIlxuICAgICAgICBmXCJ7bVsnTlBWJ10qMTAwOj43LjJmfSUgXCJcbiAgICAgICAgZlwie21bJ3BpX21pbiddKjEwMDo+Ny4yZn0lIFwiXG4gICAgICAgIGZcInttWydGUF9wZXJfVFAnXTo+Ny4yZn0gXCJcbiAgICAgICAgZlwie21bJ0hhcm1fMTAwMCddOj44LjFmfVwiXG4gICAgKVxuXG4jIFZlcmlmeSBSUi1UQiBQUFYgdHJhcCBhdCAyLjAlLCAyLjUlLCAzLjAlIChTZSA9IDAuOTUsIFNwID0gMC45OClcbnByaW50KFwiXFxuPT09IFJSLVRCIFBQViBUcmFwIFZlcmlmaWNhdGlvbiAoU2UgPSA5NSUsIFNwID0gOTglKSA9PT1cIilcbmZvciBwaV9yciBpbiBbMC4wMjAsIDAuMDI1LCAwLjAzMF06XG4gICAgbSA9IGNvbXB1dGVfbWV0cmljcyhwaV9yciwgMC45NSwgMC45OCwgMC44MCwgMTUuMCwgMTAuMClcbiAgICBwcmludChmXCJwaSA9IHtwaV9ycioxMDA6NC4xZn0lIC0+IFBQViA9IHttWydQUFYnXSoxMDA6NS4yZn0lIHwgTlBWID0ge21bJ05QViddKjEwMDo2LjJmfSUgfCBGUC9UUCA9IHttWydGUF9wZXJfVFAnXTouMmZ9IHwgcGlfbWluKDgwJSkgPSB7bVsncGlfbWluJ10qMTAwOi4yZn0lXCIpXG5wcmludChcIlxcbkFsbCBjbG9zZWQtZm9ybSBCYXllcywgTFIsIGFuZCBGUC9UUCBwYXJpdHkgYXNzZXJ0aW9ucyBQQVNTRUQuXCIpIn0=
+</script>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Standalone Stata 17/18 verification script computing <span class="math inline">\pi_{\min}</span>, <span class="math inline">\text{PPV}/\text{NPV}</span> curves across <span class="math inline">\pi \in [0.5\%, 50\%]</span>, likelihood ratios, <span class="math inline">\text{FP}/\text{TP}</span>, and harm-weighted expected loss <span class="math inline">H_{1000}(\pi)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>* ==============================================================================</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>* Module 63: Harm Asymmetry, Likelihood Ratios &amp; Prevalence-Tied Deployment (pi_min)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>* Standalone Stata 17/18 Parity Verification Script</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>* ==============================================================================</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">version</span> 17.0</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span> <span class="ot">all</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> <span class="kw">more</span> <span class="kw">off</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>* ------------------------------------------------------------------------------</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>* 1. Preset Summary Table: TB ACF (1%), TB Chest Clinic (20%), RR-TB (2.5%), Dengue (30%)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>* ------------------------------------------------------------------------------</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>input str28 setting <span class="kw">double</span>(<span class="kw">pi</span> se sp ppv_target c_fn c_fp)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="st">"TB ACF (1% — Triage TPP)"</span>      0.010 0.90 0.70 0.10 20 1</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="st">"TB Chest Clinic (20% — Xpert)"</span> 0.200 0.90 0.98 0.80 10 2</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="st">"RR-TB (2.5% — rpoB Assay)"</span>     0.025 0.95 0.98 0.80 15 10</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="st">"Dengue (30% — NS1/IgM AUFI)"</span>   0.300 0.85 0.95 0.80  5 8</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> lr_pos    = se / (1 - sp)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> lr_neg    = (1 - se) / sp</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> ppv       = (<span class="kw">pi</span> * se) / (<span class="kw">pi</span> * se + (1 - <span class="kw">pi</span>) * (1 - sp))</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> npv       = ((1 - <span class="kw">pi</span>) * sp) / ((1 - <span class="kw">pi</span>) * sp + <span class="kw">pi</span> * (1 - se))</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> pi_min    = ((1 - sp) * ppv_target) / (se * (1 - ppv_target) + (1 - sp) * ppv_target)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> fp_per_tp = ((1 - <span class="kw">pi</span>) * (1 - sp)) / (<span class="kw">pi</span> * se)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> harm_1000 = 1000 * (<span class="kw">pi</span> * (1 - se) * c_fn + (1 - <span class="kw">pi</span>) * (1 - sp) * c_fp)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> p_t       = c_fp / (c_fp + c_fn)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="kw">format</span> <span class="kw">pi</span> ppv npv pi_min p_t %6.4f</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="kw">format</span> lr_pos fp_per_tp %6.2f</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="kw">format</span> lr_neg %6.4f</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="kw">format</span> harm_1000 %7.1f</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"=== MODULE 63 STATA PARITY TABLE (PRESETS) ==="</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="ot">list</span> setting <span class="kw">pi</span> lr_pos lr_neg ppv npv pi_min fp_per_tp harm_1000, <span class="kw">noobs</span> <span class="kw">clean</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>* ------------------------------------------------------------------------------</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>* 2. Continuous PPV/NPV &amp; Harm-Weighted Loss Curve (RR-TB rpoB: Se=0.95, Sp=0.98)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>* ------------------------------------------------------------------------------</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> <span class="kw">obs</span> 100</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> <span class="kw">pi</span> = 0.005 + (<span class="dt">_n</span> - 1) * (0.50 - 0.005) / 99</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> s_se = 0.95</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> s_sp = 0.98</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> s_ppvt = 0.80</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> s_cfn = 15</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> s_cfp = 10</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="fu">scalar</span> s_pi_min = ((1 - s_sp) * s_ppvt) / (s_se * (1 - s_ppvt) + (1 - s_sp) * s_ppvt)</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> ppv_pct   = 100 * (<span class="kw">pi</span> * s_se) / (<span class="kw">pi</span> * s_se + (1 - <span class="kw">pi</span>) * (1 - s_sp))</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> npv_pct   = 100 * ((1 - <span class="kw">pi</span>) * s_sp) / ((1 - <span class="kw">pi</span>) * s_sp + <span class="kw">pi</span> * (1 - s_se))</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">double</span> harm_1000 = 1000 * (<span class="kw">pi</span> * (1 - s_se) * s_cfn + (1 - <span class="kw">pi</span>) * (1 - s_sp) * s_cfp)</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"RR-TB rpoB pi_min (for PPV_target = 80%): "</span> %6.2f (100 * s_pi_min) <span class="st">"%"</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="ot">list</span> <span class="kw">pi</span> ppv_pct npv_pct harm_1000 <span class="kw">if</span> <span class="fu">inlist</span>(<span class="dt">_n</span>, 1, 5, 16, 40, 100), <span class="kw">noobs</span> <span class="kw">clean</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<section id="sec-break-it" class="level3">
+<h3 class="anchored" data-anchor-id="sec-break-it">“Break It” — How Much Specificity Does RR-TB Really Need at 2.5% Prevalence?</h3>
+<p>Sweep specificity from <code>90%</code> to <code>99.9%</code> at true RR-TB prevalence <span class="math inline">\pi = 2.5\%</span> (<span class="math inline">\text{Se} = 95\%</span>, <span class="math inline">\text{PPV}_{\text{target}} = 80\%</span>) to see how sharply the false-positive burden responds to tiny shifts in specificity:</p>
+<div>
+<div id="webr-3" class="exercise-cell">
+
+</div>
+<script type="webr-3-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3B0aW9ucyh3aWR0aCA9IDk1KVxuc3BfZ3JpZCA8LSBjKDAuOTAsIDAuOTUsIDAuOTgsIDAuOTksIDAuOTk0LCAwLjk5NSwgMC45OTkpXG5zZV9yciA8LSAwLjk1OyBwaV9yciA8LSAwLjAyNTsgcHB2X3RndCA8LSAwLjgwXG5cbnN3ZWVwX2RmIDwtIGRhdGEuZnJhbWUoXG4gIFNwX3BjdCAgICAgID0gc3BfZ3JpZCAqIDEwMCxcbiAgTFJfcG9zICAgICAgPSByb3VuZChzZV9yciAvICgxIC0gc3BfZ3JpZCksIDEpLFxuICBQUFZfYXRfMi41ICA9IHJvdW5kKDEwMCAqIChwaV9yciAqIHNlX3JyKSAvIChwaV9yciAqIHNlX3JyICsgKDEgLSBwaV9ycikgKiAoMSAtIHNwX2dyaWQpKSwgMiksXG4gIEZQX3Blcl9UUCAgID0gcm91bmQoKCgxIC0gcGlfcnIpICogKDEgLSBzcF9ncmlkKSkgLyAocGlfcnIgKiBzZV9yciksIDIpLFxuICBwaV9taW5fODAgICA9IHJvdW5kKDEwMCAqICgoMSAtIHNwX2dyaWQpICogcHB2X3RndCkgLyAoc2VfcnIgKiAoMSAtIHBwdl90Z3QpICsgKDEgLSBzcF9ncmlkKSAqIHBwdl90Z3QpLCAyKSxcbiAgR2F0ZV9TdGF0dXMgPSBpZmVsc2UoKCgxIC0gc3BfZ3JpZCkgKiBwcHZfdGd0KSAvIChzZV9yciAqICgxIC0gcHB2X3RndCkgKyAoMSAtIHNwX2dyaWQpICogcHB2X3RndCkgPD0gcGlfcnIsXG4gICAgICAgICAgICAgICAgICAgICAgIFwiUEFTUyAoU3RhbmRhbG9uZSBSdWxlLUluKVwiLCBcIkZBSUwgKE5lZWRzIENvbmZpcm1hdG9yeSBUZXN0KVwiKVxuKVxucHJpbnQoc3dlZXBfZGYsIHJvdy5uYW1lcyA9IEZBTFNFKSJ9
+</script>
+</div>
+<hr>
+</section>
+</section>
+<section id="sec-stage5" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stage5">Stage 5: Diagnostic Stress-Test</h2>
+<p>Before approving any diagnostic assay for field or hospital deployment, run this four-step prevalence-and-harm stress-test:</p>
+<ol type="1">
+<li><strong>The <span class="math inline">\pi_{\min}</span> Deployment Gate:</strong> Compute <span class="math inline">\pi_{\min}</span> at the clinically defensible <span class="math inline">\text{PPV}_{\text{target}} = p_t = C_{\text{FP}} / (C_{\text{FP}} + C_{\text{FN}})</span>. If local prevalence <span class="math inline">\pi &lt; \pi_{\min}</span>, the assay <strong>cannot</strong> be used as a standalone rule-in trigger—it requires either upstream triage enrichment or confirmatory reflex testing.</li>
+<li><strong>Harm-Ratio Elicitation (<span class="math inline">r = C_{\text{FP}}/C_{\text{FN}}</span>):</strong> Explicitly document whether the clinical consequence of a false positive (e.g., 18-month MDR-TB regimen toxicity, or withholding doxycycline in a patient with scrub typhus misdiagnosed as dengue) is minor (<span class="math inline">r \le 0.10</span>, triage regime) or severe (<span class="math inline">r \ge 0.50</span>, rule-in regime).</li>
+<li><strong>Operational <span class="math inline">\text{FP}/\text{TP}</span> Capacity Audit:</strong> Multiply expected false positives per true positive by monthly test volume. In TB Active Case Finding (<span class="math inline">\pi = 1\%</span>), a WHO-compliant triage test (<span class="math inline">\text{Se}=90\%, \text{Sp}=70\%</span>) yields <code>33.0</code> false positives per true case—acceptable <em>only</em> because the downstream action is a rapid confirmatory Xpert Ultra test (not 6 months of empiric anti-TB drugs), cutting Xpert cartridge consumption by ~70% while enriching prevalence from <code>1%</code> to <code>2.94%</code>.</li>
+<li><strong>Role-Mismatched Gate Detection:</strong> Flag any protocol that applies a triage gate (<span class="math inline">\text{Sp} = 70\%</span>) to an immediate treatment trigger, or rejects a therapy accelerator (such as Urine LF-LAM in hospitalized HIV with <span class="math inline">\text{CD4} &lt; 200</span>) solely because its sensitivity is <span class="math inline">45\text{--}55\%</span> despite <span class="math inline">\text{Sp} \ge 95\%</span> and life-saving same-day treatment acceleration.</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Diagnostic Signal</th>
+<th style="text-align: left;">Broken Decision Principle</th>
+<th style="text-align: left;">Recommended Upgrade Path</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\pi &lt; \pi_{\min}</span> for a rule-in assay (e.g., RR-TB at 2.5% with <span class="math inline">\text{Sp}=98\%</span>)</td>
+<td style="text-align: left;">PPV collapses below <span class="math inline">p_t</span>; <span class="math inline">\text{FP}/\text{TP} \approx 0.8\text{--}1.0+</span></td>
+<td style="text-align: left;">Mandate reflex confirmation (repeat molecular test, phenotypic DST, or tNGS) before regimen switch</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High-sensitivity triage used directly to start toxic therapy</td>
+<td style="text-align: left;"><span class="math inline">C_{\text{FP}}</span> ignored; massive overtreatment</td>
+<td style="text-align: left;">Insert high-specificity rule-in confirmation (two-stage cascade)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Therapy accelerator rejected for <span class="math inline">\text{Se} \approx 50\%</span></td>
+<td style="text-align: left;">Confusing rule-out gate with rule-in accelerator</td>
+<td style="text-align: left;">Deploy positive call for immediate same-day therapy; pair negative call with full diagnostic workup</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dengue NS1/IgM with <span class="math inline">\text{Sp}</span> LCI <span class="math inline">&lt; 95\%</span> used to stop antibiotics</td>
+<td style="text-align: left;">Misclassifying bacterial AUFI (scrub typhus/leptospirosis) as viral</td>
+<td style="text-align: left;">Require <span class="math inline">\text{Sp}</span> LCI <span class="math inline">\ge 95\%</span> and never withhold empiric doxycycline in severe undifferentiated fever</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="sec-stage6" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stage6">Stage 6: Peer-Review Audit Lab</h2>
+<p>Read the following excerpt from a submitted global-health diagnostic implementation manuscript and formulate a rigorous methodological critique before expanding the target rebuttal.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Manuscript Excerpt Under Review
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<blockquote class="blockquote">
+<p><strong>Methods &amp; Results (Excerpt):</strong> <em>“In a district-wide active case-finding (ACF) program (<span class="math inline">\pi = 1.0\%</span> bacteriologically confirmed TB; RR-TB prevalence <span class="math inline">2.5\%</span> among new TB cases), we evaluated a rapid molecular rpoB assay (<span class="math inline">\text{Se} = 95\%</span>, <span class="math inline">\text{Sp} = 98\%</span>) and a urine LF-LAM assay in hospitalized HIV patients with <span class="math inline">\text{CD4} &lt; 200</span> (<span class="math inline">\text{Se} = 48\%</span>, <span class="math inline">\text{Sp} = 96\%</span>). Because the rpoB assay demonstrated 98% specificity, we concluded that all positive rpoB results in newly diagnosed TB patients should immediately trigger a full second-line MDR-TB regimen without confirmatory testing. Conversely, because urine LF-LAM achieved only 48% sensitivity, we recommended removing LF-LAM from inpatient HIV care as clinically unusable. Finally, in our companion AUFI febrile-ward protocol (<span class="math inline">\pi_{\text{dengue}} = 30\%</span>), we adopted a rapid dengue IgM assay with <span class="math inline">\text{Sp} = 84\%</span> (95% CI: 78–89%) to rule in dengue and discontinue empiric doxycycline.”</em></p>
+</blockquote>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Target Methodological Rebuttal (Statistical Reviewer Report)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>The RR-TB PPV Trap (<span class="math inline">\pi = 2.5\% &lt; \pi_{\min} = 7.77\%</span>):</strong> At <span class="math inline">\text{Se} = 95\%</span> and <span class="math inline">\text{Sp} = 98\%</span> (<span class="math inline">\text{LR}^+ = 47.50</span>), deploying the <em>rpoB</em> assay in a <span class="math inline">2.5\%</span> prevalence population yields <span class="math inline">\text{PPV} = 54.91\%</span> (<code>0.82</code> false positives per true positive). Initiating second-line MDR-TB therapy without confirmatory testing would overtreat nearly half of all positive-calling patients with a toxic, prolonged regimen. To achieve <span class="math inline">\text{PPV} \ge 80\%</span> standalone at <span class="math inline">\pi = 2.5\%</span>, specificity would need to reach <span class="math inline">\text{Sp}_{\min} = 99.39\%</span>. The authors must mandate confirmatory repeat testing, phenotypic DST, or tNGS for low-prevalence RR-TB calls.</li>
+<li><strong>Misclassifying an Early Therapy Accelerator (Urine LF-LAM):</strong> Rejecting LF-LAM in hospitalized HIV patients (<span class="math inline">\text{CD4} &lt; 200</span>) because <span class="math inline">\text{Se} = 48\%</span> conflates a <strong>rule-out triage gate</strong> with a <strong>high-specificity therapy accelerator</strong>. With <span class="math inline">\text{Sp} = 96\%</span> (<span class="math inline">\text{LR}^+ = 12.0</span>) in a high-prevalence, high-mortality inpatient HIV cohort (<span class="math inline">\pi \approx 20\text{--}30\%</span>), a positive LF-LAM yields <span class="math inline">\text{PPV} = 75\%\text{--}84\%</span> and accelerates life-saving same-day anti-TB therapy in patients who often cannot produce sputum. LF-LAM should be retained as a rapid rule-in accelerator, with negative results followed by standard sputum/extrapulmonary workup.</li>
+<li><strong>Unsafe AUFI Rule-In Gate (Dengue IgM <span class="math inline">\text{Sp} = 84\%</span>):</strong> Using a dengue assay with <span class="math inline">\text{Sp} = 84\%</span> (far below the <span class="math inline">\text{Sp}</span> LCI <span class="math inline">\ge 95\%</span> rule-in gate) to discontinue empiric doxycycline creates a severe asymmetric harm hazard. At <span class="math inline">\pi = 30\%</span> dengue prevalence (say <span class="math inline">\text{Se} = 85\%</span>), <span class="math inline">\text{PPV} = \frac{0.30 \times 0.85}{0.30 \times 0.85 + 0.70 \times 0.16} = 69.5\%</span>: nearly one in three patients labeled “dengue” actually has another febrile etiology—such as <strong>scrub typhus</strong> or <strong>leptospirosis</strong>—where stopping doxycycline carries substantial mortality risk.</li>
+</ol>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="sec-references" class="level2">
+<h2 class="anchored" data-anchor-id="sec-references">Consolidated References</h2>
+<section id="diagnostic-decision-theory-likelihood-ratios-harm-asymmetry" class="level3">
+<h3 class="anchored" data-anchor-id="diagnostic-decision-theory-likelihood-ratios-harm-asymmetry">Diagnostic Decision Theory, Likelihood Ratios &amp; Harm Asymmetry</h3>
+<ol type="1">
+<li><strong>Pauker, S. G., &amp; Kassirer, J. P.</strong> (1980). The threshold approach to clinical decision making. <em>New England Journal of Medicine</em>, 302(20), 1109–1117. (Foundational derivation of test-treatment thresholds from <span class="math inline">C_{\text{FP}}/C_{\text{FN}}</span> harm ratios and <span class="math inline">\text{LR}^+/\text{LR}^-</span>.)</li>
+<li><strong>Pepe, M. S.</strong> (2003). <em>The Statistical Evaluation of Medical Tests for Classification and Prediction</em>. Oxford University Press. (Formal treatment of ROC operating-point slopes, predictive values, and prevalence-dependent clinical utility.)</li>
+<li><strong>Jaeschke, R., Guyatt, G. H., &amp; Sackett, D. L.</strong> (1994). Users’ guides to the medical literature: III. How to use an article about a diagnostic test. <em>JAMA</em>, 271(9), 703–707. (Likelihood ratio formulation of Bayes’ rule for bedside clinical reasoning.)</li>
+<li><strong>Vickers, A. J., &amp; Elkin, E. B.</strong> (2006). Decision curve analysis: a novel method for evaluating prediction models. <em>Medical Decision Making</em>, 26(6), 565–574. (Direct connection between threshold probability <span class="math inline">p_t</span>, harm ratio <span class="math inline">C_{\text{FP}}/C_{\text{FN}}</span>, and net benefit.)</li>
+</ol>
+</section>
+<section id="tb-aufi-target-product-profiles-and-clinical-deployment" class="level3">
+<h3 class="anchored" data-anchor-id="tb-aufi-target-product-profiles-and-clinical-deployment">TB &amp; AUFI Target Product Profiles and Clinical Deployment</h3>
+<ol start="5" type="1">
+<li><strong>World Health Organization.</strong> (2024). <em>Target product profiles for tuberculosis diagnosis and detection of drug resistance</em>. Geneva: WHO. (WHO TPP gates for high-sensitivity TB triage <span class="math inline">\text{Se} \ge 90\%/\text{Sp} \ge 70\%</span> and high-specificity confirmatory/DST assays <span class="math inline">\text{Sp} \ge 98\%</span>.)</li>
+<li><strong>World Health Organization.</strong> (2019). <em>Lateral flow urine lipoarabinomannan assay (LF-LAM) for the diagnosis of active tuberculosis in people living with HIV: Policy update</em>. Geneva: WHO. (Evidence base for LF-LAM as an early therapy accelerator in hospitalized HIV patients with <span class="math inline">\text{CD4} &lt; 200\text{ cells}/\mu\text{L}</span>.)</li>
+<li><strong>FIND / WHO.</strong> (2023). <em>Target product profiles for point-of-care diagnostics for acute febrile illness and malaria</em>. Geneva: FIND/WHO. (Role-specific <span class="math inline">\text{Se}/\text{Sp}</span> gates for <em>P. falciparum</em> <span class="math inline">\ge 200</span> p/<span class="math inline">\mu</span>L RDTs, dengue NS1/IgM <span class="math inline">\text{Sp}</span> LCI <span class="math inline">\ge 95\%</span>, and bacterial AUFI therapy accelerators.)</li>
+</ol>
+
+
+<script type="webr-data">
+eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsImdncGxvdDIiLCJkcGx5ciIsInBsb3RseSJdLCJyZXBvcyI6W119LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
+</script>
+<script type="pyodide-data">
+eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIiwibnVtcHkiLCJzY2lweSIsInBhbmRhcyIsIm1hdHBsb3RsaWIiLCJwbG90bHkiXX19
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0zIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8zO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzMgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8zID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8zLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoicHlvZGlkZS0yIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfcHlvZGlkZV9lZGl0b3JfMiA9IHtcbiAgY29uc3QgeyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInB5b2RpZGUtMi1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGBweW9kaWRlLTItY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgUHlvZGlkZUV4ZXJjaXNlRWRpdG9yKFxuICAgIHB5b2RpZGVPanMucHlvZGlkZVByb21pc2UsXG4gICAgYmxvY2suY29kZSxcbiAgICBvcHRpb25zXG4gICk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fcHlvZGlkZV92YWx1ZV8yID0gcHlvZGlkZU9qcy5wcm9jZXNzKF9weW9kaWRlX2VkaXRvcl8yLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMS1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTEtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMSwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItcHJlbHVkZSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IndlYlJPanMgPSB7XG4gIGNvbnN0IHsgV2ViUiwgQ2hhbm5lbFR5cGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWUuV2ViUjtcbiAgY29uc3Qge1xuICAgIFdlYlJFdmFsdWF0b3IsXG4gICAgV2ViUkVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gd2ViUiBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICAvLyBJbml0aWFsaXNlIHdlYlIgYW5kIHNldHVwIGZvciBSIGNvZGUgZXZhbHVhdGlvblxuICBsZXQgd2ViUlByb21pc2UgPSAoYXN5bmMgKHdlYlIpID0+IHtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHdlYlJgO1xuICAgIGF3YWl0IHdlYlIuaW5pdCgpO1xuXG4gICAgLy8gSW5zdGFsbCBwcm92aWRlZCBsaXN0IG9mIHBhY2thZ2VzXG4gICAgLy8gRW5zdXJlIHdlYlIgZGVmYXVsdCByZXBvIGlzIGluY2x1ZGVkXG4gICAgZGF0YS5wYWNrYWdlcy5yZXBvcy5wdXNoKFwiaHR0cHM6Ly9yZXBvLnItd2FzbS5vcmdcIilcbiAgICBhd2FpdCBkYXRhLnBhY2thZ2VzLnBrZ3MubWFwKChwa2cpID0+ICgpID0+IHtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogJHtwa2d9YDtcbiAgICAgIHJldHVybiB3ZWJSLmV2YWxSVm9pZChgXG4gICAgICAgIHdlYnI6Omluc3RhbGwocGtnLCByZXBvcyA9IHJlcG9zKVxuICAgICAgICBsaWJyYXJ5KHBrZywgY2hhcmFjdGVyLm9ubHkgPSBUUlVFKVxuICAgICAgYCwgeyBlbnY6IHtcbiAgICAgICAgcGtnOiBwa2csXG4gICAgICAgIHJlcG9zOiBkYXRhLnBhY2thZ2VzLnJlcG9zLFxuICAgICAgfX0pO1xuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgLy8gRG93bmxvYWQgYW5kIGluc3RhbGwgcmVzb3VyY2VzXG4gICAgYXdhaXQgZmlsZXMubWFwKChmaWxlKSA9PiBhc3luYyAoKSA9PiB7XG4gICAgICBjb25zdCBuYW1lID0gZmlsZS5zdWJzdHJpbmcoZmlsZS5sYXN0SW5kZXhPZignLycpICsgMSk7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHJlc291cmNlOiAke25hbWV9YDtcbiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goZmlsZSk7XG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgQ2FuJ3QgZG93bmxvYWQgXFxgJHtmaWxlfVxcYC4gRXJyb3IgJHtyZXNwb25zZS5zdGF0dXN9OiBcIiR7cmVzcG9uc2Uuc3RhdHVzVGV4dH1cIi5gKTtcbiAgICAgIH1cbiAgICAgIGNvbnN0IGRhdGEgPSBhd2FpdCByZXNwb25zZS5hcnJheUJ1ZmZlcigpO1xuXG4gICAgICAvLyBTdG9yZSBVUkxzIGluIHRoZSBjd2Qgd2l0aG91dCBhbnkgc3ViZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgaWYgKGZpbGUuaW5jbHVkZXMoXCI6Ly9cIikpIHtcbiAgICAgICAgZmlsZSA9IG5hbWU7XG4gICAgICB9XG5cbiAgICAgIC8vIENvbGxhcHNlIGhpZ2hlciBkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBmaWxlID0gY29sbGFwc2VQYXRoKGZpbGUpO1xuXG4gICAgICAvLyBDcmVhdGUgZGlyZWN0b3J5IHRyZWUsIGlnbm9yaW5nIFwiZGlyZWN0b3J5IGV4aXN0c1wiIFZGUyBlcnJvcnNcbiAgICAgIGNvbnN0IHBhcnRzID0gZmlsZS5zcGxpdCgnLycpLnNsaWNlKDAsIC0xKTtcbiAgICAgIGxldCBwYXRoID0gJyc7XG4gICAgICB3aGlsZSAocGFydHMubGVuZ3RoID4gMCkge1xuICAgICAgICBwYXRoICs9IHBhcnRzLnNoaWZ0KCkgKyAnLyc7XG4gICAgICAgIGNvbnN0IGFuYWx5c2lzID0gYXdhaXQgd2ViUi5GUy5hbmFseXplUGF0aChwYXRoKTtcbiAgICAgICAgaWYgKCFhbmFseXNpcy5leGlzdHMpIHtcbiAgICAgICAgICB0cnkge1xuICAgICAgICAgICAgYXdhaXQgd2ViUi5GUy5ta2RpcihwYXRoKTtcbiAgICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYEZpbGVzeXN0ZW0gRXJyb3I6IFwiJHtlLm1lc3NhZ2V9XCIuYCk7XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG5cbiAgICAgIC8vIFdyaXRlIHRoaXMgZmlsZSB0byB0aGUgVkZTXG4gICAgICByZXR1cm4gYXdhaXQgd2ViUi5GUy53cml0ZUZpbGUoZmlsZSwgbmV3IFVpbnQ4QXJyYXkoZGF0YSkpO1xuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbnN0YWxsaW5nIHdlYlIgc2hpbXNgO1xuICAgIGF3YWl0IHdlYlIuZXZhbFJWb2lkKGB3ZWJyOjpzaGltX2luc3RhbGwoKWApO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBXZWJSIGVudmlyb25tZW50IHNldHVwYDtcbiAgICBhd2FpdCBzZXR1cFIod2ViUiwgZGF0YSk7XG5cbiAgICBzdGF0dXNUZXh0LnJlbW92ZSgpO1xuICAgIGlmIChzdGF0dXNDb250YWluZXIuY2hpbGRyZW4ubGVuZ3RoID09IDApIHtcbiAgICAgIHN0YXR1c0NvbnRhaW5lci5wYXJlbnROb2RlLnJlbW92ZSgpO1xuICAgIH1cbiAgICByZXR1cm4gd2ViUjtcbiAgfSkobmV3IFdlYlIoZGF0YS5vcHRpb25zKSk7XG5cbiAgLy8gS2VlcCB0cmFjayBvZiBpbml0aWFsIE9KUyBibG9jayByZW5kZXJcbiAgY29uc3QgcmVuZGVyZWRPanMgPSB7fTtcblxuICBjb25zdCBwcm9jZXNzID0gYXN5bmMgKGNvbnRleHQsIGlucHV0cykgPT4ge1xuICAgIGNvbnN0IHdlYlIgPSBhd2FpdCB3ZWJSUHJvbWlzZTtcbiAgICBjb25zdCBldmFsdWF0b3IgPSBuZXcgV2ViUkV2YWx1YXRvcih3ZWJSLCBjb250ZXh0KVxuICAgIGF3YWl0IGV2YWx1YXRvci5wcm9jZXNzKGlucHV0cyk7XG4gICAgcmV0dXJuIGV2YWx1YXRvci5jb250YWluZXI7XG4gIH1cblxuICByZXR1cm4ge1xuICAgIHByb2Nlc3MsXG4gICAgd2ViUlByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gIH07XG59XG4ifSx7ImNlbGxOYW1lIjoicHlvZGlkZS1wcmVsdWRlIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoicHlvZGlkZU9qcyA9IHtcbiAgY29uc3Qge1xuICAgIFB5b2RpZGVFdmFsdWF0b3IsXG4gICAgUHlvZGlkZUVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFB5dGhvbixcbiAgICBzdGFydFB5b2RpZGVXb3JrZXIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aCxcbiAgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc3RhdHVzQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLXN0YXR1c1wiKTtcbiAgY29uc3QgaW5kaWNhdG9yQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaW5kaWNhdG9yQ29udGFpbmVyLmNsYXNzTGlzdC5yZW1vdmUoXCJkLW5vbmVcIik7XG5cbiAgbGV0IHN0YXR1c1RleHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpXG4gIHN0YXR1c1RleHQuY2xhc3NMaXN0ID0gXCJleGVyY2lzZS1sb2FkaW5nLWRldGFpbHNcIjtcbiAgc3RhdHVzVGV4dCA9IHN0YXR1c0NvbnRhaW5lci5hcHBlbmRDaGlsZChzdGF0dXNUZXh0KTtcbiAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbml0aWFsaXNlYDtcblxuICAvLyBIb2lzdCBpbmRpY2F0b3Igb3V0IGZyb20gZmluYWwgc2xpZGUgd2hlbiBydW5uaW5nIHVuZGVyIHJldmVhbFxuICBjb25zdCByZXZlYWxTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCAuZXhlcmNpc2UtbG9hZGluZy1pbmRpY2F0b3JcIik7XG4gIGlmIChyZXZlYWxTdGF0dXMpIHtcbiAgICByZXZlYWxTdGF0dXMucmVtb3ZlKCk7XG4gICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIi5yZXZlYWwgPiAuc2xpZGVzXCIpLmFwcGVuZENoaWxkKHJldmVhbFN0YXR1cyk7XG4gIH1cblxuICAvLyBNYWtlIGFueSByZXZlYWwgc2xpZGVzIHdpdGggbGl2ZSBjZWxscyBzY3JvbGxhYmxlXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIucmV2ZWFsIC5leGVyY2lzZS1jZWxsXCIpLmZvckVhY2goKGVsKSA9PiB7XG4gICAgZWwuY2xvc2VzdCgnc2VjdGlvbi5zbGlkZScpLmNsYXNzTGlzdC5hZGQoXCJzY3JvbGxhYmxlXCIpO1xuICB9KVxuXG4gIC8vIFB5b2RpZGUgc3VwcGxlbWVudGFsIGRhdGEgYW5kIG9wdGlvbnNcbiAgY29uc3QgZGF0YUNvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS1kYXRhXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZGF0YSA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKGRhdGFDb250ZW50KSk7XG5cbiAgLy8gR3JhYiBsaXN0IG9mIHJlc291cmNlcyB0byBiZSBkb3dubG9hZGVkXG4gIGNvbnN0IGZpbGVzQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ2ZnMtZmlsZVxcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGZpbGVzID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZmlsZXNDb250ZW50KSk7XG5cbiAgbGV0IHB5b2RpZGVQcm9taXNlID0gKGFzeW5jICgpID0+IHtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIFB5b2RpZGVgO1xuICAgIGNvbnN0IHB5b2RpZGUgPSBhd2FpdCBzdGFydFB5b2RpZGVXb3JrZXIoZGF0YS5vcHRpb25zKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogbWljcm9waXBgO1xuICAgIGF3YWl0IHB5b2RpZGUubG9hZFBhY2thZ2UoXCJtaWNyb3BpcFwiKTtcbiAgICBjb25zdCBtaWNyb3BpcCA9IGF3YWl0IHB5b2RpZGUucHlpbXBvcnQoXCJtaWNyb3BpcFwiKTtcbiAgICBhd2FpdCBkYXRhLnBhY2thZ2VzLnBrZ3MubWFwKChwa2cpID0+ICgpID0+IHtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogJHtwa2d9YDtcbiAgICAgIHJldHVybiBtaWNyb3BpcC5pbnN0YWxsKHBrZyk7XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG4gICAgYXdhaXQgbWljcm9waXAuZGVzdHJveSgpO1xuXG4gICAgLy8gRG93bmxvYWQgYW5kIGluc3RhbGwgcmVzb3VyY2VzXG4gICAgYXdhaXQgZmlsZXMubWFwKChmaWxlKSA9PiBhc3luYyAoKSA9PiB7XG4gICAgICBjb25zdCBuYW1lID0gZmlsZS5zdWJzdHJpbmcoZmlsZS5sYXN0SW5kZXhPZignLycpICsgMSk7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHJlc291cmNlOiAke25hbWV9YDtcbiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goZmlsZSk7XG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgQ2FuJ3QgZG93bmxvYWQgXFxgJHtmaWxlfVxcYC4gRXJyb3IgJHtyZXNwb25zZS5zdGF0dXN9OiBcIiR7cmVzcG9uc2Uuc3RhdHVzVGV4dH1cIi5gKTtcbiAgICAgIH1cbiAgICAgIGNvbnN0IGRhdGEgPSBhd2FpdCByZXNwb25zZS5hcnJheUJ1ZmZlcigpO1xuXG4gICAgICAvLyBTdG9yZSBVUkxzIGluIHRoZSBjd2Qgd2l0aG91dCBhbnkgc3ViZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgaWYgKGZpbGUuaW5jbHVkZXMoXCI6Ly9cIikpIHtcbiAgICAgICAgZmlsZSA9IG5hbWU7XG4gICAgICB9XG5cbiAgICAgIC8vIENvbGxhcHNlIGhpZ2hlciBkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBmaWxlID0gY29sbGFwc2VQYXRoKGZpbGUpO1xuXG4gICAgICAvLyBDcmVhdGUgZGlyZWN0b3J5IHRyZWUsIGlnbm9yaW5nIFwiZGlyZWN0b3J5IGV4aXN0c1wiIFZGUyBlcnJvcnNcbiAgICAgIGNvbnN0IHBhcnRzID0gZmlsZS5zcGxpdCgnLycpLnNsaWNlKDAsIC0xKTtcbiAgICAgIGxldCBwYXRoID0gJyc7XG4gICAgICB3aGlsZSAocGFydHMubGVuZ3RoID4gMCkge1xuICAgICAgICBwYXRoICs9IHBhcnRzLnNoaWZ0KCkgKyAnLyc7XG4gICAgICAgIHRyeSB7XG4gICAgICAgICAgYXdhaXQgcHlvZGlkZS5GUy5ta2RpcihwYXRoKTtcbiAgICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICAgIGlmIChlLm5hbWUgIT09IFwiRXJybm9FcnJvclwiKSB0aHJvdyBlO1xuICAgICAgICAgIGlmIChlLmVycm5vICE9PSAyMCkge1xuICAgICAgICAgICAgY29uc3QgZXJyb3JUZXh0UHRyID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLl9zdHJlcnJvcihlLmVycm5vKTtcbiAgICAgICAgICAgIGNvbnN0IGVycm9yVGV4dCA9IGF3YWl0IHB5b2RpZGUuX21vZHVsZS5VVEY4VG9TdHJpbmcoZXJyb3JUZXh0UHRyKTtcbiAgICAgICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvciAke2UuZXJybm99IFwiJHtlcnJvclRleHR9XCIuYCk7XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG5cbiAgICAgIC8vIFdyaXRlIHRoaXMgZmlsZSB0byB0aGUgVkZTXG4gICAgICB0cnkge1xuICAgICAgICByZXR1cm4gYXdhaXQgcHlvZGlkZS5GUy53cml0ZUZpbGUoZmlsZSwgbmV3IFVpbnQ4QXJyYXkoZGF0YSkpO1xuICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICBpZiAoZS5uYW1lICE9PSBcIkVycm5vRXJyb3JcIikgdGhyb3cgZTtcbiAgICAgICAgY29uc3QgZXJyb3JUZXh0UHRyID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLl9zdHJlcnJvcihlLmVycm5vKTtcbiAgICAgICAgY29uc3QgZXJyb3JUZXh0ID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLlVURjhUb1N0cmluZyhlcnJvclRleHRQdHIpO1xuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYEZpbGVzeXN0ZW0gRXJyb3IgJHtlLmVycm5vfSBcIiR7ZXJyb3JUZXh0fVwiLmApO1xuICAgICAgfVxuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBQeW9kaWRlIGVudmlyb25tZW50IHNldHVwYDtcbiAgICBhd2FpdCBzZXR1cFB5dGhvbihweW9kaWRlKTtcblxuICAgIHN0YXR1c1RleHQucmVtb3ZlKCk7XG4gICAgaWYgKHN0YXR1c0NvbnRhaW5lci5jaGlsZHJlbi5sZW5ndGggPT0gMCkge1xuICAgICAgc3RhdHVzQ29udGFpbmVyLnBhcmVudE5vZGUucmVtb3ZlKCk7XG4gICAgfVxuICAgIHJldHVybiBweW9kaWRlO1xuICB9KSgpLmNhdGNoKChlcnIpID0+IHtcbiAgICBzdGF0dXNUZXh0LnN0eWxlLmNvbG9yID0gXCJ2YXIoLS1leGVyY2lzZS1lZGl0b3ItaGwtZXIsICNBRDAwMDApXCI7XG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGVyci5tZXNzYWdlO1xuICAgIC8vaW5kaWNhdG9yQ29udGFpbmVyLnF1ZXJ5U2VsZWN0b3IoXCIuc3Bpbm5lci1ncm93XCIpLmNsYXNzTGlzdC5hZGQoXCJkLW5vbmVcIik7XG4gICAgdGhyb3cgZXJyO1xuICB9KTtcblxuICAvLyBLZWVwIHRyYWNrIG9mIGluaXRpYWwgT0pTIGJsb2NrIHJlbmRlclxuICBjb25zdCByZW5kZXJlZE9qcyA9IHt9O1xuXG4gIGNvbnN0IHByb2Nlc3MgPSBhc3luYyAoY29udGV4dCwgaW5wdXRzKSA9PiB7XG4gICAgY29uc3QgcHlvZGlkZSA9IGF3YWl0IHB5b2RpZGVQcm9taXNlO1xuICAgIGNvbnN0IGV2YWx1YXRvciA9IG5ldyBQeW9kaWRlRXZhbHVhdG9yKHB5b2RpZGUsIGNvbnRleHQpO1xuICAgIGF3YWl0IGV2YWx1YXRvci5wcm9jZXNzKGlucHV0cyk7XG4gICAgcmV0dXJuIGV2YWx1YXRvci5jb250YWluZXI7XG4gIH1cblxuICByZXR1cm4ge1xuICAgIHB5b2RpZGVQcm9taXNlLFxuICAgIHJlbmRlcmVkT2pzLFxuICAgIHByb2Nlc3MsXG4gIH07XG59XG4ifV19
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZXNldHNEYXRhID0gKHtcbiAgVEJfQUNGOiAgICB7IGxhYmVsOiBcIlRCIEFDRiAoMSUpXCIsICAgICAgICAgICBwaTogMC4wMTAsIHNlOiAwLjkwLCBzcDogMC43MCwgcHB2VGFyZ2V0OiAwLjEwLCBjRk46IDIwLCBjRlA6IDEgIH0sXG4gIFRCX0NoZXN0OiAgeyBsYWJlbDogXCJUQiBDaGVzdCBDbGluaWMgKDIwJSlcIiwgcGk6IDAuMjAwLCBzZTogMC45MCwgc3A6IDAuOTgsIHBwdlRhcmdldDogMC44MCwgY0ZOOiAxMCwgY0ZQOiAyICB9LFxuICBSUl9UQjogICAgIHsgbGFiZWw6IFwiUlItVEIgKDIuNSUpXCIsICAgICAgICAgIHBpOiAwLjAyNSwgc2U6IDAuOTUsIHNwOiAwLjk4LCBwcHZUYXJnZXQ6IDAuODAsIGNGTjogMTUsIGNGUDogMTAgfSxcbiAgRGVuZ3VlOiAgICB7IGxhYmVsOiBcIkRlbmd1ZSAoMzAlKVwiLCAgICAgICAgICBwaTogMC4zMDAsIHNlOiAwLjg1LCBzcDogMC45NSwgcHB2VGFyZ2V0OiAwLjgwLCBjRk46IDUsICBjRlA6IDggIH1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgY29udHJvbHMgPSB7XG4gIGNvbnN0IGZvcm0gPSBodG1sYDxmb3JtIHN0eWxlPVwiZm9udC1mYW1pbHk6IHN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZjtcIj5cbiAgICA8ZGl2IHN0eWxlPVwiZGlzcGxheTpmbGV4OyBmbGV4LXdyYXA6d3JhcDsgZ2FwOjAuNXJlbTsgbWFyZ2luLWJvdHRvbTowLjlyZW07XCI+XG4gICAgICA8YnV0dG9uIHR5cGU9XCJidXR0b25cIiBkYXRhLXByZXNldD1cIlRCX0FDRlwiICAgc3R5bGU9XCJwYWRkaW5nOjAuMzhyZW0gMC43NXJlbTsgYm9yZGVyOjFweCBzb2xpZCAjMDA3MkIyOyBib3JkZXItcmFkaXVzOjZweDsgYmFja2dyb3VuZDojRUZGNkZGOyBjb2xvcjojMDA1QThEOyBmb250LXdlaWdodDo2MDA7IGN1cnNvcjpwb2ludGVyOyBmb250LXNpemU6MC44NHJlbTtcIj5UQiBBQ0YgKDElKTwvYnV0dG9uPlxuICAgICAgPGJ1dHRvbiB0eXBlPVwiYnV0dG9uXCIgZGF0YS1wcmVzZXQ9XCJUQl9DaGVzdFwiIHN0eWxlPVwicGFkZGluZzowLjM4cmVtIDAuNzVyZW07IGJvcmRlcjoxcHggc29saWQgIzAwOUU3MzsgYm9yZGVyLXJhZGl1czo2cHg7IGJhY2tncm91bmQ6I0VDRkRGNTsgY29sb3I6IzA0Nzg1NzsgZm9udC13ZWlnaHQ6NjAwOyBjdXJzb3I6cG9pbnRlcjsgZm9udC1zaXplOjAuODRyZW07XCI+VEIgQ2hlc3QgQ2xpbmljICgyMCUpPC9idXR0b24+XG4gICAgICA8YnV0dG9uIHR5cGU9XCJidXR0b25cIiBkYXRhLXByZXNldD1cIlJSX1RCXCIgICAgc3R5bGU9XCJwYWRkaW5nOjAuMzhyZW0gMC43NXJlbTsgYm9yZGVyOjFweCBzb2xpZCAjRDU1RTAwOyBib3JkZXItcmFkaXVzOjZweDsgYmFja2dyb3VuZDojRkZGN0VEOyBjb2xvcjojQzI0MTBDOyBmb250LXdlaWdodDo2MDA7IGN1cnNvcjpwb2ludGVyOyBmb250LXNpemU6MC44NHJlbTtcIj5SUi1UQiAoMi41JSk8L2J1dHRvbj5cbiAgICAgIDxidXR0b24gdHlwZT1cImJ1dHRvblwiIGRhdGEtcHJlc2V0PVwiRGVuZ3VlXCIgICBzdHlsZT1cInBhZGRpbmc6MC4zOHJlbSAwLjc1cmVtOyBib3JkZXI6MXB4IHNvbGlkICM3QzNBRUQ7IGJvcmRlci1yYWRpdXM6NnB4OyBiYWNrZ3JvdW5kOiNGNUYzRkY7IGNvbG9yOiM2RDI4RDk7IGZvbnQtd2VpZ2h0OjYwMDsgY3Vyc29yOnBvaW50ZXI7IGZvbnQtc2l6ZTowLjg0cmVtO1wiPkRlbmd1ZSAoMzAlKTwvYnV0dG9uPlxuICAgIDwvZGl2PlxuICAgIDxkaXYgc3R5bGU9XCJkaXNwbGF5OmdyaWQ7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KGF1dG8tZml0LCBtaW5tYXgoMTk1cHgsIDFmcikpOyBnYXA6IDAuODVyZW07XCI+XG4gICAgICA8bGFiZWwgc3R5bGU9XCJmb250LXNpemU6MC44NHJlbTsgZm9udC13ZWlnaHQ6NjAwOyBjb2xvcjojMUUyOTNCO1wiPlxuICAgICAgICBTZW5zaXRpdml0eSAoU2UpOiA8c3BhbiBpZD1cInYtc2VcIiBzdHlsZT1cImNvbG9yOiMwMDcyQjI7XCI+OTUuMCU8L3NwYW4+XG4gICAgICAgIDxpbnB1dCB0eXBlPVwicmFuZ2VcIiBuYW1lPVwic2VcIiBtaW49XCIwLjQwXCIgbWF4PVwiMC45OTVcIiBzdGVwPVwiMC4wMDVcIiB2YWx1ZT1cIjAuOTVcIiBzdHlsZT1cIndpZHRoOjEwMCU7IGFjY2VudC1jb2xvcjojMDA3MkIyO1wiPlxuICAgICAgPC9sYWJlbD5cbiAgICAgIDxsYWJlbCBzdHlsZT1cImZvbnQtc2l6ZTowLjg0cmVtOyBmb250LXdlaWdodDo2MDA7IGNvbG9yOiMxRTI5M0I7XCI+XG4gICAgICAgIFNwZWNpZmljaXR5IChTcCk6IDxzcGFuIGlkPVwidi1zcFwiIHN0eWxlPVwiY29sb3I6IzAwOUU3MztcIj45OC4wJTwvc3Bhbj5cbiAgICAgICAgPGlucHV0IHR5cGU9XCJyYW5nZVwiIG5hbWU9XCJzcFwiIG1pbj1cIjAuNjBcIiBtYXg9XCIwLjk5OVwiIHN0ZXA9XCIwLjAwMVwiIHZhbHVlPVwiMC45OFwiIHN0eWxlPVwid2lkdGg6MTAwJTsgYWNjZW50LWNvbG9yOiMwMDlFNzM7XCI+XG4gICAgICA8L2xhYmVsPlxuICAgICAgPGxhYmVsIHN0eWxlPVwiZm9udC1zaXplOjAuODRyZW07IGZvbnQtd2VpZ2h0OjYwMDsgY29sb3I6IzFFMjkzQjtcIj5cbiAgICAgICAgUHJldmFsZW5jZSAoz4ApOiA8c3BhbiBpZD1cInYtcGlcIiBzdHlsZT1cImNvbG9yOiNENTVFMDA7XCI+Mi41JTwvc3Bhbj5cbiAgICAgICAgPGlucHV0IHR5cGU9XCJyYW5nZVwiIG5hbWU9XCJwaVwiIG1pbj1cIjAuMDA1XCIgbWF4PVwiMC41MFwiIHN0ZXA9XCIwLjAwNVwiIHZhbHVlPVwiMC4wMjVcIiBzdHlsZT1cIndpZHRoOjEwMCU7IGFjY2VudC1jb2xvcjojRDU1RTAwO1wiPlxuICAgICAgPC9sYWJlbD5cbiAgICAgIDxsYWJlbCBzdHlsZT1cImZvbnQtc2l6ZTowLjg0cmVtOyBmb250LXdlaWdodDo2MDA7IGNvbG9yOiMxRTI5M0I7XCI+XG4gICAgICAgIFRhcmdldCBQUFY6IDxzcGFuIGlkPVwidi1wcHZ0XCIgc3R5bGU9XCJjb2xvcjojN0MzQUVEO1wiPjgwLjAlPC9zcGFuPlxuICAgICAgICA8aW5wdXQgdHlwZT1cInJhbmdlXCIgbmFtZT1cInBwdlRhcmdldFwiIG1pbj1cIjAuMTBcIiBtYXg9XCIwLjk1XCIgc3RlcD1cIjAuMDVcIiB2YWx1ZT1cIjAuODBcIiBzdHlsZT1cIndpZHRoOjEwMCU7IGFjY2VudC1jb2xvcjojN0MzQUVEO1wiPlxuICAgICAgPC9sYWJlbD5cbiAgICAgIDxsYWJlbCBzdHlsZT1cImZvbnQtc2l6ZTowLjg0cmVtOyBmb250LXdlaWdodDo2MDA7IGNvbG9yOiMxRTI5M0I7XCI+XG4gICAgICAgIE1pc3NlZC1DYXNlIEhhcm0gKENfRk4pOiA8c3BhbiBpZD1cInYtY2ZuXCIgc3R5bGU9XCJjb2xvcjojQjkxQzFDO1wiPjE1PC9zcGFuPlxuICAgICAgICA8aW5wdXQgdHlwZT1cInJhbmdlXCIgbmFtZT1cImNGTlwiIG1pbj1cIjFcIiBtYXg9XCI1MFwiIHN0ZXA9XCIxXCIgdmFsdWU9XCIxNVwiIHN0eWxlPVwid2lkdGg6MTAwJTsgYWNjZW50LWNvbG9yOiNCOTFDMUM7XCI+XG4gICAgICA8L2xhYmVsPlxuICAgICAgPGxhYmVsIHN0eWxlPVwiZm9udC1zaXplOjAuODRyZW07IGZvbnQtd2VpZ2h0OjYwMDsgY29sb3I6IzFFMjkzQjtcIj5cbiAgICAgICAgRmFsc2UtUG9zaXRpdmUgSGFybSAoQ19GUCk6IDxzcGFuIGlkPVwidi1jZnBcIiBzdHlsZT1cImNvbG9yOiNCNDUzMDk7XCI+MTA8L3NwYW4+XG4gICAgICAgIDxpbnB1dCB0eXBlPVwicmFuZ2VcIiBuYW1lPVwiY0ZQXCIgbWluPVwiMVwiIG1heD1cIjMwXCIgc3RlcD1cIjFcIiB2YWx1ZT1cIjEwXCIgc3R5bGU9XCJ3aWR0aDoxMDAlOyBhY2NlbnQtY29sb3I6I0I0NTMwOTtcIj5cbiAgICAgIDwvbGFiZWw+XG4gICAgPC9kaXY+XG4gIDwvZm9ybT5gO1xuXG4gIGNvbnN0IHN5bmMgPSAoKSA9PiB7XG4gICAgY29uc3Qgc2UgPSBOdW1iZXIoZm9ybS5zZS52YWx1ZSk7XG4gICAgY29uc3Qgc3AgPSBOdW1iZXIoZm9ybS5zcC52YWx1ZSk7XG4gICAgY29uc3QgcGkgPSBOdW1iZXIoZm9ybS5waS52YWx1ZSk7XG4gICAgY29uc3QgcHB2VGFyZ2V0ID0gTnVtYmVyKGZvcm0ucHB2VGFyZ2V0LnZhbHVlKTtcbiAgICBjb25zdCBjRk4gPSBOdW1iZXIoZm9ybS5jRk4udmFsdWUpO1xuICAgIGNvbnN0IGNGUCA9IE51bWJlcihmb3JtLmNGUC52YWx1ZSk7XG4gICAgZm9ybS5xdWVyeVNlbGVjdG9yKFwiI3Ytc2VcIikudGV4dENvbnRlbnQgPSBgJHsoc2UgKiAxMDApLnRvRml4ZWQoMSl9JWA7XG4gICAgZm9ybS5xdWVyeVNlbGVjdG9yKFwiI3Ytc3BcIikudGV4dENvbnRlbnQgPSBgJHsoc3AgKiAxMDApLnRvRml4ZWQoMSl9JWA7XG4gICAgZm9ybS5xdWVyeVNlbGVjdG9yKFwiI3YtcGlcIikudGV4dENvbnRlbnQgPSBgJHsocGkgKiAxMDApLnRvRml4ZWQoMSl9JWA7XG4gICAgZm9ybS5xdWVyeVNlbGVjdG9yKFwiI3YtcHB2dFwiKS50ZXh0Q29udGVudCA9IGAkeyhwcHZUYXJnZXQgKiAxMDApLnRvRml4ZWQoMCl9JWA7XG4gICAgZm9ybS5xdWVyeVNlbGVjdG9yKFwiI3YtY2ZuXCIpLnRleHRDb250ZW50ID0gYCR7Y0ZOfWA7XG4gICAgZm9ybS5xdWVyeVNlbGVjdG9yKFwiI3YtY2ZwXCIpLnRleHRDb250ZW50ID0gYCR7Y0ZQfWA7XG4gICAgZm9ybS52YWx1ZSA9IHsgc2UsIHNwLCBwaSwgcHB2VGFyZ2V0LCBjRk4sIGNGUCB9O1xuICAgIGZvcm0uZGlzcGF0Y2hFdmVudChuZXcgQ3VzdG9tRXZlbnQoXCJpbnB1dFwiKSk7XG4gIH07XG5cbiAgZm9ybS5xdWVyeVNlbGVjdG9yQWxsKFwiYnV0dG9uW2RhdGEtcHJlc2V0XVwiKS5mb3JFYWNoKChidG4pID0+IHtcbiAgICBidG4uYWRkRXZlbnRMaXN0ZW5lcihcImNsaWNrXCIsICgpID0+IHtcbiAgICAgIGNvbnN0IHAgPSBwcmVzZXRzRGF0YVtidG4uZGF0YXNldC5wcmVzZXRdO1xuICAgICAgZm9ybS5zZS52YWx1ZSA9IHAuc2U7XG4gICAgICBmb3JtLnNwLnZhbHVlID0gcC5zcDtcbiAgICAgIGZvcm0ucGkudmFsdWUgPSBwLnBpO1xuICAgICAgZm9ybS5wcHZUYXJnZXQudmFsdWUgPSBwLnBwdlRhcmdldDtcbiAgICAgIGZvcm0uY0ZOLnZhbHVlID0gcC5jRk47XG4gICAgICBmb3JtLmNGUC52YWx1ZSA9IHAuY0ZQO1xuICAgICAgc3luYygpO1xuICAgICAgZm9ybS5kaXNwYXRjaEV2ZW50KG5ldyBDdXN0b21FdmVudChcImlucHV0XCIsIHsgYnViYmxlczogdHJ1ZSB9KSk7XG4gICAgfSk7XG4gIH0pO1xuXG4gIGZvcm0ucXVlcnlTZWxlY3RvckFsbChcImlucHV0XCIpLmZvckVhY2goKGlucCkgPT4gaW5wLmFkZEV2ZW50TGlzdGVuZXIoXCJpbnB1dFwiLCBzeW5jKSk7XG4gIHN5bmMoKTtcbiAgcmV0dXJuIGZvcm07XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJrcGlTdW1tYXJ5ID0ge1xuICBjb25zdCB7IHNlLCBzcCwgcGksIHBwdlRhcmdldCwgY0ZOLCBjRlAgfSA9IGNvbnRyb2xzO1xuICBjb25zdCBsclBvcyA9IHNlIC8gKDEgLSBzcCk7XG4gIGNvbnN0IGxyTmVnID0gKDEgLSBzZSkgLyBzcDtcbiAgY29uc3QgcHB2ID0gKHBpICogc2UpIC8gKHBpICogc2UgKyAoMSAtIHBpKSAqICgxIC0gc3ApKTtcbiAgY29uc3QgbnB2ID0gKCgxIC0gcGkpICogc3ApIC8gKCgxIC0gcGkpICogc3AgKyBwaSAqICgxIC0gc2UpKTtcbiAgY29uc3QgcGlNaW4gPSAoKDEgLSBzcCkgKiBwcHZUYXJnZXQpIC8gKHNlICogKDEgLSBwcHZUYXJnZXQpICsgKDEgLSBzcCkgKiBwcHZUYXJnZXQpO1xuICBjb25zdCBmcFBlclRwID0gKCgxIC0gcGkpICogKDEgLSBzcCkpIC8gKHBpICogc2UpO1xuICBjb25zdCBoYXJtMTAwMCA9IDEwMDAgKiAocGkgKiAoMSAtIHNlKSAqIGNGTiArICgxIC0gcGkpICogKDEgLSBzcCkgKiBjRlApO1xuICBjb25zdCBoYXJtUmF0aW9QdCA9IGNGUCAvIChjRlAgKyBjRk4pO1xuICBjb25zdCBnYXRlUGFzcyA9IHBpID49IHBpTWluO1xuXG4gIHJldHVybiBodG1sYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmdyaWQ7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KGF1dG8tZml0LCBtaW5tYXgoMTUwcHgsIDFmcikpOyBnYXA6MC43cmVtOyBtYXJnaW4tdG9wOjAuOXJlbTtcIj5cbiAgICA8ZGl2IHN0eWxlPVwiYmFja2dyb3VuZDojRjhGQUZDOyBib3JkZXI6MXB4IHNvbGlkICNFMkU4RjA7IGJvcmRlci1yYWRpdXM6OHB4OyBwYWRkaW5nOjAuNjVyZW07XCI+XG4gICAgICA8ZGl2IHN0eWxlPVwiZm9udC1zaXplOjAuNzVyZW07IGNvbG9yOiM2NDc0OEI7IGZvbnQtd2VpZ2h0OjYwMDtcIj5QUFYgYXQgz4AgPSAkeyhwaSoxMDApLnRvRml4ZWQoMSl9JTwvZGl2PlxuICAgICAgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZToxLjI1cmVtOyBmb250LXdlaWdodDo3MDA7IGNvbG9yOiR7Z2F0ZVBhc3MgPyBcIiMwNDc4NTdcIiA6IFwiI0MyNDEwQ1wifTtcIj4keyhwcHYqMTAwKS50b0ZpeGVkKDIpfSU8L2Rpdj5cbiAgICAgIDxkaXYgc3R5bGU9XCJmb250LXNpemU6MC43NHJlbTsgY29sb3I6IzQ3NTU2OTtcIj5OUFY6ICR7KG5wdioxMDApLnRvRml4ZWQoMil9JTwvZGl2PlxuICAgIDwvZGl2PlxuICAgIDxkaXYgc3R5bGU9XCJiYWNrZ3JvdW5kOiNGOEZBRkM7IGJvcmRlcjoxcHggc29saWQgI0UyRThGMDsgYm9yZGVyLXJhZGl1czo4cHg7IHBhZGRpbmc6MC42NXJlbTtcIj5cbiAgICAgIDxkaXYgc3R5bGU9XCJmb250LXNpemU6MC43NXJlbTsgY29sb3I6IzY0NzQ4QjsgZm9udC13ZWlnaHQ6NjAwO1wiPk1pbmltdW0gUHJldmFsZW5jZSDPgF9taW48L2Rpdj5cbiAgICAgIDxkaXYgc3R5bGU9XCJmb250LXNpemU6MS4yNXJlbTsgZm9udC13ZWlnaHQ6NzAwOyBjb2xvcjojRDU1RTAwO1wiPiR7KHBpTWluKjEwMCkudG9GaXhlZCgyKX0lPC9kaXY+XG4gICAgICA8ZGl2IHN0eWxlPVwiZm9udC1zaXplOjAuNzRyZW07IGNvbG9yOiR7Z2F0ZVBhc3MgPyBcIiMwNDc4NTdcIiA6IFwiI0I5MUMxQ1wifTsgZm9udC13ZWlnaHQ6NjAwO1wiPiR7Z2F0ZVBhc3MgPyBcIlBBU1MgKM+AIOKJpSDPgF9taW4pXCIgOiBcIkJFTE9XIEdBVEUgKM+AIDwgz4BfbWluKVwifTwvZGl2PlxuICAgIDwvZGl2PlxuICAgIDxkaXYgc3R5bGU9XCJiYWNrZ3JvdW5kOiNGOEZBRkM7IGJvcmRlcjoxcHggc29saWQgI0UyRThGMDsgYm9yZGVyLXJhZGl1czo4cHg7IHBhZGRpbmc6MC42NXJlbTtcIj5cbiAgICAgIDxkaXYgc3R5bGU9XCJmb250LXNpemU6MC43NXJlbTsgY29sb3I6IzY0NzQ4QjsgZm9udC13ZWlnaHQ6NjAwO1wiPkxpa2VsaWhvb2QgUmF0aW9zPC9kaXY+XG4gICAgICA8ZGl2IHN0eWxlPVwiZm9udC1zaXplOjEuMTVyZW07IGZvbnQtd2VpZ2h0OjcwMDsgY29sb3I6IzAwNzJCMjtcIj5MUisgPSAke2xyUG9zLnRvRml4ZWQoMil9PC9kaXY+XG4gICAgICA8ZGl2IHN0eWxlPVwiZm9udC1zaXplOjAuNzRyZW07IGNvbG9yOiM0NzU1Njk7XCI+TFLiiJIgPSAke2xyTmVnLnRvRml4ZWQoNCl9PC9kaXY+XG4gICAgPC9kaXY+XG4gICAgPGRpdiBzdHlsZT1cImJhY2tncm91bmQ6I0Y4RkFGQzsgYm9yZGVyOjFweCBzb2xpZCAjRTJFOEYwOyBib3JkZXItcmFkaXVzOjhweDsgcGFkZGluZzowLjY1cmVtO1wiPlxuICAgICAgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZTowLjc1cmVtOyBjb2xvcjojNjQ3NDhCOyBmb250LXdlaWdodDo2MDA7XCI+RlAgcGVyIDEgVFAgRGV0ZWN0ZWQ8L2Rpdj5cbiAgICAgIDxkaXYgc3R5bGU9XCJmb250LXNpemU6MS4yNXJlbTsgZm9udC13ZWlnaHQ6NzAwOyBjb2xvcjojN0MzQUVEO1wiPiR7ZnBQZXJUcC50b0ZpeGVkKDIpfTwvZGl2PlxuICAgICAgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZTowLjc0cmVtOyBjb2xvcjojNDc1NTY5O1wiPkhhcm0vMSwwMDA6ICR7aGFybTEwMDAudG9GaXhlZCgxKX0gKHBfdCA9ICR7KGhhcm1SYXRpb1B0KjEwMCkudG9GaXhlZCgxKX0lKTwvZGl2PlxuICAgIDwvZGl2PlxuICA8L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjb250cm9scycpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../modules/63-harm-asymmetry-thresholds";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

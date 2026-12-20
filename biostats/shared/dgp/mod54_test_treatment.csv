@@ -1,0 +1,1201 @@
+patient_id,domain,true_disease,poc_lab_pos,poc_tat_hr,poc_ltfu,poc_empiric_override,poc_progressed_tat,poc_test_directed_timely,poc_treated_timely,poc_treated_any,poc_outcome,poc_adverse,ref_lab_pos,ref_tat_hr,ref_ltfu,ref_empiric_override,ref_progressed_tat,ref_test_directed_timely,ref_treated_timely,ref_treated_any,ref_outcome,ref_adverse,analytical_discordant,pathway_discordant,discordant_type,discordant_rand_arm
+1,Nephrology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,79.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+2,Nephrology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,77.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+3,Nephrology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+4,Sepsis/ICU,1,0,0.43,0,0,0,0,0,0,complication,1,1,59.5,0,0,0,1,1,1,complication,1,1,1,poc_neg_ref_pos,REF
+5,Cardiology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,54.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+6,Acute Febrile Illness,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,90.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+7,Sepsis/ICU,1,1,0.57,0,0,0,1,1,1,cured,0,1,71.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+8,Oncology,0,0,0.51,1,0,0,0,0,0,healthy_untreated,0,0,80.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+9,Cardiology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,53.1,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+10,Nephrology,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,70.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+11,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+12,TB,1,1,0.43,0,0,0,1,1,1,cured,0,1,88.2,1,0,0,0,0,0,complication,1,0,1,concordant_pos,POC
+13,Acute Febrile Illness,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,68.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+14,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,87.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+15,Sepsis/ICU,1,1,0.55,0,0,0,1,1,1,cured,0,1,84.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+16,TB,0,0,0.76,0,0,0,0,0,0,healthy_untreated,0,0,49.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+17,TB,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,72.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+18,Acute Febrile Illness,0,0,0.75,0,0,0,0,0,0,healthy_untreated,0,0,59.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+19,Nephrology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,60.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+20,TB,1,1,0.74,0,0,0,1,1,1,cured,0,1,71.9,1,0,0,0,0,0,complication,1,0,1,concordant_pos,REF
+21,Nephrology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,75.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+22,Cardiology,1,0,0.33,0,0,0,0,0,0,cured,0,1,74.0,1,1,0,0,1,1,complication,1,1,1,poc_neg_ref_pos,REF
+23,Sepsis/ICU,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,87.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+24,Nephrology,0,1,0.63,0,0,0,1,1,1,no_harm_overtreated,0,0,79.0,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+25,Nephrology,1,1,0.55,0,0,0,1,1,1,cured,0,1,67.5,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+26,Cardiology,1,1,0.46,0,0,0,1,1,1,cured,0,1,67.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+27,Cardiology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,79.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+28,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,77.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+29,Sepsis/ICU,1,1,0.6,0,0,0,1,1,1,cured,0,1,73.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+30,Acute Febrile Illness,1,1,0.44,0,0,0,1,1,1,cured,0,1,49.0,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+31,Sepsis/ICU,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,68.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+32,Acute Febrile Illness,1,1,0.34,0,0,0,1,1,1,cured,0,1,81.0,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+33,Acute Febrile Illness,1,0,0.81,0,0,0,0,0,0,complication,1,1,78.4,1,0,0,0,0,0,cured,0,1,0,poc_neg_ref_pos,concordant
+34,TB,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,69.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+35,Nephrology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,71.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+36,TB,1,1,0.54,0,0,0,1,1,1,cured,0,1,49.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+37,Nephrology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,75.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+38,Oncology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,71.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+39,Sepsis/ICU,1,1,0.69,0,0,0,1,1,1,cured,0,1,64.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+40,Oncology,1,1,0.36,0,1,0,1,1,1,cured,0,1,84.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+41,Cardiology,0,0,0.29,0,0,0,0,0,0,healthy_untreated,0,0,73.1,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+42,Oncology,1,1,0.53,0,0,0,1,1,1,complication,1,1,72.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+43,TB,1,1,0.47,0,0,0,1,1,1,cured,0,1,75.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+44,TB,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,46.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+45,Acute Febrile Illness,1,0,0.37,0,0,0,0,0,0,complication,1,1,76.4,1,0,0,0,0,0,complication,1,1,0,poc_neg_ref_pos,concordant
+46,Cardiology,1,1,0.38,0,0,0,1,1,1,cured,0,1,65.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+47,Oncology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,84.5,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+48,TB,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,69.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+49,Oncology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,82.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+50,Cardiology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,100.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+51,Oncology,0,0,0.25,0,0,0,0,0,0,healthy_untreated,0,0,68.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+52,Acute Febrile Illness,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,69.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+53,Sepsis/ICU,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,62.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+54,Acute Febrile Illness,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,78.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+55,Acute Febrile Illness,1,1,0.46,0,0,0,1,1,1,complication,1,1,67.8,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+56,Cardiology,0,1,0.2,0,0,0,1,1,1,no_harm_overtreated,0,0,63.0,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+57,TB,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,73.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+58,Acute Febrile Illness,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,49.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+59,Sepsis/ICU,1,1,0.47,0,0,0,1,1,1,cured,0,1,71.1,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+60,Cardiology,1,1,0.57,1,0,0,0,0,0,cured,0,1,73.0,1,1,0,0,1,1,cured,0,0,1,concordant_pos,POC
+61,Cardiology,0,0,0.61,0,1,0,0,1,1,no_harm_overtreated,0,0,80.0,1,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,POC
+62,Nephrology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,75.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+63,Acute Febrile Illness,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,49.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+64,Acute Febrile Illness,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,77.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+65,Cardiology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,87.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+66,TB,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,73.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+67,Nephrology,0,0,0.71,0,0,0,0,0,0,healthy_untreated,0,0,63.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+68,Cardiology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,64.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+69,Nephrology,0,0,0.77,0,0,0,0,0,0,healthy_untreated,0,0,70.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+70,Oncology,0,0,0.78,0,0,0,0,0,0,healthy_untreated,0,0,78.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+71,TB,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,71.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+72,TB,1,1,0.66,0,0,0,1,1,1,mortality,1,1,86.2,1,0,0,0,0,0,complication,1,0,1,concordant_pos,REF
+73,Acute Febrile Illness,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,75.1,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+74,Acute Febrile Illness,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,85.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+75,Sepsis/ICU,0,0,0.89,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+76,Oncology,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,63.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+77,Acute Febrile Illness,1,0,0.62,0,0,0,0,0,0,cured,0,1,78.5,1,1,0,0,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+78,Sepsis/ICU,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,62.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+79,Acute Febrile Illness,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,76.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+80,Sepsis/ICU,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,61.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+81,Sepsis/ICU,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,74.0,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+82,Acute Febrile Illness,1,1,0.7,0,0,0,1,1,1,cured,0,1,76.5,0,0,1,0,0,1,complication,1,0,1,concordant_pos,REF
+83,Sepsis/ICU,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,71.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+84,Sepsis/ICU,0,0,0.78,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+85,TB,1,1,0.66,0,0,0,1,1,1,cured,0,1,75.4,1,1,0,0,1,1,complication,1,0,0,concordant_pos,concordant
+86,Oncology,1,1,0.66,0,0,0,1,1,1,cured,0,1,60.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+87,TB,1,1,0.48,0,0,0,1,1,1,cured,0,1,79.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+88,Nephrology,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,63.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+89,Nephrology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,74.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+90,TB,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,61.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+91,Cardiology,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,74.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+92,Sepsis/ICU,1,1,0.48,0,0,0,1,1,1,cured,0,1,84.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+93,Cardiology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,90.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+94,TB,1,1,0.39,0,0,0,1,1,1,cured,0,1,80.3,1,0,1,0,0,0,mortality,1,0,1,concordant_pos,REF
+95,Sepsis/ICU,0,1,0.49,0,0,0,1,1,1,no_harm_overtreated,0,0,81.0,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+96,Acute Febrile Illness,0,0,0.28,0,0,0,0,0,0,healthy_untreated,0,0,67.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+97,Cardiology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,61.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+98,Oncology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,62.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+99,Cardiology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,88.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+100,Nephrology,0,1,0.65,0,0,0,1,1,1,no_harm_overtreated,0,0,73.1,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+101,Sepsis/ICU,0,1,0.2,0,0,0,1,1,1,unnecessary_tx_harm,1,0,77.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+102,TB,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,68.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+103,Sepsis/ICU,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,91.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+104,Oncology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,72.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+105,Oncology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,65.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+106,Nephrology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,77.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+107,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,68.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+108,Nephrology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,83.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+109,Acute Febrile Illness,1,1,0.57,0,0,0,1,1,1,cured,0,1,79.5,0,0,0,1,1,1,mortality,1,0,0,concordant_pos,concordant
+110,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,49.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+111,Nephrology,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,73.1,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+112,Sepsis/ICU,1,0,0.43,0,0,0,0,0,0,mortality,1,1,78.7,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+113,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,90.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+114,Nephrology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,56.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+115,Nephrology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,79.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+116,Nephrology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,68.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+117,Cardiology,1,1,0.54,0,0,0,1,1,1,cured,0,1,86.2,1,0,0,0,0,0,cured,0,0,1,concordant_pos,POC
+118,Nephrology,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,66.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+119,Cardiology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,78.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+120,Nephrology,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,80.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+121,Sepsis/ICU,1,1,0.56,0,0,0,1,1,1,complication,1,1,75.5,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+122,Acute Febrile Illness,1,0,0.34,0,0,0,0,0,0,complication,1,1,81.7,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+123,Sepsis/ICU,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,60.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+124,Sepsis/ICU,1,0,0.21,0,0,0,0,0,0,mortality,1,1,72.2,1,0,0,0,0,0,mortality,1,1,0,poc_neg_ref_pos,concordant
+125,TB,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,77.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+126,Acute Febrile Illness,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,70.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+127,Acute Febrile Illness,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,71.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+128,TB,0,0,0.72,0,0,0,0,0,0,healthy_untreated,0,0,73.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+129,Sepsis/ICU,1,1,0.59,1,0,0,0,0,0,complication,1,1,67.0,0,0,0,1,1,1,cured,0,0,1,concordant_pos,POC
+130,Oncology,1,1,0.48,0,0,0,1,1,1,cured,0,1,96.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+131,TB,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,79.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+132,Nephrology,0,1,0.71,0,0,0,1,1,1,no_harm_overtreated,0,0,78.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+133,Acute Febrile Illness,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,67.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+134,Oncology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,66.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+135,Nephrology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,58.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+136,Oncology,0,0,0.22,0,0,0,0,0,0,healthy_untreated,0,0,86.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+137,Acute Febrile Illness,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,76.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+138,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,75.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+139,Oncology,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,73.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+140,Acute Febrile Illness,1,1,0.65,0,0,0,1,1,1,cured,0,1,74.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+141,Sepsis/ICU,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,67.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+142,Sepsis/ICU,1,0,0.54,0,0,0,0,0,0,mortality,1,1,64.7,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+143,Nephrology,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,61.3,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+144,Sepsis/ICU,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,71.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+145,Cardiology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,75.6,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+146,Cardiology,1,1,0.54,0,0,0,1,1,1,cured,0,1,82.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+147,TB,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,52.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+148,Cardiology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,63.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+149,Sepsis/ICU,1,0,0.32,0,0,0,0,0,0,mortality,1,1,86.6,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+150,Nephrology,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,72.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+151,TB,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,85.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+152,Acute Febrile Illness,1,1,0.54,0,0,0,1,1,1,cured,0,1,45.6,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+153,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,72.7,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+154,Sepsis/ICU,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,66.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+155,Cardiology,0,0,0.26,0,0,0,0,0,0,healthy_untreated,0,0,61.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+156,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,74.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+157,Sepsis/ICU,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,78.5,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+158,Acute Febrile Illness,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,82.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+159,Oncology,1,0,0.55,0,0,0,0,0,0,mortality,1,1,93.8,0,0,0,1,1,1,complication,1,1,1,poc_neg_ref_pos,POC
+160,Nephrology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,84.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+161,TB,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,71.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+162,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,80.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+163,Cardiology,1,1,0.51,0,0,0,1,1,1,cured,0,1,70.1,0,0,1,0,0,1,cured,0,0,1,concordant_pos,REF
+164,TB,0,0,0.78,0,0,0,0,0,0,healthy_untreated,0,0,78.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+165,Oncology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,75.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+166,Sepsis/ICU,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,77.4,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+167,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,69.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+168,Sepsis/ICU,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,79.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+169,TB,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,79.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+170,Acute Febrile Illness,0,0,0.29,0,0,0,0,0,0,healthy_untreated,0,0,73.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+171,Oncology,1,1,0.42,0,0,0,1,1,1,cured,0,1,84.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+172,Nephrology,1,1,0.43,0,0,0,1,1,1,cured,0,1,80.6,0,0,1,0,0,1,cured,0,0,1,concordant_pos,REF
+173,TB,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,48.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+174,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,61.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+175,Cardiology,1,1,0.6,0,0,0,1,1,1,cured,0,1,79.3,1,0,0,0,0,0,cured,0,0,1,concordant_pos,POC
+176,Sepsis/ICU,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,76.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+177,Nephrology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,63.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+178,Oncology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,81.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+179,Cardiology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,74.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+180,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,54.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+181,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,67.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+182,Sepsis/ICU,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,89.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+183,Nephrology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,56.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+184,Oncology,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,70.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+185,Nephrology,1,1,0.65,0,0,0,1,1,1,cured,0,1,80.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+186,TB,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,84.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+187,Cardiology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,74.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+188,Sepsis/ICU,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,70.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+189,Oncology,1,1,0.56,0,0,0,1,1,1,cured,0,1,60.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+190,Acute Febrile Illness,0,1,0.63,0,0,0,1,1,1,unnecessary_tx_harm,1,0,75.5,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+191,Sepsis/ICU,1,1,0.3,0,0,0,1,1,1,cured,0,1,77.0,1,0,0,0,0,0,cured,0,0,1,concordant_pos,REF
+192,Oncology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,75.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+193,Nephrology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,64.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+194,TB,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,69.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+195,Oncology,0,0,0.8,0,0,0,0,0,0,healthy_untreated,0,0,54.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+196,Cardiology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,69.7,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+197,Acute Febrile Illness,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,50.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+198,TB,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,79.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+199,Nephrology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,77.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+200,Nephrology,1,1,0.52,0,0,0,1,1,1,cured,0,1,68.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+201,Sepsis/ICU,0,1,0.53,0,0,0,1,1,1,no_harm_overtreated,0,0,89.8,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+202,TB,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,86.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+203,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,63.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+204,Nephrology,1,0,0.5,0,0,0,0,0,0,cured,0,1,72.6,0,0,1,0,0,1,cured,0,1,0,poc_neg_ref_pos,concordant
+205,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,64.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+206,Acute Febrile Illness,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,63.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+207,Oncology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,65.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+208,Nephrology,1,1,0.53,0,0,0,1,1,1,cured,0,1,77.6,1,0,0,0,0,0,cured,0,0,1,concordant_pos,POC
+209,Oncology,1,1,0.47,0,0,0,1,1,1,cured,0,1,58.2,0,1,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+210,Cardiology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,82.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+211,Nephrology,1,1,0.57,0,0,0,1,1,1,cured,0,0,71.6,0,0,0,0,0,0,cured,0,1,1,poc_pos_ref_neg,POC
+212,Acute Febrile Illness,1,1,0.53,0,0,0,1,1,1,cured,0,1,76.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+213,Oncology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,85.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+214,Acute Febrile Illness,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,60.6,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+215,Sepsis/ICU,0,1,0.52,0,0,0,1,1,1,no_harm_overtreated,0,0,79.4,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+216,TB,1,1,0.48,0,0,0,1,1,1,cured,0,1,85.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+217,Nephrology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,88.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+218,Cardiology,1,1,0.35,0,0,0,1,1,1,complication,1,1,69.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+219,Cardiology,0,1,0.48,0,0,0,1,1,1,no_harm_overtreated,0,0,82.2,0,1,0,0,1,1,unnecessary_tx_harm,1,1,0,poc_pos_ref_neg,concordant
+220,Cardiology,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,64.9,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+221,Oncology,1,1,0.6,0,0,0,1,1,1,cured,0,1,57.6,0,1,0,1,1,1,mortality,1,0,0,concordant_pos,concordant
+222,Cardiology,1,0,0.56,0,0,0,0,0,0,cured,0,1,67.3,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+223,Acute Febrile Illness,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,72.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+224,Acute Febrile Illness,0,0,0.83,0,0,0,0,0,0,healthy_untreated,0,0,67.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+225,Acute Febrile Illness,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,51.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+226,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,74.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+227,Cardiology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+228,Cardiology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,59.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+229,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,91.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+230,TB,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,83.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+231,Sepsis/ICU,0,1,0.57,0,0,0,1,1,1,no_harm_overtreated,0,0,98.3,1,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+232,Sepsis/ICU,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,62.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+233,Nephrology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,63.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+234,Nephrology,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,66.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+235,Nephrology,1,1,0.61,0,0,0,1,1,1,cured,0,1,81.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+236,TB,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,83.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+237,Sepsis/ICU,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,67.1,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+238,Acute Febrile Illness,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,57.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+239,Sepsis/ICU,0,0,0.82,0,0,0,0,0,0,healthy_untreated,0,0,65.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+240,Oncology,1,1,0.57,0,0,0,1,1,1,cured,0,1,79.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+241,Sepsis/ICU,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+242,Cardiology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,69.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+243,Cardiology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,65.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+244,Cardiology,1,1,0.3,0,0,0,1,1,1,cured,0,1,80.9,1,0,1,0,0,0,complication,1,0,1,concordant_pos,REF
+245,Nephrology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,73.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+246,Sepsis/ICU,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,56.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+247,Oncology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,91.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+248,Sepsis/ICU,1,1,0.39,0,0,1,0,0,1,complication,1,0,74.3,0,1,0,0,1,1,cured,0,1,1,poc_pos_ref_neg,POC
+249,Nephrology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,80.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+250,Acute Febrile Illness,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,83.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+251,TB,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,82.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+252,Oncology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,88.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+253,Nephrology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,75.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+254,TB,0,0,0.2,0,1,0,0,1,1,no_harm_overtreated,0,0,75.3,1,1,0,0,1,1,no_harm_overtreated,0,0,0,concordant_neg,concordant
+255,TB,0,0,0.78,0,0,0,0,0,0,healthy_untreated,0,0,80.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+256,Sepsis/ICU,1,1,0.62,0,0,0,1,1,1,cured,0,1,81.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+257,TB,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,88.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+258,Cardiology,1,1,0.51,0,0,0,1,1,1,complication,1,1,46.0,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+259,Sepsis/ICU,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,61.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+260,Sepsis/ICU,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,76.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+261,Nephrology,0,0,0.74,0,0,0,0,0,0,healthy_untreated,0,0,70.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+262,Oncology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,55.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+263,Acute Febrile Illness,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,73.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+264,Cardiology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,78.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+265,TB,1,1,0.44,0,0,0,1,1,1,cured,0,1,62.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+266,TB,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,70.5,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+267,TB,1,1,0.5,0,0,0,1,1,1,cured,0,1,65.3,1,0,0,0,0,0,mortality,1,0,1,concordant_pos,POC
+268,TB,0,1,0.55,0,0,0,1,1,1,no_harm_overtreated,0,0,82.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+269,Cardiology,1,1,0.55,0,0,0,1,1,1,cured,0,1,85.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+270,Nephrology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,76.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+271,Oncology,0,1,0.54,0,0,0,1,1,1,no_harm_overtreated,0,0,76.0,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+272,Sepsis/ICU,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,73.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+273,Sepsis/ICU,1,1,0.58,1,0,0,0,0,0,cured,0,1,72.8,0,0,0,1,1,1,cured,0,0,1,concordant_pos,POC
+274,Oncology,1,1,0.63,0,0,0,1,1,1,cured,0,1,74.0,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+275,Nephrology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,53.0,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+276,Cardiology,1,1,0.45,0,0,0,1,1,1,cured,0,1,88.0,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+277,Oncology,0,1,0.37,0,0,0,1,1,1,no_harm_overtreated,0,0,70.8,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+278,Cardiology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,50.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+279,Nephrology,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,53.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+280,Oncology,1,1,0.43,0,0,0,1,1,1,cured,0,1,79.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+281,Cardiology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,75.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+282,Cardiology,1,0,0.43,0,0,0,0,0,0,cured,0,1,76.4,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+283,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,72.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+284,Sepsis/ICU,0,1,0.45,0,0,0,1,1,1,no_harm_overtreated,0,0,65.4,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+285,TB,1,1,0.47,0,0,0,1,1,1,cured,0,1,67.1,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+286,Cardiology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,76.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+287,Oncology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+288,Acute Febrile Illness,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,74.3,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+289,TB,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,70.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+290,Acute Febrile Illness,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,69.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+291,Sepsis/ICU,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,64.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+292,Acute Febrile Illness,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,83.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+293,TB,0,1,0.57,0,0,0,1,1,1,no_harm_overtreated,0,0,78.9,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+294,Acute Febrile Illness,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,91.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+295,Acute Febrile Illness,0,1,0.44,0,0,0,1,1,1,no_harm_overtreated,0,0,67.9,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+296,TB,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,79.8,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+297,Cardiology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,66.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+298,Sepsis/ICU,1,0,0.44,0,0,0,0,0,0,complication,1,1,88.6,0,0,0,1,1,1,complication,1,1,1,poc_neg_ref_pos,POC
+299,Oncology,1,1,0.61,0,0,0,1,1,1,cured,0,1,75.9,0,1,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+300,Nephrology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,67.5,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+301,Sepsis/ICU,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,74.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+302,Sepsis/ICU,0,0,0.29,0,0,0,0,0,0,healthy_untreated,0,0,95.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+303,Cardiology,1,0,0.74,0,0,0,0,0,0,complication,1,0,58.1,0,0,0,0,0,0,cured,0,0,0,concordant_neg,concordant
+304,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,66.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+305,TB,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+306,Nephrology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,67.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+307,Nephrology,1,1,0.52,0,0,0,1,1,1,cured,0,1,67.5,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+308,Nephrology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,50.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+309,TB,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,71.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+310,Nephrology,1,0,0.74,0,0,0,0,0,0,cured,0,1,69.5,1,0,1,0,0,0,complication,1,1,0,poc_neg_ref_pos,concordant
+311,Oncology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,58.7,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+312,Nephrology,1,1,0.54,0,0,0,1,1,1,cured,0,1,71.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+313,Sepsis/ICU,1,0,0.59,0,0,0,0,0,0,mortality,1,1,83.9,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+314,Sepsis/ICU,1,1,0.48,0,0,0,1,1,1,cured,0,1,58.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+315,Acute Febrile Illness,0,1,0.57,0,0,0,1,1,1,unnecessary_tx_harm,1,0,65.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+316,Oncology,1,1,0.66,0,0,0,1,1,1,cured,0,1,62.7,1,0,0,0,0,0,cured,0,0,1,concordant_pos,POC
+317,Nephrology,1,0,0.7,0,0,0,0,0,0,complication,1,1,86.2,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+318,Oncology,1,1,0.49,0,0,0,1,1,1,cured,0,1,77.0,1,0,0,0,0,0,mortality,1,0,1,concordant_pos,REF
+319,Cardiology,0,0,0.51,0,1,0,0,1,1,no_harm_overtreated,0,0,80.0,0,1,0,0,1,1,no_harm_overtreated,0,0,0,concordant_neg,concordant
+320,Oncology,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,71.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+321,Acute Febrile Illness,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,92.0,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+322,Sepsis/ICU,1,1,0.27,0,0,0,1,1,1,cured,0,1,74.8,1,0,1,0,0,0,cured,0,0,1,concordant_pos,POC
+323,Sepsis/ICU,1,1,0.46,0,0,0,1,1,1,cured,0,1,57.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+324,Sepsis/ICU,1,1,0.6,1,0,0,0,0,0,complication,1,1,80.8,1,1,0,0,1,1,mortality,1,0,1,concordant_pos,REF
+325,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,80.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+326,Nephrology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,60.3,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+327,Cardiology,1,1,0.25,0,0,0,1,1,1,cured,0,1,50.9,0,0,1,0,0,1,cured,0,0,1,concordant_pos,POC
+328,Acute Febrile Illness,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,79.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+329,Oncology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,54.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+330,Nephrology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,78.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+331,Cardiology,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,78.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+332,TB,0,1,0.55,0,0,0,1,1,1,no_harm_overtreated,0,0,73.1,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+333,Cardiology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,56.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+334,Acute Febrile Illness,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,60.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+335,Sepsis/ICU,0,0,0.2,1,0,0,0,0,0,healthy_untreated,0,0,75.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+336,Cardiology,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,64.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+337,Nephrology,1,1,0.27,0,0,0,1,1,1,mortality,1,1,57.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+338,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,77.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+339,Acute Febrile Illness,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,58.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+340,TB,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,64.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+341,Sepsis/ICU,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,46.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+342,Nephrology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,51.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+343,Oncology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,72.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+344,TB,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,76.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+345,Cardiology,1,1,0.55,1,0,0,0,0,0,cured,0,1,65.2,0,1,0,1,1,1,cured,0,0,1,concordant_pos,REF
+346,TB,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,72.2,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+347,Sepsis/ICU,1,1,0.42,0,0,0,1,1,1,cured,0,0,69.1,1,1,0,0,1,1,cured,0,1,0,poc_pos_ref_neg,concordant
+348,Nephrology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,93.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+349,Oncology,1,1,0.83,0,0,0,1,1,1,cured,0,1,72.0,1,0,1,0,0,0,complication,1,0,1,concordant_pos,POC
+350,Cardiology,1,0,0.66,0,0,0,0,0,0,complication,1,1,80.5,0,0,0,1,1,1,complication,1,1,1,poc_neg_ref_pos,REF
+351,Nephrology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,61.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+352,TB,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,75.7,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+353,Acute Febrile Illness,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,75.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+354,Oncology,0,0,0.8,0,0,0,0,0,0,healthy_untreated,0,0,54.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+355,Sepsis/ICU,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,68.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+356,TB,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,86.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+357,Oncology,1,1,0.36,0,0,0,1,1,1,cured,0,1,60.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+358,Sepsis/ICU,1,1,0.45,0,0,0,1,1,1,cured,0,1,80.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+359,Sepsis/ICU,1,1,0.52,0,0,0,1,1,1,cured,0,1,82.0,1,0,0,0,0,0,mortality,1,0,1,concordant_pos,POC
+360,TB,0,0,0.72,0,0,0,0,0,0,healthy_untreated,0,0,61.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+361,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,69.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+362,Oncology,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,62.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+363,Nephrology,0,0,0.59,0,1,0,0,1,1,no_harm_overtreated,0,0,92.2,0,1,0,0,1,1,no_harm_overtreated,0,0,0,concordant_neg,concordant
+364,Cardiology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,80.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+365,Acute Febrile Illness,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,75.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+366,Acute Febrile Illness,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,83.7,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+367,Sepsis/ICU,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,82.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+368,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,57.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+369,Cardiology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,48.5,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+370,Acute Febrile Illness,1,0,0.58,0,0,0,0,0,0,complication,1,1,94.5,0,0,0,1,1,1,mortality,1,1,1,poc_neg_ref_pos,REF
+371,Nephrology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,65.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+372,Acute Febrile Illness,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,65.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+373,Nephrology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,57.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+374,Cardiology,1,1,0.34,0,0,0,1,1,1,complication,1,1,66.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+375,Acute Febrile Illness,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,80.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+376,Nephrology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,76.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+377,TB,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,67.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+378,Acute Febrile Illness,1,1,0.45,0,0,0,1,1,1,cured,0,1,76.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+379,Cardiology,1,1,0.54,0,0,0,1,1,1,complication,1,1,67.4,1,0,0,0,0,0,complication,1,0,1,concordant_pos,REF
+380,Sepsis/ICU,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,53.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+381,TB,1,1,0.46,0,0,0,1,1,1,cured,0,1,72.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+382,Cardiology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,79.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+383,TB,1,1,0.38,0,0,0,1,1,1,cured,0,1,70.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+384,TB,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,62.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+385,TB,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,53.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+386,Cardiology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,82.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+387,TB,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,77.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+388,Acute Febrile Illness,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,79.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+389,Sepsis/ICU,1,1,0.47,0,0,0,1,1,1,cured,0,1,94.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+390,Oncology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,57.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+391,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,71.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+392,Acute Febrile Illness,0,0,0.71,0,0,0,0,0,0,healthy_untreated,0,0,72.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+393,TB,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,65.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+394,Cardiology,1,1,0.64,0,0,0,1,1,1,cured,0,1,77.0,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+395,Cardiology,1,1,0.33,0,0,0,1,1,1,cured,0,1,53.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+396,Oncology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,78.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+397,TB,0,0,0.69,0,0,0,0,0,0,healthy_untreated,0,0,80.6,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+398,Nephrology,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,65.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+399,Oncology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,88.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+400,Sepsis/ICU,1,1,0.38,0,0,0,1,1,1,mortality,1,1,66.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+401,Sepsis/ICU,1,0,0.59,0,0,0,0,0,0,mortality,1,1,68.5,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+402,Sepsis/ICU,1,1,0.69,0,0,0,1,1,1,cured,0,1,80.2,1,0,1,0,0,0,cured,0,0,1,concordant_pos,POC
+403,Oncology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,70.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+404,Nephrology,1,1,0.4,0,0,0,1,1,1,cured,0,1,84.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+405,Oncology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,59.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+406,Sepsis/ICU,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,73.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+407,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,57.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+408,Acute Febrile Illness,1,1,0.5,0,0,0,1,1,1,cured,0,1,77.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+409,TB,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,61.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+410,Nephrology,0,1,0.42,0,0,0,1,1,1,no_harm_overtreated,0,0,60.1,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+411,Acute Febrile Illness,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,70.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+412,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,61.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+413,TB,1,1,0.51,0,0,0,1,1,1,cured,0,1,74.2,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+414,Sepsis/ICU,0,1,0.54,0,0,0,1,1,1,no_harm_overtreated,0,0,62.2,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+415,Nephrology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,63.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+416,Nephrology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,77.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+417,Nephrology,1,1,0.57,0,0,0,1,1,1,cured,0,1,56.5,0,1,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+418,Sepsis/ICU,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,60.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+419,Nephrology,1,0,0.31,0,0,0,0,0,0,cured,0,1,74.3,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+420,Nephrology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,80.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+421,Nephrology,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,78.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+422,Sepsis/ICU,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,73.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+423,Acute Febrile Illness,0,0,0.39,0,1,0,0,1,1,no_harm_overtreated,0,0,80.5,1,1,0,0,1,1,no_harm_overtreated,0,0,0,concordant_neg,concordant
+424,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,64.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+425,Oncology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,67.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+426,Acute Febrile Illness,0,0,0.76,0,0,0,0,0,0,healthy_untreated,0,0,81.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+427,TB,1,1,0.41,0,0,0,1,1,1,complication,1,1,55.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+428,Oncology,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,70.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+429,TB,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,85.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+430,Acute Febrile Illness,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,74.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+431,Cardiology,0,0,0.46,1,0,0,0,0,0,healthy_untreated,0,0,66.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+432,Oncology,0,1,0.62,0,0,0,1,1,1,unnecessary_tx_harm,1,0,64.0,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+433,Acute Febrile Illness,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,69.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+434,Cardiology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,75.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+435,Oncology,1,1,0.43,0,0,0,1,1,1,cured,0,0,67.9,0,0,0,0,0,0,complication,1,1,1,poc_pos_ref_neg,REF
+436,Oncology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,65.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+437,TB,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,69.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+438,TB,0,0,0.47,1,0,0,0,0,0,healthy_untreated,0,0,66.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+439,TB,0,0,0.45,1,0,0,0,0,0,healthy_untreated,0,0,55.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+440,TB,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,81.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+441,Oncology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,80.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+442,Nephrology,0,0,0.72,0,0,0,0,0,0,healthy_untreated,0,0,75.8,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+443,Cardiology,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,93.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+444,Cardiology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,89.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+445,Acute Febrile Illness,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,62.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+446,Cardiology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,89.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+447,Oncology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,79.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+448,Nephrology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,66.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+449,Oncology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,70.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+450,Oncology,1,1,0.5,0,0,0,1,1,1,cured,0,1,85.0,0,0,1,0,0,1,mortality,1,0,1,concordant_pos,POC
+451,Oncology,1,1,0.67,0,0,0,1,1,1,cured,0,0,63.3,0,0,0,0,0,0,complication,1,1,1,poc_pos_ref_neg,REF
+452,TB,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,67.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+453,Sepsis/ICU,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,88.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+454,Nephrology,1,1,0.61,0,0,0,1,1,1,cured,0,1,71.0,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+455,Sepsis/ICU,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,58.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+456,Oncology,1,1,0.47,0,0,0,1,1,1,cured,0,1,77.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+457,Acute Febrile Illness,1,1,0.38,0,0,0,1,1,1,cured,0,1,69.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+458,Cardiology,0,1,0.49,0,0,0,1,1,1,no_harm_overtreated,0,0,78.0,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+459,Oncology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,62.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+460,Acute Febrile Illness,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,87.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+461,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,79.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+462,TB,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,74.1,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+463,Sepsis/ICU,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,63.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+464,Oncology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,66.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+465,Oncology,1,1,0.34,0,0,0,1,1,1,cured,0,1,87.6,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+466,Oncology,1,1,0.45,0,0,0,1,1,1,cured,0,0,66.1,1,1,0,0,1,1,cured,0,1,0,poc_pos_ref_neg,concordant
+467,Acute Febrile Illness,1,1,0.45,0,0,0,1,1,1,cured,0,1,80.1,1,0,0,0,0,0,complication,1,0,1,concordant_pos,POC
+468,TB,1,1,0.6,0,0,0,1,1,1,cured,0,1,68.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+469,TB,1,1,0.49,0,0,0,1,1,1,cured,0,1,81.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+470,Acute Febrile Illness,0,1,0.38,0,0,0,1,1,1,no_harm_overtreated,0,0,69.8,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+471,Oncology,1,1,0.29,0,0,0,1,1,1,cured,0,1,76.8,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+472,Cardiology,1,1,0.47,0,0,0,1,1,1,cured,0,1,65.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+473,Oncology,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,58.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+474,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,75.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+475,Oncology,1,0,0.69,0,0,0,0,0,0,cured,0,1,74.0,0,0,1,0,0,1,complication,1,1,0,poc_neg_ref_pos,concordant
+476,TB,1,1,0.47,0,0,0,1,1,1,cured,0,1,89.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+477,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,70.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+478,Cardiology,1,1,0.58,0,0,0,1,1,1,cured,0,1,76.3,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+479,Sepsis/ICU,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,85.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+480,Cardiology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,89.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+481,Cardiology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,70.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+482,Oncology,1,1,0.42,0,0,0,1,1,1,cured,0,1,63.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+483,Acute Febrile Illness,1,1,0.6,0,0,0,1,1,1,cured,0,1,62.3,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+484,Cardiology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,71.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+485,Oncology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,60.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+486,Sepsis/ICU,1,1,0.4,0,0,0,1,1,1,cured,0,1,73.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+487,Acute Febrile Illness,1,0,0.28,0,0,0,0,0,0,cured,0,1,84.6,1,0,0,0,0,0,complication,1,1,0,poc_neg_ref_pos,concordant
+488,Cardiology,1,1,0.66,0,0,0,1,1,1,cured,0,1,73.9,0,0,1,0,0,1,complication,1,0,1,concordant_pos,POC
+489,Cardiology,1,1,0.53,0,0,0,1,1,1,complication,1,1,77.1,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+490,Sepsis/ICU,1,1,0.4,0,0,0,1,1,1,cured,0,1,83.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+491,Cardiology,1,1,0.29,0,0,0,1,1,1,cured,0,1,82.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+492,Oncology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,67.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+493,Acute Febrile Illness,1,1,0.47,0,0,0,1,1,1,cured,0,1,71.8,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+494,Cardiology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,81.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+495,Cardiology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,81.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+496,Acute Febrile Illness,0,0,0.66,0,1,0,0,1,1,unnecessary_tx_harm,1,0,68.5,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,POC
+497,Cardiology,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,83.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+498,Nephrology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,72.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+499,Oncology,1,0,0.43,0,0,0,0,0,0,cured,0,1,74.1,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+500,Cardiology,1,1,0.55,0,0,0,1,1,1,cured,0,1,88.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+501,Sepsis/ICU,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,75.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+502,Nephrology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+503,Acute Febrile Illness,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,65.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+504,Cardiology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,73.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+505,Sepsis/ICU,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,68.5,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+506,TB,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,88.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+507,Cardiology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,59.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+508,Nephrology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,75.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+509,Acute Febrile Illness,1,1,0.54,0,0,0,1,1,1,cured,0,1,74.6,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+510,Acute Febrile Illness,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,80.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+511,TB,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,57.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+512,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,100.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+513,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,78.2,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+514,Oncology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,1,73.3,0,1,0,1,1,1,no_harm_overtreated,0,1,1,poc_neg_ref_pos,POC
+515,Oncology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,81.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+516,TB,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,63.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+517,TB,1,1,0.65,0,0,0,1,1,1,complication,1,1,80.6,1,0,1,0,0,0,complication,1,0,1,concordant_pos,REF
+518,Cardiology,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,73.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+519,Cardiology,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,67.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+520,Oncology,0,0,0.81,0,0,0,0,0,0,healthy_untreated,0,0,79.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+521,Cardiology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,85.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+522,Acute Febrile Illness,0,0,0.78,0,0,0,0,0,0,healthy_untreated,0,0,62.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+523,Cardiology,0,0,0.28,0,0,0,0,0,0,healthy_untreated,0,0,79.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+524,Nephrology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,61.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+525,Sepsis/ICU,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,78.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+526,TB,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,72.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+527,Cardiology,0,0,0.3,1,0,0,0,0,0,healthy_untreated,0,0,75.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+528,Nephrology,1,0,0.61,0,0,0,0,0,0,complication,1,1,68.9,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+529,Cardiology,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,74.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+530,Nephrology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,82.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+531,Acute Febrile Illness,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,80.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+532,Oncology,0,0,0.73,0,0,0,0,0,0,healthy_untreated,0,0,52.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+533,Nephrology,1,1,0.58,0,0,0,1,1,1,cured,0,1,70.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+534,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,61.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+535,Oncology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,74.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+536,Cardiology,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,61.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+537,Cardiology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,74.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+538,Acute Febrile Illness,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,58.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+539,Cardiology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,71.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+540,Oncology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,83.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+541,Nephrology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,68.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+542,TB,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,76.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+543,Acute Febrile Illness,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,79.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+544,Sepsis/ICU,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,74.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+545,Sepsis/ICU,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,69.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+546,Nephrology,1,1,0.41,0,0,0,1,1,1,cured,0,1,83.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+547,Acute Febrile Illness,1,0,0.62,0,0,0,0,0,0,cured,0,1,65.5,1,0,0,0,0,0,complication,1,1,0,poc_neg_ref_pos,concordant
+548,TB,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,63.1,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+549,Acute Febrile Illness,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,76.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+550,Acute Febrile Illness,1,1,0.69,0,0,0,1,1,1,cured,0,0,75.9,0,0,0,0,0,0,mortality,1,1,1,poc_pos_ref_neg,POC
+551,Oncology,0,1,0.49,0,0,0,1,1,1,no_harm_overtreated,0,0,63.5,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+552,Oncology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,80.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+553,Cardiology,1,1,0.8,0,0,0,1,1,1,cured,0,1,70.0,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+554,Nephrology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,78.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+555,Nephrology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,73.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+556,Nephrology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,68.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+557,Cardiology,1,1,0.55,0,0,0,1,1,1,cured,0,1,71.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+558,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,73.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+559,Nephrology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,95.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+560,Cardiology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,59.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+561,TB,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,73.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+562,Acute Febrile Illness,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,68.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+563,Nephrology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,76.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+564,Acute Febrile Illness,0,0,0.22,0,0,0,0,0,0,healthy_untreated,0,0,65.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+565,Sepsis/ICU,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,76.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+566,TB,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,56.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+567,Oncology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,75.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+568,Sepsis/ICU,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,69.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+569,Sepsis/ICU,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,59.3,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+570,Acute Febrile Illness,0,1,0.57,0,0,0,1,1,1,no_harm_overtreated,0,0,82.8,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+571,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,74.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+572,TB,1,1,0.61,0,0,0,1,1,1,cured,0,1,80.8,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+573,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,72.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+574,Cardiology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,80.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+575,Acute Febrile Illness,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,69.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+576,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,69.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+577,Nephrology,1,1,0.66,0,0,0,1,1,1,cured,0,1,93.3,0,0,1,0,0,1,complication,1,0,1,concordant_pos,REF
+578,Oncology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,65.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+579,Nephrology,1,1,0.43,0,0,0,1,1,1,cured,0,1,68.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+580,Oncology,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,81.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+581,Acute Febrile Illness,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,82.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+582,Oncology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,70.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+583,Cardiology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,78.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+584,Acute Febrile Illness,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,87.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+585,Nephrology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,63.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+586,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,77.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+587,TB,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,66.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+588,Sepsis/ICU,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,88.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+589,Sepsis/ICU,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,68.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+590,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,71.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+591,Oncology,1,1,0.39,0,0,0,1,1,1,cured,0,1,64.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+592,Oncology,1,0,0.4,0,0,0,0,0,0,mortality,1,1,97.3,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+593,Sepsis/ICU,1,0,0.52,0,0,0,0,0,0,mortality,1,1,62.0,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+594,Nephrology,1,1,0.53,0,0,0,1,1,1,mortality,1,1,57.8,1,0,0,0,0,0,cured,0,0,1,concordant_pos,POC
+595,Oncology,1,0,0.55,0,0,0,0,0,0,complication,1,1,70.9,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+596,Acute Febrile Illness,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,76.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+597,Sepsis/ICU,1,1,0.62,0,0,0,1,1,1,cured,0,1,66.5,1,0,0,0,0,0,complication,1,0,1,concordant_pos,REF
+598,Oncology,1,1,0.46,0,0,0,1,1,1,cured,0,1,72.6,1,0,0,0,0,0,mortality,1,0,1,concordant_pos,POC
+599,TB,1,1,0.66,0,0,0,1,1,1,cured,0,1,82.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+600,Nephrology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,93.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+601,Sepsis/ICU,1,1,0.29,0,0,0,1,1,1,cured,0,1,70.8,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+602,Sepsis/ICU,1,1,0.27,0,0,0,1,1,1,cured,0,1,55.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+603,Acute Febrile Illness,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,87.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+604,Acute Febrile Illness,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,76.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+605,Cardiology,1,1,0.48,0,0,0,1,1,1,cured,0,1,80.1,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+606,Nephrology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,73.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+607,Sepsis/ICU,0,0,0.82,0,0,0,0,0,0,healthy_untreated,0,0,83.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+608,Acute Febrile Illness,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,72.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+609,Oncology,1,1,0.52,0,0,0,1,1,1,cured,0,1,65.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+610,Acute Febrile Illness,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,66.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+611,Cardiology,1,0,0.58,0,0,0,0,0,0,complication,1,1,68.0,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+612,Cardiology,1,0,0.48,0,0,0,0,0,0,cured,0,1,77.6,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+613,Sepsis/ICU,0,1,0.53,0,0,0,1,1,1,unnecessary_tx_harm,1,0,65.9,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+614,TB,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,54.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+615,TB,1,1,0.46,0,0,0,1,1,1,cured,0,1,55.9,0,0,1,0,0,1,complication,1,0,1,concordant_pos,REF
+616,TB,1,1,0.43,0,0,0,1,1,1,complication,1,1,57.4,1,0,0,0,0,0,mortality,1,0,1,concordant_pos,POC
+617,Acute Febrile Illness,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,74.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+618,Nephrology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,71.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+619,Oncology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,79.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+620,Oncology,0,1,0.52,0,0,0,1,1,1,no_harm_overtreated,0,0,69.5,1,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+621,Acute Febrile Illness,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,71.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+622,Nephrology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,64.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+623,Nephrology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,60.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+624,TB,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,61.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+625,Sepsis/ICU,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,77.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+626,Cardiology,1,1,0.33,0,0,0,1,1,1,mortality,1,1,86.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+627,Acute Febrile Illness,0,1,0.49,0,0,0,1,1,1,no_harm_overtreated,0,0,62.8,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+628,TB,1,1,0.61,0,1,0,1,1,1,cured,0,1,86.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+629,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,84.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+630,Oncology,1,1,0.48,0,0,0,1,1,1,cured,0,1,77.4,1,0,0,0,0,0,complication,1,0,1,concordant_pos,REF
+631,Acute Febrile Illness,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,63.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+632,TB,1,1,0.67,0,0,0,1,1,1,cured,0,1,66.0,1,0,1,0,0,0,cured,0,0,1,concordant_pos,REF
+633,TB,1,1,0.71,0,0,0,1,1,1,cured,0,1,81.3,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+634,Cardiology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,88.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+635,Acute Febrile Illness,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,68.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+636,Nephrology,1,0,0.61,0,0,0,0,0,0,complication,1,1,69.9,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+637,Cardiology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,53.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+638,Acute Febrile Illness,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,61.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+639,Cardiology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,77.4,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+640,Cardiology,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,98.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+641,Cardiology,1,0,0.55,0,0,0,0,0,0,complication,1,1,75.2,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+642,Sepsis/ICU,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,87.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+643,Nephrology,1,1,0.47,0,0,0,1,1,1,cured,0,1,68.0,0,0,1,0,0,1,cured,0,0,1,concordant_pos,REF
+644,Oncology,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,76.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+645,Acute Febrile Illness,0,0,0.72,0,0,0,0,0,0,healthy_untreated,0,0,65.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+646,Oncology,0,0,0.55,1,0,0,0,0,0,healthy_untreated,0,0,74.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+647,Nephrology,0,0,0.3,1,0,0,0,0,0,healthy_untreated,0,0,71.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+648,TB,1,1,0.44,0,0,0,1,1,1,cured,0,1,79.6,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+649,Sepsis/ICU,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,61.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+650,TB,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,64.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+651,Cardiology,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,67.8,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+652,TB,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,71.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+653,TB,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,65.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+654,Sepsis/ICU,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,1,65.2,0,0,0,1,1,1,unnecessary_tx_harm,1,1,1,poc_neg_ref_pos,POC
+655,Cardiology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,72.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+656,Cardiology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,69.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+657,TB,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,56.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+658,Cardiology,1,1,0.45,0,1,0,1,1,1,cured,0,0,73.2,1,1,0,0,1,1,cured,0,1,0,poc_pos_ref_neg,concordant
+659,TB,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,76.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+660,Oncology,0,0,0.32,1,0,0,0,0,0,healthy_untreated,0,0,74.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+661,Cardiology,0,0,0.28,0,0,0,0,0,0,healthy_untreated,0,0,76.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+662,Sepsis/ICU,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,64.4,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+663,Oncology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,89.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+664,Nephrology,1,1,0.5,0,0,0,1,1,1,cured,0,1,86.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+665,Cardiology,0,0,0.6,0,1,0,0,1,1,no_harm_overtreated,0,0,75.3,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,REF
+666,TB,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,70.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+667,Cardiology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,79.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+668,Oncology,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,79.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+669,Acute Febrile Illness,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,74.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+670,TB,1,0,0.62,0,1,0,0,1,1,cured,0,0,80.2,0,1,0,0,1,1,cured,0,0,0,concordant_neg,concordant
+671,Acute Febrile Illness,1,1,0.47,0,0,0,1,1,1,complication,1,1,85.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+672,Acute Febrile Illness,1,1,0.33,0,0,0,1,1,1,cured,0,1,72.1,0,0,1,0,0,1,cured,0,0,1,concordant_pos,REF
+673,Nephrology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,65.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+674,Acute Febrile Illness,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,79.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+675,Oncology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,81.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+676,Nephrology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,79.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+677,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,77.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+678,Cardiology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,65.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+679,TB,0,0,0.33,0,0,0,0,0,0,healthy_untreated,0,0,56.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+680,Oncology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,86.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+681,Nephrology,1,1,0.47,0,0,0,1,1,1,cured,0,1,72.5,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+682,Oncology,1,1,0.43,0,0,0,1,1,1,complication,1,1,58.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+683,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,77.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+684,Nephrology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,67.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+685,TB,1,1,0.59,0,0,0,1,1,1,cured,0,1,67.9,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+686,TB,1,1,0.65,0,0,0,1,1,1,mortality,1,1,76.4,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+687,TB,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,64.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+688,Cardiology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+689,TB,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,62.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+690,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,77.4,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+691,Cardiology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,55.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+692,Sepsis/ICU,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,63.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+693,Nephrology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,66.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+694,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,55.6,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+695,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,74.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+696,TB,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,78.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+697,Nephrology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,79.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+698,Acute Febrile Illness,1,1,0.4,1,0,0,0,0,0,cured,0,0,65.7,0,0,0,0,0,0,mortality,1,1,0,poc_pos_ref_neg,concordant
+699,Sepsis/ICU,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,70.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+700,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,77.6,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+701,Sepsis/ICU,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,69.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+702,Oncology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,72.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+703,Nephrology,1,1,0.41,0,0,0,1,1,1,cured,0,1,81.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+704,Cardiology,1,1,0.67,0,0,0,1,1,1,cured,0,1,59.8,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+705,Oncology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,72.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+706,Sepsis/ICU,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,86.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+707,Acute Febrile Illness,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,61.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+708,Oncology,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,61.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+709,TB,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,66.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+710,TB,0,1,0.7,0,0,0,1,1,1,no_harm_overtreated,0,0,64.2,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+711,Oncology,1,1,0.32,0,0,0,1,1,1,cured,0,1,75.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+712,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,50.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+713,Sepsis/ICU,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,65.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+714,Nephrology,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,94.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+715,Nephrology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,68.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+716,Nephrology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,69.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+717,Sepsis/ICU,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,76.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+718,TB,0,1,0.39,0,1,0,1,1,1,no_harm_overtreated,0,0,66.6,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+719,Sepsis/ICU,1,1,0.36,0,0,0,1,1,1,cured,0,1,86.0,0,0,1,0,0,1,cured,0,0,1,concordant_pos,POC
+720,Oncology,0,1,0.48,0,0,0,1,1,1,no_harm_overtreated,0,0,63.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+721,TB,1,1,0.42,0,0,0,1,1,1,cured,0,1,49.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+722,TB,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,89.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+723,Acute Febrile Illness,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,76.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+724,Oncology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,93.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+725,Cardiology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,61.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+726,Sepsis/ICU,1,1,0.56,0,0,0,1,1,1,cured,0,1,55.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+727,Sepsis/ICU,1,0,0.48,0,0,0,0,0,0,complication,1,1,78.5,0,0,0,1,1,1,complication,1,1,1,poc_neg_ref_pos,POC
+728,Oncology,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,65.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+729,Cardiology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,80.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+730,Sepsis/ICU,1,1,0.7,0,0,0,1,1,1,cured,0,1,75.0,0,1,0,1,1,1,mortality,1,0,0,concordant_pos,concordant
+731,Acute Febrile Illness,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,67.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+732,Oncology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,55.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+733,Acute Febrile Illness,1,1,0.56,0,0,0,1,1,1,cured,0,1,73.8,0,0,1,0,0,1,complication,1,0,1,concordant_pos,POC
+734,Acute Febrile Illness,1,1,0.38,0,0,0,1,1,1,cured,0,1,79.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+735,Acute Febrile Illness,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,75.8,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+736,Nephrology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,67.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+737,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,56.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+738,Acute Febrile Illness,1,1,0.56,0,1,0,1,1,1,complication,1,1,69.7,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+739,Cardiology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,69.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+740,Oncology,0,1,0.27,0,0,0,1,1,1,no_harm_overtreated,0,0,82.5,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+741,TB,1,1,0.54,0,0,0,1,1,1,cured,0,1,80.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+742,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+743,Cardiology,1,1,0.4,0,0,0,1,1,1,cured,0,1,78.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+744,Acute Febrile Illness,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,79.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+745,Nephrology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,51.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+746,Sepsis/ICU,0,1,0.55,0,0,0,1,1,1,no_harm_overtreated,0,0,59.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+747,Oncology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,77.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+748,Cardiology,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,75.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+749,TB,1,1,0.6,0,0,0,1,1,1,cured,0,1,60.5,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+750,Cardiology,1,1,0.62,0,0,0,1,1,1,cured,0,1,64.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+751,Nephrology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,80.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+752,Acute Febrile Illness,0,1,0.55,0,0,0,1,1,1,no_harm_overtreated,0,0,60.7,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+753,Oncology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,67.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+754,Oncology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,78.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+755,Acute Febrile Illness,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,81.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+756,Acute Febrile Illness,0,0,0.49,0,1,0,0,1,1,no_harm_overtreated,0,1,81.3,1,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_neg_ref_pos,concordant
+757,Sepsis/ICU,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,62.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+758,Cardiology,1,1,0.27,0,0,0,1,1,1,cured,0,1,90.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+759,Nephrology,0,1,0.58,0,0,0,1,1,1,unnecessary_tx_harm,1,0,91.2,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+760,Sepsis/ICU,1,0,0.34,0,0,0,0,0,0,complication,1,1,84.3,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+761,Oncology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,80.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+762,Oncology,0,0,0.71,0,0,0,0,0,0,healthy_untreated,0,0,91.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+763,Cardiology,1,1,0.48,0,0,0,1,1,1,complication,1,1,87.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+764,Oncology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,61.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+765,Nephrology,1,1,0.65,0,0,0,1,1,1,cured,0,1,66.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+766,Nephrology,1,1,0.65,0,0,0,1,1,1,cured,0,1,65.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+767,Nephrology,0,0,0.73,0,0,0,0,0,0,healthy_untreated,0,0,77.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+768,Sepsis/ICU,1,1,0.38,0,0,0,1,1,1,cured,0,1,75.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+769,Sepsis/ICU,1,0,0.48,0,0,0,0,0,0,cured,0,1,66.3,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+770,Cardiology,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,66.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+771,Oncology,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,68.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+772,TB,1,1,0.54,0,0,0,1,1,1,cured,0,1,60.3,1,1,0,0,1,1,complication,1,0,0,concordant_pos,concordant
+773,Nephrology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,79.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+774,Acute Febrile Illness,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,77.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+775,TB,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,77.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+776,Acute Febrile Illness,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,80.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+777,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,62.6,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+778,Sepsis/ICU,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,78.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+779,Nephrology,0,1,0.59,0,0,0,1,1,1,no_harm_overtreated,0,0,58.8,1,1,0,0,1,1,unnecessary_tx_harm,1,1,0,poc_pos_ref_neg,concordant
+780,Sepsis/ICU,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,59.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+781,Cardiology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,58.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+782,Nephrology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,52.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+783,Oncology,1,1,0.53,0,0,0,1,1,1,cured,0,1,78.2,1,0,0,0,0,0,cured,0,0,1,concordant_pos,REF
+784,Oncology,1,1,0.63,0,0,0,1,1,1,cured,0,1,60.1,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+785,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,78.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+786,Nephrology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,64.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+787,Acute Febrile Illness,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,71.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+788,Cardiology,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,73.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+789,Sepsis/ICU,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,66.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+790,Acute Febrile Illness,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,61.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+791,Acute Febrile Illness,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,76.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+792,Acute Febrile Illness,1,0,0.71,0,0,0,0,0,0,mortality,1,1,62.0,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+793,Oncology,1,1,0.43,0,0,0,1,1,1,cured,0,0,86.9,0,0,0,0,0,0,cured,0,1,1,poc_pos_ref_neg,REF
+794,Nephrology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,55.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+795,TB,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,81.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+796,Sepsis/ICU,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,58.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+797,Sepsis/ICU,1,1,0.36,0,0,0,1,1,1,cured,0,1,58.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+798,TB,1,1,0.43,0,0,0,1,1,1,cured,0,1,72.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+799,Acute Febrile Illness,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,80.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+800,Oncology,1,1,0.47,0,0,0,1,1,1,cured,0,1,65.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+801,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,79.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+802,Cardiology,0,0,0.74,0,0,0,0,0,0,healthy_untreated,0,0,71.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+803,Acute Febrile Illness,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,63.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+804,Sepsis/ICU,0,1,0.69,0,0,0,1,1,1,no_harm_overtreated,0,0,64.3,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+805,TB,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,60.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+806,Nephrology,1,1,0.35,0,0,0,1,1,1,cured,0,1,64.6,1,0,1,0,0,0,cured,0,0,1,concordant_pos,POC
+807,TB,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,75.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+808,Oncology,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,90.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+809,Cardiology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,77.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+810,TB,0,1,0.62,0,1,0,1,1,1,no_harm_overtreated,0,0,80.3,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+811,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,85.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+812,Cardiology,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,73.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+813,TB,1,1,0.37,0,0,0,1,1,1,cured,0,1,64.7,0,0,1,0,0,1,mortality,1,0,1,concordant_pos,REF
+814,Nephrology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,58.8,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+815,Acute Febrile Illness,1,1,0.4,0,0,0,1,1,1,cured,0,1,72.5,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+816,Acute Febrile Illness,1,1,0.63,0,0,0,1,1,1,cured,0,1,80.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+817,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,70.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+818,Oncology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,75.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+819,Sepsis/ICU,0,0,0.2,0,0,0,0,0,0,healthy_untreated,0,0,73.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+820,Acute Febrile Illness,1,1,0.44,0,0,0,1,1,1,cured,0,1,78.9,1,0,1,0,0,0,mortality,1,0,1,concordant_pos,POC
+821,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,87.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+822,Cardiology,1,1,0.39,0,0,0,1,1,1,cured,0,1,77.8,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+823,Oncology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+824,Nephrology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,82.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+825,Nephrology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,66.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+826,Cardiology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,55.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+827,Oncology,1,1,0.49,0,0,0,1,1,1,cured,0,1,89.8,1,0,0,0,0,0,complication,1,0,1,concordant_pos,REF
+828,Acute Febrile Illness,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,61.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+829,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,85.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+830,Cardiology,0,1,0.45,0,0,0,1,1,1,unnecessary_tx_harm,1,0,75.0,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+831,Oncology,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,75.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+832,TB,1,1,0.43,0,0,0,1,1,1,cured,0,1,66.1,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+833,Sepsis/ICU,0,0,0.42,0,1,0,0,1,1,unnecessary_tx_harm,1,0,87.4,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,POC
+834,Cardiology,0,0,0.74,0,0,0,0,0,0,healthy_untreated,0,0,63.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+835,Cardiology,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,74.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+836,TB,1,0,0.54,0,0,0,0,0,0,cured,0,1,77.2,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+837,Oncology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,76.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+838,Nephrology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,68.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+839,Nephrology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,72.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+840,Oncology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,68.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+841,Acute Febrile Illness,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,87.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+842,Oncology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,68.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+843,Sepsis/ICU,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,74.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+844,Acute Febrile Illness,0,0,0.78,0,0,0,0,0,0,healthy_untreated,0,0,87.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+845,Nephrology,0,0,0.72,1,0,0,0,0,0,healthy_untreated,0,0,73.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+846,Nephrology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,66.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+847,Cardiology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,68.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+848,Sepsis/ICU,1,1,0.55,0,0,0,1,1,1,cured,0,1,84.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+849,Sepsis/ICU,0,0,0.55,0,1,0,0,1,1,no_harm_overtreated,0,0,86.2,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,REF
+850,Cardiology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,70.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+851,Acute Febrile Illness,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,69.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+852,Cardiology,1,1,0.5,0,0,0,1,1,1,cured,0,1,65.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+853,Acute Febrile Illness,1,1,0.51,0,0,0,1,1,1,cured,0,1,64.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+854,Sepsis/ICU,0,0,0.24,0,0,0,0,0,0,healthy_untreated,0,0,95.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+855,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,69.9,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+856,Cardiology,0,0,0.45,0,1,0,0,1,1,unnecessary_tx_harm,1,0,60.5,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,REF
+857,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,57.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+858,Cardiology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,63.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+859,Cardiology,0,0,0.28,0,0,0,0,0,0,healthy_untreated,0,0,79.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+860,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,78.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+861,Sepsis/ICU,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,67.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+862,Nephrology,0,0,0.72,0,0,0,0,0,0,healthy_untreated,0,0,68.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+863,Nephrology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,59.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+864,Acute Febrile Illness,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,86.5,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+865,Sepsis/ICU,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,63.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+866,Sepsis/ICU,1,1,0.58,0,0,0,1,1,1,cured,0,1,54.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+867,Cardiology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,91.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+868,Oncology,0,0,0.87,0,0,0,0,0,0,healthy_untreated,0,0,64.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+869,TB,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,52.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+870,Acute Febrile Illness,1,1,0.64,0,0,0,1,1,1,cured,0,1,68.6,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+871,Oncology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,73.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+872,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,84.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+873,Nephrology,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,49.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+874,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,103.6,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+875,TB,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,85.6,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+876,Oncology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,61.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+877,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,82.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+878,Cardiology,1,1,0.3,0,0,0,1,1,1,mortality,1,1,81.2,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+879,Sepsis/ICU,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,74.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+880,TB,1,0,0.48,0,0,0,0,0,0,cured,0,1,67.0,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+881,TB,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,71.2,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+882,Acute Febrile Illness,0,1,0.59,0,0,0,1,1,1,no_harm_overtreated,0,0,69.8,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+883,Acute Febrile Illness,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,57.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+884,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,59.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+885,Acute Febrile Illness,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,79.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+886,Acute Febrile Illness,0,1,0.46,0,0,0,1,1,1,no_harm_overtreated,0,0,72.4,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+887,TB,1,0,0.33,0,0,0,0,0,0,cured,0,1,68.0,1,0,0,0,0,0,cured,0,1,0,poc_neg_ref_pos,concordant
+888,Nephrology,1,1,0.51,0,0,0,1,1,1,cured,0,1,67.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+889,Oncology,1,1,0.51,0,0,0,1,1,1,cured,0,1,82.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+890,Acute Febrile Illness,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,70.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+891,Acute Febrile Illness,0,0,0.75,0,0,0,0,0,0,healthy_untreated,0,0,74.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+892,Sepsis/ICU,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,77.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+893,Nephrology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,92.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+894,Cardiology,1,1,0.56,0,0,0,1,1,1,cured,0,1,75.0,1,0,0,0,0,0,cured,0,0,1,concordant_pos,REF
+895,Nephrology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,93.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+896,TB,1,1,0.75,0,0,0,1,1,1,cured,0,1,69.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+897,Nephrology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,69.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+898,Cardiology,0,0,0.69,0,0,0,0,0,0,healthy_untreated,0,0,61.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+899,Acute Febrile Illness,1,1,0.5,0,0,0,1,1,1,mortality,1,1,62.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+900,Cardiology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,75.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+901,TB,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,80.8,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+902,Cardiology,1,1,0.66,0,0,0,1,1,1,cured,0,1,75.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+903,TB,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,72.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+904,TB,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,73.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+905,Sepsis/ICU,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,78.2,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+906,TB,1,1,0.54,0,0,0,1,1,1,cured,0,1,75.4,0,0,1,0,0,1,cured,0,0,1,concordant_pos,REF
+907,Acute Febrile Illness,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,73.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+908,Nephrology,0,0,0.35,0,0,0,0,0,0,healthy_untreated,0,0,77.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+909,TB,0,0,0.31,0,0,0,0,0,0,healthy_untreated,0,0,72.8,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+910,TB,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,79.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+911,Oncology,0,0,0.25,0,0,0,0,0,0,healthy_untreated,0,0,72.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+912,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,82.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+913,Acute Febrile Illness,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,80.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+914,Sepsis/ICU,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,75.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+915,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,90.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+916,Sepsis/ICU,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,60.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+917,Nephrology,0,0,0.89,0,0,0,0,0,0,healthy_untreated,0,0,71.0,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+918,Cardiology,1,1,0.45,0,0,0,1,1,1,complication,1,1,54.3,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+919,Sepsis/ICU,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,65.7,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+920,Cardiology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,82.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+921,Sepsis/ICU,1,1,0.6,0,0,0,1,1,1,cured,0,1,59.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+922,Acute Febrile Illness,1,1,0.33,0,0,0,1,1,1,cured,0,1,68.2,0,1,0,1,1,1,mortality,1,0,0,concordant_pos,concordant
+923,Cardiology,0,0,0.29,0,0,0,0,0,0,healthy_untreated,0,0,84.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+924,Cardiology,1,1,0.39,0,0,0,1,1,1,cured,0,1,53.6,1,0,1,0,0,0,mortality,1,0,1,concordant_pos,REF
+925,TB,1,1,0.4,0,0,0,1,1,1,cured,0,1,69.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+926,Acute Febrile Illness,1,1,0.64,0,0,0,1,1,1,cured,0,0,67.1,0,1,0,0,1,1,cured,0,1,0,poc_pos_ref_neg,concordant
+927,Sepsis/ICU,1,0,0.62,0,0,0,0,0,0,complication,1,1,69.6,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+928,Nephrology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,71.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+929,Sepsis/ICU,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,66.0,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+930,Cardiology,0,1,0.43,0,0,0,1,1,1,unnecessary_tx_harm,1,0,75.9,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+931,Sepsis/ICU,0,1,0.51,0,0,0,1,1,1,no_harm_overtreated,0,0,72.6,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+932,Nephrology,0,0,0.28,0,0,0,0,0,0,healthy_untreated,0,0,77.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+933,TB,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,58.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+934,Oncology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,69.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+935,Acute Febrile Illness,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,84.7,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+936,TB,1,1,0.53,0,0,0,1,1,1,cured,0,1,74.3,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+937,TB,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,70.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+938,Cardiology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,64.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+939,Nephrology,1,1,0.7,0,0,0,1,1,1,cured,0,1,70.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+940,Nephrology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,79.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+941,Nephrology,1,0,0.57,0,0,0,0,0,0,cured,0,1,71.1,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+942,Nephrology,1,0,0.32,0,0,0,0,0,0,mortality,1,1,71.9,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+943,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,88.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+944,Sepsis/ICU,1,1,0.2,0,0,0,1,1,1,cured,0,1,74.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+945,Acute Febrile Illness,1,1,0.44,0,0,0,1,1,1,cured,0,1,71.0,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+946,Nephrology,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,65.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+947,Sepsis/ICU,1,1,0.48,0,0,0,1,1,1,cured,0,1,67.0,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+948,Nephrology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,92.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+949,TB,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,85.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+950,Oncology,1,1,0.65,0,0,0,1,1,1,cured,0,1,70.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+951,Acute Febrile Illness,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,1,82.7,0,0,0,1,1,1,no_harm_overtreated,0,1,1,poc_neg_ref_pos,REF
+952,Acute Febrile Illness,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,65.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+953,Nephrology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,83.6,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+954,TB,1,0,0.38,0,0,0,0,0,0,mortality,1,1,72.3,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+955,Nephrology,1,1,0.48,0,0,0,1,1,1,cured,0,1,65.5,1,0,0,0,0,0,mortality,1,0,1,concordant_pos,POC
+956,Acute Febrile Illness,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,62.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+957,Nephrology,1,1,0.63,0,0,0,1,1,1,cured,0,0,81.8,0,1,0,0,1,1,cured,0,1,0,poc_pos_ref_neg,concordant
+958,Sepsis/ICU,0,0,0.25,0,0,0,0,0,0,healthy_untreated,0,0,69.8,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+959,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,86.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+960,Sepsis/ICU,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,60.3,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+961,TB,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,92.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+962,Sepsis/ICU,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,74.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+963,Sepsis/ICU,1,0,0.48,0,0,0,0,0,0,complication,1,1,60.4,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+964,Sepsis/ICU,0,1,0.4,0,0,0,1,1,1,no_harm_overtreated,0,0,83.5,1,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+965,Acute Febrile Illness,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,75.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+966,TB,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,73.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+967,Sepsis/ICU,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,75.2,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+968,Acute Febrile Illness,1,1,0.71,0,0,0,1,1,1,cured,0,1,87.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+969,Sepsis/ICU,1,1,0.54,0,0,0,1,1,1,cured,0,1,79.0,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+970,Nephrology,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,76.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+971,Cardiology,1,1,0.44,1,0,0,0,0,0,complication,1,1,92.4,1,1,0,0,1,1,cured,0,0,1,concordant_pos,REF
+972,Sepsis/ICU,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,67.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+973,Sepsis/ICU,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,76.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+974,Acute Febrile Illness,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,76.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+975,TB,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,60.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+976,Acute Febrile Illness,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,76.4,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+977,TB,1,0,0.52,0,0,0,0,0,0,cured,0,1,74.3,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+978,Acute Febrile Illness,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,70.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+979,Acute Febrile Illness,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,94.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+980,TB,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,79.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+981,Oncology,1,1,0.29,0,0,0,1,1,1,cured,0,1,74.0,1,0,1,0,0,0,mortality,1,0,1,concordant_pos,REF
+982,Sepsis/ICU,0,0,0.75,0,0,0,0,0,0,healthy_untreated,0,0,66.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+983,Oncology,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,82.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+984,Sepsis/ICU,0,1,0.58,0,0,0,1,1,1,no_harm_overtreated,0,0,61.2,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+985,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,67.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+986,Acute Febrile Illness,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,76.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+987,TB,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,70.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+988,Oncology,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,78.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+989,Cardiology,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,66.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+990,TB,0,1,0.38,0,0,0,1,1,1,no_harm_overtreated,0,0,71.3,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+991,TB,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,71.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+992,Nephrology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,64.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+993,Nephrology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,89.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+994,Oncology,1,0,0.51,0,0,0,0,0,0,complication,1,1,79.7,1,0,0,0,0,0,cured,0,1,0,poc_neg_ref_pos,concordant
+995,Oncology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,73.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+996,Nephrology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,77.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+997,Acute Febrile Illness,1,1,0.54,0,0,0,1,1,1,cured,0,1,78.8,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+998,Sepsis/ICU,0,0,0.8,0,0,0,0,0,0,healthy_untreated,0,0,77.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+999,Cardiology,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,66.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1000,TB,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,82.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1001,TB,1,1,0.58,0,0,0,1,1,1,cured,0,1,63.6,0,0,1,0,0,1,complication,1,0,1,concordant_pos,REF
+1002,Nephrology,0,0,0.33,0,0,0,0,0,0,healthy_untreated,0,0,58.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1003,Cardiology,1,1,0.53,0,0,0,1,1,1,cured,0,1,81.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1004,Cardiology,0,0,0.6,0,1,0,0,1,1,no_harm_overtreated,0,0,76.8,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,POC
+1005,Sepsis/ICU,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,81.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1006,TB,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,72.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1007,Cardiology,1,1,0.29,0,0,0,1,1,1,cured,0,1,81.1,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1008,Cardiology,1,1,0.85,0,0,0,1,1,1,cured,0,1,80.3,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1009,Oncology,0,0,0.3,0,1,0,0,1,1,no_harm_overtreated,0,0,89.1,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,REF
+1010,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,65.4,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+1011,TB,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,75.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1012,Nephrology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,77.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1013,Nephrology,0,1,0.48,0,0,0,1,1,1,unnecessary_tx_harm,1,0,59.4,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+1014,Sepsis/ICU,0,0,0.52,1,0,0,0,0,0,healthy_untreated,0,0,81.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1015,Cardiology,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,97.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1016,TB,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,89.3,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1017,TB,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,78.5,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+1018,Nephrology,0,0,0.67,0,0,0,0,0,0,healthy_untreated,0,0,51.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1019,Cardiology,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,81.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1020,Oncology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,75.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1021,TB,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,67.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1022,Sepsis/ICU,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,59.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1023,Sepsis/ICU,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,57.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1024,TB,1,1,0.55,0,0,0,1,1,1,cured,0,1,66.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1025,Sepsis/ICU,1,1,0.7,0,0,0,1,1,1,cured,0,1,80.4,1,0,0,0,0,0,cured,0,0,1,concordant_pos,REF
+1026,Nephrology,0,1,0.42,0,0,0,1,1,1,no_harm_overtreated,0,0,69.4,0,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+1027,Cardiology,1,0,0.66,0,0,0,0,0,0,mortality,1,1,69.6,0,1,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+1028,Nephrology,0,0,0.8,0,0,0,0,0,0,healthy_untreated,0,0,81.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1029,Sepsis/ICU,1,1,0.61,0,0,0,1,1,1,cured,0,1,58.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1030,Acute Febrile Illness,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,63.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1031,Acute Febrile Illness,1,1,0.44,0,0,0,1,1,1,complication,1,1,68.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1032,Oncology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,63.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1033,Oncology,0,0,0.4,0,0,0,0,0,0,healthy_untreated,0,0,79.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1034,Acute Febrile Illness,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,67.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1035,Cardiology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,70.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1036,Nephrology,1,1,0.44,0,0,0,1,1,1,mortality,1,1,83.6,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1037,Cardiology,0,0,0.33,0,0,0,0,0,0,healthy_untreated,0,0,85.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1038,Cardiology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,65.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1039,Nephrology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,88.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1040,Oncology,1,1,0.71,0,0,0,1,1,1,mortality,1,1,86.3,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+1041,TB,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,58.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1042,Cardiology,1,1,0.54,0,0,0,1,1,1,cured,0,1,74.8,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+1043,Cardiology,1,1,0.5,0,0,0,1,1,1,cured,0,1,89.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1044,TB,1,1,0.32,0,0,0,1,1,1,cured,0,0,73.4,0,0,0,0,0,0,complication,1,1,1,poc_pos_ref_neg,POC
+1045,TB,1,1,0.48,0,0,0,1,1,1,cured,0,1,76.2,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+1046,Cardiology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,88.9,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+1047,Acute Febrile Illness,0,0,0.76,0,0,0,0,0,0,healthy_untreated,0,0,53.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1048,Oncology,1,1,0.68,0,0,0,1,1,1,cured,0,1,72.8,0,0,1,0,0,1,cured,0,0,1,concordant_pos,REF
+1049,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,80.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1050,Sepsis/ICU,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,98.5,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1051,Acute Febrile Illness,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,61.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1052,Cardiology,1,1,0.38,0,0,0,1,1,1,complication,1,1,77.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1053,Nephrology,1,1,0.53,0,0,0,1,1,1,cured,0,1,78.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1054,Oncology,0,1,0.62,0,0,0,1,1,1,no_harm_overtreated,0,0,69.3,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,REF
+1055,Cardiology,1,1,0.39,0,0,0,1,1,1,cured,0,1,83.9,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1056,Acute Febrile Illness,0,0,0.68,0,0,0,0,0,0,healthy_untreated,0,0,87.5,1,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+1057,Acute Febrile Illness,0,0,0.86,0,0,0,0,0,0,healthy_untreated,0,0,58.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1058,Nephrology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,73.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1059,TB,1,1,0.4,0,0,0,1,1,1,complication,1,1,83.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1060,Sepsis/ICU,1,0,0.41,0,0,0,0,0,0,complication,1,1,72.8,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+1061,Oncology,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,71.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1062,Acute Febrile Illness,1,1,0.28,0,0,0,1,1,1,cured,0,1,64.7,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1063,Nephrology,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,76.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1064,Sepsis/ICU,1,1,0.36,0,0,0,1,1,1,cured,0,1,69.1,1,1,0,0,1,1,cured,0,0,0,concordant_pos,concordant
+1065,Acute Febrile Illness,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,66.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1066,Oncology,1,0,0.49,0,0,0,0,0,0,complication,1,1,66.3,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+1067,Cardiology,1,0,0.66,0,0,0,0,0,0,cured,0,1,82.1,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+1068,TB,0,0,0.69,0,0,0,0,0,0,healthy_untreated,0,0,61.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+1069,Acute Febrile Illness,1,1,0.38,0,0,0,1,1,1,cured,0,1,69.7,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+1070,Cardiology,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,70.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1071,Sepsis/ICU,0,0,0.44,0,0,0,0,0,0,healthy_untreated,0,0,72.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1072,TB,0,0,0.74,0,0,0,0,0,0,healthy_untreated,0,0,65.9,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1073,Acute Febrile Illness,0,0,0.26,0,0,0,0,0,0,healthy_untreated,0,0,75.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1074,Sepsis/ICU,0,0,0.59,0,1,0,0,1,1,no_harm_overtreated,0,0,91.7,0,0,0,0,0,0,healthy_untreated,0,0,1,concordant_neg,REF
+1075,Sepsis/ICU,1,1,0.72,0,0,0,1,1,1,cured,0,1,80.8,1,0,0,0,0,0,cured,0,0,1,concordant_pos,POC
+1076,TB,1,1,0.3,0,0,0,1,1,1,mortality,1,1,66.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1077,Nephrology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,68.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1078,TB,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,77.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1079,TB,0,1,0.65,0,0,0,1,1,1,no_harm_overtreated,0,0,74.1,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+1080,TB,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,79.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1081,Oncology,1,1,0.44,0,0,0,1,1,1,cured,0,1,82.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1082,Acute Febrile Illness,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,71.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1083,Nephrology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,81.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1084,Acute Febrile Illness,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,71.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1085,TB,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,71.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1086,Cardiology,1,0,0.54,1,0,0,0,0,0,cured,0,1,79.1,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+1087,Oncology,0,0,0.56,0,0,0,0,0,0,healthy_untreated,0,0,92.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1088,Sepsis/ICU,0,0,0.69,1,0,0,0,0,0,healthy_untreated,0,0,55.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1089,TB,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,84.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1090,Oncology,0,0,0.64,0,0,0,0,0,0,healthy_untreated,0,0,76.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1091,Oncology,1,1,0.58,0,1,0,1,1,1,cured,0,1,70.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1092,Acute Febrile Illness,0,0,0.43,0,0,0,0,0,0,healthy_untreated,0,0,76.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1093,Nephrology,0,0,0.69,0,0,0,0,0,0,healthy_untreated,0,0,78.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1094,Sepsis/ICU,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,59.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1095,Oncology,1,1,0.6,0,0,0,1,1,1,cured,0,1,70.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1096,Nephrology,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,63.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1097,Acute Febrile Illness,0,0,0.66,0,0,0,0,0,0,healthy_untreated,0,0,92.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1098,Nephrology,1,1,0.51,0,0,0,1,1,1,cured,0,1,74.4,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1099,Cardiology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,70.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1100,Sepsis/ICU,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,80.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1101,TB,0,0,0.71,0,0,0,0,0,0,healthy_untreated,0,0,54.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1102,Nephrology,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,78.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1103,Oncology,0,0,0.37,0,0,0,0,0,0,healthy_untreated,0,0,72.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1104,Oncology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,68.8,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1105,Nephrology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,67.0,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1106,Nephrology,1,1,0.47,0,0,0,1,1,1,cured,0,1,69.3,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1107,Sepsis/ICU,0,0,0.25,0,0,0,0,0,0,healthy_untreated,0,0,62.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1108,Sepsis/ICU,0,1,0.73,0,0,0,1,1,1,unnecessary_tx_harm,1,0,62.0,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+1109,Cardiology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,82.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1110,Oncology,0,0,0.5,0,0,0,0,0,0,healthy_untreated,0,0,76.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1111,Oncology,1,1,0.48,0,0,0,1,1,1,cured,0,1,57.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1112,Nephrology,1,1,0.3,0,0,0,1,1,1,cured,0,1,78.9,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1113,Acute Febrile Illness,0,0,0.59,1,0,0,0,0,0,healthy_untreated,0,0,91.9,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1114,TB,0,0,0.62,0,0,0,0,0,0,healthy_untreated,0,0,73.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1115,TB,0,1,0.43,0,0,0,1,1,1,no_harm_overtreated,0,0,59.2,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+1116,Sepsis/ICU,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,77.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1117,Cardiology,0,0,0.26,0,0,0,0,0,0,healthy_untreated,0,0,86.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1118,Sepsis/ICU,1,0,0.23,0,0,0,0,0,0,mortality,1,1,69.8,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,REF
+1119,Nephrology,1,1,0.59,0,0,0,1,1,1,cured,0,1,66.2,0,0,1,0,0,1,complication,1,0,1,concordant_pos,POC
+1120,Oncology,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,67.0,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1121,Nephrology,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,56.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1122,Oncology,0,0,0.75,0,0,0,0,0,0,healthy_untreated,0,0,65.1,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1123,Oncology,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,85.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1124,Cardiology,1,1,0.59,0,0,0,1,1,1,cured,0,1,57.7,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1125,Nephrology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,61.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1126,Sepsis/ICU,1,1,0.62,0,0,0,1,1,1,cured,0,1,72.1,1,0,0,0,0,0,cured,0,0,1,concordant_pos,REF
+1127,Oncology,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,87.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1128,Nephrology,1,1,0.52,0,1,0,1,1,1,cured,0,0,56.0,0,1,0,0,1,1,cured,0,1,0,poc_pos_ref_neg,concordant
+1129,Nephrology,1,1,0.72,0,0,0,1,1,1,cured,0,1,91.4,1,0,1,0,0,0,mortality,1,0,1,concordant_pos,POC
+1130,Acute Febrile Illness,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,1,68.1,0,0,0,1,1,1,no_harm_overtreated,0,1,1,poc_neg_ref_pos,POC
+1131,Sepsis/ICU,0,0,0.3,0,0,0,0,0,0,healthy_untreated,0,0,53.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1132,Nephrology,0,0,0.63,0,0,0,0,0,0,healthy_untreated,0,0,74.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1133,Acute Febrile Illness,0,0,0.84,0,0,0,0,0,0,healthy_untreated,0,0,64.1,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1134,Nephrology,0,1,0.63,0,0,0,1,1,1,no_harm_overtreated,0,0,83.4,1,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+1135,Nephrology,0,0,0.72,0,0,0,0,0,0,healthy_untreated,0,0,74.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1136,Oncology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,73.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1137,Oncology,0,0,0.36,0,0,0,0,0,0,healthy_untreated,0,0,76.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1138,TB,0,0,0.56,1,0,0,0,0,0,healthy_untreated,0,0,67.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1139,Acute Febrile Illness,0,0,0.59,0,0,0,0,0,0,healthy_untreated,0,0,83.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1140,Sepsis/ICU,0,1,0.51,0,0,0,1,1,1,unnecessary_tx_harm,1,0,77.7,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+1141,TB,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,70.4,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1142,Oncology,1,1,0.6,0,0,0,1,1,1,cured,0,1,75.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1143,Oncology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,69.8,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1144,Nephrology,1,1,0.57,0,0,0,1,1,1,cured,0,1,62.2,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1145,Nephrology,1,1,0.36,0,0,0,1,1,1,cured,0,1,60.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1146,Sepsis/ICU,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,0,61.0,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1147,Oncology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,70.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1148,Nephrology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,90.5,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1149,Oncology,0,0,0.65,0,0,0,0,0,0,healthy_untreated,0,0,72.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1150,Oncology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,76.7,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1151,Nephrology,0,0,0.39,0,0,0,0,0,0,healthy_untreated,0,0,73.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1152,Acute Febrile Illness,1,1,0.57,0,0,0,1,1,1,cured,0,1,71.4,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1153,Oncology,1,1,0.6,0,0,0,1,1,1,cured,0,1,73.3,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1154,Oncology,0,1,0.26,0,0,0,1,1,1,no_harm_overtreated,0,0,71.2,0,0,0,0,0,0,healthy_untreated,0,1,1,poc_pos_ref_neg,POC
+1155,Nephrology,0,0,0.53,0,0,0,0,0,0,healthy_untreated,0,0,64.3,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1156,TB,0,0,0.48,0,0,0,0,0,0,healthy_untreated,0,0,69.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1157,Nephrology,1,0,0.59,0,0,0,0,0,0,mortality,1,1,82.4,0,0,0,1,1,1,cured,0,1,1,poc_neg_ref_pos,POC
+1158,Nephrology,1,1,0.53,0,1,0,1,1,1,cured,0,1,64.3,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1159,Cardiology,1,1,0.56,0,0,0,1,1,1,complication,1,0,60.5,0,0,0,0,0,0,cured,0,1,1,poc_pos_ref_neg,REF
+1160,Cardiology,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,58.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1161,TB,1,1,0.49,0,0,0,1,1,1,mortality,1,1,56.3,0,1,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1162,Cardiology,0,1,0.33,0,1,0,1,1,1,unnecessary_tx_harm,1,0,72.4,1,1,0,0,1,1,no_harm_overtreated,0,1,0,poc_pos_ref_neg,concordant
+1163,Acute Febrile Illness,0,0,0.34,0,0,0,0,0,0,healthy_untreated,0,0,73.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,REF
+1164,Nephrology,0,0,0.42,0,0,0,0,0,0,healthy_untreated,0,1,72.3,0,0,0,1,1,1,no_harm_overtreated,0,1,1,poc_neg_ref_pos,REF
+1165,Sepsis/ICU,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,82.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1166,Sepsis/ICU,0,0,0.61,0,0,0,0,0,0,healthy_untreated,0,0,74.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1167,Oncology,1,1,0.65,0,0,0,1,1,1,cured,0,1,76.0,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1168,Oncology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,64.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1169,TB,0,0,0.45,0,0,0,0,0,0,healthy_untreated,0,0,68.1,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1170,Cardiology,0,0,0.47,0,0,0,0,0,0,healthy_untreated,0,0,78.3,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1171,TB,0,0,0.55,0,0,0,0,0,0,healthy_untreated,0,0,65.4,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1172,Oncology,1,1,0.37,0,0,0,1,1,1,cured,0,1,76.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1173,Cardiology,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,68.7,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1174,Cardiology,0,0,0.51,0,0,0,0,0,0,healthy_untreated,0,0,80.4,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1175,Cardiology,0,0,0.69,0,0,0,0,0,0,healthy_untreated,0,0,64.2,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1176,Sepsis/ICU,0,0,0.57,0,0,0,0,0,0,healthy_untreated,0,0,76.9,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1177,Nephrology,1,1,0.4,0,0,0,1,1,1,cured,0,1,88.1,0,0,1,0,0,1,complication,1,0,1,concordant_pos,REF
+1178,Sepsis/ICU,1,0,0.44,0,0,0,0,0,0,cured,0,0,69.5,0,0,0,0,0,0,cured,0,0,0,concordant_neg,concordant
+1179,Cardiology,0,0,0.58,0,0,0,0,0,0,healthy_untreated,0,0,86.5,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1180,Oncology,0,0,0.49,0,0,0,0,0,0,healthy_untreated,0,0,77.1,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1181,TB,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,65.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1182,Nephrology,1,1,0.5,0,0,0,1,1,1,cured,0,1,75.1,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1183,Acute Febrile Illness,0,0,0.27,0,0,0,0,0,0,healthy_untreated,0,0,69.2,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1184,Sepsis/ICU,1,1,0.32,0,0,0,1,1,1,cured,0,1,85.8,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1185,Acute Febrile Illness,1,1,0.57,0,0,0,1,1,1,cured,0,1,80.5,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+1186,TB,0,0,0.73,1,0,0,0,0,0,healthy_untreated,0,0,61.2,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1187,TB,0,0,0.46,0,0,0,0,0,0,healthy_untreated,0,0,58.7,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,POC
+1188,Sepsis/ICU,0,0,0.54,0,0,0,0,0,0,healthy_untreated,0,0,74.0,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+1189,Nephrology,0,0,0.32,0,0,0,0,0,0,healthy_untreated,0,0,75.4,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1190,Oncology,0,0,0.52,0,0,0,0,0,0,healthy_untreated,0,0,56.1,0,1,0,0,1,1,unnecessary_tx_harm,1,0,1,concordant_neg,POC
+1191,Oncology,1,1,0.45,0,0,0,1,1,1,cured,0,1,79.7,0,0,0,1,1,1,complication,1,0,0,concordant_pos,concordant
+1192,Oncology,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,71.3,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1193,Nephrology,0,0,0.6,0,0,0,0,0,0,healthy_untreated,0,0,89.6,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1194,Oncology,0,0,0.7,0,0,0,0,0,0,healthy_untreated,0,0,77.1,1,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1195,Sepsis/ICU,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,70.7,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1196,Acute Febrile Illness,0,0,0.33,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1197,Oncology,0,0,0.41,0,0,0,0,0,0,healthy_untreated,0,0,70.8,1,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant
+1198,Oncology,1,1,0.23,0,0,0,1,1,1,cured,0,1,69.5,0,0,0,1,1,1,cured,0,0,0,concordant_pos,concordant
+1199,Cardiology,0,0,0.76,0,0,0,0,0,0,healthy_untreated,0,0,63.6,0,1,0,0,1,1,no_harm_overtreated,0,0,1,concordant_neg,REF
+1200,Acute Febrile Illness,0,0,0.38,0,0,0,0,0,0,healthy_untreated,0,0,70.9,0,0,0,0,0,0,healthy_untreated,0,0,0,concordant_neg,concordant

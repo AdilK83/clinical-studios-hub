@@ -1,0 +1,235 @@
+row_type,archetype_id,archetype_label,clinical_domain,p_pretest,se,sp,benefit_B,harm_H,test_harm_T,u_d1_t1,u_d1_t0,u_d0_t1,u_d0_t0,eu_no_treat,eu_test,eu_treat_all,eu_perfect,p_treat_only,t_test,t_treat,test_window_collapsed,optimal_strategy
+archetype,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.91,0.95175,0.925,0.97,0.2,0.059361,0.580247,0,Test
+archetype,sepsis_biomarker,Suspected Bacterial Sepsis: Rapid Biomarker vs Empiric Antibiotics,Sepsis / ICU Triage,0.25,0.85,0.8,0.5,0.04,0.008,0.82,0.32,0.96,1.0,0.83,0.92225,0.925,0.955,0.074074,0.036952,0.224299,0,Treat All
+archetype,eptb_xpert,Extrapulmonary TB: Molecular Assay vs Empiric ATT,Tuberculosis / Infectious Diseases,0.3,0.78,0.98,0.36,0.12,0.015,0.85,0.49,0.88,1.0,0.847,0.91456,0.871,0.955,0.25,0.061441,0.521341,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,1.0,0.997,0.94,1.0,0.2,0.013699,0.703704,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,1.0,0.992,0.94,1.0,0.2,0.03653,0.641975,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,1.0,0.987,0.94,1.0,0.2,0.059361,0.580247,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,1.0,0.982,0.94,1.0,0.2,0.082192,0.518519,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,1.0,0.977,0.94,1.0,0.2,0.105023,0.45679,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,1.0,0.972,0.94,1.0,0.2,0.127854,0.395062,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,1.0,0.967,0.94,1.0,0.2,0.150685,0.333333,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,1.0,0.962,0.94,1.0,0.2,0.173516,0.271605,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,1.0,0.957,0.94,1.0,0.2,0.196347,0.209877,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,1.0,0.952,0.94,1.0,0.2,0.219178,0.148148,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.0,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,1.0,0.947,0.94,1.0,0.2,0.242009,0.08642,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.982,0.98995,0.937,0.994,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.982,0.98495,0.937,0.994,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.982,0.97995,0.937,0.994,0.2,0.059361,0.580247,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.982,0.97495,0.937,0.994,0.2,0.082192,0.518519,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.982,0.96995,0.937,0.994,0.2,0.105023,0.45679,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.982,0.96495,0.937,0.994,0.2,0.127854,0.395062,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.982,0.95995,0.937,0.994,0.2,0.150685,0.333333,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.982,0.95495,0.937,0.994,0.2,0.173516,0.271605,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.982,0.94995,0.937,0.994,0.2,0.196347,0.209877,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.982,0.94495,0.937,0.994,0.2,0.219178,0.148148,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.05,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.982,0.93995,0.937,0.994,0.2,0.242009,0.08642,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.964,0.9829,0.934,0.988,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.964,0.9779,0.934,0.988,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.964,0.9729,0.934,0.988,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.964,0.9679,0.934,0.988,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.964,0.9629,0.934,0.988,0.2,0.105023,0.45679,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.964,0.9579,0.934,0.988,0.2,0.127854,0.395062,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.964,0.9529,0.934,0.988,0.2,0.150685,0.333333,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.964,0.9479,0.934,0.988,0.2,0.173516,0.271605,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.964,0.9429,0.934,0.988,0.2,0.196347,0.209877,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.964,0.9379,0.934,0.988,0.2,0.219178,0.148148,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.1,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.964,0.9329,0.934,0.988,0.2,0.242009,0.08642,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.946,0.97585,0.931,0.982,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.946,0.97085,0.931,0.982,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.946,0.96585,0.931,0.982,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.946,0.96085,0.931,0.982,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.946,0.95585,0.931,0.982,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.946,0.95085,0.931,0.982,0.2,0.127854,0.395062,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.946,0.94585,0.931,0.982,0.2,0.150685,0.333333,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.946,0.94085,0.931,0.982,0.2,0.173516,0.271605,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.946,0.93585,0.931,0.982,0.2,0.196347,0.209877,0,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.946,0.93085,0.931,0.982,0.2,0.219178,0.148148,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.15,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.946,0.92585,0.931,0.982,0.2,0.242009,0.08642,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.928,0.9688,0.928,0.976,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.928,0.9638,0.928,0.976,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.928,0.9588,0.928,0.976,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.928,0.9538,0.928,0.976,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.928,0.9488,0.928,0.976,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.928,0.9438,0.928,0.976,0.2,0.127854,0.395062,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.928,0.9388,0.928,0.976,0.2,0.150685,0.333333,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.928,0.9338,0.928,0.976,0.2,0.173516,0.271605,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.928,0.9288,0.928,0.976,0.2,0.196347,0.209877,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.928,0.9238,0.928,0.976,0.2,0.219178,0.148148,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.2,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.928,0.9188,0.928,0.976,0.2,0.242009,0.08642,1,No Treat
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.91,0.96175,0.925,0.97,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.91,0.95675,0.925,0.97,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.91,0.95175,0.925,0.97,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.91,0.94675,0.925,0.97,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.91,0.94175,0.925,0.97,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.91,0.93675,0.925,0.97,0.2,0.127854,0.395062,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.91,0.93175,0.925,0.97,0.2,0.150685,0.333333,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.91,0.92675,0.925,0.97,0.2,0.173516,0.271605,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.91,0.92175,0.925,0.97,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.91,0.91675,0.925,0.97,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.25,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.91,0.91175,0.925,0.97,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.892,0.9547,0.922,0.964,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.892,0.9497,0.922,0.964,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.892,0.9447,0.922,0.964,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.892,0.9397,0.922,0.964,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.892,0.9347,0.922,0.964,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.892,0.9297,0.922,0.964,0.2,0.127854,0.395062,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.892,0.9247,0.922,0.964,0.2,0.150685,0.333333,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.892,0.9197,0.922,0.964,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.892,0.9147,0.922,0.964,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.892,0.9097,0.922,0.964,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.3,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.892,0.9047,0.922,0.964,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.874,0.94765,0.919,0.958,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.874,0.94265,0.919,0.958,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.874,0.93765,0.919,0.958,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.874,0.93265,0.919,0.958,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.874,0.92765,0.919,0.958,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.874,0.92265,0.919,0.958,0.2,0.127854,0.395062,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.874,0.91765,0.919,0.958,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.874,0.91265,0.919,0.958,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.874,0.90765,0.919,0.958,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.874,0.90265,0.919,0.958,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.35,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.874,0.89765,0.919,0.958,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.856,0.9406,0.916,0.952,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.856,0.9356,0.916,0.952,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.856,0.9306,0.916,0.952,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.856,0.9256,0.916,0.952,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.856,0.9206,0.916,0.952,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.856,0.9156,0.916,0.952,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.856,0.9106,0.916,0.952,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.856,0.9056,0.916,0.952,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.856,0.9006,0.916,0.952,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.856,0.8956,0.916,0.952,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.4,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.856,0.8906,0.916,0.952,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.838,0.93355,0.913,0.946,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.838,0.92855,0.913,0.946,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.838,0.92355,0.913,0.946,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.838,0.91855,0.913,0.946,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.838,0.91355,0.913,0.946,0.2,0.105023,0.45679,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.838,0.90855,0.913,0.946,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.838,0.90355,0.913,0.946,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.838,0.89855,0.913,0.946,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.838,0.89355,0.913,0.946,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.838,0.88855,0.913,0.946,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.45,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.838,0.88355,0.913,0.946,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.82,0.9265,0.91,0.94,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.82,0.9215,0.91,0.94,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.82,0.9165,0.91,0.94,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.82,0.9115,0.91,0.94,0.2,0.082192,0.518519,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.82,0.9065,0.91,0.94,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.82,0.9015,0.91,0.94,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.82,0.8965,0.91,0.94,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.82,0.8915,0.91,0.94,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.82,0.8865,0.91,0.94,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.82,0.8815,0.91,0.94,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.5,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.82,0.8765,0.91,0.94,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.802,0.91945,0.907,0.934,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.802,0.91445,0.907,0.934,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.802,0.90945,0.907,0.934,0.2,0.059361,0.580247,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.802,0.90445,0.907,0.934,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.802,0.89945,0.907,0.934,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.802,0.89445,0.907,0.934,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.802,0.88945,0.907,0.934,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.802,0.88445,0.907,0.934,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.802,0.87945,0.907,0.934,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.802,0.87445,0.907,0.934,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.55,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.802,0.86945,0.907,0.934,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.784,0.9124,0.904,0.928,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.784,0.9074,0.904,0.928,0.2,0.03653,0.641975,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.784,0.9024,0.904,0.928,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.784,0.8974,0.904,0.928,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.784,0.8924,0.904,0.928,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.784,0.8874,0.904,0.928,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.784,0.8824,0.904,0.928,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.784,0.8774,0.904,0.928,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.784,0.8724,0.904,0.928,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.784,0.8674,0.904,0.928,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.6,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.784,0.8624,0.904,0.928,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.766,0.90535,0.901,0.922,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.766,0.90035,0.901,0.922,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.766,0.89535,0.901,0.922,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.766,0.89035,0.901,0.922,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.766,0.88535,0.901,0.922,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.766,0.88035,0.901,0.922,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.766,0.87535,0.901,0.922,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.766,0.87035,0.901,0.922,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.766,0.86535,0.901,0.922,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.766,0.86035,0.901,0.922,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.65,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.766,0.85535,0.901,0.922,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.748,0.8983,0.898,0.916,0.2,0.013699,0.703704,0,Test
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.748,0.8933,0.898,0.916,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.748,0.8883,0.898,0.916,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.748,0.8833,0.898,0.916,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.748,0.8783,0.898,0.916,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.748,0.8733,0.898,0.916,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.748,0.8683,0.898,0.916,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.748,0.8633,0.898,0.916,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.748,0.8583,0.898,0.916,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.748,0.8533,0.898,0.916,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.7,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.748,0.8483,0.898,0.916,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.73,0.89125,0.895,0.91,0.2,0.013699,0.703704,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.73,0.88625,0.895,0.91,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.73,0.88125,0.895,0.91,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.73,0.87625,0.895,0.91,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.73,0.87125,0.895,0.91,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.73,0.86625,0.895,0.91,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.73,0.86125,0.895,0.91,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.73,0.85625,0.895,0.91,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.73,0.85125,0.895,0.91,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.73,0.84625,0.895,0.91,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.75,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.73,0.84125,0.895,0.91,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.712,0.8842,0.892,0.904,0.2,0.013699,0.703704,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.712,0.8792,0.892,0.904,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.712,0.8742,0.892,0.904,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.712,0.8692,0.892,0.904,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.712,0.8642,0.892,0.904,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.712,0.8592,0.892,0.904,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.712,0.8542,0.892,0.904,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.712,0.8492,0.892,0.904,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.712,0.8442,0.892,0.904,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.712,0.8392,0.892,0.904,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.8,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.712,0.8342,0.892,0.904,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.694,0.87715,0.889,0.898,0.2,0.013699,0.703704,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.694,0.87215,0.889,0.898,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.694,0.86715,0.889,0.898,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.694,0.86215,0.889,0.898,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.694,0.85715,0.889,0.898,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.694,0.85215,0.889,0.898,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.694,0.84715,0.889,0.898,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.694,0.84215,0.889,0.898,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.694,0.83715,0.889,0.898,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.694,0.83215,0.889,0.898,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.85,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.694,0.82715,0.889,0.898,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.676,0.8701,0.886,0.892,0.2,0.013699,0.703704,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.676,0.8651,0.886,0.892,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.676,0.8601,0.886,0.892,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.676,0.8551,0.886,0.892,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.676,0.8501,0.886,0.892,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.676,0.8451,0.886,0.892,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.676,0.8401,0.886,0.892,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.676,0.8351,0.886,0.892,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.676,0.8301,0.886,0.892,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.676,0.8251,0.886,0.892,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.9,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.676,0.8201,0.886,0.892,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.658,0.86305,0.883,0.886,0.2,0.013699,0.703704,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.658,0.85805,0.883,0.886,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.658,0.85305,0.883,0.886,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.658,0.84805,0.883,0.886,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.658,0.84305,0.883,0.886,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.658,0.83805,0.883,0.886,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.658,0.83305,0.883,0.886,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.658,0.82805,0.883,0.886,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.658,0.82305,0.883,0.886,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.658,0.81805,0.883,0.886,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,0.95,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.658,0.81305,0.883,0.886,0.2,0.242009,0.08642,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.0,0.88,0.64,0.94,1.0,0.64,0.856,0.88,0.88,0.2,0.013699,0.703704,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.005,0.88,0.64,0.94,1.0,0.64,0.851,0.88,0.88,0.2,0.03653,0.641975,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.01,0.88,0.64,0.94,1.0,0.64,0.846,0.88,0.88,0.2,0.059361,0.580247,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.015,0.88,0.64,0.94,1.0,0.64,0.841,0.88,0.88,0.2,0.082192,0.518519,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.02,0.88,0.64,0.94,1.0,0.64,0.836,0.88,0.88,0.2,0.105023,0.45679,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.025,0.88,0.64,0.94,1.0,0.64,0.831,0.88,0.88,0.2,0.127854,0.395062,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.03,0.88,0.64,0.94,1.0,0.64,0.826,0.88,0.88,0.2,0.150685,0.333333,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.035,0.88,0.64,0.94,1.0,0.64,0.821,0.88,0.88,0.2,0.173516,0.271605,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.04,0.88,0.64,0.94,1.0,0.64,0.816,0.88,0.88,0.2,0.196347,0.209877,0,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.045,0.88,0.64,0.94,1.0,0.64,0.811,0.88,0.88,0.2,0.219178,0.148148,1,Treat All
+grid_2way,pe_ctpa,Acute PE: D-dimer & CTPA vs Anticoagulation,Cardiology / Pulmonology,1.0,0.9,0.95,0.24,0.06,0.05,0.88,0.64,0.94,1.0,0.64,0.806,0.88,0.88,0.2,0.242009,0.08642,1,Treat All

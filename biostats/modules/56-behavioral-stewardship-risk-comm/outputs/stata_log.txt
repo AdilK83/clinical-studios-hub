@@ -1,0 +1,20 @@
+================================================================================
+Module 56 Stata Execution Log — Local Availability Notice
+================================================================================
+Status:  NOT EXECUTED ON BUILD HOST (Stata binary not installed locally)
+Checked: stata, stata-mp, stata-se (not found in PATH)
+
+No Stata output has been fabricated. To execute and verify on a machine with
+Stata 17/18 installed, run from `modules/56-behavioral-stewardship-risk-comm/`:
+
+    stata-mp -b do code/mod56.do
+
+Expected outputs produced by `code/mod56.do` (using `import delimited`,
+`collapse`, `regress`, and exact natural-frequency, diagnostic-cascade,
+RRR/ARR/NNT, and alert-fatigue verification):
+  1. outputs/stata_log.txt      (full Stata session log)
+
+Cross-engine verification between R and Python is already verified via:
+
+    python3 .agents/scripts/check_parity.py modules/56-behavioral-stewardship-risk-comm
+================================================================================

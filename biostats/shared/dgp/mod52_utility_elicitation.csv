@@ -1,0 +1,6 @@
+state_id,health_state,clinical_domain,u_sg,u_tto,u_vas,gap_sg_minus_vas,ref_benefit_B,p_treat_only_sg,p_treat_only_tto,p_treat_only_vas
+state_1,Daily oral anticoagulation / chronic preventive therapy,Cardiology / General Medicine,0.96,0.94,0.88,0.08,0.24,0.142857,0.2,0.333333
+state_2,Prolonged multi-drug regimen (6-mo ATT or adjuvant chemo),TB / Oncology,0.89,0.85,0.76,0.13,0.24,0.314286,0.384615,0.5
+state_3,Stage 4 CKD or NYHA Class III heart failure,Nephrology / Cardiology,0.78,0.72,0.62,0.16,0.24,0.478261,0.538462,0.612903
+state_4,Post-sepsis or post-stroke moderate functional disability,Sepsis / ICU / Neurology,0.64,0.56,0.45,0.19,0.24,0.6,0.647059,0.696203
+state_5,Severe refractory dyspnea or dialysis-dependent frailty,Pulmonology / Nephrology,0.42,0.34,0.24,0.18,0.24,0.707317,0.733333,0.76

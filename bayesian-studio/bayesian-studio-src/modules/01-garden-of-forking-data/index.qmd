@@ -1,0 +1,1228 @@
+---
+title: "Module 01: The Garden of Forking Data"
+subtitle: "Counting & Updating Without Calculus"
+pagetitle: "M01 · The Garden of Forking Data — Bayesian Thinking & Modeling Studio"
+title-block-style: none
+---
+
+```{=html}
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track I · Module 01 · Beginner Entry · Zero Calculus</div>
+  <h1 class="bs-hero-title">The Garden of Forking Data</h1>
+  <p class="bs-hero-lead">
+    Demystify Bayes' theorem completely using pure path counting, natural frequencies, and plain-English clinical logic. Before writing a single integral, you will watch competing clinical hypotheses survive or vanish as patient outcomes arrive one by one.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior (#56B4E9 · dashed)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood / Surviving Paths (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Warnings / False Positives (#D55E00)</span>
+  </div>
+</header>
+```
+
+## Stage 1 — Interactive Story First (Zero Equations)
+
+```{=html}
+<span class="bs-stage-tag">Stage 1 · Visual Intuition</span>
+<div class="bs-analogy-box">
+  <strong>Clinical Analogy:</strong> Think of hypotheses as <strong>5 possible drug-efficacy urns on a ward shelf</strong>, each holding 4 patient-outcome marbles representing a true response rate of <code>0%</code>, <code>25%</code>, <code>50%</code>, <code>75%</code>, or <code>100%</code>. Each new patient outcome simply crosses out urns that cannot explain the result and re-weights the survivors by counting how many ways each urn could have produced what we just saw.
+</div>
+
+<section class="bs-widget" aria-label="Live Garden of Forking Data Explorer">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Observe patient outcome">
+      <button type="button" class="bs-btn bs-btn--pos" id="gfd-add-pos">+ Observe Positive</button>
+      <button type="button" class="bs-btn bs-btn--neg" id="gfd-add-neg">+ Observe Negative</button>
+      <button type="button" class="bs-btn" id="gfd-load-seed">Load Seed-2026 (10 Obs)</button>
+      <button type="button" class="bs-btn" id="gfd-reset">Reset</button>
+    </div>
+    <div class="bs-seq-strip" id="gfd-seq" aria-live="polite">
+      <span>Observed sequence: <em>none yet (uniform prior)</em></span>
+    </div>
+  </div>
+
+  <div class="bs-split">
+    <div>
+      <canvas id="gfd-tree-canvas" class="bs-canvas-frame" style="height: 330px;" aria-label="Garden of forking paths visualization across 5 hypotheses"></canvas>
+      <p class="bs-grammar-desc" style="margin-top: 0.45rem;">
+        <strong>Left:</strong> Branching paths for each drug-efficacy urn. Matching paths light up in amber (<code>#E69F00</code>); impossible branches fade to grey. For sequences longer than 4 steps, the tree shows the first 4 branching layers alongside each urn's exact cumulative surviving-path count.
+      </p>
+    </div>
+    <div>
+      <canvas id="gfd-bar-canvas" class="bs-canvas-frame" style="height: 330px;" aria-label="Prior to posterior plausibility bar chart"></canvas>
+      <p class="bs-grammar-desc" style="margin-top: 0.45rem;">
+        <strong>Right:</strong> Plausibility shift from <strong>Prior</strong> (dashed blue <code>#56B4E9</code>) to <strong>Posterior</strong> (filled teal <code>#009E73</code> / deep blue <code>#0072B2</code>) after dividing each urn's surviving paths by the total surviving paths across all 5 urns.
+      </p>
+    </div>
+  </div>
+
+  <div class="bs-kpi-row">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Patients Observed</div>
+      <div class="bs-kpi-val" id="gfd-kpi-n">0</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Total Surviving Paths</div>
+      <div class="bs-kpi-val bs-kpi-val--lik" id="gfd-kpi-ways">5</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Most Plausible Urn</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="gfd-kpi-top">All tied (20.0%)</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Eliminated Urns</div>
+      <div class="bs-kpi-val" id="gfd-kpi-elim">0 / 5</div>
+    </div>
+  </div>
+</section>
+```
+
+Notice what happens on the very first click:
+
+- Click **`+ Observe Positive`** once: the `0%` responder urn (`0` responder marbles out of `4`) has **zero** ways to produce a responder and is eliminated immediately. The remaining four urns have `1`, `2`, `3`, and `4` matching paths (`1 + 2 + 3 + 4 = 10` total ways), giving posteriors `10%`, `20%`, `30%`, and `40%`.
+- Now click **`+ Observe Negative`**: the `100%` responder urn (`4` responder marbles, `0` non-responders) has zero ways to produce a failure and drops to `0%`. Every surviving hypothesis simply multiplies its previous path count by the number of new matching paths.
+
+That entire mechanism—**enumerate hypotheses, count ways to produce the data, multiply by prior counts, and divide by the total**—is Bayes' theorem.
+
+---
+
+## Stage 2 — Cromwell's Rule, Order Invariance & Natural Frequencies
+
+```{=html}
+<span class="bs-stage-tag">Stage 2 · Interactive Stress Tests</span>
+```
+
+Before writing equations, test three structural properties of Bayesian counting that frequently trip up clinicians and analysts: **zero priors**, **observation order**, and **base-rate neglect**.
+
+### 2A. The Zero-Prior Trap (Cromwell's Rule)
+
+Toggle **`Prior = 0 on True Hypothesis (75%)`** below, then click **`+ Observe Positive`** repeatedly (or burst `+20 Positives`). Watch what happens when a hypothesis is ruled out *before* any data arrive.
+
+```{=html}
+<section class="bs-widget" aria-label="Cromwell's Rule Zero-Prior Trap Lab">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group">
+      <button type="button" class="bs-btn bs-btn--alert" id="crom-toggle-zero" aria-pressed="false">Prior = 0 on True Hypothesis (75%)</button>
+      <button type="button" class="bs-btn bs-btn--pos" id="crom-add-1">+ Observe Positive</button>
+      <button type="button" class="bs-btn bs-btn--pos" id="crom-add-20">+20 Positives</button>
+      <button type="button" class="bs-btn" id="crom-reset">Reset</button>
+    </div>
+    <div class="bs-seq-strip" id="crom-status" aria-live="polite">
+      <span>Positives observed: <strong>0</strong> · 75% Urn Prior: <strong>0.20</strong></span>
+    </div>
+  </div>
+
+  <canvas id="crom-canvas" class="bs-canvas-frame" style="height: 250px;" aria-label="Cromwell's Rule posterior bar chart"></canvas>
+
+  <div class="bs-alert-banner" id="crom-banner" style="display: none;" role="alert">
+    <strong>Cromwell's Rule Violated:</strong> Because <code>P(75% Urn) = 0</code> before data arrived, multiplying <code>0 × 3<sup>k</sup></code> equals <code>0</code> for every sample size—even after 20 (or 1,000) consecutive positive observations! The posterior on the 75% urn is permanently locked at <code>0.00%</code>.
+  </div>
+</section>
+```
+
+### 2B. Exchangeability & Order Invariance
+
+Does seeing patients respond in the order **`+ − + + −`** lead to a different belief than seeing **`+ + + − −`**? Toggle between **Order A** and **Order B** and drag the step slider from `0` to `5`. Intermediate posteriors differ at steps 1–4, yet both sequences converge to the **exact same final posterior** at step 5.
+
+```{=html}
+<section class="bs-widget" aria-label="Sequential Order Invariance Lab">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Select observation sequence order">
+      <button type="button" class="bs-btn bs-btn--active" id="ord-btn-a" aria-pressed="true">Order A: + − + + −</button>
+      <button type="button" class="bs-btn" id="ord-btn-b" aria-pressed="false">Order B: + + + − −</button>
+    </div>
+    <div class="bs-control" style="max-width: 260px;">
+      <div class="bs-control-header">
+        <label for="ord-step">Observation Step</label>
+        <span class="bs-control-val" id="ord-step-val">Step 5 / 5</span>
+      </div>
+      <input type="range" id="ord-step" min="0" max="5" step="1" value="5" />
+    </div>
+  </div>
+
+  <canvas id="ord-canvas" class="bs-canvas-frame" style="height: 255px;" aria-label="Comparison of posterior distributions for Order A and Order B"></canvas>
+
+  <div class="bs-kpi-row">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Active Sequence</div>
+      <div class="bs-kpi-val" id="ord-kpi-seq">+ − + + −</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">P(75% Urn) — Order A</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="ord-kpi-a">57.45%</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">P(75% Urn) — Order B</div>
+      <div class="bs-kpi-val bs-kpi-val--lik" id="ord-kpi-b">57.45%</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Max |Post A − Post B|</div>
+      <div class="bs-kpi-val" id="ord-kpi-diff">0.000000</div>
+    </div>
+  </div>
+</section>
+```
+
+### 2C. 1,000-Patient Natural Frequency Grid (Base-Rate Neglect)
+
+A common bedside mistake is confusing **`P(Test+ | Disease)`** (sensitivity: how often the test turns positive when disease is present) with **`P(Disease | Test+)`** (positive predictive value: the chance a patient actually has the disease after testing positive). Switch prevalences below—matching the `1%`, `5%`, `15%`, and `30%` rows of `bayes_m01_forking.csv`, plus the `2%` peer-review case—to see why natural frequencies dissolve the transposed-conditional fallacy immediately.
+
+```{=html}
+<section class="bs-widget" aria-label="1,000-Patient Natural Frequency Grid">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Select disease prevalence preset">
+      <button type="button" class="bs-btn" data-prev="1">1% Prev</button>
+      <button type="button" class="bs-btn bs-btn--active" data-prev="2">2% Prev (Case)</button>
+      <button type="button" class="bs-btn" data-prev="5">5% Prev</button>
+      <button type="button" class="bs-btn" data-prev="15">15% Prev</button>
+      <button type="button" class="bs-btn" data-prev="30">30% Prev</button>
+    </div>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="nf-prev">Prevalence (Prior)</label>
+        <span class="bs-control-val" id="nf-prev-val">2.0%</span>
+      </div>
+      <input type="range" id="nf-prev" min="1" max="40" step="1" value="2" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="nf-sens">Sensitivity P(Test+ | Disease)</label>
+        <span class="bs-control-val" id="nf-sens-val">95%</span>
+      </div>
+      <input type="range" id="nf-sens" min="50" max="100" step="1" value="95" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="nf-spec">Specificity P(Test− | Healthy)</label>
+        <span class="bs-control-val" id="nf-spec-val">95%</span>
+      </div>
+      <input type="range" id="nf-spec" min="50" max="100" step="1" value="95" />
+    </div>
+  </div>
+
+  <div class="bs-split">
+    <div>
+      <canvas id="nf-grid-canvas" class="bs-canvas-frame" style="height: 295px;" aria-label="1,000 patient natural frequency dot grid"></canvas>
+      <div class="bs-legend-bar" style="margin: 0.55rem 0 0; font-size: 0.78rem;">
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#009E73;"></span> True Positive</span>
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#D55E00;"></span> False Positive</span>
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#E69F00;"></span> False Negative</span>
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#D1D5DB;"></span> True Negative</span>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--tinted">
+      <h4 style="margin-top: 0; font-size: 0.96rem;">Transposed Conditional Side-by-Side</h4>
+      <div class="bs-kpi-row" style="grid-template-columns: 1fr 1fr; margin-top: 0.5rem;">
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">P(Test+ | Disease)</div>
+          <div class="bs-kpi-val bs-kpi-val--lik" id="nf-out-sens">95.0%</div>
+        </div>
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">P(Disease | Test+)</div>
+          <div class="bs-kpi-val bs-kpi-val--post" id="nf-out-ppv">27.9%</div>
+        </div>
+      </div>
+      <p id="nf-narrative" style="font-size: 0.86rem; margin: 0.85rem 0 0.65rem; line-height: 1.52;"></p>
+      <div class="bs-kpi-row" style="grid-template-columns: 1fr 1fr; margin-top: 0.4rem;">
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">True Positives</div>
+          <div class="bs-kpi-val" style="color:#009E73;" id="nf-out-tp">19.0</div>
+        </div>
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">False Positives</div>
+          <div class="bs-kpi-val bs-kpi-val--alert" id="nf-out-fp">49.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+## Stage 3 — Intuition-First Algebra & Worked Arithmetic
+
+```{=html}
+<span class="bs-stage-tag">Stage 3 · Exact Counting & Algebra</span>
+```
+
+Every line of algebra below is preceded by the plain-English counting operation it encodes.
+
+### 1. Worked Multiplication Table (`+, −, +`)
+
+Suppose we start with an equal prior of `1` prior way per urn and observe three sequential patients: **Positive (`+`), Negative (`−`), Positive (`+`)**. For an urn with $k \in \{0,1,2,3,4\}$ responder marbles out of 4, there are $k$ ways to observe `+` and $(4 - k)$ ways to observe `−`.
+
+To update plausibility, we multiply each hypothesis's prior ways by the number of ways it can generate each observation, then divide by the total surviving paths across all hypotheses so the plausibilities sum to `1.0000`:
+
+```{=html}
+<div class="bs-table-wrap">
+  <table class="bs-table">
+    <thead>
+      <tr>
+        <th>Hypothesis (Urn)</th>
+        <th>Prior Ways</th>
+        <th>Obs 1 (+)</th>
+        <th>Obs 2 (−)</th>
+        <th>Obs 3 (+)</th>
+        <th>Unnormalized Product</th>
+        <th>Normalized Posterior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>H0</code> · 0/4 Responders (0%)</td>
+        <td>1</td>
+        <td>0</td>
+        <td>4</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0.0000 (0.0%)</td>
+      </tr>
+      <tr>
+        <td><code>H1</code> · 1/4 Responders (25%)</td>
+        <td>1</td>
+        <td>1</td>
+        <td>3</td>
+        <td>1</td>
+        <td>3</td>
+        <td>0.1500 (15.0%)</td>
+      </tr>
+      <tr>
+        <td><code>H2</code> · 2/4 Responders (50%)</td>
+        <td>1</td>
+        <td>2</td>
+        <td>2</td>
+        <td>2</td>
+        <td>8</td>
+        <td>0.4000 (40.0%)</td>
+      </tr>
+      <tr>
+        <td><code>H3</code> · 3/4 Responders (75%)</td>
+        <td>1</td>
+        <td>3</td>
+        <td>1</td>
+        <td>3</td>
+        <td>9</td>
+        <td>0.4500 (45.0%)</td>
+      </tr>
+      <tr>
+        <td><code>H4</code> · 4/4 Responders (100%)</td>
+        <td>1</td>
+        <td>4</td>
+        <td>0</td>
+        <td>4</td>
+        <td>0</td>
+        <td>0.0000 (0.0%)</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Total (Normalizing Constant)</td>
+        <td>5</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>20</td>
+        <td>1.0000 (100.0%)</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+```
+
+### 2. From Path Counts to Discrete Bayes' Theorem
+
+**Plain-English intuition:** The posterior plausibility of hypothesis $H_i$ equals its prior plausibility multiplied by how likely it is to generate the observed data $D$, divided by the sum of those products across every competing hypothesis so the total equals `1.00`.
+
+$$
+P(H_i \mid D) = \frac{P(D \mid H_i)\, P(H_i)}{\sum_{j} P(D \mid H_j)\, P(H_j)}
+$$
+
+Notice that the denominator $Z = \sum_{j} P(D \mid H_j)\, P(H_j) = P(D)$ does **not** depend on which hypothesis $H_i$ we are evaluating—it is simply a unit-conversion constant that rescales raw path counts into probabilities summing to 1.
+
+### 3. Why Observation Order Does Not Matter
+
+**Plain-English intuition:** Because multiplication is commutative ($a \times b \times c = c \times a \times b$), multiplying the path counts for conditionally independent patient outcomes in any order produces the exact same unnormalized product—and therefore the exact same posterior.
+
+For any sequence of three conditionally independent observations $(D_1, D_2, D_3)$ given hypothesis $H_i$:
+
+$$
+P(D_1, D_2, D_3 \mid H_i) = P(D_1 \mid H_i) \cdot P(D_2 \mid H_i) \cdot P(D_3 \mid H_i) = P(D_3 \mid H_i) \cdot P(D_1 \mid H_i) \cdot P(D_2 \mid H_i)
+$$
+
+Therefore, updating sequentially one patient at a time (where yesterday's posterior becomes today's prior) yields the exact same result as updating once on the entire batch—and seeing `+, −, +, +, −` yields the exact same posterior as seeing `+, +, +, −, −`.
+
+### 4. Advanced Fellow Bridge
+
+::: {.callout-note appearance="minimal"}
+#### Continuous Limit (Bridge to Module 02)
+In our 5-urn model, $\theta \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$, and in `clinical_grid_11` inside `bayes_m01_forking.csv`, $\theta \in \{0.0, 0.1, \dots, 1.0\}$. As we refine the hypothesis grid spacing $\Delta \theta \to 0$ across the continuum $[0, 1]$, the discrete sum in the denominator becomes a Riemann integral:
+
+$$
+p(\theta \mid D) = \frac{p(D \mid \theta)\, p(\theta)}{\int_0^1 p(D \mid \theta')\, p(\theta')\, d\theta'}
+$$
+
+The integral in Bayes' theorem is nothing more than the continuous limit of summing bar heights so the total area equals `1.00`—which we will compute both analytically (Beta–Binomial conjugacy) and numerically (grid approximation) in **Module 02**.
+
+#### Exchangeability vs. IID (de Finetti's Intuition)
+A sequence of patient outcomes $Y_1, Y_2, \dots, Y_n$ is **exchangeable** if its joint probability is invariant to any permutation of patient order. Crucially, exchangeable observations are **not** marginally independent: observing that Patient 1 responded shifts our posterior over $\theta$ upward, which increases our predictive probability that Patient 2 will respond. By **de Finetti's representation theorem**, an infinitely exchangeable sequence behaves *as if* there exists a latent parameter $\theta \sim p(\theta)$ such that observations are **conditionally IID given $\theta$**:
+
+$$
+P(Y_1, \dots, Y_n) = \int \left[\prod_{t=1}^{n} P(Y_t \mid \theta)\right] p(\theta)\, d\theta
+$$
+:::
+
+---
+
+## Stage 4 — Dual-Language Code Lab (`R` & `Python`)
+
+```{=html}
+<span class="bs-stage-tag">Stage 4 · Reproducible Implementation</span>
+```
+
+Both tabs below implement the exact same transparent counting function on the 5-hypothesis urn grid (matching `shared/data/bayes_m01_forking.csv`, seed `2026`), compute the 1,000-patient diagnostic screening table, and finish with a **"Break It" cell** violating Cromwell's Rule.
+
+::: {.panel-tabset}
+
+### R (`{webr-r}`)
+
+```r
+# Transparent sequential path-counting engine (zero calculus)
+update_garden <- function(outcomes, k_vals = 0:4, urn_size = 4, prior_ways = rep(1, 5)) {
+  ways <- prior_ways
+  history <- vector("list", length(outcomes))
+
+  for (step in seq_along(outcomes)) {
+    obs <- outcomes[step]
+    lik_ways <- if (obs == "Success") k_vals else (urn_size - k_vals)
+    unnorm <- ways * lik_ways
+    post <- if (sum(unnorm) > 0) unnorm / sum(unnorm) else rep(0, length(unnorm))
+
+    history[[step]] <- data.frame(
+      step = step,
+      observation = obs,
+      theta = k_vals / urn_size,
+      prior_ways = ways,
+      likelihood_ways = lik_ways,
+      unnormalized_product = unnorm,
+      normalized_posterior = round(post, 6)
+    )
+    ways <- unnorm
+  }
+  do.call(rbind, history)
+}
+
+# 1. Reproduce the deterministic seed-2026 10-observation sequence
+seq_2026 <- c("Success", "Success", "Success", "Fail", "Success",
+              "Success", "Success", "Success", "Fail", "Success")
+res_df <- update_garden(seq_2026)
+print(subset(res_df, step == 10))
+
+# 2. Verify order invariance: (+ - + + -) vs (+ + + - -)
+ord_a <- subset(update_garden(c("Success", "Fail", "Success", "Success", "Fail")), step == 5)
+ord_b <- subset(update_garden(c("Success", "Success", "Success", "Fail", "Fail")), step == 5)
+cat("\nMax |Post_A - Post_B| =",
+    max(abs(ord_a$normalized_posterior - ord_b$normalized_posterior)), "\n\n")
+
+# 3. 1,000-patient clinical screening natural-frequency table
+screening_table <- function(prevalences = c(0.01, 0.02, 0.05, 0.15, 0.30),
+                            sens = 0.95, spec = 0.95, n_total = 1000) {
+  diseased <- n_total * prevalences
+  healthy  <- n_total - diseased
+  tp <- diseased * sens
+  fp <- healthy * (1 - spec)
+  ppv <- tp / (tp + fp)
+  data.frame(prevalence = prevalences, TP = tp, FP = fp,
+             Test_Pos = tp + fp, PPV = round(ppv, 4))
+}
+print(screening_table())
+```
+
+**Break It Cell (Cromwell's Rule Violation in R):** Set `prior_ways[4] <- 0` (eliminating the `75%` urn before seeing data) and observe 1,000 positive-leaning clinical outcomes.
+
+```r
+# BREAK IT: Place a hard zero prior on the true 75% hypothesis (index 4)
+broken_prior <- c(1, 1, 1, 0, 1)
+
+# Normalize at each step so floating-point arithmetic never underflows over 1,000 observations
+posterior <- broken_prior / sum(broken_prior)
+theta_grid <- c(0.00, 0.25, 0.50, 0.75, 1.00)
+
+# Feed 750 Successes and 250 Fails (exact 75% empirical rate!)
+outcomes_1000 <- c(rep("Success", 750), rep("Fail", 250))
+for (obs in outcomes_1000) {
+  lik <- if (obs == "Success") theta_grid else (1 - theta_grid)
+  unnorm <- posterior * lik
+  posterior <- unnorm / sum(unnorm)
+}
+
+cat("After 750/1000 responders (75.0% exact empirical rate) with Prior(0.75) = 0:\n")
+print(data.frame(theta = theta_grid, posterior = round(posterior, 6)))
+# Notice: theta = 0.75 stays PERMANENTLY stuck at 0.000000!
+```
+
+### Python (`{pyodide-python}`)
+
+```python
+import pandas as pd
+
+def update_garden(outcomes, k_vals=(0, 1, 2, 3, 4), urn_size=4, prior_ways=None):
+    """Transparent sequential path-counting engine (zero calculus)."""
+    ways = list(prior_ways) if prior_ways is not None else [1] * len(k_vals)
+    records = []
+
+    for step, obs in enumerate(outcomes, start=1):
+        lik_ways = [k if obs == "Success" else (urn_size - k) for k in k_vals]
+        unnorm = [p * l for p, l in zip(ways, lik_ways)]
+        total = sum(unnorm)
+        post = [u / total if total > 0 else 0.0 for u in unnorm]
+
+        for k, p_w, l_w, u_p, p_n in zip(k_vals, ways, lik_ways, unnorm, post):
+            records.append({
+                "step": step,
+                "observation": obs,
+                "theta": k / urn_size,
+                "prior_ways": p_w,
+                "likelihood_ways": l_w,
+                "unnormalized_product": u_p,
+                "normalized_posterior": round(p_n, 6),
+            })
+        ways = unnorm
+    return pd.DataFrame(records)
+
+# 1. Reproduce the deterministic seed-2026 10-observation sequence
+seq_2026 = [
+    "Success", "Success", "Success", "Fail", "Success",
+    "Success", "Success", "Success", "Fail", "Success",
+]
+res_df = update_garden(seq_2026)
+print(res_df[res_df["step"] == 10].to_string(index=False))
+
+# 2. Verify order invariance: (+ - + + -) vs (+ + + - -)
+ord_a = update_garden(["Success", "Fail", "Success", "Success", "Fail"]).query("step == 5")
+ord_b = update_garden(["Success", "Success", "Success", "Fail", "Fail"]).query("step == 5")
+max_diff = (ord_a["normalized_posterior"].values - ord_b["normalized_posterior"].values).__abs__().max()
+print(f"\nMax |Post_A - Post_B| = {max_diff:.6f}\n")
+
+# 3. 1,000-patient clinical screening natural-frequency table
+rows = []
+for prev in (0.01, 0.02, 0.05, 0.15, 0.30):
+    diseased, healthy = 1000 * prev, 1000 * (1 - prev)
+    tp, fp = diseased * 0.95, healthy * 0.05
+    rows.append({
+        "prevalence": prev, "TP": tp, "FP": fp,
+        "Test_Pos": tp + fp, "PPV": round(tp / (tp + fp), 4),
+    })
+print(pd.DataFrame(rows).to_string(index=False))
+```
+
+**Break It Cell (Cromwell's Rule Violation in Python):** Set `prior[3] = 0.0` (eliminating the `75%` urn) and feed 750 Successes + 250 Fails.
+
+```python
+# BREAK IT: Place a hard zero prior on the true 75% hypothesis (index 3)
+theta_grid = [0.00, 0.25, 0.50, 0.75, 1.00]
+posterior = [0.25, 0.25, 0.25, 0.00, 0.25]  # Hard zero on 0.75!
+
+outcomes_1000 = ["Success"] * 750 + ["Fail"] * 250
+for obs in outcomes_1000:
+    lik = [t if obs == "Success" else (1.0 - t) for t in theta_grid]
+    unnorm = [p * l for p, l in zip(posterior, lik)]
+    total = sum(unnorm)
+    posterior = [u / total for u in unnorm]
+
+print("After 750/1000 responders (75.0% exact empirical rate) with Prior(0.75) = 0:")
+for t, p in zip(theta_grid, posterior):
+    print(f"  theta = {t:.2f} -> posterior = {p:.6f}")
+# Notice: theta = 0.75 stays PERMANENTLY stuck at 0.000000!
+```
+
+:::
+
+The full pre-computed dataset (including the 5-hypothesis marble grid, 11-point clinical response grid `0.0..1.0`, all 10 sequential updating steps, and the 1,000-patient screening table) is bundled at [`shared/data/bayes_m01_forking.csv`](../../shared/data/bayes_m01_forking.csv).
+
+---
+
+## Stage 5 — Edge Cases & Diagnostic Checklist
+
+```{=html}
+<span class="bs-stage-tag">Stage 5 · Guardrails & Failure Modes</span>
+
+<div class="bs-checklist-grid">
+  <div class="bs-check-card bs-check-card--warn">
+    <h4>1. Transposed Conditional Trap</h4>
+    <p>Never read <code>P(Data | H)</code> as <code>P(H | Data)</code>. Sensitivity <code>P(Test+ | Disease)</code> tells you how the assay behaves in sick patients; clinical decisions require <code>P(Disease | Test+)</code>, which depends heavily on baseline prevalence.</p>
+  </div>
+
+  <div class="bs-check-card bs-check-card--warn">
+    <h4>2. Small World vs. Large World (Exhaustiveness)</h4>
+    <p>Normalization forces the posteriors of your <em>listed</em> hypotheses to sum to <code>1.00</code>. If the true clinical mechanism is missing from your hypothesis list (e.g., an unmodeled 60% responder rate or assay cross-reactivity), the model simply crowns the least-wrong survivor inside its small world (McElreath).</p>
+  </div>
+
+  <div class="bs-check-card bs-check-card--warn">
+    <h4>3. Cromwell's Rule (No Hard Zeros)</h4>
+    <p>Never assign <code>P(H) = 0</code> (or <code>1</code>) to any physically possible parameter value. Reserve hard zeros strictly for logical impossibilities (such as a negative disease prevalence or a probability greater than 1).</p>
+  </div>
+
+  <div class="bs-check-card">
+    <h4>4. Numerical Underflow in Long Sequences</h4>
+    <p>Multiplying raw probabilities across hundreds of observations shrinks products below IEEE-754 floating-point precision (<code>0.5<sup>1075</sup> = 0.0</code>). Always re-normalize at each step or compute on the log scale using <code>log-sum-exp</code>.</p>
+  </div>
+</div>
+```
+
+---
+
+## Stage 6 — Clinical Peer-Review Mini-Case
+
+```{=html}
+<span class="bs-stage-tag">Stage 6 · Bedside Synthesis</span>
+
+<div class="bs-card">
+  <h3 style="margin-top: 0;">The 95%-Accurate Rapid Test at 2% Prevalence</h3>
+  <p>
+    During morning rounds in an outpatient clinic, a resident orders a rapid diagnostic assay with <strong>95% sensitivity</strong> and <strong>95% specificity</strong> for a low-risk patient whose pre-test disease prevalence is <strong>2%</strong>. The rapid test returns <strong>positive</strong>. The resident presents the case to the attending:
+  </p>
+  <blockquote style="border-left: 3px solid #D55E00; padding-left: 0.9rem; margin: 0.75rem 0; color: #374151; font-style: italic;">
+    “This assay is 95% sensitive and 95% specific, so our patient now has a 95% chance of having the disease. We should start high-risk empiric therapy immediately.”
+  </blockquote>
+  <p style="margin-bottom: 0;">
+    <strong>Your Peer-Review Task:</strong> Identify the exact probabilistic fallacy in the resident's statement and compute the patient's true post-test probability using both <strong>1,000-patient natural frequencies</strong> and <strong>Bayes' theorem</strong>.
+  </p>
+</div>
+
+<details class="bs-details">
+  <summary>Peer-Review Rebuttal: Step-by-Step Natural Frequency &amp; Bayesian Proof</summary>
+  <div class="bs-details-body">
+    <p>
+      <strong>1. The Fallacy (Transposed Conditional &amp; Base-Rate Neglect):</strong>
+      The resident equated sensitivity <code>P(Test+ | Disease) = 0.95</code> with positive predictive value <code>P(Disease | Test+)</code>, completely ignoring the <code>2%</code> prior prevalence.
+    </p>
+
+    <p>
+      <strong>2. Natural-Frequency Proof (Out of 1,000 Clinic Patients):</strong>
+    </p>
+    <ul>
+      <li><strong>20 patients truly have the disease</strong> (<code>2% × 1,000</code>): at 95% sensitivity, <strong>19 test positive (True Positives)</strong> and 1 patient tests negative (False Negative).</li>
+      <li><strong>980 patients are truly healthy</strong> (<code>98% × 1,000</code>): at 95% specificity (5% false-positive rate), <strong>49 test positive (False Positives)</strong> and 931 test negative (True Negatives).</li>
+      <li><strong>Total positive tests:</strong> <code>19 + 49 = 68</code> patients.</li>
+      <li><strong>True post-test probability (PPV):</strong> <code>19 / 68 ≈ 27.94%</code>.</li>
+    </ul>
+
+    <p>
+      <strong>3. Exact Bayesian Proof (Probability &amp; Odds Form):</strong>
+    </p>
+```
+
+$$
+P(\text{Disease} \mid \text{Test}^+) = \frac{P(\text{Test}^+ \mid \text{Disease})\, P(\text{Disease})}{P(\text{Test}^+ \mid \text{Disease})\, P(\text{Disease}) + P(\text{Test}^+ \mid \text{Healthy})\, P(\text{Healthy})}
+$$
+
+$$
+P(\text{Disease} \mid \text{Test}^+) = \frac{0.95 \times 0.02}{(0.95 \times 0.02) + (0.05 \times 0.98)} = \frac{0.019}{0.019 + 0.049} = \frac{19}{68} \approx 27.94\%
+$$
+
+```{=html}
+    <p style="margin-bottom: 0;">
+      <strong>4. Bedside Takeaway:</strong> Even after a positive 95%/95% rapid test, <strong>more than 7 out of 10 positive results (72.1%) are false positives</strong> at 2% prevalence. Rather than initiating high-risk therapy immediately, obtain a confirmatory test (updating the new <code>27.94%</code> prior!) or re-evaluate clinical signs before escalating care.
+    </p>
+  </div>
+</details>
+```
+
+---
+
+## References
+
+1. McElreath R. *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. CRC Press; 2020. Chapter 2: Small Worlds and Large Worlds.
+2. Gigerenzer G, Hoffrage U. How to improve Bayesian reasoning without instruction: Frequency formats. *Psychological Review*. 1995;102(4):684–704.
+3. Lindley DV. *Understanding Uncertainty*. Revised ed. Wiley; 2014. (Cromwell's Rule and coherent probability updating.)
+4. de Finetti B. *Theory of Probability: A Critical Introductory Treatment*. Vol. 1. Wiley; 1974. (See also Diaconis P, Freedman D. Finite exchangeable sequences. *Annals of Probability*. 1980;8(4):745–764.)
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Studio Hub</a>
+  <span style="color: var(--muted);">Next: Module 02 · Beta–Binomial &amp; Grid Approximation (Planned)</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    prior: "#56B4E9",
+    lik: "#E69F00",
+    post: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.26)",
+    priorFill: "rgba(86, 180, 233, 0.10)",
+    alert: "#D55E00",
+    faded: "#D1D5DB",
+    grid: "#E5E7EB",
+    ink: "#111827",
+    muted: "#6B7280",
+    white: "#FFFFFF"
+  };
+
+  const HYPS = [
+    { id: "H0", label: "0%",   k: 0, theta: 0.00 },
+    { id: "H1", label: "25%",  k: 1, theta: 0.25 },
+    { id: "H2", label: "50%",  k: 2, theta: 0.50 },
+    { id: "H3", label: "75%",  k: 3, theta: 0.75 },
+    { id: "H4", label: "100%", k: 4, theta: 1.00 }
+  ];
+
+  const SEED_2026_SEQ = ["+", "+", "+", "-", "+", "+", "+", "+", "-", "+"];
+
+  function prepCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(180, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function computeWays(seq, priorWays) {
+    const base = priorWays ? priorWays.slice() : [1, 1, 1, 1, 1];
+    const ways = base.slice();
+    for (let s = 0; s < seq.length; s++) {
+      const obs = seq[s];
+      for (let i = 0; i < 5; i++) {
+        const mult = obs === "+" ? HYPS[i].k : (4 - HYPS[i].k);
+        ways[i] *= mult;
+      }
+    }
+    const total = ways.reduce((a, b) => a + b, 0);
+    const post = ways.map(v => (total > 0 ? v / total : 0));
+    const priorSum = base.reduce((a, b) => a + b, 0);
+    const prior = base.map(v => (priorSum > 0 ? v / priorSum : 0));
+    return { ways, total, post, prior };
+  }
+
+  function formatWays(num) {
+    if (num >= 1e9) return num.toExponential(2);
+    return num.toLocaleString("en-US");
+  }
+
+  /* ========================================================================
+     STAGE 1: Live Garden of Forking Data Explorer
+     ======================================================================== */
+  let gfdSeq = [];
+
+  function renderGfdTree(ways) {
+    const canvas = document.getElementById("gfd-tree-canvas");
+    if (!canvas) return;
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 86, r: 90, t: 22, b: 14 };
+    const rowH = (h - pad.t - pad.b) / 5;
+    const visDepth = Math.min(gfdSeq.length, 3);
+    const treeW = Math.max(80, w - pad.l - pad.r);
+
+    /* Column header */
+    ctx.fillStyle = C.muted;
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("URN (4 MARBLES)", 10, 14);
+    ctx.textAlign = "center";
+    ctx.fillText(gfdSeq.length === 0 ? "CLICK + OR − TO BRANCH PATHS" : ("FORKING PATHS (" + gfdSeq.length + " OBS)"), pad.l + treeW / 2, 14);
+    ctx.textAlign = "right";
+    ctx.fillText("SURVIVING WAYS", w - 10, 14);
+
+    for (let i = 0; i < 5; i++) {
+      const yMid = pad.t + rowH * (i + 0.5);
+      const k = HYPS[i].k;
+
+      /* Subtle row divider */
+      if (i > 0) {
+        ctx.strokeStyle = C.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(8, pad.t + rowH * i);
+        ctx.lineTo(w - 8, pad.t + rowH * i);
+        ctx.stroke();
+      }
+
+      /* Urn label + 4 marble glyphs */
+      ctx.fillStyle = ways[i] > 0 ? C.ink : C.muted;
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(HYPS[i].label, 10, yMid - 4);
+
+      for (let m = 0; m < 4; m++) {
+        const mx = 15 + m * 13;
+        const my = yMid + 10;
+        ctx.beginPath();
+        ctx.arc(mx, my, 4.2, 0, Math.PI * 2);
+        if (m < k) {
+          ctx.fillStyle = ways[i] > 0 ? C.lik : C.faded;
+          ctx.fill();
+        } else {
+          ctx.fillStyle = C.white;
+          ctx.fill();
+          ctx.strokeStyle = ways[i] > 0 ? C.post : C.faded;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+
+      /* Draw branching tree up to depth 3 */
+      const rootX = pad.l;
+      const rootY = yMid;
+
+      if (visDepth === 0) {
+        /* Root node only */
+        ctx.fillStyle = C.prior;
+        ctx.beginPath();
+        ctx.arc(rootX, rootY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = C.muted;
+        ctx.font = "11px Inter, -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("1 prior path ready", rootX + 12, rootY + 4);
+      } else {
+        const stepX = treeW / visDepth;
+        /* Recursive draw of 4-way branching (only expanding surviving branches at depth >= 2 to keep crisp) */
+        let frontier = [{ x: rootX, y: rootY, alive: true }];
+        for (let d = 0; d < visDepth; d++) {
+          const obs = gfdSeq[d];
+          const nextFrontier = [];
+          const span = (rowH * 0.78) / Math.max(1, frontier.length);
+          const childSpread = Math.max(3.5, Math.min(12, span / 3.4));
+
+          for (let f = 0; f < frontier.length; f++) {
+            const node = frontier[f];
+            /* Only draw dead children at d === 0 or from alive parents to avoid visual clutter */
+            if (!node.alive) continue;
+
+            for (let b = 0; b < 4; b++) {
+              const isPosMarble = b < k;
+              const matches = (obs === "+" && isPosMarble) || (obs === "-" && !isPosMarble);
+              const nx = rootX + (d + 1) * stepX;
+              const offset = (b - 1.5) * childSpread;
+              const ny = Math.max(pad.t + rowH * i + 5, Math.min(pad.t + rowH * (i + 1) - 5, node.y + offset));
+
+              ctx.strokeStyle = matches ? C.lik : C.faded;
+              ctx.lineWidth = matches ? (visDepth === 1 ? 2.2 : 1.35) : 0.85;
+              ctx.beginPath();
+              ctx.moveTo(node.x, node.y);
+              ctx.lineTo(nx, ny);
+              ctx.stroke();
+
+              if (matches || d === 0) {
+                ctx.fillStyle = matches ? C.lik : C.faded;
+                ctx.beginPath();
+                ctx.arc(nx, ny, matches ? 2.6 : 1.7, 0, Math.PI * 2);
+                ctx.fill();
+              }
+
+              if (matches) {
+                nextFrontier.push({ x: nx, y: ny, alive: true });
+              }
+            }
+          }
+          /* Cap visual frontier to keep 60fps crisp on deep trees */
+          frontier = nextFrontier.slice(0, 24);
+        }
+
+        /* Root dot */
+        ctx.fillStyle = ways[i] > 0 ? C.ink : C.faded;
+        ctx.beginPath();
+        ctx.arc(rootX, rootY, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* Exact surviving ways count on right */
+      ctx.textAlign = "right";
+      ctx.font = ways[i] > 0 ? "700 12px ui-monospace, SFMono-Regular, Menlo, monospace" : "500 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = ways[i] > 0 ? C.post : C.muted;
+      ctx.fillText(formatWays(ways[i]), w - 10, yMid + 4);
+    }
+  }
+
+  function renderPriorPostBars(canvasId, prior, post, lockedIdx) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 40, r: 16, t: 28, b: 36 };
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+
+    /* Horizontal grid lines at 0, 25, 50, 75, 100% */
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    for (let pct = 0; pct <= 100; pct += 25) {
+      const y = pad.t + plotH * (1 - pct / 100);
+      ctx.strokeStyle = pct === 0 ? "#9CA3AF" : C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = C.muted;
+      ctx.fillText(pct + "%", pad.l - 6, y + 3);
+    }
+
+    const slotW = plotW / 5;
+    const barW = Math.min(46, slotW * 0.58);
+
+    for (let i = 0; i < 5; i++) {
+      const cx = pad.l + slotW * (i + 0.5);
+      const x0 = cx - barW / 2;
+
+      /* Posterior filled bar (teal fill + deep blue border) */
+      const postH = post[i] * plotH;
+      const postY = pad.t + plotH - postH;
+      if (post[i] > 0) {
+        ctx.fillStyle = C.tealFill;
+        ctx.fillRect(x0, postY, barW, postH);
+        ctx.strokeStyle = C.post;
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(x0, postY, barW, postH);
+      }
+
+      /* Prior dashed outline */
+      const priorH = prior[i] * plotH;
+      const priorY = pad.t + plotH - priorH;
+      ctx.save();
+      ctx.strokeStyle = C.prior;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+      ctx.strokeRect(x0 - 3, priorY, barW + 6, priorH);
+      ctx.restore();
+
+      /* Percentage label above bar */
+      ctx.textAlign = "center";
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      if (lockedIdx === i) {
+        ctx.fillStyle = C.alert;
+        ctx.fillText("0.0% (LOCKED)", cx, pad.t + plotH - 8);
+      } else {
+        ctx.fillStyle = post[i] > 0 ? C.post : C.muted;
+        ctx.fillText((post[i] * 100).toFixed(1) + "%", cx, Math.max(pad.t - 6, postY - 7));
+      }
+
+      /* X-axis label */
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(HYPS[i].label, cx, h - 14);
+    }
+  }
+
+  function updateGfd() {
+    const { ways, total, post, prior } = computeWays(gfdSeq);
+    renderGfdTree(ways);
+    renderPriorPostBars("gfd-bar-canvas", prior, post, -1);
+
+    const seqEl = document.getElementById("gfd-seq");
+    if (gfdSeq.length === 0) {
+      seqEl.innerHTML = '<span>Observed sequence: <em>none yet (uniform prior)</em></span>';
+    } else {
+      seqEl.innerHTML =
+        '<span>Sequence:</span>' +
+        gfdSeq.map(o => '<span class="bs-obs-chip ' + (o === "+" ? "bs-obs-chip--pos" : "bs-obs-chip--neg") + '">' + (o === "+" ? "+" : "−") + "</span>").join("");
+    }
+
+    document.getElementById("gfd-kpi-n").textContent = String(gfdSeq.length);
+    document.getElementById("gfd-kpi-ways").textContent = formatWays(total);
+
+    const elim = ways.filter(v => v === 0).length;
+    document.getElementById("gfd-kpi-elim").textContent = elim + " / 5";
+
+    const maxP = Math.max.apply(null, post);
+    const winners = HYPS.filter((_, idx) => Math.abs(post[idx] - maxP) < 1e-9);
+    if (winners.length === 5) {
+      document.getElementById("gfd-kpi-top").textContent = "All tied (20.0%)";
+    } else {
+      document.getElementById("gfd-kpi-top").textContent =
+        winners.map(w => w.label).join(" / ") + " (" + (maxP * 100).toFixed(1) + "%)";
+    }
+  }
+
+  document.getElementById("gfd-add-pos").addEventListener("click", function () {
+    if (gfdSeq.length < 24) { gfdSeq.push("+"); updateGfd(); }
+  });
+  document.getElementById("gfd-add-neg").addEventListener("click", function () {
+    if (gfdSeq.length < 24) { gfdSeq.push("-"); updateGfd(); }
+  });
+  document.getElementById("gfd-load-seed").addEventListener("click", function () {
+    gfdSeq = SEED_2026_SEQ.slice();
+    updateGfd();
+  });
+  document.getElementById("gfd-reset").addEventListener("click", function () {
+    gfdSeq = [];
+    updateGfd();
+  });
+
+  /* ========================================================================
+     STAGE 2A: Cromwell's Rule (Zero-Prior Trap)
+     ======================================================================== */
+  let cromZeroOn = false;
+  let cromPosCount = 0;
+
+  function updateCromwell() {
+    const prior = cromZeroOn ? [0.25, 0.25, 0.25, 0.0, 0.25] : [0.2, 0.2, 0.2, 0.2, 0.2];
+    let post = prior.slice();
+
+    /* Step-by-step normalized update to avoid overflow/underflow at high counts */
+    for (let s = 0; s < cromPosCount; s++) {
+      let sum = 0;
+      const next = post.map((p, idx) => {
+        const val = p * HYPS[idx].theta;
+        sum += val;
+        return val;
+      });
+      post = sum > 0 ? next.map(v => v / sum) : next;
+    }
+
+    renderPriorPostBars("crom-canvas", prior, post, cromZeroOn ? 3 : -1);
+
+    const toggleBtn = document.getElementById("crom-toggle-zero");
+    toggleBtn.setAttribute("aria-pressed", String(cromZeroOn));
+    document.getElementById("crom-status").innerHTML =
+      "<span>Positives observed: <strong>" + cromPosCount +
+      "</strong> · 75% Urn Prior: <strong>" + (cromZeroOn ? "0.00 (LOCKED)" : "0.20") +
+      "</strong> · 75% Urn Posterior: <strong>" + (post[3] * 100).toFixed(2) + "%</strong></span>";
+
+    const banner = document.getElementById("crom-banner");
+    banner.style.display = (cromZeroOn && cromPosCount > 0) ? "block" : "none";
+  }
+
+  document.getElementById("crom-toggle-zero").addEventListener("click", function () {
+    cromZeroOn = !cromZeroOn;
+    updateCromwell();
+  });
+  document.getElementById("crom-add-1").addEventListener("click", function () {
+    cromPosCount = Math.min(200, cromPosCount + 1);
+    updateCromwell();
+  });
+  document.getElementById("crom-add-20").addEventListener("click", function () {
+    cromPosCount = Math.min(200, cromPosCount + 20);
+    updateCromwell();
+  });
+  document.getElementById("crom-reset").addEventListener("click", function () {
+    cromPosCount = 0;
+    updateCromwell();
+  });
+
+  /* ========================================================================
+     STAGE 2B: Exchangeability & Order Invariance
+     ======================================================================== */
+  const ORDER_A = ["+", "-", "+", "+", "-"];
+  const ORDER_B = ["+", "+", "+", "-", "-"];
+  let activeOrder = "A";
+
+  function updateOrderLab() {
+    const step = Number(document.getElementById("ord-step").value);
+    document.getElementById("ord-step-val").textContent = "Step " + step + " / 5";
+
+    const resA = computeWays(ORDER_A.slice(0, step));
+    const resB = computeWays(ORDER_B.slice(0, step));
+
+    const canvas = document.getElementById("ord-canvas");
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 42, r: 16, t: 30, b: 36 };
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+
+    /* Grid */
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    for (let pct = 0; pct <= 100; pct += 25) {
+      const y = pad.t + plotH * (1 - pct / 100);
+      ctx.strokeStyle = pct === 0 ? "#9CA3AF" : C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = C.muted;
+      ctx.fillText(pct + "%", pad.l - 6, y + 3);
+    }
+
+    const slotW = plotW / 5;
+    const barW = Math.min(26, slotW * 0.32);
+
+    for (let i = 0; i < 5; i++) {
+      const cx = pad.l + slotW * (i + 0.5);
+      const hA = resA.post[i] * plotH;
+      const hB = resB.post[i] * plotH;
+
+      /* Order A bar (left, posterior teal/blue) */
+      ctx.fillStyle = activeOrder === "A" ? "rgba(0, 158, 115, 0.34)" : "rgba(0, 158, 115, 0.14)";
+      ctx.fillRect(cx - barW - 2, pad.t + plotH - hA, barW, hA);
+      ctx.strokeStyle = C.post;
+      ctx.lineWidth = activeOrder === "A" ? 2.2 : 1.2;
+      ctx.strokeRect(cx - barW - 2, pad.t + plotH - hA, barW, hA);
+
+      /* Order B bar (right, amber) */
+      ctx.fillStyle = activeOrder === "B" ? "rgba(230, 159, 0, 0.34)" : "rgba(230, 159, 0, 0.14)";
+      ctx.fillRect(cx + 2, pad.t + plotH - hB, barW, hB);
+      ctx.strokeStyle = C.lik;
+      ctx.lineWidth = activeOrder === "B" ? 2.2 : 1.2;
+      ctx.strokeRect(cx + 2, pad.t + plotH - hB, barW, hB);
+
+      /* Value above active bar */
+      const activeVal = activeOrder === "A" ? resA.post[i] : resB.post[i];
+      const topY = Math.min(pad.t + plotH - hA, pad.t + plotH - hB);
+      ctx.textAlign = "center";
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = activeOrder === "A" ? C.post : "#9A6700";
+      ctx.fillText((activeVal * 100).toFixed(1) + "%", cx, Math.max(pad.t - 6, topY - 7));
+
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(HYPS[i].label, cx, h - 14);
+    }
+
+    /* Legend inside top right */
+    ctx.textAlign = "right";
+    ctx.font = "600 10px Inter, -apple-system, sans-serif";
+    ctx.fillStyle = C.post;
+    ctx.fillText("■ Order A (+ − + + −)", w - 135, 16);
+    ctx.fillStyle = "#9A6700";
+    ctx.fillText("■ Order B (+ + + − −)", w - 14, 16);
+
+    const maxDiff = Math.max.apply(null, resA.post.map((v, idx) => Math.abs(v - resB.post[idx])));
+    const activeSeqArr = (activeOrder === "A" ? ORDER_A : ORDER_B).slice(0, step);
+    document.getElementById("ord-kpi-seq").textContent =
+      activeSeqArr.length ? activeSeqArr.join(" ").replace(/-/g, "−") : "Prior (0 obs)";
+    document.getElementById("ord-kpi-a").textContent = (resA.post[3] * 100).toFixed(2) + "%";
+    document.getElementById("ord-kpi-b").textContent = (resB.post[3] * 100).toFixed(2) + "%";
+    document.getElementById("ord-kpi-diff").textContent = maxDiff.toFixed(6);
+  }
+
+  document.getElementById("ord-btn-a").addEventListener("click", function () {
+    activeOrder = "A";
+    document.getElementById("ord-btn-a").classList.add("bs-btn--active");
+    document.getElementById("ord-btn-a").setAttribute("aria-pressed", "true");
+    document.getElementById("ord-btn-b").classList.remove("bs-btn--active");
+    document.getElementById("ord-btn-b").setAttribute("aria-pressed", "false");
+    updateOrderLab();
+  });
+  document.getElementById("ord-btn-b").addEventListener("click", function () {
+    activeOrder = "B";
+    document.getElementById("ord-btn-b").classList.add("bs-btn--active");
+    document.getElementById("ord-btn-b").setAttribute("aria-pressed", "true");
+    document.getElementById("ord-btn-a").classList.remove("bs-btn--active");
+    document.getElementById("ord-btn-a").setAttribute("aria-pressed", "false");
+    updateOrderLab();
+  });
+  document.getElementById("ord-step").addEventListener("input", updateOrderLab);
+
+  /* ========================================================================
+     STAGE 2C: 1,000-Patient Natural Frequency Grid
+     ======================================================================== */
+  function updateNatFreq() {
+    const prevPct = Number(document.getElementById("nf-prev").value);
+    const sensPct = Number(document.getElementById("nf-sens").value);
+    const specPct = Number(document.getElementById("nf-spec").value);
+
+    const prev = prevPct / 100;
+    const sens = sensPct / 100;
+    const spec = specPct / 100;
+
+    const n = 1000;
+    const diseased = n * prev;
+    const healthy = n - diseased;
+    const tp = diseased * sens;
+    const fn = diseased - tp;
+    const tn = healthy * spec;
+    const fp = healthy - tn;
+    const testPos = tp + fp;
+    const ppv = testPos > 0 ? tp / testPos : 0;
+
+    document.getElementById("nf-prev-val").textContent = prevPct.toFixed(1) + "%";
+    document.getElementById("nf-sens-val").textContent = sensPct + "%";
+    document.getElementById("nf-spec-val").textContent = specPct + "%";
+    document.getElementById("nf-out-sens").textContent = sensPct.toFixed(1) + "%";
+    document.getElementById("nf-out-ppv").textContent = (ppv * 100).toFixed(1) + "%";
+    document.getElementById("nf-out-tp").textContent = tp.toFixed(1);
+    document.getElementById("nf-out-fp").textContent = fp.toFixed(1);
+
+    document.getElementById("nf-narrative").innerHTML =
+      "Out of <strong>1,000 patients</strong>, <strong>" + diseased.toFixed(0) +
+      "</strong> have the disease (<code>" + tp.toFixed(1) + "</code> TP, <code>" + fn.toFixed(1) +
+      "</code> FN) and <strong>" + healthy.toFixed(0) +
+      "</strong> are healthy (<code>" + fp.toFixed(1) + "</code> FP, <code>" + tn.toFixed(1) +
+      "</code> TN). Among the <strong>" + testPos.toFixed(1) +
+      "</strong> patients who test positive, only <strong>" + tp.toFixed(1) +
+      "</strong> actually have the disease — a post-test probability of <strong>" + (ppv * 100).toFixed(1) + "%</strong>.";
+
+    /* Highlight active preset button */
+    document.querySelectorAll("[data-prev]").forEach(btn => {
+      const match = Number(btn.dataset.prev) === prevPct;
+      btn.classList.toggle("bs-btn--active", match);
+    });
+
+    /* Render 40x25 = 1,000 dot grid */
+    const canvas = document.getElementById("nf-grid-canvas");
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const cols = 40;
+    const rows = 25;
+    const pad = { l: 12, r: 12, t: 12, b: 12 };
+    const cellW = (w - pad.l - pad.r) / cols;
+    const cellH = (h - pad.t - pad.b) / rows;
+    const radius = Math.max(2.1, Math.min(cellW, cellH) * 0.34);
+
+    const nTP = Math.round(tp);
+    const nFN = Math.round(fn);
+    const nFP = Math.round(fp);
+
+    for (let idx = 0; idx < 1000; idx++) {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const cx = pad.l + (c + 0.5) * cellW;
+      const cy = pad.t + (r + 0.5) * cellH;
+
+      let fill = "#D1D5DB"; /* TN */
+      if (idx < nTP) fill = C.teal;
+      else if (idx < nTP + nFN) fill = C.lik;
+      else if (idx < nTP + nFN + nFP) fill = C.alert;
+
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  document.querySelectorAll("[data-prev]").forEach(btn => {
+    btn.addEventListener("click", function () {
+      document.getElementById("nf-prev").value = btn.dataset.prev;
+      updateNatFreq();
+    });
+  });
+  ["nf-prev", "nf-sens", "nf-spec"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateNatFreq);
+  });
+
+  function renderAll() {
+    updateGfd();
+    updateCromwell();
+    updateOrderLab();
+    updateNatFreq();
+  }
+
+  window.addEventListener("resize", renderAll);
+  renderAll();
+})();
+</script>
+```

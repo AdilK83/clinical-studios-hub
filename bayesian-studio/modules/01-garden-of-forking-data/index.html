@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>M01 · The Garden of Forking Data — Bayesian Thinking &amp; Modeling Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-3fe937b1ea94af919d4c2795f502e8b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-story-first-zero-equations" id="toc-stage-1-interactive-story-first-zero-equations" class="nav-link active" data-scroll-target="#stage-1-interactive-story-first-zero-equations">Stage 1 — Interactive Story First (Zero Equations)</a></li>
+  <li><a href="#stage-2-cromwells-rule-order-invariance-natural-frequencies" id="toc-stage-2-cromwells-rule-order-invariance-natural-frequencies" class="nav-link" data-scroll-target="#stage-2-cromwells-rule-order-invariance-natural-frequencies">Stage 2 — Cromwell’s Rule, Order Invariance &amp; Natural Frequencies</a>
+  <ul class="collapse">
+  <li><a href="#a.-the-zero-prior-trap-cromwells-rule" id="toc-a.-the-zero-prior-trap-cromwells-rule" class="nav-link" data-scroll-target="#a.-the-zero-prior-trap-cromwells-rule">2A. The Zero-Prior Trap (Cromwell’s Rule)</a></li>
+  <li><a href="#b.-exchangeability-order-invariance" id="toc-b.-exchangeability-order-invariance" class="nav-link" data-scroll-target="#b.-exchangeability-order-invariance">2B. Exchangeability &amp; Order Invariance</a></li>
+  <li><a href="#c.-1000-patient-natural-frequency-grid-base-rate-neglect" id="toc-c.-1000-patient-natural-frequency-grid-base-rate-neglect" class="nav-link" data-scroll-target="#c.-1000-patient-natural-frequency-grid-base-rate-neglect">2C. 1,000-Patient Natural Frequency Grid (Base-Rate Neglect)</a></li>
+  </ul></li>
+  <li><a href="#stage-3-intuition-first-algebra-worked-arithmetic" id="toc-stage-3-intuition-first-algebra-worked-arithmetic" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-worked-arithmetic">Stage 3 — Intuition-First Algebra &amp; Worked Arithmetic</a>
+  <ul class="collapse">
+  <li><a href="#worked-multiplication-table" id="toc-worked-multiplication-table" class="nav-link" data-scroll-target="#worked-multiplication-table">1. Worked Multiplication Table (<code>+, −, +</code>)</a></li>
+  <li><a href="#from-path-counts-to-discrete-bayes-theorem" id="toc-from-path-counts-to-discrete-bayes-theorem" class="nav-link" data-scroll-target="#from-path-counts-to-discrete-bayes-theorem">2. From Path Counts to Discrete Bayes’ Theorem</a></li>
+  <li><a href="#why-observation-order-does-not-matter" id="toc-why-observation-order-does-not-matter" class="nav-link" data-scroll-target="#why-observation-order-does-not-matter">3. Why Observation Order Does Not Matter</a></li>
+  <li><a href="#advanced-fellow-bridge" id="toc-advanced-fellow-bridge" class="nav-link" data-scroll-target="#advanced-fellow-bridge">4. Advanced Fellow Bridge</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (<code>R</code> &amp; <code>Python</code>)</a></li>
+  <li><a href="#stage-5-edge-cases-diagnostic-checklist" id="toc-stage-5-edge-cases-diagnostic-checklist" class="nav-link" data-scroll-target="#stage-5-edge-cases-diagnostic-checklist">Stage 5 — Edge Cases &amp; Diagnostic Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Module 01: The Garden of Forking Data</h1></header>
+
+<header id="title-block-header">
+
+<p class="subtitle lead">Counting &amp; Updating Without Calculus</p>
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track I · Module 01 · Beginner Entry · Zero Calculus</div>
+  <h1 class="bs-hero-title">The Garden of Forking Data</h1>
+  <p class="bs-hero-lead">
+    Demystify Bayes' theorem completely using pure path counting, natural frequencies, and plain-English clinical logic. Before writing a single integral, you will watch competing clinical hypotheses survive or vanish as patient outcomes arrive one by one.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior (#56B4E9 · dashed)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood / Surviving Paths (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Warnings / False Positives (#D55E00)</span>
+  </div>
+</header>
+<section id="stage-1-interactive-story-first-zero-equations" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-story-first-zero-equations">Stage 1 — Interactive Story First (Zero Equations)</h2>
+<span class="bs-stage-tag">Stage 1 · Visual Intuition</span>
+<div class="bs-analogy-box">
+  <strong>Clinical Analogy:</strong> Think of hypotheses as <strong>5 possible drug-efficacy urns on a ward shelf</strong>, each holding 4 patient-outcome marbles representing a true response rate of <code>0%</code>, <code>25%</code>, <code>50%</code>, <code>75%</code>, or <code>100%</code>. Each new patient outcome simply crosses out urns that cannot explain the result and re-weights the survivors by counting how many ways each urn could have produced what we just saw.
+</div>
+
+<section class="bs-widget" aria-label="Live Garden of Forking Data Explorer">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Observe patient outcome">
+      <button type="button" class="bs-btn bs-btn--pos" id="gfd-add-pos">+ Observe Positive</button>
+      <button type="button" class="bs-btn bs-btn--neg" id="gfd-add-neg">+ Observe Negative</button>
+      <button type="button" class="bs-btn" id="gfd-load-seed">Load Seed-2026 (10 Obs)</button>
+      <button type="button" class="bs-btn" id="gfd-reset">Reset</button>
+    </div>
+    <div class="bs-seq-strip" id="gfd-seq" aria-live="polite">
+      <span>Observed sequence: <em>none yet (uniform prior)</em></span>
+    </div>
+  </div>
+
+  <div class="bs-split">
+    <div>
+      <canvas id="gfd-tree-canvas" class="bs-canvas-frame" style="height: 330px;" aria-label="Garden of forking paths visualization across 5 hypotheses"></canvas>
+      <p class="bs-grammar-desc" style="margin-top: 0.45rem;">
+        <strong>Left:</strong> Branching paths for each drug-efficacy urn. Matching paths light up in amber (<code>#E69F00</code>); impossible branches fade to grey. For sequences longer than 4 steps, the tree shows the first 4 branching layers alongside each urn's exact cumulative surviving-path count.
+      </p>
+    </div>
+    <div>
+      <canvas id="gfd-bar-canvas" class="bs-canvas-frame" style="height: 330px;" aria-label="Prior to posterior plausibility bar chart"></canvas>
+      <p class="bs-grammar-desc" style="margin-top: 0.45rem;">
+        <strong>Right:</strong> Plausibility shift from <strong>Prior</strong> (dashed blue <code>#56B4E9</code>) to <strong>Posterior</strong> (filled teal <code>#009E73</code> / deep blue <code>#0072B2</code>) after dividing each urn's surviving paths by the total surviving paths across all 5 urns.
+      </p>
+    </div>
+  </div>
+
+  <div class="bs-kpi-row">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Patients Observed</div>
+      <div class="bs-kpi-val" id="gfd-kpi-n">0</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Total Surviving Paths</div>
+      <div class="bs-kpi-val bs-kpi-val--lik" id="gfd-kpi-ways">5</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Most Plausible Urn</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="gfd-kpi-top">All tied (20.0%)</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Eliminated Urns</div>
+      <div class="bs-kpi-val" id="gfd-kpi-elim">0 / 5</div>
+    </div>
+  </div>
+</section>
+<p>Notice what happens on the very first click:</p>
+<ul>
+<li>Click <strong><code>+ Observe Positive</code></strong> once: the <code>0%</code> responder urn (<code>0</code> responder marbles out of <code>4</code>) has <strong>zero</strong> ways to produce a responder and is eliminated immediately. The remaining four urns have <code>1</code>, <code>2</code>, <code>3</code>, and <code>4</code> matching paths (<code>1 + 2 + 3 + 4 = 10</code> total ways), giving posteriors <code>10%</code>, <code>20%</code>, <code>30%</code>, and <code>40%</code>.</li>
+<li>Now click <strong><code>+ Observe Negative</code></strong>: the <code>100%</code> responder urn (<code>4</code> responder marbles, <code>0</code> non-responders) has zero ways to produce a failure and drops to <code>0%</code>. Every surviving hypothesis simply multiplies its previous path count by the number of new matching paths.</li>
+</ul>
+<p>That entire mechanism—<strong>enumerate hypotheses, count ways to produce the data, multiply by prior counts, and divide by the total</strong>—is Bayes’ theorem.</p>
+<hr>
+</section>
+<section id="stage-2-cromwells-rule-order-invariance-natural-frequencies" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-cromwells-rule-order-invariance-natural-frequencies">Stage 2 — Cromwell’s Rule, Order Invariance &amp; Natural Frequencies</h2>
+<span class="bs-stage-tag">Stage 2 · Interactive Stress Tests</span>
+<p>Before writing equations, test three structural properties of Bayesian counting that frequently trip up clinicians and analysts: <strong>zero priors</strong>, <strong>observation order</strong>, and <strong>base-rate neglect</strong>.</p>
+<section id="a.-the-zero-prior-trap-cromwells-rule" class="level3">
+<h3 class="anchored" data-anchor-id="a.-the-zero-prior-trap-cromwells-rule">2A. The Zero-Prior Trap (Cromwell’s Rule)</h3>
+<p>Toggle <strong><code>Prior = 0 on True Hypothesis (75%)</code></strong> below, then click <strong><code>+ Observe Positive</code></strong> repeatedly (or burst <code>+20 Positives</code>). Watch what happens when a hypothesis is ruled out <em>before</em> any data arrive.</p>
+<section class="bs-widget" aria-label="Cromwell's Rule Zero-Prior Trap Lab">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group">
+      <button type="button" class="bs-btn bs-btn--alert" id="crom-toggle-zero" aria-pressed="false">Prior = 0 on True Hypothesis (75%)</button>
+      <button type="button" class="bs-btn bs-btn--pos" id="crom-add-1">+ Observe Positive</button>
+      <button type="button" class="bs-btn bs-btn--pos" id="crom-add-20">+20 Positives</button>
+      <button type="button" class="bs-btn" id="crom-reset">Reset</button>
+    </div>
+    <div class="bs-seq-strip" id="crom-status" aria-live="polite">
+      <span>Positives observed: <strong>0</strong> · 75% Urn Prior: <strong>0.20</strong></span>
+    </div>
+  </div>
+
+  <canvas id="crom-canvas" class="bs-canvas-frame" style="height: 250px;" aria-label="Cromwell's Rule posterior bar chart"></canvas>
+
+  <div class="bs-alert-banner" id="crom-banner" style="display: none;" role="alert">
+    <strong>Cromwell's Rule Violated:</strong> Because <code>P(75% Urn) = 0</code> before data arrived, multiplying <code>0 × 3<sup>k</sup></code> equals <code>0</code> for every sample size—even after 20 (or 1,000) consecutive positive observations! The posterior on the 75% urn is permanently locked at <code>0.00%</code>.
+  </div>
+</section>
+</section>
+<section id="b.-exchangeability-order-invariance" class="level3">
+<h3 class="anchored" data-anchor-id="b.-exchangeability-order-invariance">2B. Exchangeability &amp; Order Invariance</h3>
+<p>Does seeing patients respond in the order <strong><code>+ − + + −</code></strong> lead to a different belief than seeing <strong><code>+ + + − −</code></strong>? Toggle between <strong>Order A</strong> and <strong>Order B</strong> and drag the step slider from <code>0</code> to <code>5</code>. Intermediate posteriors differ at steps 1–4, yet both sequences converge to the <strong>exact same final posterior</strong> at step 5.</p>
+<section class="bs-widget" aria-label="Sequential Order Invariance Lab">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Select observation sequence order">
+      <button type="button" class="bs-btn bs-btn--active" id="ord-btn-a" aria-pressed="true">Order A: + − + + −</button>
+      <button type="button" class="bs-btn" id="ord-btn-b" aria-pressed="false">Order B: + + + − −</button>
+    </div>
+    <div class="bs-control" style="max-width: 260px;">
+      <div class="bs-control-header">
+        <label for="ord-step">Observation Step</label>
+        <span class="bs-control-val" id="ord-step-val">Step 5 / 5</span>
+      </div>
+      <input type="range" id="ord-step" min="0" max="5" step="1" value="5">
+    </div>
+  </div>
+
+  <canvas id="ord-canvas" class="bs-canvas-frame" style="height: 255px;" aria-label="Comparison of posterior distributions for Order A and Order B"></canvas>
+
+  <div class="bs-kpi-row">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Active Sequence</div>
+      <div class="bs-kpi-val" id="ord-kpi-seq">+ − + + −</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">P(75% Urn) — Order A</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="ord-kpi-a">57.45%</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">P(75% Urn) — Order B</div>
+      <div class="bs-kpi-val bs-kpi-val--lik" id="ord-kpi-b">57.45%</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Max |Post A − Post B|</div>
+      <div class="bs-kpi-val" id="ord-kpi-diff">0.000000</div>
+    </div>
+  </div>
+</section>
+</section>
+<section id="c.-1000-patient-natural-frequency-grid-base-rate-neglect" class="level3">
+<h3 class="anchored" data-anchor-id="c.-1000-patient-natural-frequency-grid-base-rate-neglect">2C. 1,000-Patient Natural Frequency Grid (Base-Rate Neglect)</h3>
+<p>A common bedside mistake is confusing <strong><code>P(Test+ | Disease)</code></strong> (sensitivity: how often the test turns positive when disease is present) with <strong><code>P(Disease | Test+)</code></strong> (positive predictive value: the chance a patient actually has the disease after testing positive). Switch prevalences below—matching the <code>1%</code>, <code>5%</code>, <code>15%</code>, and <code>30%</code> rows of <code>bayes_m01_forking.csv</code>, plus the <code>2%</code> peer-review case—to see why natural frequencies dissolve the transposed-conditional fallacy immediately.</p>
+<section class="bs-widget" aria-label="1,000-Patient Natural Frequency Grid">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Select disease prevalence preset">
+      <button type="button" class="bs-btn" data-prev="1">1% Prev</button>
+      <button type="button" class="bs-btn bs-btn--active" data-prev="2">2% Prev (Case)</button>
+      <button type="button" class="bs-btn" data-prev="5">5% Prev</button>
+      <button type="button" class="bs-btn" data-prev="15">15% Prev</button>
+      <button type="button" class="bs-btn" data-prev="30">30% Prev</button>
+    </div>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="nf-prev">Prevalence (Prior)</label>
+        <span class="bs-control-val" id="nf-prev-val">2.0%</span>
+      </div>
+      <input type="range" id="nf-prev" min="1" max="40" step="1" value="2">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="nf-sens">Sensitivity P(Test+ | Disease)</label>
+        <span class="bs-control-val" id="nf-sens-val">95%</span>
+      </div>
+      <input type="range" id="nf-sens" min="50" max="100" step="1" value="95">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="nf-spec">Specificity P(Test− | Healthy)</label>
+        <span class="bs-control-val" id="nf-spec-val">95%</span>
+      </div>
+      <input type="range" id="nf-spec" min="50" max="100" step="1" value="95">
+    </div>
+  </div>
+
+  <div class="bs-split">
+    <div>
+      <canvas id="nf-grid-canvas" class="bs-canvas-frame" style="height: 295px;" aria-label="1,000 patient natural frequency dot grid"></canvas>
+      <div class="bs-legend-bar" style="margin: 0.55rem 0 0; font-size: 0.78rem;">
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#009E73;"></span> True Positive</span>
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#D55E00;"></span> False Positive</span>
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#E69F00;"></span> False Negative</span>
+        <span class="bs-badge"><span class="bs-swatch bs-swatch--alert" style="background:#D1D5DB;"></span> True Negative</span>
+      </div>
+    </div>
+
+    <div class="bs-card bs-card--tinted">
+      <h4 style="margin-top: 0; font-size: 0.96rem;" class="anchored">Transposed Conditional Side-by-Side</h4>
+      <div class="bs-kpi-row" style="grid-template-columns: 1fr 1fr; margin-top: 0.5rem;">
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">P(Test+ | Disease)</div>
+          <div class="bs-kpi-val bs-kpi-val--lik" id="nf-out-sens">95.0%</div>
+        </div>
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">P(Disease | Test+)</div>
+          <div class="bs-kpi-val bs-kpi-val--post" id="nf-out-ppv">27.9%</div>
+        </div>
+      </div>
+      <p id="nf-narrative" style="font-size: 0.86rem; margin: 0.85rem 0 0.65rem; line-height: 1.52;"></p>
+      <div class="bs-kpi-row" style="grid-template-columns: 1fr 1fr; margin-top: 0.4rem;">
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">True Positives</div>
+          <div class="bs-kpi-val" style="color:#009E73;" id="nf-out-tp">19.0</div>
+        </div>
+        <div class="bs-kpi" style="background:#FFFFFF;">
+          <div class="bs-kpi-label">False Positives</div>
+          <div class="bs-kpi-val bs-kpi-val--alert" id="nf-out-fp">49.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+</section>
+<section id="stage-3-intuition-first-algebra-worked-arithmetic" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-worked-arithmetic">Stage 3 — Intuition-First Algebra &amp; Worked Arithmetic</h2>
+<span class="bs-stage-tag">Stage 3 · Exact Counting &amp; Algebra</span>
+<p>Every line of algebra below is preceded by the plain-English counting operation it encodes.</p>
+<section id="worked-multiplication-table" class="level3">
+<h3 class="anchored" data-anchor-id="worked-multiplication-table">1. Worked Multiplication Table (<code>+, −, +</code>)</h3>
+<p>Suppose we start with an equal prior of <code>1</code> prior way per urn and observe three sequential patients: <strong>Positive (<code>+</code>), Negative (<code>−</code>), Positive (<code>+</code>)</strong>. For an urn with <span class="math inline">k \in \{0,1,2,3,4\}</span> responder marbles out of 4, there are <span class="math inline">k</span> ways to observe <code>+</code> and <span class="math inline">(4 - k)</span> ways to observe <code>−</code>.</p>
+<p>To update plausibility, we multiply each hypothesis’s prior ways by the number of ways it can generate each observation, then divide by the total surviving paths across all hypotheses so the plausibilities sum to <code>1.0000</code>:</p>
+<div class="bs-table-wrap">
+  
+<table class="bs-table caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Hypothesis (Urn)</th>
+<th data-quarto-table-cell-role="th">Prior Ways</th>
+<th data-quarto-table-cell-role="th">Obs 1 (+)</th>
+<th data-quarto-table-cell-role="th">Obs 2 (−)</th>
+<th data-quarto-table-cell-role="th">Obs 3 (+)</th>
+<th data-quarto-table-cell-role="th">Unnormalized Product</th>
+<th data-quarto-table-cell-role="th">Normalized Posterior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>H0</code> · 0/4 Responders (0%)</td>
+<td>1</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0.0000 (0.0%)</td>
+</tr>
+<tr class="even">
+<td><code>H1</code> · 1/4 Responders (25%)</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>0.1500 (15.0%)</td>
+</tr>
+<tr class="odd">
+<td><code>H2</code> · 2/4 Responders (50%)</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>8</td>
+<td>0.4000 (40.0%)</td>
+</tr>
+<tr class="even">
+<td><code>H3</code> · 3/4 Responders (75%)</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>9</td>
+<td>0.4500 (45.0%)</td>
+</tr>
+<tr class="odd">
+<td><code>H4</code> · 4/4 Responders (100%)</td>
+<td>1</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0.0000 (0.0%)</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td>Total (Normalizing Constant)</td>
+<td>5</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>20</td>
+<td>1.0000 (100.0%)</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</section>
+<section id="from-path-counts-to-discrete-bayes-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="from-path-counts-to-discrete-bayes-theorem">2. From Path Counts to Discrete Bayes’ Theorem</h3>
+<p><strong>Plain-English intuition:</strong> The posterior plausibility of hypothesis <span class="math inline">H_i</span> equals its prior plausibility multiplied by how likely it is to generate the observed data <span class="math inline">D</span>, divided by the sum of those products across every competing hypothesis so the total equals <code>1.00</code>.</p>
+<p><span class="math display">
+P(H_i \mid D) = \frac{P(D \mid H_i)\, P(H_i)}{\sum_{j} P(D \mid H_j)\, P(H_j)}
+</span></p>
+<p>Notice that the denominator <span class="math inline">Z = \sum_{j} P(D \mid H_j)\, P(H_j) = P(D)</span> does <strong>not</strong> depend on which hypothesis <span class="math inline">H_i</span> we are evaluating—it is simply a unit-conversion constant that rescales raw path counts into probabilities summing to 1.</p>
+</section>
+<section id="why-observation-order-does-not-matter" class="level3">
+<h3 class="anchored" data-anchor-id="why-observation-order-does-not-matter">3. Why Observation Order Does Not Matter</h3>
+<p><strong>Plain-English intuition:</strong> Because multiplication is commutative (<span class="math inline">a \times b \times c = c \times a \times b</span>), multiplying the path counts for conditionally independent patient outcomes in any order produces the exact same unnormalized product—and therefore the exact same posterior.</p>
+<p>For any sequence of three conditionally independent observations <span class="math inline">(D_1, D_2, D_3)</span> given hypothesis <span class="math inline">H_i</span>:</p>
+<p><span class="math display">
+P(D_1, D_2, D_3 \mid H_i) = P(D_1 \mid H_i) \cdot P(D_2 \mid H_i) \cdot P(D_3 \mid H_i) = P(D_3 \mid H_i) \cdot P(D_1 \mid H_i) \cdot P(D_2 \mid H_i)
+</span></p>
+<p>Therefore, updating sequentially one patient at a time (where yesterday’s posterior becomes today’s prior) yields the exact same result as updating once on the entire batch—and seeing <code>+, −, +, +, −</code> yields the exact same posterior as seeing <code>+, +, +, −, −</code>.</p>
+</section>
+<section id="advanced-fellow-bridge" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge">4. Advanced Fellow Bridge</h3>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Continuous Limit (Bridge to Module 02)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In our 5-urn model, <span class="math inline">\theta \in \{0.00, 0.25, 0.50, 0.75, 1.00\}</span>, and in <code>clinical_grid_11</code> inside <code>bayes_m01_forking.csv</code>, <span class="math inline">\theta \in \{0.0, 0.1, \dots, 1.0\}</span>. As we refine the hypothesis grid spacing <span class="math inline">\Delta \theta \to 0</span> across the continuum <span class="math inline">[0, 1]</span>, the discrete sum in the denominator becomes a Riemann integral:</p>
+<p><span class="math display">
+p(\theta \mid D) = \frac{p(D \mid \theta)\, p(\theta)}{\int_0^1 p(D \mid \theta')\, p(\theta')\, d\theta'}
+</span></p>
+<p>The integral in Bayes’ theorem is nothing more than the continuous limit of summing bar heights so the total area equals <code>1.00</code>—which we will compute both analytically (Beta–Binomial conjugacy) and numerically (grid approximation) in <strong>Module 02</strong>.</p>
+<section id="exchangeability-vs.-iid-de-finettis-intuition" class="level4">
+<h4 class="anchored" data-anchor-id="exchangeability-vs.-iid-de-finettis-intuition">Exchangeability vs.&nbsp;IID (de Finetti’s Intuition)</h4>
+<p>A sequence of patient outcomes <span class="math inline">Y_1, Y_2, \dots, Y_n</span> is <strong>exchangeable</strong> if its joint probability is invariant to any permutation of patient order. Crucially, exchangeable observations are <strong>not</strong> marginally independent: observing that Patient 1 responded shifts our posterior over <span class="math inline">\theta</span> upward, which increases our predictive probability that Patient 2 will respond. By <strong>de Finetti’s representation theorem</strong>, an infinitely exchangeable sequence behaves <em>as if</em> there exists a latent parameter <span class="math inline">\theta \sim p(\theta)</span> such that observations are <strong>conditionally IID given <span class="math inline">\theta</span></strong>:</p>
+<p><span class="math display">
+P(Y_1, \dots, Y_n) = \int \left[\prod_{t=1}^{n} P(Y_t \mid \theta)\right] p(\theta)\, d\theta
+</span></p>
+</section>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (<code>R</code> &amp; <code>Python</code>)</h2>
+<span class="bs-stage-tag">Stage 4 · Reproducible Implementation</span>
+<p>Both tabs below implement the exact same transparent counting function on the 5-hypothesis urn grid (matching <code>shared/data/bayes_m01_forking.csv</code>, seed <code>2026</code>), compute the 1,000-patient diagnostic screening table, and finish with a <strong>“Break It” cell</strong> violating Cromwell’s Rule.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Transparent sequential path-counting engine (zero calculus)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>update_garden <span class="ot">&lt;-</span> <span class="cf">function</span>(outcomes, <span class="at">k_vals =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">urn_size =</span> <span class="dv">4</span>, <span class="at">prior_ways =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">5</span>)) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  ways <span class="ot">&lt;-</span> prior_ways</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  history <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"list"</span>, <span class="fu">length</span>(outcomes))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (step <span class="cf">in</span> <span class="fu">seq_along</span>(outcomes)) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    obs <span class="ot">&lt;-</span> outcomes[step]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    lik_ways <span class="ot">&lt;-</span> <span class="cf">if</span> (obs <span class="sc">==</span> <span class="st">"Success"</span>) k_vals <span class="cf">else</span> (urn_size <span class="sc">-</span> k_vals)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    unnorm <span class="ot">&lt;-</span> ways <span class="sc">*</span> lik_ways</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    post <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">sum</span>(unnorm) <span class="sc">&gt;</span> <span class="dv">0</span>) unnorm <span class="sc">/</span> <span class="fu">sum</span>(unnorm) <span class="cf">else</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">length</span>(unnorm))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    history[[step]] <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">step =</span> step,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">observation =</span> obs,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">theta =</span> k_vals <span class="sc">/</span> urn_size,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">prior_ways =</span> ways,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">likelihood_ways =</span> lik_ways,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">unnormalized_product =</span> unnorm,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">normalized_posterior =</span> <span class="fu">round</span>(post, <span class="dv">6</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    ways <span class="ot">&lt;-</span> unnorm</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, history)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Reproduce the deterministic seed-2026 10-observation sequence</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>seq_2026 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Success"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Success"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>res_df <span class="ot">&lt;-</span> <span class="fu">update_garden</span>(seq_2026)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">subset</span>(res_df, step <span class="sc">==</span> <span class="dv">10</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Verify order invariance: (+ - + + -) vs (+ + + - -)</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>ord_a <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">update_garden</span>(<span class="fu">c</span>(<span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>)), step <span class="sc">==</span> <span class="dv">5</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>ord_b <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">update_garden</span>(<span class="fu">c</span>(<span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Fail"</span>)), step <span class="sc">==</span> <span class="dv">5</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Max |Post_A - Post_B| ="</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(<span class="fu">abs</span>(ord_a<span class="sc">$</span>normalized_posterior <span class="sc">-</span> ord_b<span class="sc">$</span>normalized_posterior)), <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. 1,000-patient clinical screening natural-frequency table</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>screening_table <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">prevalences =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>),</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>                            <span class="at">sens =</span> <span class="fl">0.95</span>, <span class="at">spec =</span> <span class="fl">0.95</span>, <span class="at">n_total =</span> <span class="dv">1000</span>) {</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  diseased <span class="ot">&lt;-</span> n_total <span class="sc">*</span> prevalences</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  healthy  <span class="ot">&lt;-</span> n_total <span class="sc">-</span> diseased</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  tp <span class="ot">&lt;-</span> diseased <span class="sc">*</span> sens</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  fp <span class="ot">&lt;-</span> healthy <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> spec)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  ppv <span class="ot">&lt;-</span> tp <span class="sc">/</span> (tp <span class="sc">+</span> fp)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">prevalence =</span> prevalences, <span class="at">TP =</span> tp, <span class="at">FP =</span> fp,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>             <span class="at">Test_Pos =</span> tp <span class="sc">+</span> fp, <span class="at">PPV =</span> <span class="fu">round</span>(ppv, <span class="dv">4</span>))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">screening_table</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Break It Cell (Cromwell’s Rule Violation in R):</strong> Set <code>prior_ways[4] &lt;- 0</code> (eliminating the <code>75%</code> urn before seeing data) and observe 1,000 positive-leaning clinical outcomes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT: Place a hard zero prior on the true 75% hypothesis (index 4)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>broken_prior <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalize at each step so floating-point arithmetic never underflows over 1,000 observations</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>posterior <span class="ot">&lt;-</span> broken_prior <span class="sc">/</span> <span class="fu">sum</span>(broken_prior)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>theta_grid <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.00</span>, <span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>, <span class="fl">1.00</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Feed 750 Successes and 250 Fails (exact 75% empirical rate!)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>outcomes_1000 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Success"</span>, <span class="dv">750</span>), <span class="fu">rep</span>(<span class="st">"Fail"</span>, <span class="dv">250</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (obs <span class="cf">in</span> outcomes_1000) {</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  lik <span class="ot">&lt;-</span> <span class="cf">if</span> (obs <span class="sc">==</span> <span class="st">"Success"</span>) theta_grid <span class="cf">else</span> (<span class="dv">1</span> <span class="sc">-</span> theta_grid)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  unnorm <span class="ot">&lt;-</span> posterior <span class="sc">*</span> lik</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  posterior <span class="ot">&lt;-</span> unnorm <span class="sc">/</span> <span class="fu">sum</span>(unnorm)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"After 750/1000 responders (75.0% exact empirical rate) with Prior(0.75) = 0:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">data.frame</span>(<span class="at">theta =</span> theta_grid, <span class="at">posterior =</span> <span class="fu">round</span>(posterior, <span class="dv">6</span>)))</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Notice: theta = 0.75 stays PERMANENTLY stuck at 0.000000!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> update_garden(outcomes, k_vals<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>), urn_size<span class="op">=</span><span class="dv">4</span>, prior_ways<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Transparent sequential path-counting engine (zero calculus)."""</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    ways <span class="op">=</span> <span class="bu">list</span>(prior_ways) <span class="cf">if</span> prior_ways <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> [<span class="dv">1</span>] <span class="op">*</span> <span class="bu">len</span>(k_vals)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    records <span class="op">=</span> []</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> step, obs <span class="kw">in</span> <span class="bu">enumerate</span>(outcomes, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        lik_ways <span class="op">=</span> [k <span class="cf">if</span> obs <span class="op">==</span> <span class="st">"Success"</span> <span class="cf">else</span> (urn_size <span class="op">-</span> k) <span class="cf">for</span> k <span class="kw">in</span> k_vals]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        unnorm <span class="op">=</span> [p <span class="op">*</span> l <span class="cf">for</span> p, l <span class="kw">in</span> <span class="bu">zip</span>(ways, lik_ways)]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        total <span class="op">=</span> <span class="bu">sum</span>(unnorm)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        post <span class="op">=</span> [u <span class="op">/</span> total <span class="cf">if</span> total <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span> <span class="cf">for</span> u <span class="kw">in</span> unnorm]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> k, p_w, l_w, u_p, p_n <span class="kw">in</span> <span class="bu">zip</span>(k_vals, ways, lik_ways, unnorm, post):</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            records.append({</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                <span class="st">"step"</span>: step,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                <span class="st">"observation"</span>: obs,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                <span class="st">"theta"</span>: k <span class="op">/</span> urn_size,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                <span class="st">"prior_ways"</span>: p_w,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                <span class="st">"likelihood_ways"</span>: l_w,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>                <span class="st">"unnormalized_product"</span>: u_p,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>                <span class="st">"normalized_posterior"</span>: <span class="bu">round</span>(p_n, <span class="dv">6</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            })</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        ways <span class="op">=</span> unnorm</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(records)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Reproduce the deterministic seed-2026 10-observation sequence</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>seq_2026 <span class="op">=</span> [</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Success"</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Success"</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>res_df <span class="op">=</span> update_garden(seq_2026)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res_df[res_df[<span class="st">"step"</span>] <span class="op">==</span> <span class="dv">10</span>].to_string(index<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Verify order invariance: (+ - + + -) vs (+ + + - -)</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>ord_a <span class="op">=</span> update_garden([<span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>]).query(<span class="st">"step == 5"</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>ord_b <span class="op">=</span> update_garden([<span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Success"</span>, <span class="st">"Fail"</span>, <span class="st">"Fail"</span>]).query(<span class="st">"step == 5"</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>max_diff <span class="op">=</span> (ord_a[<span class="st">"normalized_posterior"</span>].values <span class="op">-</span> ord_b[<span class="st">"normalized_posterior"</span>].values).<span class="fu">__abs__</span>().<span class="bu">max</span>()</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Max |Post_A - Post_B| = </span><span class="sc">{</span>max_diff<span class="sc">:.6f}</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. 1,000-patient clinical screening natural-frequency table</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> prev <span class="kw">in</span> (<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.30</span>):</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    diseased, healthy <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> prev, <span class="dv">1000</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prev)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    tp, fp <span class="op">=</span> diseased <span class="op">*</span> <span class="fl">0.95</span>, healthy <span class="op">*</span> <span class="fl">0.05</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    rows.append({</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prevalence"</span>: prev, <span class="st">"TP"</span>: tp, <span class="st">"FP"</span>: fp,</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Test_Pos"</span>: tp <span class="op">+</span> fp, <span class="st">"PPV"</span>: <span class="bu">round</span>(tp <span class="op">/</span> (tp <span class="op">+</span> fp), <span class="dv">4</span>),</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Break It Cell (Cromwell’s Rule Violation in Python):</strong> Set <code>prior[3] = 0.0</code> (eliminating the <code>75%</code> urn) and feed 750 Successes + 250 Fails.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT: Place a hard zero prior on the true 75% hypothesis (index 3)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>theta_grid <span class="op">=</span> [<span class="fl">0.00</span>, <span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>, <span class="fl">1.00</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>posterior <span class="op">=</span> [<span class="fl">0.25</span>, <span class="fl">0.25</span>, <span class="fl">0.25</span>, <span class="fl">0.00</span>, <span class="fl">0.25</span>]  <span class="co"># Hard zero on 0.75!</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>outcomes_1000 <span class="op">=</span> [<span class="st">"Success"</span>] <span class="op">*</span> <span class="dv">750</span> <span class="op">+</span> [<span class="st">"Fail"</span>] <span class="op">*</span> <span class="dv">250</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> obs <span class="kw">in</span> outcomes_1000:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    lik <span class="op">=</span> [t <span class="cf">if</span> obs <span class="op">==</span> <span class="st">"Success"</span> <span class="cf">else</span> (<span class="fl">1.0</span> <span class="op">-</span> t) <span class="cf">for</span> t <span class="kw">in</span> theta_grid]</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    unnorm <span class="op">=</span> [p <span class="op">*</span> l <span class="cf">for</span> p, l <span class="kw">in</span> <span class="bu">zip</span>(posterior, lik)]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="bu">sum</span>(unnorm)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    posterior <span class="op">=</span> [u <span class="op">/</span> total <span class="cf">for</span> u <span class="kw">in</span> unnorm]</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"After 750/1000 responders (75.0</span><span class="sc">% e</span><span class="st">xact empirical rate) with Prior(0.75) = 0:"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t, p <span class="kw">in</span> <span class="bu">zip</span>(theta_grid, posterior):</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  theta = </span><span class="sc">{</span>t<span class="sc">:.2f}</span><span class="ss"> -&gt; posterior = </span><span class="sc">{</span>p<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Notice: theta = 0.75 stays PERMANENTLY stuck at 0.000000!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>The full pre-computed dataset (including the 5-hypothesis marble grid, 11-point clinical response grid <code>0.0..1.0</code>, all 10 sequential updating steps, and the 1,000-patient screening table) is bundled at <a href="../../shared/data/bayes_m01_forking.csv"><code>shared/data/bayes_m01_forking.csv</code></a>.</p>
+<hr>
+</section>
+<section id="stage-5-edge-cases-diagnostic-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-edge-cases-diagnostic-checklist">Stage 5 — Edge Cases &amp; Diagnostic Checklist</h2>
+<span class="bs-stage-tag">Stage 5 · Guardrails &amp; Failure Modes</span>
+
+<div class="bs-checklist-grid">
+  <div class="bs-check-card bs-check-card--warn">
+    <h4 class="anchored">1. Transposed Conditional Trap</h4>
+    <p>Never read <code>P(Data | H)</code> as <code>P(H | Data)</code>. Sensitivity <code>P(Test+ | Disease)</code> tells you how the assay behaves in sick patients; clinical decisions require <code>P(Disease | Test+)</code>, which depends heavily on baseline prevalence.</p>
+  </div>
+
+  <div class="bs-check-card bs-check-card--warn">
+    <h4 class="anchored">2. Small World vs. Large World (Exhaustiveness)</h4>
+    <p>Normalization forces the posteriors of your <em>listed</em> hypotheses to sum to <code>1.00</code>. If the true clinical mechanism is missing from your hypothesis list (e.g., an unmodeled 60% responder rate or assay cross-reactivity), the model simply crowns the least-wrong survivor inside its small world (McElreath).</p>
+  </div>
+
+  <div class="bs-check-card bs-check-card--warn">
+    <h4 class="anchored">3. Cromwell's Rule (No Hard Zeros)</h4>
+    <p>Never assign <code>P(H) = 0</code> (or <code>1</code>) to any physically possible parameter value. Reserve hard zeros strictly for logical impossibilities (such as a negative disease prevalence or a probability greater than 1).</p>
+  </div>
+
+  <div class="bs-check-card">
+    <h4 class="anchored">4. Numerical Underflow in Long Sequences</h4>
+    <p>Multiplying raw probabilities across hundreds of observations shrinks products below IEEE-754 floating-point precision (<code>0.5<sup>1075</sup> = 0.0</code>). Always re-normalize at each step or compute on the log scale using <code>log-sum-exp</code>.</p>
+  </div>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-tag">Stage 6 · Bedside Synthesis</span>
+
+<div class="bs-card">
+  <h3 style="margin-top: 0;" class="anchored">The 95%-Accurate Rapid Test at 2% Prevalence</h3>
+  <p>
+    During morning rounds in an outpatient clinic, a resident orders a rapid diagnostic assay with <strong>95% sensitivity</strong> and <strong>95% specificity</strong> for a low-risk patient whose pre-test disease prevalence is <strong>2%</strong>. The rapid test returns <strong>positive</strong>. The resident presents the case to the attending:
+  </p>
+  <blockquote style="border-left: 3px solid #D55E00; padding-left: 0.9rem; margin: 0.75rem 0; color: #374151; font-style: italic;" class="blockquote">
+    “This assay is 95% sensitive and 95% specific, so our patient now has a 95% chance of having the disease. We should start high-risk empiric therapy immediately.”
+  </blockquote>
+  <p style="margin-bottom: 0;">
+    <strong>Your Peer-Review Task:</strong> Identify the exact probabilistic fallacy in the resident's statement and compute the patient's true post-test probability using both <strong>1,000-patient natural frequencies</strong> and <strong>Bayes' theorem</strong>.
+  </p>
+</div>
+
+<details class="bs-details">
+  <summary>Peer-Review Rebuttal: Step-by-Step Natural Frequency &amp; Bayesian Proof</summary>
+  <div class="bs-details-body">
+    <p>
+      <strong>1. The Fallacy (Transposed Conditional &amp; Base-Rate Neglect):</strong>
+      The resident equated sensitivity <code>P(Test+ | Disease) = 0.95</code> with positive predictive value <code>P(Disease | Test+)</code>, completely ignoring the <code>2%</code> prior prevalence.
+    </p>
+
+    <p>
+      <strong>2. Natural-Frequency Proof (Out of 1,000 Clinic Patients):</strong>
+    </p>
+    <ul>
+      <li><strong>20 patients truly have the disease</strong> (<code>2% × 1,000</code>): at 95% sensitivity, <strong>19 test positive (True Positives)</strong> and 1 patient tests negative (False Negative).</li>
+      <li><strong>980 patients are truly healthy</strong> (<code>98% × 1,000</code>): at 95% specificity (5% false-positive rate), <strong>49 test positive (False Positives)</strong> and 931 test negative (True Negatives).</li>
+      <li><strong>Total positive tests:</strong> <code>19 + 49 = 68</code> patients.</li>
+      <li><strong>True post-test probability (PPV):</strong> <code>19 / 68 ≈ 27.94%</code>.</li>
+    </ul>
+
+    <p>
+      <strong>3. Exact Bayesian Proof (Probability &amp; Odds Form):</strong>
+    </p>
+<p><span class="math display">
+P(\text{Disease} \mid \text{Test}^+) = \frac{P(\text{Test}^+ \mid \text{Disease})\, P(\text{Disease})}{P(\text{Test}^+ \mid \text{Disease})\, P(\text{Disease}) + P(\text{Test}^+ \mid \text{Healthy})\, P(\text{Healthy})}
+</span></p>
+<p><span class="math display">
+P(\text{Disease} \mid \text{Test}^+) = \frac{0.95 \times 0.02}{(0.95 \times 0.02) + (0.05 \times 0.98)} = \frac{0.019}{0.019 + 0.049} = \frac{19}{68} \approx 27.94\%
+</span></p>
+    <p style="margin-bottom: 0;">
+      <strong>4. Bedside Takeaway:</strong> Even after a positive 95%/95% rapid test, <strong>more than 7 out of 10 positive results (72.1%) are false positives</strong> at 2% prevalence. Rather than initiating high-risk therapy immediately, obtain a confirmatory test (updating the new <code>27.94%</code> prior!) or re-evaluate clinical signs before escalating care.
+    </p>
+  </div>
+</details>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapter 2: Small Worlds and Large Worlds.</li>
+<li>Gigerenzer G, Hoffrage U. How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review</em>. 1995;102(4):684–704.</li>
+<li>Lindley DV. <em>Understanding Uncertainty</em>. Revised ed.&nbsp;Wiley; 2014. (Cromwell’s Rule and coherent probability updating.)</li>
+<li>de Finetti B. <em>Theory of Probability: A Critical Introductory Treatment</em>. Vol. 1. Wiley; 1974. (See also Diaconis P, Freedman D. Finite exchangeable sequences. <em>Annals of Probability</em>. 1980;8(4):745–764.)</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Studio Hub</a>
+  <span style="color: var(--muted);">Next: Module 02 · Beta–Binomial &amp; Grid Approximation (Planned)</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    prior: "#56B4E9",
+    lik: "#E69F00",
+    post: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.26)",
+    priorFill: "rgba(86, 180, 233, 0.10)",
+    alert: "#D55E00",
+    faded: "#D1D5DB",
+    grid: "#E5E7EB",
+    ink: "#111827",
+    muted: "#6B7280",
+    white: "#FFFFFF"
+  };
+
+  const HYPS = [
+    { id: "H0", label: "0%",   k: 0, theta: 0.00 },
+    { id: "H1", label: "25%",  k: 1, theta: 0.25 },
+    { id: "H2", label: "50%",  k: 2, theta: 0.50 },
+    { id: "H3", label: "75%",  k: 3, theta: 0.75 },
+    { id: "H4", label: "100%", k: 4, theta: 1.00 }
+  ];
+
+  const SEED_2026_SEQ = ["+", "+", "+", "-", "+", "+", "+", "+", "-", "+"];
+
+  function prepCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(180, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function computeWays(seq, priorWays) {
+    const base = priorWays ? priorWays.slice() : [1, 1, 1, 1, 1];
+    const ways = base.slice();
+    for (let s = 0; s < seq.length; s++) {
+      const obs = seq[s];
+      for (let i = 0; i < 5; i++) {
+        const mult = obs === "+" ? HYPS[i].k : (4 - HYPS[i].k);
+        ways[i] *= mult;
+      }
+    }
+    const total = ways.reduce((a, b) => a + b, 0);
+    const post = ways.map(v => (total > 0 ? v / total : 0));
+    const priorSum = base.reduce((a, b) => a + b, 0);
+    const prior = base.map(v => (priorSum > 0 ? v / priorSum : 0));
+    return { ways, total, post, prior };
+  }
+
+  function formatWays(num) {
+    if (num >= 1e9) return num.toExponential(2);
+    return num.toLocaleString("en-US");
+  }
+
+  /* ========================================================================
+     STAGE 1: Live Garden of Forking Data Explorer
+     ======================================================================== */
+  let gfdSeq = [];
+
+  function renderGfdTree(ways) {
+    const canvas = document.getElementById("gfd-tree-canvas");
+    if (!canvas) return;
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 86, r: 90, t: 22, b: 14 };
+    const rowH = (h - pad.t - pad.b) / 5;
+    const visDepth = Math.min(gfdSeq.length, 3);
+    const treeW = Math.max(80, w - pad.l - pad.r);
+
+    /* Column header */
+    ctx.fillStyle = C.muted;
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("URN (4 MARBLES)", 10, 14);
+    ctx.textAlign = "center";
+    ctx.fillText(gfdSeq.length === 0 ? "CLICK + OR − TO BRANCH PATHS" : ("FORKING PATHS (" + gfdSeq.length + " OBS)"), pad.l + treeW / 2, 14);
+    ctx.textAlign = "right";
+    ctx.fillText("SURVIVING WAYS", w - 10, 14);
+
+    for (let i = 0; i < 5; i++) {
+      const yMid = pad.t + rowH * (i + 0.5);
+      const k = HYPS[i].k;
+
+      /* Subtle row divider */
+      if (i > 0) {
+        ctx.strokeStyle = C.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(8, pad.t + rowH * i);
+        ctx.lineTo(w - 8, pad.t + rowH * i);
+        ctx.stroke();
+      }
+
+      /* Urn label + 4 marble glyphs */
+      ctx.fillStyle = ways[i] > 0 ? C.ink : C.muted;
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(HYPS[i].label, 10, yMid - 4);
+
+      for (let m = 0; m < 4; m++) {
+        const mx = 15 + m * 13;
+        const my = yMid + 10;
+        ctx.beginPath();
+        ctx.arc(mx, my, 4.2, 0, Math.PI * 2);
+        if (m < k) {
+          ctx.fillStyle = ways[i] > 0 ? C.lik : C.faded;
+          ctx.fill();
+        } else {
+          ctx.fillStyle = C.white;
+          ctx.fill();
+          ctx.strokeStyle = ways[i] > 0 ? C.post : C.faded;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+
+      /* Draw branching tree up to depth 3 */
+      const rootX = pad.l;
+      const rootY = yMid;
+
+      if (visDepth === 0) {
+        /* Root node only */
+        ctx.fillStyle = C.prior;
+        ctx.beginPath();
+        ctx.arc(rootX, rootY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = C.muted;
+        ctx.font = "11px Inter, -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("1 prior path ready", rootX + 12, rootY + 4);
+      } else {
+        const stepX = treeW / visDepth;
+        /* Recursive draw of 4-way branching (only expanding surviving branches at depth >= 2 to keep crisp) */
+        let frontier = [{ x: rootX, y: rootY, alive: true }];
+        for (let d = 0; d < visDepth; d++) {
+          const obs = gfdSeq[d];
+          const nextFrontier = [];
+          const span = (rowH * 0.78) / Math.max(1, frontier.length);
+          const childSpread = Math.max(3.5, Math.min(12, span / 3.4));
+
+          for (let f = 0; f < frontier.length; f++) {
+            const node = frontier[f];
+            /* Only draw dead children at d === 0 or from alive parents to avoid visual clutter */
+            if (!node.alive) continue;
+
+            for (let b = 0; b < 4; b++) {
+              const isPosMarble = b < k;
+              const matches = (obs === "+" && isPosMarble) || (obs === "-" && !isPosMarble);
+              const nx = rootX + (d + 1) * stepX;
+              const offset = (b - 1.5) * childSpread;
+              const ny = Math.max(pad.t + rowH * i + 5, Math.min(pad.t + rowH * (i + 1) - 5, node.y + offset));
+
+              ctx.strokeStyle = matches ? C.lik : C.faded;
+              ctx.lineWidth = matches ? (visDepth === 1 ? 2.2 : 1.35) : 0.85;
+              ctx.beginPath();
+              ctx.moveTo(node.x, node.y);
+              ctx.lineTo(nx, ny);
+              ctx.stroke();
+
+              if (matches || d === 0) {
+                ctx.fillStyle = matches ? C.lik : C.faded;
+                ctx.beginPath();
+                ctx.arc(nx, ny, matches ? 2.6 : 1.7, 0, Math.PI * 2);
+                ctx.fill();
+              }
+
+              if (matches) {
+                nextFrontier.push({ x: nx, y: ny, alive: true });
+              }
+            }
+          }
+          /* Cap visual frontier to keep 60fps crisp on deep trees */
+          frontier = nextFrontier.slice(0, 24);
+        }
+
+        /* Root dot */
+        ctx.fillStyle = ways[i] > 0 ? C.ink : C.faded;
+        ctx.beginPath();
+        ctx.arc(rootX, rootY, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* Exact surviving ways count on right */
+      ctx.textAlign = "right";
+      ctx.font = ways[i] > 0 ? "700 12px ui-monospace, SFMono-Regular, Menlo, monospace" : "500 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = ways[i] > 0 ? C.post : C.muted;
+      ctx.fillText(formatWays(ways[i]), w - 10, yMid + 4);
+    }
+  }
+
+  function renderPriorPostBars(canvasId, prior, post, lockedIdx) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 40, r: 16, t: 28, b: 36 };
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+
+    /* Horizontal grid lines at 0, 25, 50, 75, 100% */
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    for (let pct = 0; pct <= 100; pct += 25) {
+      const y = pad.t + plotH * (1 - pct / 100);
+      ctx.strokeStyle = pct === 0 ? "#9CA3AF" : C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = C.muted;
+      ctx.fillText(pct + "%", pad.l - 6, y + 3);
+    }
+
+    const slotW = plotW / 5;
+    const barW = Math.min(46, slotW * 0.58);
+
+    for (let i = 0; i < 5; i++) {
+      const cx = pad.l + slotW * (i + 0.5);
+      const x0 = cx - barW / 2;
+
+      /* Posterior filled bar (teal fill + deep blue border) */
+      const postH = post[i] * plotH;
+      const postY = pad.t + plotH - postH;
+      if (post[i] > 0) {
+        ctx.fillStyle = C.tealFill;
+        ctx.fillRect(x0, postY, barW, postH);
+        ctx.strokeStyle = C.post;
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(x0, postY, barW, postH);
+      }
+
+      /* Prior dashed outline */
+      const priorH = prior[i] * plotH;
+      const priorY = pad.t + plotH - priorH;
+      ctx.save();
+      ctx.strokeStyle = C.prior;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+      ctx.strokeRect(x0 - 3, priorY, barW + 6, priorH);
+      ctx.restore();
+
+      /* Percentage label above bar */
+      ctx.textAlign = "center";
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      if (lockedIdx === i) {
+        ctx.fillStyle = C.alert;
+        ctx.fillText("0.0% (LOCKED)", cx, pad.t + plotH - 8);
+      } else {
+        ctx.fillStyle = post[i] > 0 ? C.post : C.muted;
+        ctx.fillText((post[i] * 100).toFixed(1) + "%", cx, Math.max(pad.t - 6, postY - 7));
+      }
+
+      /* X-axis label */
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(HYPS[i].label, cx, h - 14);
+    }
+  }
+
+  function updateGfd() {
+    const { ways, total, post, prior } = computeWays(gfdSeq);
+    renderGfdTree(ways);
+    renderPriorPostBars("gfd-bar-canvas", prior, post, -1);
+
+    const seqEl = document.getElementById("gfd-seq");
+    if (gfdSeq.length === 0) {
+      seqEl.innerHTML = '<span>Observed sequence: <em>none yet (uniform prior)</em></span>';
+    } else {
+      seqEl.innerHTML =
+        '<span>Sequence:</span>' +
+        gfdSeq.map(o => '<span class="bs-obs-chip ' + (o === "+" ? "bs-obs-chip--pos" : "bs-obs-chip--neg") + '">' + (o === "+" ? "+" : "−") + "</span>").join("");
+    }
+
+    document.getElementById("gfd-kpi-n").textContent = String(gfdSeq.length);
+    document.getElementById("gfd-kpi-ways").textContent = formatWays(total);
+
+    const elim = ways.filter(v => v === 0).length;
+    document.getElementById("gfd-kpi-elim").textContent = elim + " / 5";
+
+    const maxP = Math.max.apply(null, post);
+    const winners = HYPS.filter((_, idx) => Math.abs(post[idx] - maxP) < 1e-9);
+    if (winners.length === 5) {
+      document.getElementById("gfd-kpi-top").textContent = "All tied (20.0%)";
+    } else {
+      document.getElementById("gfd-kpi-top").textContent =
+        winners.map(w => w.label).join(" / ") + " (" + (maxP * 100).toFixed(1) + "%)";
+    }
+  }
+
+  document.getElementById("gfd-add-pos").addEventListener("click", function () {
+    if (gfdSeq.length < 24) { gfdSeq.push("+"); updateGfd(); }
+  });
+  document.getElementById("gfd-add-neg").addEventListener("click", function () {
+    if (gfdSeq.length < 24) { gfdSeq.push("-"); updateGfd(); }
+  });
+  document.getElementById("gfd-load-seed").addEventListener("click", function () {
+    gfdSeq = SEED_2026_SEQ.slice();
+    updateGfd();
+  });
+  document.getElementById("gfd-reset").addEventListener("click", function () {
+    gfdSeq = [];
+    updateGfd();
+  });
+
+  /* ========================================================================
+     STAGE 2A: Cromwell's Rule (Zero-Prior Trap)
+     ======================================================================== */
+  let cromZeroOn = false;
+  let cromPosCount = 0;
+
+  function updateCromwell() {
+    const prior = cromZeroOn ? [0.25, 0.25, 0.25, 0.0, 0.25] : [0.2, 0.2, 0.2, 0.2, 0.2];
+    let post = prior.slice();
+
+    /* Step-by-step normalized update to avoid overflow/underflow at high counts */
+    for (let s = 0; s < cromPosCount; s++) {
+      let sum = 0;
+      const next = post.map((p, idx) => {
+        const val = p * HYPS[idx].theta;
+        sum += val;
+        return val;
+      });
+      post = sum > 0 ? next.map(v => v / sum) : next;
+    }
+
+    renderPriorPostBars("crom-canvas", prior, post, cromZeroOn ? 3 : -1);
+
+    const toggleBtn = document.getElementById("crom-toggle-zero");
+    toggleBtn.setAttribute("aria-pressed", String(cromZeroOn));
+    document.getElementById("crom-status").innerHTML =
+      "<span>Positives observed: <strong>" + cromPosCount +
+      "</strong> · 75% Urn Prior: <strong>" + (cromZeroOn ? "0.00 (LOCKED)" : "0.20") +
+      "</strong> · 75% Urn Posterior: <strong>" + (post[3] * 100).toFixed(2) + "%</strong></span>";
+
+    const banner = document.getElementById("crom-banner");
+    banner.style.display = (cromZeroOn && cromPosCount > 0) ? "block" : "none";
+  }
+
+  document.getElementById("crom-toggle-zero").addEventListener("click", function () {
+    cromZeroOn = !cromZeroOn;
+    updateCromwell();
+  });
+  document.getElementById("crom-add-1").addEventListener("click", function () {
+    cromPosCount = Math.min(200, cromPosCount + 1);
+    updateCromwell();
+  });
+  document.getElementById("crom-add-20").addEventListener("click", function () {
+    cromPosCount = Math.min(200, cromPosCount + 20);
+    updateCromwell();
+  });
+  document.getElementById("crom-reset").addEventListener("click", function () {
+    cromPosCount = 0;
+    updateCromwell();
+  });
+
+  /* ========================================================================
+     STAGE 2B: Exchangeability & Order Invariance
+     ======================================================================== */
+  const ORDER_A = ["+", "-", "+", "+", "-"];
+  const ORDER_B = ["+", "+", "+", "-", "-"];
+  let activeOrder = "A";
+
+  function updateOrderLab() {
+    const step = Number(document.getElementById("ord-step").value);
+    document.getElementById("ord-step-val").textContent = "Step " + step + " / 5";
+
+    const resA = computeWays(ORDER_A.slice(0, step));
+    const resB = computeWays(ORDER_B.slice(0, step));
+
+    const canvas = document.getElementById("ord-canvas");
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 42, r: 16, t: 30, b: 36 };
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+
+    /* Grid */
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    for (let pct = 0; pct <= 100; pct += 25) {
+      const y = pad.t + plotH * (1 - pct / 100);
+      ctx.strokeStyle = pct === 0 ? "#9CA3AF" : C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = C.muted;
+      ctx.fillText(pct + "%", pad.l - 6, y + 3);
+    }
+
+    const slotW = plotW / 5;
+    const barW = Math.min(26, slotW * 0.32);
+
+    for (let i = 0; i < 5; i++) {
+      const cx = pad.l + slotW * (i + 0.5);
+      const hA = resA.post[i] * plotH;
+      const hB = resB.post[i] * plotH;
+
+      /* Order A bar (left, posterior teal/blue) */
+      ctx.fillStyle = activeOrder === "A" ? "rgba(0, 158, 115, 0.34)" : "rgba(0, 158, 115, 0.14)";
+      ctx.fillRect(cx - barW - 2, pad.t + plotH - hA, barW, hA);
+      ctx.strokeStyle = C.post;
+      ctx.lineWidth = activeOrder === "A" ? 2.2 : 1.2;
+      ctx.strokeRect(cx - barW - 2, pad.t + plotH - hA, barW, hA);
+
+      /* Order B bar (right, amber) */
+      ctx.fillStyle = activeOrder === "B" ? "rgba(230, 159, 0, 0.34)" : "rgba(230, 159, 0, 0.14)";
+      ctx.fillRect(cx + 2, pad.t + plotH - hB, barW, hB);
+      ctx.strokeStyle = C.lik;
+      ctx.lineWidth = activeOrder === "B" ? 2.2 : 1.2;
+      ctx.strokeRect(cx + 2, pad.t + plotH - hB, barW, hB);
+
+      /* Value above active bar */
+      const activeVal = activeOrder === "A" ? resA.post[i] : resB.post[i];
+      const topY = Math.min(pad.t + plotH - hA, pad.t + plotH - hB);
+      ctx.textAlign = "center";
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = activeOrder === "A" ? C.post : "#9A6700";
+      ctx.fillText((activeVal * 100).toFixed(1) + "%", cx, Math.max(pad.t - 6, topY - 7));
+
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(HYPS[i].label, cx, h - 14);
+    }
+
+    /* Legend inside top right */
+    ctx.textAlign = "right";
+    ctx.font = "600 10px Inter, -apple-system, sans-serif";
+    ctx.fillStyle = C.post;
+    ctx.fillText("■ Order A (+ − + + −)", w - 135, 16);
+    ctx.fillStyle = "#9A6700";
+    ctx.fillText("■ Order B (+ + + − −)", w - 14, 16);
+
+    const maxDiff = Math.max.apply(null, resA.post.map((v, idx) => Math.abs(v - resB.post[idx])));
+    const activeSeqArr = (activeOrder === "A" ? ORDER_A : ORDER_B).slice(0, step);
+    document.getElementById("ord-kpi-seq").textContent =
+      activeSeqArr.length ? activeSeqArr.join(" ").replace(/-/g, "−") : "Prior (0 obs)";
+    document.getElementById("ord-kpi-a").textContent = (resA.post[3] * 100).toFixed(2) + "%";
+    document.getElementById("ord-kpi-b").textContent = (resB.post[3] * 100).toFixed(2) + "%";
+    document.getElementById("ord-kpi-diff").textContent = maxDiff.toFixed(6);
+  }
+
+  document.getElementById("ord-btn-a").addEventListener("click", function () {
+    activeOrder = "A";
+    document.getElementById("ord-btn-a").classList.add("bs-btn--active");
+    document.getElementById("ord-btn-a").setAttribute("aria-pressed", "true");
+    document.getElementById("ord-btn-b").classList.remove("bs-btn--active");
+    document.getElementById("ord-btn-b").setAttribute("aria-pressed", "false");
+    updateOrderLab();
+  });
+  document.getElementById("ord-btn-b").addEventListener("click", function () {
+    activeOrder = "B";
+    document.getElementById("ord-btn-b").classList.add("bs-btn--active");
+    document.getElementById("ord-btn-b").setAttribute("aria-pressed", "true");
+    document.getElementById("ord-btn-a").classList.remove("bs-btn--active");
+    document.getElementById("ord-btn-a").setAttribute("aria-pressed", "false");
+    updateOrderLab();
+  });
+  document.getElementById("ord-step").addEventListener("input", updateOrderLab);
+
+  /* ========================================================================
+     STAGE 2C: 1,000-Patient Natural Frequency Grid
+     ======================================================================== */
+  function updateNatFreq() {
+    const prevPct = Number(document.getElementById("nf-prev").value);
+    const sensPct = Number(document.getElementById("nf-sens").value);
+    const specPct = Number(document.getElementById("nf-spec").value);
+
+    const prev = prevPct / 100;
+    const sens = sensPct / 100;
+    const spec = specPct / 100;
+
+    const n = 1000;
+    const diseased = n * prev;
+    const healthy = n - diseased;
+    const tp = diseased * sens;
+    const fn = diseased - tp;
+    const tn = healthy * spec;
+    const fp = healthy - tn;
+    const testPos = tp + fp;
+    const ppv = testPos > 0 ? tp / testPos : 0;
+
+    document.getElementById("nf-prev-val").textContent = prevPct.toFixed(1) + "%";
+    document.getElementById("nf-sens-val").textContent = sensPct + "%";
+    document.getElementById("nf-spec-val").textContent = specPct + "%";
+    document.getElementById("nf-out-sens").textContent = sensPct.toFixed(1) + "%";
+    document.getElementById("nf-out-ppv").textContent = (ppv * 100).toFixed(1) + "%";
+    document.getElementById("nf-out-tp").textContent = tp.toFixed(1);
+    document.getElementById("nf-out-fp").textContent = fp.toFixed(1);
+
+    document.getElementById("nf-narrative").innerHTML =
+      "Out of <strong>1,000 patients</strong>, <strong>" + diseased.toFixed(0) +
+      "</strong> have the disease (<code>" + tp.toFixed(1) + "</code> TP, <code>" + fn.toFixed(1) +
+      "</code> FN) and <strong>" + healthy.toFixed(0) +
+      "</strong> are healthy (<code>" + fp.toFixed(1) + "</code> FP, <code>" + tn.toFixed(1) +
+      "</code> TN). Among the <strong>" + testPos.toFixed(1) +
+      "</strong> patients who test positive, only <strong>" + tp.toFixed(1) +
+      "</strong> actually have the disease — a post-test probability of <strong>" + (ppv * 100).toFixed(1) + "%</strong>.";
+
+    /* Highlight active preset button */
+    document.querySelectorAll("[data-prev]").forEach(btn => {
+      const match = Number(btn.dataset.prev) === prevPct;
+      btn.classList.toggle("bs-btn--active", match);
+    });
+
+    /* Render 40x25 = 1,000 dot grid */
+    const canvas = document.getElementById("nf-grid-canvas");
+    const { ctx, w, h } = prepCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const cols = 40;
+    const rows = 25;
+    const pad = { l: 12, r: 12, t: 12, b: 12 };
+    const cellW = (w - pad.l - pad.r) / cols;
+    const cellH = (h - pad.t - pad.b) / rows;
+    const radius = Math.max(2.1, Math.min(cellW, cellH) * 0.34);
+
+    const nTP = Math.round(tp);
+    const nFN = Math.round(fn);
+    const nFP = Math.round(fp);
+
+    for (let idx = 0; idx < 1000; idx++) {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const cx = pad.l + (c + 0.5) * cellW;
+      const cy = pad.t + (r + 0.5) * cellH;
+
+      let fill = "#D1D5DB"; /* TN */
+      if (idx < nTP) fill = C.teal;
+      else if (idx < nTP + nFN) fill = C.lik;
+      else if (idx < nTP + nFN + nFP) fill = C.alert;
+
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  document.querySelectorAll("[data-prev]").forEach(btn => {
+    btn.addEventListener("click", function () {
+      document.getElementById("nf-prev").value = btn.dataset.prev;
+      updateNatFreq();
+    });
+  });
+  ["nf-prev", "nf-sens", "nf-spec"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateNatFreq);
+  });
+
+  function renderAll() {
+    updateGfd();
+    updateCromwell();
+    updateOrderLab();
+    updateNatFreq();
+  }
+
+  window.addEventListener("resize", renderAll);
+  renderAll();
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 04: Sampling from the Posterior · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-posterior-draw-machine" id="toc-stage-1-interactive-posterior-draw-machine" class="nav-link active" data-scroll-target="#stage-1-interactive-posterior-draw-machine">Stage 1 — Interactive Posterior Draw Machine</a></li>
+  <li><a href="#stage-2-epistemic-vs.-posterior-predictive-comparator" id="toc-stage-2-epistemic-vs.-posterior-predictive-comparator" class="nav-link" data-scroll-target="#stage-2-epistemic-vs.-posterior-predictive-comparator">Stage 2 — Epistemic vs.&nbsp;Posterior Predictive Comparator</a></li>
+  <li><a href="#stage-3-intuition-first-algebra-derived-estimands" id="toc-stage-3-intuition-first-algebra-derived-estimands" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-derived-estimands">Stage 3 — Intuition-First Algebra &amp; Derived Estimands</a>
+  <ul class="collapse">
+  <li><a href="#law-of-large-numbers-why-counting-replaces-calculus" id="toc-law-of-large-numbers-why-counting-replaces-calculus" class="nav-link" data-scroll-target="#law-of-large-numbers-why-counting-replaces-calculus">3.1 Law of Large Numbers: Why Counting Replaces Calculus</a></li>
+  <li><a href="#complete-worked-transformation-across-two-arm-draws" id="toc-complete-worked-transformation-across-two-arm-draws" class="nav-link" data-scroll-target="#complete-worked-transformation-across-two-arm-draws">3.2 Complete Worked Transformation Across Two-Arm Draws</a></li>
+  <li><a href="#exact-posterior-predictive-integral-variance-decomposition" id="toc-exact-posterior-predictive-integral-variance-decomposition" class="nav-link" data-scroll-target="#exact-posterior-predictive-integral-variance-decomposition">3.3 Exact Posterior Predictive Integral &amp; Variance Decomposition</a></li>
+  <li><a href="#advanced-fellow-bridge-mcse-for-means-vs.-tail-quantiles" id="toc-advanced-fellow-bridge-mcse-for-means-vs.-tail-quantiles" class="nav-link" data-scroll-target="#advanced-fellow-bridge-mcse-for-means-vs.-tail-quantiles">3.4 Advanced Fellow Bridge: MCSE for Means vs.&nbsp;Tail Quantiles</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-end-to-end-sample-based-inference-posterior-predictive-calibration" id="toc-lab-4a-end-to-end-sample-based-inference-posterior-predictive-calibration" class="nav-link" data-scroll-target="#lab-4a-end-to-end-sample-based-inference-posterior-predictive-calibration">Lab 4A — End-to-End Sample-Based Inference &amp; Posterior Predictive Calibration</a></li>
+  <li><a href="#lab-4b-break-it-cell-exploding-1-rd-when-rd-crosses-zero" id="toc-lab-4b-break-it-cell-exploding-1-rd-when-rd-crosses-zero" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-exploding-1-rd-when-rd-crosses-zero">Lab 4B — “Break It” Cell: Exploding <code>1 / RD</code> When <code>RD</code> Crosses Zero</a></li>
+  </ul></li>
+  <li><a href="#stage-5-common-sampling-pitfalls-checklist" id="toc-stage-5-common-sampling-pitfalls-checklist" class="nav-link" data-scroll-target="#stage-5-common-sampling-pitfalls-checklist">Stage 5 — Common Sampling Pitfalls Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 04: Sampling from the Posterior</h1>
+<p class="subtitle lead">Turning Curves into Simulated Futures</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track I · Module 04 · Counting &amp; Updating</div>
+  <h1 class="bs-hero-title">Sampling from the Posterior: Turning Curves into Simulated Futures</h1>
+  <p class="bs-hero-lead">
+    Modern Bayesians rarely solve integrals by hand. Instead, they convert a posterior probability curve into a <strong>table of random draws</strong>—turning any nonlinear clinical estimand (Risk Difference, Relative Risk, Odds Ratio, NNT) or future hospital ward forecast into simple row-by-row arithmetic and counting.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Predictive / Likelihood (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior Curve (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Posterior Draws &amp; Alerts (#D55E00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Clinical Anchor Dataset (<code>bayes_m04_sampling.csv</code>, Seed 2026):</strong> A randomized two-arm clinical trial of an adjunctive therapy for hospitalized community-acquired pneumonia reports <strong>18/60 recoveries</strong> (<code>30.0%</code>) in the <strong>Control</strong> arm and <strong>31/60 recoveries</strong> (<code>51.7%</code>) in the <strong>Treatment</strong> arm. Under independent uniform <span class="math inline">\text{Beta}(1, 1)</span> priors, the exact conjugate posteriors are <span class="math inline">\theta_C \mid D \sim \text{Beta}(19, 43)</span> and <span class="math inline">\theta_T \mid D \sim \text{Beta}(32, 30)</span>. All 4,000 pre-drawn posterior pairs <span class="math inline">(\theta_C^{(s)}, \theta_T^{(s)})</span> and 1,000 simulated future 50-patient trials are packaged in <a href="../../shared/data/bayes_m04_sampling.csv"><code>shared/data/bayes_m04_sampling.csv</code></a>.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-posterior-draw-machine" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-posterior-draw-machine">Stage 1 — Interactive Posterior Draw Machine</h2>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Draws Replace Integrals</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Pebbles in a Pond):</strong> Instead of wrestling with calculus to measure the area of an odd-shaped pond, drop 4,000 pebbles evenly inside it and simply count the fraction that land in the deep end. Every Bayesian probability query—whether <em>P</em>(RD &gt; 0.10) or a 95% credible interval—becomes elementary counting once you have posterior draws.
+</div>
+
+<section class="bs-widget" aria-label="Interactive Posterior Draw Machine">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Draw sample controls">
+      <button type="button" class="bs-btn bs-btn--primary" id="btn-draw-10">Draw +10</button>
+      <button type="button" class="bs-btn bs-btn--primary" id="btn-draw-100">Draw +100</button>
+      <button type="button" class="bs-btn bs-btn--primary" id="btn-draw-2000">Draw +2000</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-draw-reset">Reset</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Estimand toggle">
+      <button type="button" class="bs-btn" id="btn-metric-rd" aria-pressed="true">Risk Diff (RD)</button>
+      <button type="button" class="bs-btn" id="btn-metric-trt" aria-pressed="false">Treatment Rate (θₜ)</button>
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-draw-machine" class="bs-canvas-main" aria-label="Smooth posterior curve with animated vermilion draws dropping into a live histogram"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Total Draws (S)</span>
+      <span class="bs-kpi-value" id="kpi-s">0</span>
+      <span class="bs-kpi-sub" id="kpi-stability">Click a Draw button above</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label" id="kpi-mean-label">Estimated Mean (RD)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-mean">—</span>
+      <span class="bs-kpi-sub" id="kpi-mean-exact">Exact: +0.2097</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label" id="kpi-prob-label">P(RD &gt; 0.10)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-prob">—</span>
+      <span class="bs-kpi-sub" id="kpi-prob-frac">Count / S = 0 / 0</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">95% Credible Interval</span>
+      <span class="bs-kpi-value" id="kpi-cri">—</span>
+      <span class="bs-kpi-sub" id="kpi-cri-note">2.5th to 97.5th percentile</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">MCSE (SD / √S)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-mcse">—</span>
+      <span class="bs-kpi-sub" id="kpi-mcse-note">Shrinks as 1 / √S</span>
+    </div>
+  </div>
+
+  <div class="bs-draw-table-wrap" aria-label="Recent posterior draws table">
+    
+<table class="bs-draw-table caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Draw s</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">θ<sub>ctrl</sub></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">θ<sub>trt</sub></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">RD = θ<sub>T</sub> − θ<sub>C</sub></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">RR = θ<sub>T</sub> / θ<sub>C</sub></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">OR</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">NNT = 1 / RD</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">RD &gt; 0.10?</th>
+</tr>
+</thead>
+<tbody id="draw-table-body">
+<tr class="odd">
+<td colspan="8" style="text-align: center; color: #6B7280; padding: 0.75rem;">Click <strong>Draw +10</strong> to populate the posterior draw table.</td>
+</tr>
+</tbody>
+</table>
+
+  </div>
+</section>
+<p><strong>What to notice as you click:</strong></p>
+<ol type="1">
+<li>At <strong><code>S = 10</code></strong> or <strong><code>S = 100</code></strong>, both the estimated mean and <code>P(RD &gt; 0.10)</code> jump noticeably from batch to batch, and the <code>95% CrI</code> endpoints jitter because only 2–3 draws sit in each tail.</li>
+<li>By <strong><code>S = 2,000</code>–<code>4,000</code></strong>, the vermilion histogram locks tightly onto the smooth analytical posterior curve, <code>MCSE</code> shrinks to <span class="math inline">\approx 0.0014</span> (less than 0.2 percentage points), and <code>P(RD &gt; 0.10)</code> stabilizes near <code>0.899</code> (<code>3,597 / 4,000</code>).</li>
+<li>Every nonlinear column in the table (<code>RR</code>, <code>OR</code>, <code>NNT</code>) is computed row-by-row with zero calculus—no delta-method Taylor approximations required.</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-epistemic-vs.-posterior-predictive-comparator" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-epistemic-vs.-posterior-predictive-comparator">Stage 2 — Epistemic vs.&nbsp;Posterior Predictive Comparator</h2>
+<span class="bs-stage-label">Stage 2 · Two Kinds of Uncertainty · Parameter vs. Future Patients</span>
+<p>A common clinical mistake is confusing uncertainty about the <strong>true long-run recovery rate</strong> <span class="math inline">\theta_T</span> with uncertainty about <strong>how many patients will recover in next month’s hospital ward</strong> <span class="math inline">Y_{\text{new}}</span>.</p>
+<ul>
+<li><strong>Epistemic uncertainty</strong> (parameter posterior <span class="math inline">p(\theta_T \mid D)</span>): <em>“We only studied 60 treated patients, so we don’t know <span class="math inline">\theta_T</span> exactly.”</em> More past data shrinks this curve toward a spike.</li>
+<li><strong>Aleatoric uncertainty</strong> (outcome randomness <span class="math inline">p(Y_{\text{new}} \mid \theta_T)</span>): <em>“Even if we knew <span class="math inline">\theta_T = 0.516</span> with 100% certainty, flipping a 51.6% coin 10 or 50 times still produces noisy ward counts.”</em></li>
+<li><strong>Posterior Predictive Distribution</strong> <span class="math inline">p(Y_{\text{new}} \mid D)</span> combines <strong>both</strong> sources of uncertainty. Toggle <code>Future Trial Size n_new</code> below to watch how the right-hand distribution stays wider than the parameter posterior—and compare it against the overconfident <strong>plug-in</strong> approximation.</li>
+</ul>
+<section class="bs-widget" aria-label="Epistemic vs Posterior Predictive Comparator">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Future trial size n_new">
+      <span style="font-size:0.82rem;font-weight:600;color:#111827;margin-right:0.25rem;">Future Trial Size n<sub>new</sub>:</span>
+      <button type="button" class="bs-btn" data-nnew="10" aria-pressed="false">10 patients</button>
+      <button type="button" class="bs-btn" data-nnew="50" aria-pressed="true">50 patients</button>
+      <button type="button" class="bs-btn" data-nnew="500" aria-pressed="false">500 patients</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Show plug-in overlay">
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:600;color:#374151;cursor:pointer;">
+        <input type="checkbox" id="chk-show-plugin" checked="" style="accent-color:#D55E00;">
+        Overlay naive plug-in Binomial(n<sub>new</sub>, θ̄)
+      </label>
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Parameter Posterior p(θ<sub>T</sub> | data)</span>
+        <span class="bs-panel-tag">Epistemic only · SD = 6.3%</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-epistemic" class="bs-canvas-dual" aria-label="Parameter posterior distribution for treatment rate theta"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title" id="pp-panel-title">Posterior Predictive p(Y<sub>new</sub>/50 | data)</span>
+        <span class="bs-panel-tag" id="pp-panel-tag">Epistemic + Aleatoric · SD = 9.4%</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-predictive" class="bs-canvas-dual" aria-label="Posterior predictive distribution for future ward recovery proportion"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-prob-bar-wrap" aria-live="polite">
+    <div class="bs-prob-bar-head">
+      <span id="pp-bar-question">Chance a future hospital ward of 50 patients hits ≥ 60% success (≥ 30 recoveries):</span>
+      <span class="bs-control-val" id="pp-bar-pct">21.9%</span>
+    </div>
+    <div class="bs-prob-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" id="pp-bar-role">
+      <div class="bs-prob-fill" id="pp-bar-fill" style="width: 21.9%;"></div>
+    </div>
+    <div class="bs-prob-compare">
+      <span id="pp-bar-detail">Exact Beta–Binomial predictive: <strong>21.9%</strong> (SD = 9.4%) · Seed-2026 1,000-trial check: <strong>235 / 1,000</strong> hit ≥ 30 and <strong>24 / 1,000</strong> hit ≥ 35.</span>
+      <span id="pp-plugin-detail" style="color:#D55E00;">Naive plug-in Binomial(50, 0.516): <strong>14.8%</strong> (understates tail risk).</span>
+    </div>
+  </div>
+</section>
+<p><strong>Why <code>n_new = 500</code> exposes the Plug-in Fallacy:</strong> At <code>n_new = 500</code>, individual patient coin-flip noise averages out (<span class="math inline">\text{SD}_{\text{aleatoric}} = 2.2\%</span>). A naive plug-in calculation using <span class="math inline">\bar{\theta}_T = 0.516</span> claims the chance of observing <span class="math inline">\ge 300/500</span> (<span class="math inline">\ge 60\%</span>) recoveries is <strong><code>0.01%</code></strong>—essentially impossible. Yet the exact Posterior Predictive distribution remembers that <span class="math inline">\theta_T</span> itself was estimated from only 60 past patients, yielding a <strong><code>10.8%</code></strong> chance of hitting <span class="math inline">\ge 60\%</span>—more than <strong>1,000 times higher</strong> than the plug-in estimate!</p>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra-derived-estimands" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-derived-estimands">Stage 3 — Intuition-First Algebra &amp; Derived Estimands</h2>
+<span class="bs-stage-label">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
+<section id="law-of-large-numbers-why-counting-replaces-calculus" class="level3">
+<h3 class="anchored" data-anchor-id="law-of-large-numbers-why-counting-replaces-calculus">3.1 Law of Large Numbers: Why Counting Replaces Calculus</h3>
+<p><em>One-sentence intuition:</em> Any posterior expectation or probability is just an average over infinitely many plausible worlds, which we approximate by averaging across <span class="math inline">S</span> independent draws from the posterior.</p>
+<p>For any measurable transformation <span class="math inline">g(\theta)</span> (a mean, a nonlinear ratio, or an indicator function <span class="math inline">\mathbb{I}(\theta &gt; c)</span>):</p>
+<p><span class="math display">\mathbb{E}\bigl[g(\theta) \mid D\bigr] \;=\; \int g(\theta)\, p(\theta \mid D)\, d\theta \;\approx\; \frac{1}{S} \sum_{s=1}^{S} g\bigl(\theta^{(s)}\bigr)</span></p>
+<p>Choosing <span class="math inline">g(\theta) = \mathbb{I}(\theta &gt; 0.70)</span> or <span class="math inline">g(\theta_C, \theta_T) = \mathbb{I}(\theta_T - \theta_C &gt; 0.10)</span> turns a tail integral into a fraction of draws:</p>
+<p><span class="math display">P(\text{RD} &gt; 0.10 \mid D) \;\approx\; \frac{1}{S} \sum_{s=1}^{S} \mathbb{I}\bigl(\theta_T^{(s)} - \theta_C^{(s)} &gt; 0.10\bigr) \;=\; \frac{3{,}597}{4{,}000} \;=\; 0.8992</span></p>
+</section>
+<section id="complete-worked-transformation-across-two-arm-draws" class="level3">
+<h3 class="anchored" data-anchor-id="complete-worked-transformation-across-two-arm-draws">3.2 Complete Worked Transformation Across Two-Arm Draws</h3>
+<p><em>One-sentence intuition:</em> Because each row <span class="math inline">s \in \{1, \dots, S\}</span> is a joint draw from <span class="math inline">p(\theta_C, \theta_T \mid D)</span>, plugging row <span class="math inline">s</span> into any clinical formula automatically yields an exact draw from that derived quantity’s posterior distribution.</p>
+<p>Given independent posteriors <span class="math inline">\theta_C^{(s)} \sim \text{Beta}(19, 43)</span> and <span class="math inline">\theta_T^{(s)} \sim \text{Beta}(32, 30)</span> from our pneumonia trial (<code>18/60</code> vs.&nbsp;<code>31/60</code>):</p>
+<p><span class="math display">
+\begin{aligned}
+\text{RD}^{(s)} &amp;= \theta_T^{(s)} - \theta_C^{(s)} \\[4pt]
+\text{RR}^{(s)} &amp;= \frac{\theta_T^{(s)}}{\theta_C^{(s)}} \\[4pt]
+\text{OR}^{(s)} &amp;= \frac{\theta_T^{(s)} / \bigl(1 - \theta_T^{(s)}\bigr)}{\theta_C^{(s)} / \bigl(1 - \theta_C^{(s)}\bigr)} \\[4pt]
+\text{NNT}^{(s)} &amp;= \frac{1}{\text{RD}^{(s)}}
+\end{aligned}
+</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Clinical Estimand</th>
+<th style="text-align: left;">Formula per Draw <span class="math inline">s</span></th>
+<th style="text-align: center;">Seed-2026 Median</th>
+<th style="text-align: center;">Seed-2026 Mean</th>
+<th style="text-align: center;">95% Credible Interval</th>
+<th style="text-align: left;">Notes &amp; Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Control rate (<span class="math inline">\theta_C</span>)</td>
+<td style="text-align: left;"><span class="math inline">\text{Beta}(19, 43)</span></td>
+<td style="text-align: center;"><code>0.305</code></td>
+<td style="text-align: center;"><code>0.307</code></td>
+<td style="text-align: center;"><code>[0.199, 0.428]</code></td>
+<td style="text-align: left;">Smooth, unimodal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment rate (<span class="math inline">\theta_T</span>)</td>
+<td style="text-align: left;"><span class="math inline">\text{Beta}(32, 30)</span></td>
+<td style="text-align: center;"><code>0.516</code></td>
+<td style="text-align: center;"><code>0.516</code></td>
+<td style="text-align: center;"><code>[0.387, 0.643]</code></td>
+<td style="text-align: left;"><span class="math inline">P(\theta_T &gt; 0.70) = 0.0013</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Risk Difference (<span class="math inline">\text{RD}</span>)</td>
+<td style="text-align: left;"><span class="math inline">\theta_T - \theta_C</span></td>
+<td style="text-align: center;"><code>+0.211</code></td>
+<td style="text-align: center;"><code>+0.209</code></td>
+<td style="text-align: center;"><code>[+0.036, +0.375]</code></td>
+<td style="text-align: left;"><span class="math inline">P(\text{RD} &gt; 0) = 98.95\%</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Relative Risk (<span class="math inline">\text{RR}</span>)</td>
+<td style="text-align: left;"><span class="math inline">\theta_T / \theta_C</span></td>
+<td style="text-align: center;"><code>1.69</code></td>
+<td style="text-align: center;"><code>1.75</code></td>
+<td style="text-align: center;"><code>[1.09, 2.74]</code></td>
+<td style="text-align: left;">Right-skewed; median <span class="math inline">\ne</span> mean</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Odds Ratio (<span class="math inline">\text{OR}</span>)</td>
+<td style="text-align: left;"><span class="math inline">\text{odds}_T / \text{odds}_C</span></td>
+<td style="text-align: center;"><code>2.42</code></td>
+<td style="text-align: center;"><code>2.63</code></td>
+<td style="text-align: center;"><code>[1.16, 5.21]</code></td>
+<td style="text-align: left;">Jensen’s gap: <span class="math inline">\text{OR}(\bar\theta) = 2.41 \ne 2.63</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number Needed to Treat (<span class="math inline">\text{NNT}</span>)</td>
+<td style="text-align: left;"><span class="math inline">1 / \text{RD}</span></td>
+<td style="text-align: center;"><code>4.75</code></td>
+<td style="text-align: center;"><code>5.69</code> <em>(fragile!)</em></td>
+<td style="text-align: center;"><code>[2.53, 19.12]</code></td>
+<td style="text-align: left;"><strong>Range <code>[-883.9, +782.1]</code></strong> from 42 draws with <span class="math inline">\text{RD} \le 0</span>!</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Why NNT Explodes When RD Crosses Zero (Altman 1998):</strong> The reciprocal map <span class="math inline">f(x) = 1/x</span> has a vertical asymptote at <span class="math inline">x = 0</span>: <span class="math display">\lim_{\text{RD} \to 0^{+}} \frac{1}{\text{RD}} = +\infty \qquad \text{and} \qquad \lim_{\text{RD} \to 0^{-}} \frac{1}{\text{RD}} = -\infty.</span> Whenever a posterior for <span class="math inline">\text{RD}</span> puts nonzero mass near or across <span class="math inline">0</span>, draws with <span class="math inline">\text{RD}^{(s)} = +0.001</span> produce <span class="math inline">\text{NNT} = +1{,}000</span>, while draws with <span class="math inline">\text{RD}^{(s)} = -0.001</span> flip abruptly to <span class="math inline">\text{NNT} = -1{,}000</span> (Number Needed to Harm, <span class="math inline">\text{NNTH}</span>). The sample mean of <code>1 / RD</code> becomes mathematically undefined (Cauchy-like heavy tails) and numerically unstable. Always summarize the <strong>Risk Difference</strong> (<code>RD</code>) directly, or use Altman’s split notation (<code>NNTB</code> to <span class="math inline">\infty</span> to <code>NNTH</code>).</p>
+</div>
+</div>
+</section>
+<section id="exact-posterior-predictive-integral-variance-decomposition" class="level3">
+<h3 class="anchored" data-anchor-id="exact-posterior-predictive-integral-variance-decomposition">3.3 Exact Posterior Predictive Integral &amp; Variance Decomposition</h3>
+<p><em>One-sentence intuition:</em> To simulate a future trial, first pick a plausible parameter <span class="math inline">\theta^{(s)}</span> from the posterior, then flip <span class="math inline">n_{\text{new}}</span> virtual coins with that probability.</p>
+<p>Analytically, marginalizing over parameter uncertainty requires the integral:</p>
+<p><span class="math display">p(y_{\text{new}} \mid D) \;=\; \int_{0}^{1} p(y_{\text{new}} \mid \theta)\, p(\theta \mid D)\, d\theta</span></p>
+<p>By ancestral Monte Carlo simulation, we bypass the integral completely in two lines:</p>
+<ol type="1">
+<li>Draw <span class="math inline">\theta^{(s)} \sim p(\theta \mid D)</span> <em>(epistemic uncertainty)</em>.</li>
+<li>Draw <span class="math inline">y_{\text{new}}^{(s)} \sim \text{Binomial}\bigl(n_{\text{new}}, \theta^{(s)}\bigr)</span> <em>(aleatoric uncertainty)</em>.</li>
+</ol>
+<p>By the <strong>Law of Total Variance</strong>, the predictive variance of the future ward proportion <span class="math inline">\hat{p}_{\text{new}} = Y_{\text{new}} / n_{\text{new}}</span> splits cleanly into both components:</p>
+<p><span class="math display">\text{Var}\!\left(\frac{Y_{\text{new}}}{n_{\text{new}}} \;\middle|\; D\right) \;=\; \underbrace{\text{Var}(\theta \mid D)}_{\text{Epistemic (parameter)}} \;+\; \underbrace{\frac{\mathbb{E}\bigl[\theta(1-\theta) \mid D\bigr]}{n_{\text{new}}}}_{\text{Aleatoric (patient-level)}}</span></p>
+<p>As <span class="math inline">n_{\text{new}} \to \infty</span>, the aleatoric term vanishes and <span class="math inline">p(Y_{\text{new}}/n_{\text{new}} \mid D)</span> converges to <span class="math inline">p(\theta \mid D)</span>—never to a point mass!</p>
+</section>
+<section id="advanced-fellow-bridge-mcse-for-means-vs.-tail-quantiles" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge-mcse-for-means-vs.-tail-quantiles">3.4 Advanced Fellow Bridge: MCSE for Means vs.&nbsp;Tail Quantiles</h3>
+<p><em>One-sentence intuition:</em> Monte Carlo Standard Error (<code>MCSE</code>) measures <strong>simulation noise</strong> (which you can shrink by drawing larger <span class="math inline">S</span>), whereas posterior SD measures <strong>scientific uncertainty</strong> (which only shrinks by enrolling more patients).</p>
+<p>For <span class="math inline">S</span> independent posterior draws (or <span class="math inline">S_{\text{eff}}</span> effective draws in Track III MCMC):</p>
+<p><span class="math display">
+\begin{aligned}
+\text{MCSE}_{\text{mean}} &amp;= \frac{\text{SD}\bigl(g(\theta)\bigr)}{\sqrt{S_{\text{eff}}}} \\[4pt]
+\text{MCSE}_{\hat{p}} &amp;= \sqrt{\frac{\hat{p}(1 - \hat{p})}{S_{\text{eff}}}}
+\end{aligned}
+</span></p>
+<ul>
+<li><strong>Bulk vs.&nbsp;Tail Precision (Vehtari et al.&nbsp;2021):</strong> The posterior mean uses all <span class="math inline">S</span> draws, so <span class="math inline">S = 400</span> already gives decent accuracy for the center. By contrast, a 95% credible interval boundary (<span class="math inline">q_{0.025}</span> or <span class="math inline">q_{0.975}</span>) depends heavily on the sparse extreme tails. In Track III (Module 12), we therefore diagnose <strong>both</strong> <span class="math inline">\text{ESS}_{\text{bulk}}</span> (for means/medians) and <span class="math inline">\text{ESS}_{\text{tail}}</span> (for 95% interval endpoints), targeting <span class="math inline">\text{ESS}_{\text{tail}} \ge 400</span> and typically <span class="math inline">S = 4{,}000</span> total post-warmup draws.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+<section id="lab-4a-end-to-end-sample-based-inference-posterior-predictive-calibration" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-end-to-end-sample-based-inference-posterior-predictive-calibration">Lab 4A — End-to-End Sample-Based Inference &amp; Posterior Predictive Calibration</h3>
+<p>Reproduce the complete two-arm analysis from <code>shared/data/bayes_m04_sampling.csv</code> (seed <code>2026</code>), computing <code>RD</code>, <code>RR</code>, <code>OR</code>, <code>P(RD &gt; 0.10)</code>, <code>MCSE</code>, and the exact count of simulated 50-patient trials achieving <span class="math inline">\ge 35</span> recoveries.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 posterior draws (or generate directly)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m04_sampling.csv"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Derived nonlinear estimands computed row-by-row</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rd <span class="ot">&lt;-</span> draws<span class="sc">$</span>theta_trt <span class="sc">-</span> draws<span class="sc">$</span>theta_ctrl</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>rr <span class="ot">&lt;-</span> draws<span class="sc">$</span>theta_trt <span class="sc">/</span> draws<span class="sc">$</span>theta_ctrl</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>or <span class="ot">&lt;-</span> (draws<span class="sc">$</span>theta_trt <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> draws<span class="sc">$</span>theta_trt)) <span class="sc">/</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      (draws<span class="sc">$</span>theta_ctrl <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> draws<span class="sc">$</span>theta_ctrl))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Posterior summaries + MCSE via simple arithmetic &amp; counting</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">nrow</span>(draws)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>mcid <span class="ot">&lt;-</span> <span class="fl">0.10</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"RD mean = %.4f (MCSE = %.5f), 95%% CrI = [%.4f, %.4f]</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mean</span>(rd), <span class="fu">sd</span>(rd) <span class="sc">/</span> <span class="fu">sqrt</span>(S),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>            <span class="fu">quantile</span>(rd, <span class="fl">0.025</span>), <span class="fu">quantile</span>(rd, <span class="fl">0.975</span>)))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"P(RD &gt; 0.10 MCID) = %.4f (%d / %d draws)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mean</span>(rd <span class="sc">&gt;</span> mcid), <span class="fu">sum</span>(rd <span class="sc">&gt;</span> mcid), S))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"RR median = %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="fu">median</span>(rr), <span class="fu">quantile</span>(rr, <span class="fl">0.025</span>), <span class="fu">quantile</span>(rr, <span class="fl">0.975</span>)))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"OR median = %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="fu">median</span>(or), <span class="fu">quantile</span>(or, <span class="fl">0.025</span>), <span class="fu">quantile</span>(or, <span class="fl">0.975</span>)))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Exact probability calibration check on 1,000 simulated 50-patient trials</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>y_new_trt <span class="ot">&lt;-</span> draws<span class="sc">$</span>y_new_trt[<span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span>]</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Future n=50 trials with &gt;= 30 recoveries (&gt;=60%%): %d / 1000 (%.1f%%)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>            <span class="fu">sum</span>(y_new_trt <span class="sc">&gt;=</span> <span class="dv">30</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(y_new_trt <span class="sc">&gt;=</span> <span class="dv">30</span>)))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Future n=50 trials with &gt;= 35 recoveries (&gt;=70%%): %d / 1000 (%.1f%%)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>            <span class="fu">sum</span>(y_new_trt <span class="sc">&gt;=</span> <span class="dv">35</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(y_new_trt <span class="sc">&gt;=</span> <span class="dv">35</span>)))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Posterior predictive barplot (Okabe-Ito palette)</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>tbl <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="fu">factor</span>(y_new_trt, <span class="at">levels =</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">42</span>))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">as.integer</span>(<span class="fu">names</span>(tbl)) <span class="sc">&gt;=</span> <span class="dv">30</span>, <span class="st">"#009E73"</span>, <span class="st">"#0072B2"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(tbl, <span class="at">col =</span> cols, <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Posterior Predictive: Recoveries in 1,000 Future Wards (n = 50)"</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Simulated Recoveries (Y_new)"</span>, <span class="at">ylab =</span> <span class="st">"Count of Simulated Trials"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">which</span>(<span class="fu">names</span>(tbl) <span class="sc">==</span> <span class="st">"30"</span>) <span class="sc">*</span> <span class="fl">1.2</span> <span class="sc">-</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 posterior draws</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m04_sampling.csv"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Derived nonlinear estimands computed row-by-row</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>rd <span class="op">=</span> draws[<span class="st">"theta_trt"</span>] <span class="op">-</span> draws[<span class="st">"theta_ctrl"</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>rr <span class="op">=</span> draws[<span class="st">"theta_trt"</span>] <span class="op">/</span> draws[<span class="st">"theta_ctrl"</span>]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>odds_t <span class="op">=</span> draws[<span class="st">"theta_trt"</span>] <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">-</span> draws[<span class="st">"theta_trt"</span>])</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>odds_c <span class="op">=</span> draws[<span class="st">"theta_ctrl"</span>] <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">-</span> draws[<span class="st">"theta_ctrl"</span>])</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>odds_ratio <span class="op">=</span> odds_t <span class="op">/</span> odds_c</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Posterior summaries + MCSE via simple arithmetic &amp; counting</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> <span class="bu">len</span>(draws)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>mcid <span class="op">=</span> <span class="fl">0.10</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>mcse_rd <span class="op">=</span> rd.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(S)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"RD mean = </span><span class="sc">{</span>rd<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (MCSE = </span><span class="sc">{</span>mcse_rd<span class="sc">:.5f}</span><span class="ss">), "</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"95% CrI = [</span><span class="sc">{</span>rd<span class="sc">.</span>quantile(<span class="fl">0.025</span>)<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>rd<span class="sc">.</span>quantile(<span class="fl">0.975</span>)<span class="sc">:.4f}</span><span class="ss">]"</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(RD &gt; 0.10 MCID) = </span><span class="sc">{</span>(rd <span class="op">&gt;</span> mcid)<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (</span><span class="sc">{</span>(rd <span class="op">&gt;</span> mcid)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span>S<span class="sc">}</span><span class="ss"> draws)"</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"RR median = </span><span class="sc">{</span>rr<span class="sc">.</span>median()<span class="sc">:.2f}</span><span class="ss"> (95% CrI: [</span><span class="sc">{</span>rr<span class="sc">.</span>quantile(<span class="fl">0.025</span>)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>rr<span class="sc">.</span>quantile(<span class="fl">0.975</span>)<span class="sc">:.2f}</span><span class="ss">])"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"OR median = </span><span class="sc">{</span>odds_ratio<span class="sc">.</span>median()<span class="sc">:.2f}</span><span class="ss"> (95% CrI: [</span><span class="sc">{</span>odds_ratio<span class="sc">.</span>quantile(<span class="fl">0.025</span>)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>odds_ratio<span class="sc">.</span>quantile(<span class="fl">0.975</span>)<span class="sc">:.2f}</span><span class="ss">])"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Exact probability calibration check on 1,000 simulated 50-patient trials</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> draws[<span class="st">"y_new_trt"</span>].dropna().astype(<span class="bu">int</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Future n=50 trials with &gt;= 30 recoveries (&gt;=60%): </span><span class="sc">{</span>(y_new <span class="op">&gt;=</span> <span class="dv">30</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span><span class="bu">len</span>(y_new)<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>(y_new <span class="op">&gt;=</span> <span class="dv">30</span>)<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%)"</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Future n=50 trials with &gt;= 35 recoveries (&gt;=70%): </span><span class="sc">{</span>(y_new <span class="op">&gt;=</span> <span class="dv">35</span>)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span><span class="bu">len</span>(y_new)<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>(y_new <span class="op">&gt;=</span> <span class="dv">35</span>)<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%)"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Posterior predictive barplot (Okabe-Ito palette)</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> y_new.value_counts().sort_index()</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">"#009E73"</span> <span class="cf">if</span> k <span class="op">&gt;=</span> <span class="dv">30</span> <span class="cf">else</span> <span class="st">"#0072B2"</span> <span class="cf">for</span> k <span class="kw">in</span> counts.index]</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.5</span>, <span class="fl">3.6</span>))</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>ax.bar(counts.index, counts.values, color<span class="op">=</span>colors, width<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="fl">29.5</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="fl">1.8</span>, label<span class="op">=</span><span class="st">"60% threshold (30/50)"</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Posterior Predictive: Recoveries in 1,000 Future Wards (n = 50)"</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Simulated Recoveries (Y_new)"</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Count of Simulated Trials"</span>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-exploding-1-rd-when-rd-crosses-zero" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-exploding-1-rd-when-rd-crosses-zero">Lab 4B — “Break It” Cell: Exploding <code>1 / RD</code> When <code>RD</code> Crosses Zero</h3>
+<p>What happens when a smaller pilot trial (<code>Control: 12/30</code>, <code>Treatment: 15/30</code>) has a Risk Difference posterior that crosses <code>0</code>? Run the code (or click the live browser test button below) to watch <code>mean(1 / RD)</code> blow up into nonsensical values while <code>P(RD &gt; 0)</code> and the <code>RD</code> credible interval stay rock-solid.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Pilot trial where RD crosses zero (Control 12/30 vs Treatment 15/30)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="dv">4000</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>p_c <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(S, <span class="dv">1</span> <span class="sc">+</span> <span class="dv">12</span>, <span class="dv">1</span> <span class="sc">+</span> <span class="dv">18</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>p_t <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(S, <span class="dv">1</span> <span class="sc">+</span> <span class="dv">15</span>, <span class="dv">1</span> <span class="sc">+</span> <span class="dv">15</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>rd_pilot <span class="ot">&lt;-</span> p_t <span class="sc">-</span> p_c</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>nnt_naive <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> rd_pilot</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Naive mean of 1 / RD explodes or flips sign!</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN mean(1 / RD)  = %+.1f  (min = %.1f, max = %+.1f)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mean</span>(nnt_naive), <span class="fu">min</span>(nnt_naive), <span class="fu">max</span>(nnt_naive)))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Summarize RD directly + probability of benefit</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  RD mean       = %+.3f  (95%% CrI: [%+.3f, %+.3f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mean</span>(rd_pilot), <span class="fu">quantile</span>(rd_pilot, <span class="fl">0.025</span>), <span class="fu">quantile</span>(rd_pilot, <span class="fl">0.975</span>)))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  P(RD &gt; 0)     = %.1f%%  |  P(RD &gt; 0.10) = %.1f%%</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(rd_pilot <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(rd_pilot <span class="sc">&gt;</span> <span class="fl">0.10</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Pilot trial where RD crosses zero (Control 12/30 vs Treatment 15/30)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> <span class="dv">4000</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>p_c <span class="op">=</span> rng.beta(<span class="dv">1</span> <span class="op">+</span> <span class="dv">12</span>, <span class="dv">1</span> <span class="op">+</span> <span class="dv">18</span>, size<span class="op">=</span>S)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>p_t <span class="op">=</span> rng.beta(<span class="dv">1</span> <span class="op">+</span> <span class="dv">15</span>, <span class="dv">1</span> <span class="op">+</span> <span class="dv">15</span>, size<span class="op">=</span>S)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>rd_pilot <span class="op">=</span> p_t <span class="op">-</span> p_c</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>nnt_naive <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> rd_pilot</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Naive mean of 1 / RD explodes or flips sign!</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BROKEN mean(1 / RD)  = </span><span class="sc">{</span>nnt_naive<span class="sc">.</span>mean()<span class="sc">:+.1f}</span><span class="ss">  "</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(min = </span><span class="sc">{</span>nnt_naive<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.1f}</span><span class="ss">, max = </span><span class="sc">{</span>nnt_naive<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:+.1f}</span><span class="ss">)"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Summarize RD directly + probability of benefit</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> np.quantile(rd_pilot, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLEAN  RD mean       = </span><span class="sc">{</span>rd_pilot<span class="sc">.</span>mean()<span class="sc">:+.3f}</span><span class="ss">  (95% CrI: [</span><span class="sc">{</span>lo<span class="sc">:+.3f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:+.3f}</span><span class="ss">])"</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLEAN  P(RD &gt; 0)     = </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>(rd_pilot <span class="op">&gt;</span> <span class="dv">0</span>)<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%  |  "</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"P(RD &gt; 0.10) = </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>(rd_pilot <span class="op">&gt;</span> <span class="fl">0.10</span>)<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Interactive Break-It NNT demonstration">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Check — Pilot Trial (12/30 vs. 15/30, S = 4,000 draws):</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-breakit">Re-draw 4,000 Pilot Samples</button>
+  </div>
+  <pre id="breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Re-draw 4,000 Pilot Samples" to watch mean(1 / RD) jump wildly between positive and negative extremes while RD stays completely stable.</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-common-sampling-pitfalls-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-common-sampling-pitfalls-checklist">Stage 5 — Common Sampling Pitfalls Checklist</h2>
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
+
+<div class="bs-checklist" aria-label="Common sampling pitfalls checklist">
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>1. Avoid the Plug-in Fallacy in Predictions:</strong> Never plug the single posterior mean θ̄ into a Binomial or Normal prediction formula. Always propagate each draw θ<sup>(<em>s</em>)</sup> into <em>y</em><sub>new</sub><sup>(<em>s</em>)</sup> ∼ <em>p</em>(<em>y</em><sub>new</sub> | θ<sup>(<em>s</em>)</sup>) so both epistemic and aleatoric uncertainty are preserved.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>2. Check Draw Count (<em>S</em>) Before Reporting Extreme Tail Probabilities:</strong> If you report <em>P</em>(θ &gt; <em>x</em>) = 0.002, verify that <em>S</em> is large enough to resolve that tail. At <em>S</em> = 100, a true 0.2% event yields zero hits 82% of the time (MCSE<sub><em>p</em></sub> overwhelms the estimate); target <em>S</em> ≥ 4,000 (or higher for <em>p</em> &lt; 0.01).
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>3. Check for Zero-Crossing Denominators in Derived Ratios:</strong> Before summarizing NNT = 1 / RD, inspect <em>P</em>(RD ≤ 0). If the posterior crosses or hugs zero, <code>1 / RD</code> flips between +∞ and −∞. Report <code>RD</code> and <em>P</em>(RD &gt; MCID) directly, or use Altman's <code>NNTB</code> / <code>NNTH</code> convention.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>4. Respect Jensen's Inequality on Nonlinear Functions:</strong> Never compute <em>g</em>(θ̄) and label it the posterior mean of <em>g</em>(θ). Apply <em>g</em>(·) to every draw first, then take the mean, median, and quantiles of the transformed draws.
+    </div>
+  </label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are reviewing a Phase IIb randomized trial of an inhaled biologic for acute COPD exacerbations (<em>n</em> = 120 total) submitted to a major respiratory journal. The Results section reads:</p>
+  <blockquote class="bs-case-excerpt blockquote">
+    "The posterior mean Risk Difference for 14-day clinical stability was +7.5% (95% credible interval: −3.0% to +18.0%), corresponding to a Number Needed to Treat of 13.3 (95% CrI: −33.3 to +5.6). Using the posterior mean treatment response rate of 52.0%, a Binomial(500, 0.52) forecast indicates that a 500-patient regional rollout has less than a 0.02% chance of exceeding a 60% success rate, confirming narrow operational predictability."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Identify the two mathematical/inferential errors in this paragraph and draft a concise, constructive revision for the authors.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; Revised Language ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Error 1 — Broken NNT Interval Across Zero (Altman 1998):</strong> Because the 95% credible interval for Risk Difference spans <code>[-0.03, +0.18]</code>, it crosses the null value <code>RD = 0</code>. Inverting the endpoints directly produces <code>[-33.3, +5.6]</code>, which absurdly implies that <code>NNT = 0</code> or <code>NNT = 1</code> lies inside the interval while <code>NNT = 13.3</code> lies <em>outside</em> it! The true 95% region actually runs from <strong>NNTB = 5.6 through ∞ to NNTH = 33.3</strong>. Moreover, taking the sample mean of <code>1 / RD</code> across draws is numerically unstable due to the 1/0 singularity.</p>
+      <p><strong>Error 2 — Plug-in Fallacy in the 500-Patient Forecast:</strong> Plugging the point estimate θ̄<sub><em>T</em></sub> = 0.52 into Binomial(500, 0.52) discards all epistemic uncertainty from the modest <em>n</em> = 60 treatment arm. For a large future cohort (<em>n</em><sub>new</sub> = 500), epistemic uncertainty dominates total predictive variance; a proper Posterior Predictive distribution <em>p</em>(<em>Y</em><sub>new</sub> | <em>D</em>) gives a much wider forecast—typically around a <strong>10–12%</strong> chance of exceeding 60% success, not 0.02%.</p>
+      <p style="margin-bottom:0;"><strong>Recommended Revision:</strong> <em>"The posterior mean Risk Difference was +7.5 percentage points (95% CrI: −3.0 to +18.0 percentage points; P(RD &gt; 0) = 91.8%; P(RD &gt; 10 pp) = 31.4%). Because the interval includes no effect, NNT spans NNTB 5.6 to ∞ to NNTH 33.3. Propagating parameter uncertainty into a 500-patient posterior predictive rollout yields an expected 260 recoveries (95% predictive interval: 192 to 326; 11% probability of exceeding 60% success)."</em></p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapter 3 (“Sampling the Imaginary”).</li>
+<li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013. Chapters 1, 6, and 10.</li>
+<li>Altman DG. Confidence intervals for the number needed to treat. <em>BMJ</em>. 1998;317(7168):1309–1312.</li>
+<li>Vehtari A, Gelman A, Simpson D, Carpenter B, Bürkner PC. Rank-normalization, folding, and localization: An improved <span class="math inline">\widehat{R}</span> for assessing convergence of MCMC. <em>Bayesian Analysis</em>. 2021;16(2):667–718.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track I · Module 04 Complete · Next: Track II Generative Regression</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.22)",
+    blueFill: "rgba(0, 114, 178, 0.14)",
+    alert: "#D55E00",
+    alertFill: "rgba(213, 94, 0, 0.28)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Deterministic PRNG (Mulberry32) + Marsaglia-Tsang Gamma/Beta for zero-backend fallback & Break-It lab */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function randGamma(shape, rng) {
+    if (shape < 1) {
+      return randGamma(shape + 1, rng) * Math.pow(rng(), 1 / shape);
+    }
+    const d = shape - 1 / 3;
+    const c = 1 / Math.sqrt(9 * d);
+    while (true) {
+      let x, v;
+      do {
+        x = randNormal(rng);
+        v = 1 + c * x;
+      } while (v <= 0);
+      v = v * v * v;
+      const u = rng();
+      if (u < 1 - 0.0331 * (x * x) * (x * x)) return d * v;
+      if (Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+    }
+  }
+
+  function randBeta(a, b, rng) {
+    const x = randGamma(a, rng);
+    const y = randGamma(b, rng);
+    return x / (x + y);
+  }
+
+  function logGamma(z) {
+    const g = 7;
+    const p = [
+      0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    z -= 1;
+    let x = p[0];
+    for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function betaPdf(x, a, b) {
+    if (x <= 0 || x >= 1) return 0;
+    const logB = logGamma(a) + logGamma(b) - logGamma(a + b);
+    return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - logB);
+  }
+
+  function logChoose(n, k) {
+    return logGamma(n + 1) - logGamma(k + 1) - logGamma(n - k + 1);
+  }
+
+  function betaBinomialPmf(k, n, a, b) {
+    const logP = logChoose(n, k) + logGamma(k + a) + logGamma(n - k + b) - logGamma(n + a + b)
+      - (logGamma(a) + logGamma(b) - logGamma(a + b));
+    return Math.exp(logP);
+  }
+
+  function binomPmf(k, n, p) {
+    if (p <= 0) return k === 0 ? 1 : 0;
+    if (p >= 1) return k === n ? 1 : 0;
+    return Math.exp(logChoose(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  }
+
+  /* Smooth analytical PDF for RD = theta_T - theta_C via exact numerical convolution */
+  function buildRdCurve() {
+    const aC = 19, bC = 43, aT = 32, bT = 30;
+    const xs = [];
+    const ys = [];
+    const M = 180;
+    const dMin = -0.15, dMax = 0.55;
+    let maxY = 1e-9;
+    for (let i = 0; i <= M; i++) {
+      const d = dMin + (i / M) * (dMax - dMin);
+      const lo = Math.max(0.001, -d + 0.001);
+      const hi = Math.min(0.999, 1 - d - 0.001);
+      let integral = 0;
+      const steps = 60;
+      if (hi > lo) {
+        const h = (hi - lo) / steps;
+        for (let j = 0; j <= steps; j++) {
+          const u = lo + j * h;
+          const w = (j === 0 || j === steps) ? 0.5 : 1;
+          integral += w * betaPdf(u, aC, bC) * betaPdf(u + d, aT, bT);
+        }
+        integral *= h;
+      }
+      xs.push(d);
+      ys.push(integral);
+      if (integral > maxY) maxY = integral;
+    }
+    return { xs, ys, maxY, xMin: dMin, xMax: dMax };
+  }
+
+  function buildTrtCurve() {
+    const aT = 32, bT = 30;
+    const xs = [], ys = [];
+    const M = 180;
+    const xMin = 0.20, xMax = 0.85;
+    let maxY = 1e-9;
+    for (let i = 0; i <= M; i++) {
+      const x = xMin + (i / M) * (xMax - xMin);
+      const y = betaPdf(x, aT, bT);
+      xs.push(x);
+      ys.push(y);
+      if (y > maxY) maxY = y;
+    }
+    return { xs, ys, maxY, xMin, xMax };
+  }
+
+  const RD_CURVE = buildRdCurve();
+  const TRT_CURVE = buildTrtCurve();
+
+  function setupCanvas(canvas, minH) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(minH || 240, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* ========================================================================
+     STAGE 1 — INTERACTIVE POSTERIOR DRAW MACHINE
+     ======================================================================== */
+  let preloadedDraws = [];
+  let drawnRows = [];
+  let activeMetric = "rd"; // "rd" | "trt"
+  let fallingDots = [];
+  let animFrameId = null;
+
+  function generateFallbackDraws(count) {
+    const rng = createRng(2026);
+    const out = [];
+    for (let i = 1; i <= count; i++) {
+      const tc = randBeta(19, 43, rng);
+      const tt = randBeta(32, 30, rng);
+      const rd = tt - tc;
+      const rr = tt / tc;
+      const or = (tt / (1 - tt)) / (tc / (1 - tc));
+      const nnt = 1 / rd;
+      out.push({ draw_id: i, theta_ctrl: tc, theta_trt: tt, rd, rr, odds_ratio: or, nnt });
+    }
+    return out;
+  }
+
+  function loadCsvDraws() {
+    return fetch("../../shared/data/bayes_m04_sampling.csv")
+      .then(function (res) {
+        if (!res.ok) throw new Error("CSV unavailable");
+        return res.text();
+      })
+      .then(function (text) {
+        const lines = text.trim().split(/\r?\n/);
+        const rows = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",");
+          if (cols.length < 11) continue;
+          rows.push({
+            draw_id: Number(cols[0]),
+            theta_ctrl: Number(cols[5]),
+            theta_trt: Number(cols[6]),
+            rd: Number(cols[7]),
+            rr: Number(cols[8]),
+            odds_ratio: Number(cols[9]),
+            nnt: Number(cols[10])
+          });
+        }
+        preloadedDraws = rows.length >= 1000 ? rows : generateFallbackDraws(4000);
+      })
+      .catch(function () {
+        preloadedDraws = generateFallbackDraws(4000);
+      });
+  }
+
+  function quantile(sorted, q) {
+    if (!sorted.length) return NaN;
+    const pos = (sorted.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    return sorted[base + 1] !== undefined
+      ? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+      : sorted[base];
+  }
+
+  function addDraws(k) {
+    const startIdx = drawnRows.length;
+    const remaining = preloadedDraws.length - startIdx;
+    const toTake = Math.min(k, remaining);
+
+    if (toTake <= 0) {
+      /* If user clicks beyond 4,000, generate additional draws seamlessly */
+      const rng = createRng(2026 + startIdx);
+      for (let i = 0; i < k; i++) {
+        const tc = randBeta(19, 43, rng);
+        const tt = randBeta(32, 30, rng);
+        const rd = tt - tc;
+        drawnRows.push({
+          draw_id: startIdx + i + 1,
+          theta_ctrl: tc,
+          theta_trt: tt,
+          rd: rd,
+          rr: tt / tc,
+          odds_ratio: (tt / (1 - tt)) / (tc / (1 - tc)),
+          nnt: 1 / rd
+        });
+      }
+    } else {
+      for (let i = 0; i < toTake; i++) {
+        drawnRows.push(preloadedDraws[startIdx + i]);
+      }
+    }
+
+    /* Spawn up to 45 falling vermilion pebbles for smooth 60fps visual feedback */
+    const visualCount = Math.min(k, 45);
+    const sliceStart = drawnRows.length - visualCount;
+    for (let i = 0; i < visualCount; i++) {
+      const row = drawnRows[sliceStart + i];
+      const val = activeMetric === "rd" ? row.rd : row.theta_trt;
+      fallingDots.push({
+        val: val,
+        progress: -i * 0.035,
+        speed: 0.055 + Math.random() * 0.03
+      });
+    }
+
+    updateStage1Readouts();
+    startDrawAnimation();
+  }
+
+  function resetDraws() {
+    drawnRows = [];
+    fallingDots = [];
+    updateStage1Readouts();
+    renderDrawMachine();
+  }
+
+  function updateStage1Readouts() {
+    const S = drawnRows.length;
+    const isRd = activeMetric === "rd";
+    const thresh = isRd ? 0.10 : 0.70;
+
+    document.getElementById("kpi-s").textContent = S.toLocaleString();
+    document.getElementById("kpi-mean-label").textContent = isRd ? "Estimated Mean (RD)" : "Estimated Mean (\u03B8_T)";
+    document.getElementById("kpi-mean-exact").textContent = isRd ? "Exact: +0.2097" : "Exact: 0.5161";
+    document.getElementById("kpi-prob-label").textContent = isRd ? "P(RD > 0.10)" : "P(\u03B8_T > 0.70)";
+
+    if (S === 0) {
+      document.getElementById("kpi-stability").textContent = "Click a Draw button above";
+      document.getElementById("kpi-mean").textContent = "\u2014";
+      document.getElementById("kpi-prob").textContent = "\u2014";
+      document.getElementById("kpi-prob-frac").textContent = "Count / S = 0 / 0";
+      document.getElementById("kpi-cri").textContent = "\u2014";
+      document.getElementById("kpi-mcse").textContent = "\u2014";
+      document.getElementById("draw-table-body").innerHTML =
+        '<tr><td colspan="8" style="text-align:center;color:#6B7280;padding:0.75rem;">Click <strong>Draw +10</strong> to populate the posterior draw table.</td></tr>';
+      return;
+    }
+
+    const vals = drawnRows.map(function (r) { return isRd ? r.rd : r.theta_trt; });
+    let sum = 0, hits = 0;
+    for (let i = 0; i < S; i++) {
+      sum += vals[i];
+      if (vals[i] > thresh) hits++;
+    }
+    const mean = sum / S;
+    let ss = 0;
+    for (let i = 0; i < S; i++) {
+      const d = vals[i] - mean;
+      ss += d * d;
+    }
+    const sd = S > 1 ? Math.sqrt(ss / (S - 1)) : 0;
+    const mcse = S > 1 ? sd / Math.sqrt(S) : 0;
+    const sorted = vals.slice().sort(function (a, b) { return a - b; });
+    const q025 = quantile(sorted, 0.025);
+    const q975 = quantile(sorted, 0.975);
+    const prob = hits / S;
+
+    document.getElementById("kpi-stability").textContent =
+      S < 200 ? "Jittery tails (S < 200)" : (S < 1000 ? "Settling (200 \u2264 S < 1,000)" : "Stable intervals (S \u2265 1,000)");
+    document.getElementById("kpi-mean").textContent = (isRd && mean >= 0 ? "+" : "") + mean.toFixed(4);
+    document.getElementById("kpi-prob").textContent = (prob * 100).toFixed(1) + "%";
+    document.getElementById("kpi-prob-frac").textContent = "Count / S = " + hits.toLocaleString() + " / " + S.toLocaleString();
+    document.getElementById("kpi-cri").textContent =
+      "[" + (isRd && q025 >= 0 ? "+" : "") + q025.toFixed(3) + ", " + (isRd && q975 >= 0 ? "+" : "") + q975.toFixed(3) + "]";
+    document.getElementById("kpi-mcse").textContent = mcse.toFixed(5);
+
+    /* Populate latest 5 draws in table */
+    const tail = drawnRows.slice(-5).reverse();
+    const rowsHtml = tail.map(function (r) {
+      const pass = r.rd > 0.10;
+      return "<tr>" +
+        "<td>#" + r.draw_id + "</td>" +
+        "<td>" + r.theta_ctrl.toFixed(3) + "</td>" +
+        "<td>" + r.theta_trt.toFixed(3) + "</td>" +
+        "<td>" + (r.rd >= 0 ? "+" : "") + r.rd.toFixed(3) + "</td>" +
+        "<td>" + r.rr.toFixed(2) + "</td>" +
+        "<td>" + r.odds_ratio.toFixed(2) + "</td>" +
+        "<td>" + (Math.abs(r.nnt) > 999 ? (r.nnt > 0 ? ">999" : "<-999") : r.nnt.toFixed(1)) + "</td>" +
+        '<td><span class="' + (pass ? "bs-pill-yes" : "bs-pill-no") + '">' + (pass ? "Yes (1)" : "No (0)") + "</span></td>" +
+      "</tr>";
+    }).join("");
+    document.getElementById("draw-table-body").innerHTML = rowsHtml;
+  }
+
+  function renderDrawMachine() {
+    const canvas = document.getElementById("canvas-draw-machine");
+    if (!canvas) return;
+    const { ctx, w, h } = setupCanvas(canvas, 330);
+    ctx.clearRect(0, 0, w, h);
+
+    const isRd = activeMetric === "rd";
+    const curve = isRd ? RD_CURVE : TRT_CURVE;
+    const thresh = isRd ? 0.10 : 0.70;
+    const pad = { l: 42, r: 20, t: 22, b: 32 };
+    const plotW = w - pad.l - pad.r;
+    const topH = Math.round((h - pad.t - pad.b) * 0.44);
+    const gapH = 22;
+    const botTop = pad.t + topH + gapH;
+    const botH = (h - pad.b) - botTop;
+
+    function xToPx(v) {
+      return pad.l + ((v - curve.xMin) / (curve.xMax - curve.xMin)) * plotW;
+    }
+
+    /* Gridlines */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    const ticks = isRd ? [-0.10, 0.0, 0.10, 0.20, 0.30, 0.40, 0.50] : [0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85];
+    ticks.forEach(function (tk) {
+      const px = xToPx(tk);
+      ctx.beginPath();
+      ctx.moveTo(px, pad.t);
+      ctx.lineTo(px, h - pad.b);
+      ctx.stroke();
+    });
+
+    /* Top Baseline (Exact Analytical Posterior) */
+    const topBase = pad.t + topH;
+    ctx.strokeStyle = "#D1D5DB";
+    ctx.beginPath();
+    ctx.moveTo(pad.l, topBase);
+    ctx.lineTo(w - pad.r, topBase);
+    ctx.stroke();
+
+    /* Shaded region above threshold under top curve */
+    ctx.save();
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < curve.xs.length; i++) {
+      if (curve.xs[i] >= thresh) {
+        const px = xToPx(curve.xs[i]);
+        const py = topBase - (curve.ys[i] / curve.maxY) * (topH - 10);
+        if (!started) {
+          ctx.moveTo(px, topBase);
+          ctx.lineTo(px, py);
+          started = true;
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+    }
+    if (started) {
+      ctx.lineTo(xToPx(curve.xMax), topBase);
+      ctx.closePath();
+      ctx.fillStyle = C.tealFill;
+      ctx.fill();
+    }
+    ctx.restore();
+
+    /* Top smooth curve outline */
+    ctx.save();
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i < curve.xs.length; i++) {
+      const px = xToPx(curve.xs[i]);
+      const py = topBase - (curve.ys[i] / curve.maxY) * (topH - 10);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* Top section label */
+    ctx.fillStyle = C.posterior;
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(
+      isRd ? "Exact Posterior Density p(RD | data)" : "Exact Posterior Density p(\u03B8_T | data)",
+      pad.l + 4, pad.t + 10
+    );
+
+    /* Bottom Baseline (Simulated Draws Histogram) */
+    const botBase = h - pad.b;
+    ctx.strokeStyle = "#D1D5DB";
+    ctx.beginPath();
+    ctx.moveTo(pad.l, botBase);
+    ctx.lineTo(w - pad.r, botBase);
+    ctx.stroke();
+
+    ctx.fillStyle = C.alert;
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(
+      "Empirical Histogram of Random Draws (S = " + drawnRows.length.toLocaleString() + ")",
+      pad.l + 4, botTop + 10
+    );
+
+    /* Histogram bins */
+    if (drawnRows.length > 0) {
+      const nBins = 42;
+      const binW = (curve.xMax - curve.xMin) / nBins;
+      const counts = new Array(nBins).fill(0);
+      let maxCount = 1;
+      for (let i = 0; i < drawnRows.length; i++) {
+        const v = isRd ? drawnRows[i].rd : drawnRows[i].theta_trt;
+        const bi = Math.floor((v - curve.xMin) / binW);
+        if (bi >= 0 && bi < nBins) {
+          counts[bi]++;
+          if (counts[bi] > maxCount) maxCount = counts[bi];
+        }
+      }
+
+      const pxBinW = plotW / nBins;
+      for (let b = 0; b < nBins; b++) {
+        if (counts[b] === 0) continue;
+        const binMid = curve.xMin + (b + 0.5) * binW;
+        const barH = (counts[b] / maxCount) * (botH - 18);
+        const bx = pad.l + b * pxBinW;
+        const by = botBase - barH;
+        ctx.fillStyle = binMid > thresh ? "rgba(0, 158, 115, 0.55)" : "rgba(213, 94, 0, 0.58)";
+        ctx.fillRect(bx + 1, by, Math.max(1, pxBinW - 2), barH);
+      }
+
+      /* Overlay ghost exact curve scaled to histogram height */
+      const totalArea = drawnRows.length * binW;
+      ctx.save();
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      for (let i = 0; i < curve.xs.length; i++) {
+        const expectedCount = curve.ys[i] * totalArea;
+        const px = xToPx(curve.xs[i]);
+        const py = botBase - Math.min(1.05, expectedCount / maxCount) * (botH - 18);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Vertical threshold line (MCID = 0.10 or 0.70) */
+    const threshPx = xToPx(thresh);
+    ctx.save();
+    ctx.strokeStyle = C.alert;
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(threshPx, pad.t);
+    ctx.lineTo(threshPx, botBase);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = C.alert;
+    ctx.font = "600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText(isRd ? "MCID = +0.10" : "Threshold = 0.70", threshPx + 5, pad.t + 22);
+
+    /* Vertical zero reference for RD */
+    if (isRd) {
+      const zeroPx = xToPx(0);
+      ctx.save();
+      ctx.strokeStyle = "#9CA3AF";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(zeroPx, pad.t);
+      ctx.lineTo(zeroPx, botBase);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Animated falling vermilion pebbles */
+    for (let i = 0; i < fallingDots.length; i++) {
+      const dot = fallingDots[i];
+      if (dot.progress < 0) continue;
+      const px = xToPx(dot.val);
+      const startY = topBase - 14;
+      const endY = botBase - 6;
+      const py = startY + dot.progress * (endY - startY);
+      ctx.fillStyle = C.alert;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    /* X-axis labels */
+    ctx.fillStyle = C.label;
+    ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ticks.forEach(function (tk) {
+      const px = xToPx(tk);
+      const lbl = isRd ? (tk > 0 ? "+" + tk.toFixed(2) : tk.toFixed(2)) : tk.toFixed(2);
+      ctx.fillText(lbl, px, h - 10);
+    });
+  }
+
+  function startDrawAnimation() {
+    if (animFrameId) return;
+    function step() {
+      let active = false;
+      for (let i = fallingDots.length - 1; i >= 0; i--) {
+        fallingDots[i].progress += fallingDots[i].speed;
+        if (fallingDots[i].progress >= 1) {
+          fallingDots.splice(i, 1);
+        } else {
+          active = true;
+        }
+      }
+      renderDrawMachine();
+      if (active) {
+        animFrameId = requestAnimationFrame(step);
+      } else {
+        animFrameId = null;
+      }
+    }
+    animFrameId = requestAnimationFrame(step);
+  }
+
+  /* ========================================================================
+     STAGE 2 — EPISTEMIC VS. POSTERIOR PREDICTIVE COMPARATOR
+     ======================================================================== */
+  let selectedNNew = 50;
+
+  function renderStage2() {
+    const aT = 32, bT = 30;
+    const pHat = aT / (aT + bT);
+    const nNew = selectedNNew;
+    const showPlugin = document.getElementById("chk-show-plugin").checked;
+
+    /* 1. Left Canvas: Parameter Posterior p(theta_T | data) */
+    {
+      const canvas = document.getElementById("canvas-epistemic");
+      const { ctx, w, h } = setupCanvas(canvas, 250);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 30, r: 16, t: 22, b: 30 };
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      const base = h - pad.b;
+
+      /* Grid & ticks 0.0 to 1.0 */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      [0.0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(function (t) {
+        const px = pad.l + t * plotW;
+        ctx.beginPath();
+        ctx.moveTo(px, pad.t);
+        ctx.lineTo(px, base);
+        ctx.stroke();
+      });
+
+      const M = 200;
+      const xs = [], ys = [];
+      let maxY = 1e-9;
+      for (let i = 1; i < M; i++) {
+        const x = i / M;
+        const y = betaPdf(x, aT, bT);
+        xs.push(x);
+        ys.push(y);
+        if (y > maxY) maxY = y;
+      }
+
+      /* Fill posterior */
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pad.l, base);
+      for (let i = 0; i < xs.length; i++) {
+        ctx.lineTo(pad.l + xs[i] * plotW, base - (ys[i] / maxY) * (plotH - 12));
+      }
+      ctx.lineTo(pad.l + plotW, base);
+      ctx.closePath();
+      ctx.fillStyle = C.tealFill;
+      ctx.fill();
+
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = pad.l + xs[i] * plotW;
+        const py = base - (ys[i] / maxY) * (plotH - 12);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      /* 60% threshold line */
+      const x60 = pad.l + 0.60 * plotW;
+      ctx.save();
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x60, pad.t);
+      ctx.lineTo(x60, base);
+      ctx.stroke();
+      ctx.restore();
+
+      /* 95% CrI bracket [0.392, 0.639] */
+      const xLo = pad.l + 0.392 * plotW;
+      const xHi = pad.l + 0.639 * plotW;
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(xLo, pad.t + 6);
+      ctx.lineTo(xHi, pad.t + 6);
+      ctx.stroke();
+
+      ctx.fillStyle = C.posterior;
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("95% CrI: [39%, 64%]", (xLo + xHi) / 2, pad.t + 19);
+
+      /* X labels */
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      [0.0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(function (t) {
+        ctx.fillText(Math.round(t * 100) + "%", pad.l + t * plotW, h - 10);
+      });
+    }
+
+    /* 2. Right Canvas: Posterior Predictive p(Y_new / n_new | data) */
+    {
+      const canvas = document.getElementById("canvas-predictive");
+      const { ctx, w, h } = setupCanvas(canvas, 250);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 30, r: 16, t: 22, b: 30 };
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      const base = h - pad.b;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      [0.0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(function (t) {
+        const px = pad.l + t * plotW;
+        ctx.beginPath();
+        ctx.moveTo(px, pad.t);
+        ctx.lineTo(px, base);
+        ctx.stroke();
+      });
+
+      const threshK = Math.ceil(0.60 * nNew);
+      let ppProb60 = 0;
+      let pluginProb60 = 0;
+
+      const ppVals = [];
+      const plugVals = [];
+      let maxP = 1e-9;
+
+      for (let k = 0; k <= nNew; k++) {
+        const pBB = betaBinomialPmf(k, nNew, aT, bT);
+        const pBin = binomPmf(k, nNew, pHat);
+        ppVals.push(pBB);
+        plugVals.push(pBin);
+        if (pBB > maxP) maxP = pBB;
+        if (showPlugin && pBin > maxP) maxP = pBin;
+        if (k >= threshK) {
+          ppProb60 += pBB;
+          pluginProb60 += pBin;
+        }
+      }
+
+      if (nNew <= 50) {
+        /* Discrete bars */
+        const barW = Math.max(2, (plotW / (nNew + 1)) * 0.78);
+        for (let k = 0; k <= nNew; k++) {
+          const prop = k / nNew;
+          const cx = pad.l + prop * plotW;
+          const bh = (ppVals[k] / maxP) * (plotH - 14);
+          ctx.fillStyle = k >= threshK ? "rgba(0, 158, 115, 0.68)" : "rgba(230, 159, 0, 0.58)";
+          ctx.fillRect(cx - barW / 2, base - bh, barW, bh);
+        }
+      } else {
+        /* Smooth density-like filled curve for n_new = 500 */
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pad.l, base);
+        for (let k = 0; k <= nNew; k += 2) {
+          ctx.lineTo(pad.l + (k / nNew) * plotW, base - (ppVals[k] / maxP) * (plotH - 14));
+        }
+        ctx.lineTo(pad.l + plotW, base);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(230, 159, 0, 0.30)";
+        ctx.fill();
+
+        /* Highlight >= 60% tail */
+        ctx.beginPath();
+        ctx.moveTo(pad.l + (threshK / nNew) * plotW, base);
+        for (let k = threshK; k <= nNew; k += 2) {
+          ctx.lineTo(pad.l + (k / nNew) * plotW, base - (ppVals[k] / maxP) * (plotH - 14));
+        }
+        ctx.lineTo(pad.l + plotW, base);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(0, 158, 115, 0.48)";
+        ctx.fill();
+
+        ctx.strokeStyle = C.likelihood;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let k = 0; k <= nNew; k += 2) {
+          const px = pad.l + (k / nNew) * plotW;
+          const py = base - (ppVals[k] / maxP) * (plotH - 14);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* Optional Naive Plug-in Overlay */
+      if (showPlugin) {
+        ctx.save();
+        ctx.strokeStyle = C.alert;
+        ctx.lineWidth = 1.9;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        const step = nNew > 100 ? 2 : 1;
+        for (let k = 0; k <= nNew; k += step) {
+          const px = pad.l + (k / nNew) * plotW;
+          const py = base - (plugVals[k] / maxP) * (plotH - 14);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* 60% threshold line */
+      const x60 = pad.l + 0.60 * plotW;
+      ctx.save();
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x60, pad.t);
+      ctx.lineTo(x60, base);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = C.alert;
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("\u2265 60% (" + threshK + "/" + nNew + ")", x60 + 4, pad.t + 11);
+
+      /* X labels */
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      [0.0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(function (t) {
+        ctx.fillText(Math.round(t * 100) + "%", pad.l + t * plotW, h - 10);
+      });
+
+      /* Exact variance & SD of Y_new / n_new */
+      const sdPP = Math.sqrt((aT * bT * (aT + bT + nNew)) / (nNew * Math.pow(aT + bT, 2) * (aT + bT + 1)));
+      const sdPlug = Math.sqrt((pHat * (1 - pHat)) / nNew);
+
+      document.getElementById("pp-panel-title").innerHTML = "Posterior Predictive p(Y<sub>new</sub>/" + nNew + " | data)";
+      document.getElementById("pp-panel-tag").textContent = "Epistemic + Aleatoric \u00B7 SD = " + (sdPP * 100).toFixed(1) + "%";
+      document.getElementById("pp-bar-question").textContent =
+        "Chance a future hospital ward of " + nNew + " patients hits \u2265 60% success (\u2265 " + threshK + " recoveries):";
+      document.getElementById("pp-bar-pct").textContent = (ppProb60 * 100).toFixed(1) + "%";
+      document.getElementById("pp-bar-fill").style.width = Math.min(100, ppProb60 * 100).toFixed(1) + "%";
+      document.getElementById("pp-bar-role").setAttribute("aria-valuenow", String(Math.round(ppProb60 * 100)));
+
+      const simNote = nNew === 50
+        ? " \u00B7 Seed-2026 1,000-trial check: <strong>235 / 1,000</strong> hit \u2265 30 and <strong>24 / 1,000</strong> hit \u2265 35."
+        : "";
+      document.getElementById("pp-bar-detail").innerHTML =
+        "Exact Beta\u2013Binomial predictive: <strong>" + (ppProb60 * 100).toFixed(1) + "%</strong> (SD = " + (sdPP * 100).toFixed(1) + "%)" + simNote;
+      document.getElementById("pp-plugin-detail").innerHTML =
+        "Naive plug-in Binomial(" + nNew + ", 0.516): <strong>" +
+        (pluginProb60 < 0.001 ? (pluginProb60 * 100).toFixed(2) : (pluginProb60 * 100).toFixed(1)) +
+        "%</strong> (SD = " + (sdPlug * 100).toFixed(1) + "%).";
+    }
+  }
+
+  /* ========================================================================
+     STAGE 4B — LIVE BREAK-IT NNT CHECK
+     ======================================================================== */
+  let breakItRun = 0;
+  function runBreakIt() {
+    breakItRun++;
+    const rng = createRng(2026 + breakItRun * 97);
+    const S = 4000;
+    const rds = new Array(S);
+    let sumRd = 0, sumNnt = 0, pos = 0, mcid = 0;
+    let minNnt = Infinity, maxNnt = -Infinity;
+    for (let i = 0; i < S; i++) {
+      const pc = randBeta(13, 19, rng);
+      const pt = randBeta(16, 16, rng);
+      const rd = pt - pc;
+      const nnt = 1 / rd;
+      rds[i] = rd;
+      sumRd += rd;
+      sumNnt += nnt;
+      if (rd > 0) pos++;
+      if (rd > 0.10) mcid++;
+      if (nnt < minNnt) minNnt = nnt;
+      if (nnt > maxNnt) maxNnt = nnt;
+    }
+    rds.sort(function (a, b) { return a - b; });
+    const lo = quantile(rds, 0.025);
+    const hi = quantile(rds, 0.975);
+    const meanRd = sumRd / S;
+    const meanNnt = sumNnt / S;
+
+    document.getElementById("breakit-output").textContent =
+      "Run #" + breakItRun + " (Pilot Trial: Control 12/30 vs Treatment 15/30, S = 4,000)\n" +
+      "-------------------------------------------------------------------\n" +
+      "BROKEN mean(1 / RD)  = " + (meanNnt >= 0 ? "+" : "") + meanNnt.toFixed(1) +
+      "   [min = " + minNnt.toFixed(1) + ", max = +" + maxNnt.toFixed(1) + "]  <-- Unstable!\n" +
+      "CLEAN  RD mean       = " + (meanRd >= 0 ? "+" : "") + meanRd.toFixed(3) +
+      "  (95% CrI: [" + (lo >= 0 ? "+" : "") + lo.toFixed(3) + ", " + (hi >= 0 ? "+" : "") + hi.toFixed(3) + "])\n" +
+      "CLEAN  P(RD > 0)     = " + ((pos / S) * 100).toFixed(1) + "%   |   P(RD > 0.10) = " + ((mcid / S) * 100).toFixed(1) + "%";
+  }
+
+  /* ========================================================================
+     WIRE EVENTS & INITIALIZE
+     ======================================================================== */
+  document.getElementById("btn-draw-10").addEventListener("click", function () { addDraws(10); });
+  document.getElementById("btn-draw-100").addEventListener("click", function () { addDraws(100); });
+  document.getElementById("btn-draw-2000").addEventListener("click", function () { addDraws(2000); });
+  document.getElementById("btn-draw-reset").addEventListener("click", resetDraws);
+
+  document.getElementById("btn-metric-rd").addEventListener("click", function () {
+    activeMetric = "rd";
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("btn-metric-trt").setAttribute("aria-pressed", "false");
+    updateStage1Readouts();
+    renderDrawMachine();
+  });
+
+  document.getElementById("btn-metric-trt").addEventListener("click", function () {
+    activeMetric = "trt";
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("btn-metric-rd").setAttribute("aria-pressed", "false");
+    updateStage1Readouts();
+    renderDrawMachine();
+  });
+
+  document.querySelectorAll("[data-nnew]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectedNNew = Number(btn.dataset.nnew);
+      document.querySelectorAll("[data-nnew]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderStage2();
+    });
+  });
+
+  document.getElementById("chk-show-plugin").addEventListener("change", renderStage2);
+  document.getElementById("btn-run-breakit").addEventListener("click", runBreakIt);
+
+  window.addEventListener("resize", function () {
+    renderDrawMachine();
+    renderStage2();
+  });
+
+  loadCsvDraws().then(function () {
+    /* Seed initial visual state with 100 draws so the Hero Graphic is alive on load */
+    addDraws(100);
+    renderStage2();
+    runBreakIt();
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

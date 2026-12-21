@@ -1,0 +1,17 @@
+{
+  "index.qmd": {
+    "index.html": "5d1d94dd"
+  },
+  "modules/01-garden-of-forking-data/index.qmd": {
+    "index.html": "bfeb884c"
+  },
+  "modules/03-reading-the-posterior/index.qmd": {
+    "index.html": "91253a8b"
+  },
+  "modules/04-sampling-from-the-posterior/index.qmd": {
+    "index.html": "569f8dd8"
+  },
+  "modules/02-tug-of-war-conjugate-grid/index.qmd": {
+    "index.html": "f3c53ad0"
+  }
+}

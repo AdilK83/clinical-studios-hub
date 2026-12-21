@@ -1,0 +1,679 @@
+---
+title: "Bayesian Thinking & Modeling Studio"
+pagetitle: "Bayesian Thinking & Modeling Studio"
+toc: false
+title-block-style: none
+---
+
+```{=html}
+<header class="bs-hero">
+  <div class="bs-eyebrow">16-Module Visual-First Course · R &amp; Python · Zero Backend</div>
+  <h1 class="bs-hero-title">Bayesian Thinking &amp; Modeling Studio</h1>
+  <p class="bs-hero-lead">
+    A self-contained, story-first interactive curriculum bridging intuitive probability counting and full hierarchical Bayesian inference. Every module opens with a live visual experiment, builds plain-English clinical intuition before introducing algebra, and pairs exact derivations with browser-executable R and Python code.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Data / Warnings (#D55E00)</span>
+  </div>
+</header>
+```
+
+## 1. Visual Grammar Legend
+
+Every figure across all 16 modules uses one locked color and stroke grammar derived from the colorblind-safe Okabe–Ito palette. Move either slider below to watch how prior belief and observed clinical data combine into a posterior distribution in real time.
+
+```{=html}
+<section aria-label="Interactive visual grammar demonstration">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="vg-prior-mean">Prior expected response rate</label>
+        <span class="bs-control-val" id="vg-prior-val">30% (Beta 3, 7)</span>
+      </div>
+      <input type="range" id="vg-prior-mean" min="10" max="90" step="5" value="30" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="vg-obs-k">Observed responders (out of n = 20)</label>
+        <span class="bs-control-val" id="vg-obs-val">k = 13 (65%)</span>
+      </div>
+      <input type="range" id="vg-obs-k" min="0" max="20" step="1" value="13" />
+    </div>
+  </div>
+
+  <div class="bs-grammar-grid">
+    <div class="bs-grammar-card">
+      <div class="bs-grammar-head">
+        <span class="bs-grammar-name">Prior</span>
+        <span class="bs-grammar-hex">#56B4E9 · dashed</span>
+      </div>
+      <canvas id="canvas-prior" class="bs-grammar-canvas" aria-label="Prior distribution curve"></canvas>
+      <p class="bs-grammar-desc">Plausibility assigned to each parameter value before seeing the current dataset.</p>
+    </div>
+
+    <div class="bs-grammar-card">
+      <div class="bs-grammar-head">
+        <span class="bs-grammar-name">Likelihood</span>
+        <span class="bs-grammar-hex">#E69F00 · solid</span>
+      </div>
+      <canvas id="canvas-likelihood" class="bs-grammar-canvas" aria-label="Likelihood curve"></canvas>
+      <p class="bs-grammar-desc">Relative support that the observed data provide across candidate parameter values.</p>
+    </div>
+
+    <div class="bs-grammar-card">
+      <div class="bs-grammar-head">
+        <span class="bs-grammar-name">Posterior</span>
+        <span class="bs-grammar-hex">#0072B2 · #009E73 fill</span>
+      </div>
+      <canvas id="canvas-posterior" class="bs-grammar-canvas" aria-label="Posterior distribution curve"></canvas>
+      <p class="bs-grammar-desc" id="vg-post-caption">Compromise between prior and data, weighted by their respective sample sizes.</p>
+    </div>
+
+    <div class="bs-grammar-card">
+      <div class="bs-grammar-head">
+        <span class="bs-grammar-name">Data &amp; Warnings</span>
+        <span class="bs-grammar-hex">#D55E00 · vermilion</span>
+      </div>
+      <canvas id="canvas-alert" class="bs-grammar-canvas" aria-label="Observed data and prior-data conflict indicator"></canvas>
+      <p class="bs-grammar-desc" id="vg-alert-caption">Observed summary ticks, tail conflicts, and MCMC divergent transitions.</p>
+    </div>
+  </div>
+</section>
+```
+
+## 2. Quick Diagnostic Self-Placement
+
+Answer three short questions to jump directly to the track that matches your current background.
+
+```{=html}
+<section class="bs-diag-box" aria-label="Self-placement diagnostic">
+  <div class="bs-diag-list">
+    <div class="bs-diag-item">
+      <span class="bs-diag-q"><strong>Q1</strong>Can you compute a Beta–Binomial or Normal–Normal conjugate update and interpret the posterior as a precision-weighted average?</span>
+      <div class="bs-yn-group" role="group" aria-label="Question 1 answer">
+        <button type="button" class="bs-yn-btn" data-q="q1" data-val="yes" aria-pressed="false">Yes</button>
+        <button type="button" class="bs-yn-btn" data-q="q1" data-val="no" aria-pressed="false">No</button>
+      </div>
+    </div>
+
+    <div class="bs-diag-item">
+      <span class="bs-diag-q"><strong>Q2</strong>Have you fit Bayesian regression models (linear, logistic, or Poisson) and evaluated prior and posterior predictive checks?</span>
+      <div class="bs-yn-group" role="group" aria-label="Question 2 answer">
+        <button type="button" class="bs-yn-btn" data-q="q2" data-val="yes" aria-pressed="false">Yes</button>
+        <button type="button" class="bs-yn-btn" data-q="q2" data-val="no" aria-pressed="false">No</button>
+      </div>
+    </div>
+
+    <div class="bs-diag-item">
+      <span class="bs-diag-q"><strong>Q3</strong>Do you routinely diagnose Hamiltonian Monte Carlo chains using rank-normalized R-hat, bulk/tail ESS, and non-centered parameterizations?</span>
+      <div class="bs-yn-group" role="group" aria-label="Question 3 answer">
+        <button type="button" class="bs-yn-btn" data-q="q3" data-val="yes" aria-pressed="false">Yes</button>
+        <button type="button" class="bs-yn-btn" data-q="q3" data-val="no" aria-pressed="false">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-diag-result" id="diag-result" role="status" aria-live="polite">
+    <div class="bs-diag-result-title" id="diag-title">Select Yes or No above to see your recommended starting track.</div>
+    <p class="bs-diag-result-body" id="diag-body">
+      Beginners with no prior Bayesian background should start at Track I (Module 01); clinicians with regression experience may enter at Track II; fellows comfortable with regression and sampling can jump straight to Track III or Track IV.
+    </p>
+  </div>
+</section>
+```
+
+## 3. Four-Track Progression Map
+
+The curriculum spans 16 modules organized into four progressive tracks. Each module is self-contained: Stages 1–2 require zero calculus, while Stages 3–6 deliver full derivations, boundary edge cases, and reproducible R and Python implementations using deterministic seed-2026 datasets.
+
+```{=html}
+<section class="bs-track-section" id="track-1" aria-labelledby="track-1-heading">
+  <div class="bs-track-header">
+    <div class="bs-track-title-group">
+      <span class="bs-track-num">Track I · Modules 01–04</span>
+      <h3 class="bs-track-title" id="track-1-heading">Counting &amp; Updating</h3>
+    </div>
+    <span class="bs-entry-badge bs-entry--beginner">Beginner Entry</span>
+  </div>
+  <div class="bs-module-grid">
+    <a class="bs-module-card bs-module-card--link" href="modules/01-garden-of-forking-data/index.html">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M01</span>
+        <span class="bs-status bs-status--live">Live</span>
+      </div>
+      <div class="bs-module-name">Garden of Forking Data &amp; Counting</div>
+      <p class="bs-module-desc">Plausibility as counting paths consistent with observed clinical data, without calculus.</p>
+    </a>
+    <a class="bs-module-card-link" href="modules/02-tug-of-war-conjugate-grid/index.html">
+      <article class="bs-module-card">
+        <div class="bs-module-top">
+          <span class="bs-module-code">M02</span>
+          <span class="bs-status bs-status--live">Live</span>
+        </div>
+        <div class="bs-module-name">The Tug-of-War: Conjugate Priors &amp; Grid Approximation</div>
+        <p class="bs-module-desc">Prior–likelihood negotiation across Beta–Binomial, Gamma–Poisson, and Normal–Normal families, grid resolution, and log-odds transformation traps.</p>
+      </article>
+    </a>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M03</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Gamma–Poisson &amp; Normal–Normal</div>
+      <p class="bs-module-desc">Event-rate updating, continuous measurements, and precision-weighted pooling intuition.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M04</span>
+        <span class="bs-status bs-status--live">Live</span>
+      </div>
+      <div class="bs-module-name"><a href="modules/04-sampling-from-the-posterior/index.html">Sampling from the Posterior</a></div>
+      <p class="bs-module-desc">Turning curves into simulated futures: Monte Carlo draws, derived estimands (RD, RR, OR, NNT), MCSE, and posterior predictive checks.</p>
+    </article>
+  </div>
+</section>
+
+<section class="bs-track-section" id="track-2" aria-labelledby="track-2-heading">
+  <div class="bs-track-header">
+    <div class="bs-track-title-group">
+      <span class="bs-track-num">Track II · Modules 05–08</span>
+      <h3 class="bs-track-title" id="track-2-heading">Generative Regression</h3>
+    </div>
+    <span class="bs-entry-badge bs-entry--practitioner">Practitioner Entry</span>
+  </div>
+  <div class="bs-module-grid">
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M05</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Linear Models &amp; Prior Predictive Checks</div>
+      <p class="bs-module-desc">Writing models as data-generating stories and checking whether priors imply plausible physiology.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M06</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Posterior Predictive Checks &amp; Calibration</div>
+      <p class="bs-module-desc">Simulating replicated cohorts from the posterior to detect misfit, skew, and outliers.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M07</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">GLMs: Logistic, Poisson &amp; Overdispersion</div>
+      <p class="bs-module-desc">Link functions, weakly informative log-odds priors, and Negative Binomial count models.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M08</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Confounding, Colliders &amp; Conditioning</div>
+      <p class="bs-module-desc">Connecting causal DAGs to Bayesian regression adjustment and post-treatment bias.</p>
+    </article>
+  </div>
+</section>
+
+<section class="bs-track-section" id="track-3" aria-labelledby="track-3-heading">
+  <div class="bs-track-header">
+    <div class="bs-track-title-group">
+      <span class="bs-track-num">Track III · Modules 09–12</span>
+      <h3 class="bs-track-title" id="track-3-heading">Inside MCMC</h3>
+    </div>
+    <span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
+  </div>
+  <div class="bs-module-grid">
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M09</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Metropolis–Hastings &amp; Gibbs Geometry</div>
+      <p class="bs-module-desc">Interactive random-walk proposals, acceptance rates, and why correlation stalls Gibbs samplers.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M10</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Hamiltonian Monte Carlo &amp; NUTS</div>
+      <p class="bs-module-desc">Leapfrog integration, momentum trajectories, and why gradient geometry scales to high dimensions.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M11</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Neal's Funnel &amp; Divergent Transitions</div>
+      <p class="bs-module-desc">Visualizing step-size failures in hierarchical necks and fixing them via non-centered reparameterization.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M12</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Rank-Normalized R-hat, ESS &amp; SBC</div>
+      <p class="bs-module-desc">Modern convergence diagnostics, rank histograms, and Simulation-Based Calibration.</p>
+    </article>
+  </div>
+</section>
+
+<section class="bs-track-section" id="track-4" aria-labelledby="track-4-heading">
+  <div class="bs-track-header">
+    <div class="bs-track-title-group">
+      <span class="bs-track-num">Track IV · Modules 13–16</span>
+      <h3 class="bs-track-title" id="track-4-heading">Hierarchy &amp; Decisions</h3>
+    </div>
+    <span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
+  </div>
+  <div class="bs-module-grid">
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M13</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Hierarchical Shrinkage &amp; Partial Pooling</div>
+      <p class="bs-module-desc">Borrowing strength across clinical centers while respecting small-sample uncertainty.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M14</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Model Comparison: WAIC &amp; PSIS-LOO</div>
+      <p class="bs-module-desc">Out-of-sample predictive accuracy, importance-sampling Pareto-k warnings, and model stacking.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M15</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Bayesian Latent Class Analysis (BLCA)</div>
+      <p class="bs-module-desc">Estimating diagnostic sensitivity and specificity without an error-free reference standard.</p>
+    </article>
+    <article class="bs-module-card">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M16</span>
+        <span class="bs-status bs-status--planned">Planned</span>
+      </div>
+      <div class="bs-module-name">Decision Theory &amp; Adaptive Stopping</div>
+      <p class="bs-module-desc">Asymmetric clinical loss functions, expected utility maximization, and Bayesian trial stopping rules.</p>
+    </article>
+  </div>
+</section>
+```
+
+## 4. Pedagogical Design
+
+Every module follows the same five-step sequence so learners can move seamlessly between visual intuition and formal computation:
+
+- **Interactive visual experiment first:** manipulate parameters directly on a 60 fps canvas before reading equations.
+- **Plain-English clinical intuition:** anchor the statistical idea in a concrete medical or laboratory scenario.
+- **One-sentence intuition before algebra:** explain what each mathematical step accomplishes prior to showing symbols.
+- **Exact derivations:** present complete multi-line mathematics with explicit boundary conditions and edge cases.
+- **Runnable R and Python tabsets:** reproduce every figure and table client-side with deterministic seed-2026 datasets.
+
+## References
+
+1. McElreath R. *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. CRC Press; 2020.
+2. Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. *Bayesian Data Analysis*. 3rd ed. CRC Press; 2013.
+3. Vehtari A, Gelman A, Simpson D, Carpenter B, Bürkner PC. Rank-normalization, folding, and localization: An improved $\widehat{R}$ for assessing convergence of MCMC. *Bayesian Analysis*. 2021;16(2):667–718.
+4. Okabe M, Ito K. Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people. J*FLY; 2008.
+
+```{=html}
+<script>
+(function () {
+  "use strict";
+
+  const COLORS = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    tealFill: "rgba(0, 158, 115, 0.22)",
+    blueFill: "rgba(0, 114, 178, 0.14)",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Log-gamma via Lanczos approximation for exact Beta PDF evaluation */
+  function logGamma(z) {
+    const g = 7;
+    const p = [
+      0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) {
+      return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    }
+    z -= 1;
+    let x = p[0];
+    for (let i = 1; i < g + 2; i++) {
+      x += p[i] / (z + i);
+    }
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function betaPdf(x, a, b) {
+    if (x <= 0 || x >= 1) return 0;
+    const logB = logGamma(a) + logGamma(b) - logGamma(a + b);
+    return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - logB);
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(180, Math.round(rect.width));
+    const h = Math.max(84, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawAxes(ctx, w, h, pad) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+
+    /* Baseline and subtle midline */
+    ctx.beginPath();
+    ctx.moveTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.moveTo(pad.l + (w - pad.l - pad.r) * 0.5, pad.t);
+    ctx.lineTo(pad.l + (w - pad.l - pad.r) * 0.5, h - pad.b);
+    ctx.stroke();
+
+    ctx.fillStyle = COLORS.label;
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("0.0", pad.l, h - 3);
+    ctx.textAlign = "center";
+    ctx.fillText("0.5", pad.l + (w - pad.l - pad.r) * 0.5, h - 3);
+    ctx.textAlign = "right";
+    ctx.fillText("1.0", w - pad.r, h - 3);
+  }
+
+  function renderVisualGrammar() {
+    const priorPct = Number(document.getElementById("vg-prior-mean").value);
+    const k = Number(document.getElementById("vg-obs-k").value);
+    const n = 20;
+
+    const priorStrength = 10;
+    const a0 = (priorPct / 100) * priorStrength;
+    const b0 = priorStrength - a0;
+    const aPost = a0 + k;
+    const bPost = b0 + (n - k);
+
+    const pObs = k / n;
+    const postMean = aPost / (aPost + bPost);
+
+    document.getElementById("vg-prior-val").textContent =
+      priorPct + "% (Beta " + a0.toFixed(1) + ", " + b0.toFixed(1) + ")";
+    document.getElementById("vg-obs-val").textContent =
+      "k = " + k + " (" + Math.round(pObs * 100) + "%)";
+    document.getElementById("vg-post-caption").textContent =
+      "Posterior mean: " + (postMean * 100).toFixed(1) + "% — compromise between prior (" +
+      priorPct + "%) and data (" + Math.round(pObs * 100) + "%).";
+
+    const N = 160;
+    const xs = [];
+    const priorY = [];
+    const likY = [];
+    const postY = [];
+
+    let maxPrior = 1e-9, maxLik = 1e-9, maxPost = 1e-9;
+    for (let i = 1; i < N; i++) {
+      const x = i / N;
+      xs.push(x);
+      const yp = betaPdf(x, a0, b0);
+      const yl = Math.exp(k * Math.log(x) + (n - k) * Math.log(1 - x));
+      const yq = betaPdf(x, aPost, bPost);
+      priorY.push(yp);
+      likY.push(yl);
+      postY.push(yq);
+      if (yp > maxPrior) maxPrior = yp;
+      if (yl > maxLik) maxLik = yl;
+      if (yq > maxPost) maxPost = yq;
+    }
+
+    const pad = { l: 8, r: 8, t: 10, b: 16 };
+
+    /* 1. Prior Canvas */
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-prior"));
+      drawAxes(ctx, w, h, pad);
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      ctx.save();
+      ctx.strokeStyle = COLORS.prior;
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = pad.l + xs[i] * plotW;
+        const py = pad.t + plotH * (1 - (priorY[i] / maxPrior) * 0.9);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* 2. Likelihood Canvas */
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-likelihood"));
+      drawAxes(ctx, w, h, pad);
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      ctx.save();
+      ctx.strokeStyle = COLORS.likelihood;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = pad.l + xs[i] * plotW;
+        const py = pad.t + plotH * (1 - (likY[i] / maxLik) * 0.9);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* 3. Posterior Canvas (filled area + faint prior/likelihood context) */
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-posterior"));
+      drawAxes(ctx, w, h, pad);
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      /* Subtle ghost prior */
+      ctx.save();
+      ctx.strokeStyle = "rgba(86, 180, 233, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = pad.l + xs[i] * plotW;
+        const py = pad.t + plotH * (1 - (priorY[i] / maxPost) * 0.9);
+        if (i === 0) ctx.moveTo(px, Math.max(pad.t, py));
+        else ctx.lineTo(px, Math.max(pad.t, py));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      /* Filled posterior area */
+      const grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
+      grad.addColorStop(0, "rgba(0, 158, 115, 0.28)");
+      grad.addColorStop(1, "rgba(0, 114, 178, 0.08)");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pad.l, h - pad.b);
+      for (let i = 0; i < xs.length; i++) {
+        const px = pad.l + xs[i] * plotW;
+        const py = pad.t + plotH * (1 - (postY[i] / maxPost) * 0.9);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(w - pad.r, h - pad.b);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = COLORS.posterior;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = pad.l + xs[i] * plotW;
+        const py = pad.t + plotH * (1 - (postY[i] / maxPost) * 0.9);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* 4. Observed Data & Conflict Warning Canvas */
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-alert"));
+      drawAxes(ctx, w, h, pad);
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      const obsX = pad.l + pObs * plotW;
+      const priorMeanX = pad.l + (priorPct / 100) * plotW;
+      const priorSd = Math.sqrt((a0 * b0) / (Math.pow(a0 + b0, 2) * (a0 + b0 + 1)));
+      const zConflict = Math.abs(pObs - priorPct / 100) / priorSd;
+
+      /* Subtle prior reference tick */
+      ctx.save();
+      ctx.strokeStyle = COLORS.prior;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(priorMeanX, pad.t + 8);
+      ctx.lineTo(priorMeanX, h - pad.b);
+      ctx.stroke();
+      ctx.restore();
+
+      /* Observed rate vermilion stem + dot */
+      ctx.save();
+      ctx.strokeStyle = COLORS.alert;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(obsX, pad.t + 16);
+      ctx.lineTo(obsX, h - pad.b);
+      ctx.stroke();
+
+      ctx.fillStyle = COLORS.alert;
+      ctx.beginPath();
+      ctx.arc(obsX, pad.t + 14, 4.5, 0, 2 * Math.PI);
+      ctx.fill();
+
+      /* Warning badge inside canvas if prior-data discrepancy > 2 SD */
+      ctx.font = "600 10px Inter, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      if (zConflict >= 2.0) {
+        ctx.fillStyle = COLORS.alert;
+        ctx.fillText("Prior-data conflict (" + zConflict.toFixed(1) + " SD)", pad.l + 2, pad.t + 9);
+        document.getElementById("vg-alert-caption").textContent =
+          "Prior-data tension detected (" + zConflict.toFixed(1) + " prior SD apart). Vermilion flags anomalies and divergences.";
+      } else {
+        ctx.fillStyle = COLORS.label;
+        ctx.fillText("Observed rate = " + Math.round(pObs * 100) + "%", pad.l + 2, pad.t + 9);
+        document.getElementById("vg-alert-caption").textContent =
+          "Observed data align with prior support (" + zConflict.toFixed(1) + " SD). Vermilion marks observed points and warnings.";
+      }
+      ctx.restore();
+    }
+  }
+
+  /* Wire sliders + resize */
+  const priorSlider = document.getElementById("vg-prior-mean");
+  const obsSlider = document.getElementById("vg-obs-k");
+  if (priorSlider && obsSlider) {
+    priorSlider.addEventListener("input", renderVisualGrammar);
+    obsSlider.addEventListener("input", renderVisualGrammar);
+    window.addEventListener("resize", renderVisualGrammar);
+    renderVisualGrammar();
+  }
+
+  /* Diagnostic Self-Placement Logic */
+  const answers = { q1: null, q2: null, q3: null };
+  const buttons = document.querySelectorAll(".bs-yn-btn");
+
+  function updatePlacement() {
+    const titleEl = document.getElementById("diag-title");
+    const bodyEl = document.getElementById("diag-body");
+    document.querySelectorAll(".bs-track-section").forEach(function (sec) {
+      sec.classList.remove("is-recommended");
+    });
+
+    if (answers.q1 === null && answers.q2 === null && answers.q3 === null) {
+      return;
+    }
+
+    let recTrack = "track-1";
+    let heading = "";
+    let guidance = "";
+
+    if (answers.q1 === "no") {
+      recTrack = "track-1";
+      heading = "Recommended start: Track I — Counting & Updating (Module 01)";
+      guidance = "Begin with plausibility counting and Beta–Binomial grid updating. No calculus is assumed in Stages 1–2.";
+    } else if (answers.q1 === "yes" && answers.q2 === "no") {
+      recTrack = "track-2";
+      heading = "Recommended start: Track II — Generative Regression (Module 05)";
+      guidance = "You already grasp conjugate updating. Start with generative linear models, prior predictive checks, and GLMs.";
+    } else if (answers.q1 === "yes" && answers.q2 === "yes" && answers.q3 === "no") {
+      recTrack = "track-3";
+      heading = "Recommended start: Track III — Inside MCMC (Module 09)";
+      guidance = "Move directly to sampling geometry, HMC/NUTS leapfrog dynamics, Neal's funnel, and rank-normalized diagnostics.";
+    } else if (answers.q1 === "yes" && answers.q2 === "yes" && answers.q3 === "yes") {
+      recTrack = "track-4";
+      heading = "Recommended start: Track IV — Hierarchy & Decisions (Module 13)";
+      guidance = "Jump straight to partial pooling across clinical centers, PSIS-LOO, Bayesian latent class analysis, and decision theory.";
+    } else {
+      /* Partial answers (e.g., Q2 or Q3 answered before Q1) */
+      titleEl.textContent = "Answer Q1 through Q3 to complete your placement.";
+      bodyEl.textContent = "Your recommended track will highlight below once the earlier prerequisites are selected.";
+      return;
+    }
+
+    const targetSec = document.getElementById(recTrack);
+    if (targetSec) {
+      targetSec.classList.add("is-recommended");
+    }
+
+    titleEl.innerHTML = heading + ' · <a href="#' + recTrack + '">Jump to track ↓</a>';
+    bodyEl.textContent = guidance;
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const q = btn.dataset.q;
+      const val = btn.dataset.val;
+      answers[q] = val;
+      document.querySelectorAll('.bs-yn-btn[data-q="' + q + '"]').forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.val === val));
+      });
+      updatePlacement();
+    });
+  });
+})();
+</script>
+```

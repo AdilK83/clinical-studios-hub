@@ -308,9 +308,8 @@ Both tabs below load `shared/data/bayes_m16_decision_monitoring.csv` (determinis
 
 ::: {.panel-tabset}
 
-### R (`{webr-r}`)
-
-```{webr-r}
+### R
+```r
 # Load deterministic seed-2026 Module 16 dataset (with standalone fallback)
 csv_path <- "../../shared/data/bayes_m16_decision_monitoring.csv"
 if (file.exists(csv_path)) {
@@ -391,7 +390,14 @@ for (i in seq_len(nrow(profiles))) {
 
 #### "Break It" Cell: Aggressive Early Stopping Under a Null Drug (R)
 
-```{webr-r}
+```r
+# Self-contained guard so this cell runs standalone
+if (!exists("beta_diff_prob")) {
+  beta_diff_prob <- function(a1, b1, a2, b2, delta = 0, S = 2000L) {
+    mean(rbeta(S, a1, b1) - rbeta(S, a2, b2) > delta)
+  }
+}
+
 # Simulate 500 trials of a COMPLETELY NULL drug (p_ctrl = p_trt = 0.40)
 # Compare:
 #   (A) Over-aggressive early rule: stop & declare efficacy if P(RD > 0) > 0.90 at n = 30, 60, 120, 180, 240, 300
@@ -432,9 +438,8 @@ cat(sprintf("Calibrated rule P(RD>0) > 0.975 at N=300        : %5.1f%% false pos
             100 * false_pos_calibrated / n_trials))
 ```
 
-### Python (`{pyodide-python}`)
-
-```{pyodide-python}
+### Python
+```python
 import csv, math, random
 from pathlib import Path
 
@@ -512,7 +517,15 @@ for name, l_fn, l_fp in profiles:
 
 #### "Break It" Cell: Aggressive Early Stopping Under a Null Drug (Python)
 
-```{pyodide-python}
+```python
+import random
+
+# Self-contained guard so this cell runs standalone
+if "beta_diff_prob" not in globals():
+    def beta_diff_prob(a1, b1, a2, b2, delta=0.0, S=1500):
+        _r = random.Random(int(a1 * 1009 + b1 * 37 + a2 * 13 + b2))
+        return sum(1 for _ in range(S) if (_r.betavariate(a1, b1) - _r.betavariate(a2, b2)) > delta) / S
+
 rng = random.Random(2026)
 n_trials = 500
 looks_arm = [15, 30, 60, 90, 120, 150]  # total n = 30, 60, 120, 180, 240, 300
@@ -552,6 +565,16 @@ print(f"Aggressive peeking P(RD>0) > 0.90 (n=30..300)   : {100*fp_aggressive/n_t
 print(f"Calibrated rule P(RD>0) > 0.975 at N=300        : {100*fp_calibrated/n_trials:5.1f}% false positives  (target ~2.5%)")
 ```
 
+:::
+
+---
+
+::: {.callout-tip}
+### Capstone Bridge: Bayesian Dynamic Borrowing (Power & RMAP Priors) & Assurance
+When designing Phase II/III adaptive trials with historical control data or external registries (aligned with **FDA 2019 Adaptive Designs** and **FDA 2026 Draft Guidance on Bayesian Methodology in Clinical Trials**):
+
+- **Power Priors & Robust Meta-Analytic Predictive (RMAP) Priors:** Never pool historical controls naively ($w = 1$). Use a **Robust MAP prior**—a mixture $(1 - w_{	ext{rob}})\,\text{MAP}(\theta) + w_{	ext{rob}}\,\text{Vague}(\theta)$ (typically $w_{	ext{rob}} \in [0.10, 0.25]$)—so borrowing automatically discounts itself (*dynamic borrowing*) whenever the concurrent control arm drifts from historical outcomes.
+- **Bayesian Assurance (Hybrid Prior-Averaged Power):** Classical power conditions on a single optimistic point estimate $\theta = \theta_{\text{target}}$. **Bayesian assurance** integrates the trial's probability of success across your realistic pre-trial prior $\theta \sim p_{\text{design}}(\theta)$, exposing over-optimistic sample sizes before enrollment begins.
 :::
 
 ---
@@ -637,8 +660,8 @@ You are serving as the statistical reviewer for a high-impact clinical journal e
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html#track-4">&larr; Back to Track IV: Hierarchy &amp; Decisions</a>
-  <a href="../../index.html">Bayesian Studio Hub &rarr;</a>
+  <a href="../15-imperfect-data-latent-classes/index.html">&larr; M15 · Imperfect Data & Latent Classes</a>
+  <a href="../../index.html">Studio Hub &rarr;</a>
 </nav>
 
 <script>

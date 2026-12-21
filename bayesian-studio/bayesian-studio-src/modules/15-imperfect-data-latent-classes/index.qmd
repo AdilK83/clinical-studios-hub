@@ -562,14 +562,14 @@ For our cohort ($Se_1 = 0.86, Se_2 = 0.80$), the upper Fréchet bound is $0.80 -
 **Four Non-Negotiable Safeguards for Fellow-Level Imperfect-Data Models:**
 
 1. **Identifiability Degrees of Freedom ($P(2^K - 1) \ge \text{params}$):** A $K$-test study across $P$ populations with distinct prevalences supplies $P(2^K - 1)$ independent cell proportions. Our 2-population, 3-test cohort gives $2 \times (2^3 - 1) = 14\text{ df}$ to estimate $9$ parameters ($\pi_1, \pi_2, Se_{1..3}, Sp_{1..3}, \rho_{12 \mid D+}$)—comfortably identifiable! By contrast, a 1-population, 3-test study has only $7\text{ df}$ for $8$ dependent-BLCA parameters and *cannot* be identified without strong informative priors.
-2. **Label-Switching Constraints ($Se_k + Sp_k > 1$):** Every latent class likelihood is mathematically symmetric under flipping the label $D \leftrightarrow 1 - D$ (which swaps $\pi \leftrightarrow 1-\pi$ and $Se_k \leftrightarrow 1 - Sp_k$). Always enforce $Se_k + Sp_k > 1$ (tests perform better than a coin flip) or anchor one test's specificity via an informative prior.
-3. **MNAR Selection Models:** If missingness $M_i$ depends directly on the unobserved value $X_i$ itself (e.g., patients with the most extreme biomarker values die before phlebotomy), MAR fails. You must add an explicit selection sub-model $P(M_i = 1 \mid X_i, Z_i) = \text{logit}^{-1}(\psi_0 + \psi_1 X_i + \psi_2 Z_i)$ and run tipping-point sensitivity analyses across plausible $\psi_1$ values.
-4. **STARD-BLCM Target Definition (Kostoulas et al. 2017):** BLCA estimates accuracy against the **latent class jointly defined by the assays in the panel** (*latent infection / target-positive state*), not necessarily *microbiologically confirmed disease*. In clinical manuscripts, BLCA complements—never blindly replaces—strict non-incorporating Composite Reference Standard (`CRS`) reporting.
+2. **Label-Switching Constraints (Truncate `Sp > 0.5`, Never `Se > 0.5`):** Every latent class likelihood is mathematically symmetric under flipping the label $D \leftrightarrow 1 - D$ (which swaps $\pi \leftrightarrow 1-\pi$ and $Se_k \leftrightarrow 1 - Sp_k$). For paucibacillary or early-phase assays (e.g., AFB smear, Urine LF-LAM, blood culture in invasive candidiasis), true sensitivity can legitimately sit below `50%`, so truncating `Se > 0.5` causes severe boundary bias. Instead enforce `Sp > 0.5` (or $Se_k + Sp_k > 1$) and anchor one high-specificity reference assay with an informative prior.
+3. **MNAR Selection Models & Cost-Saving Factored-MAR Verification:** If missingness $M_i$ depends on the unobserved value $X_i$ itself, add an explicit selection sub-model and tipping-point sensitivity analysis. Conversely, if an expensive 3rd assay $T_3$ (e.g., PCR/QBC) is run on **100% of $(T_1, T_2)$ discordants plus a random 20%–25% sample of concordants**, verification is MAR given $(T_1, T_2)$ and the exact likelihood factors cleanly into $\prod P(T_{1i}, T_{2i}) \times \prod_{V_i=1} P(T_{3i} \mid T_{1i}, T_{2i})$.
+4. **STARD-BLCM Target Definition & Regulatory PPA/NPA Rule (FDA 2007 / CLSI EP12-Ed3):** BLCA estimates accuracy against the **latent class jointly defined by the assays in the panel** (*latent infection / target-positive state*), not necessarily *microbiologically confirmed disease*. Whenever reporting raw $2 \times 2$ agreement against a single imperfect comparator (without BLCA), regulatory standards (**FDA 2007**, **CLSI EP12-Ed3**) mandate labeling those proportions **Positive Percent Agreement (PPA)** and **Negative Percent Agreement (NPA)** rather than sensitivity and specificity.
 :::
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
@@ -581,11 +581,10 @@ Run the exact seed-2026 workflow on `shared/data/bayes_m15_imperfect_data.csv`: 
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Load deterministic seed-2026 imperfect-data archive
-dat <- read.csv("shared/data/bayes_m15_imperfect_data.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m15_imperfect_data.csv")) "shared/data/bayes_m15_imperfect_data.csv" else "../../shared/data/bayes_m15_imperfect_data.csv")
 
 # =========================================================================
 # PART 1: Bayesian Errors-in-Variables (Grid / Marginal Likelihood Updater)
@@ -662,14 +661,13 @@ for (nm in names(priors)) {
 }
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # Load deterministic seed-2026 imperfect-data archive
-dat = pd.read_csv("shared/data/bayes_m15_imperfect_data.csv")
+dat = pd.read_csv("shared/data/bayes_m15_imperfect_data.csv" if __import__("os").path.exists("shared/data/bayes_m15_imperfect_data.csv") else "../../shared/data/bayes_m15_imperfect_data.csv")
 
 # =========================================================================
 # PART 1: Bayesian Errors-in-Variables (Exact Marginal Likelihood Grid)
@@ -745,11 +743,10 @@ What happens when two nucleic-acid assays (`T1: Xpert Ultra` and `T2: In-house P
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Compare Independent BLCA vs Dependent BLCA on shared-target NAATs
-dat <- read.csv("shared/data/bayes_m15_imperfect_data.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m15_imperfect_data.csv")) "shared/data/bayes_m15_imperfect_data.csv" else "../../shared/data/bayes_m15_imperfect_data.csv")
 indep <- subset(dat, record_type == "blca_draws" & model == "Indep_BLCA_Flat")
 dep   <- subset(dat, record_type == "blca_draws" & model == "Dep_BLCA_Flat")
 
@@ -768,14 +765,13 @@ cat(sprintf("CLEAN  (Dep BLCA)  : Se2 = %.3f [%.3f, %.3f]  (Bias = %+.3f) | rho 
             mean(dep$se2) - 0.800, mean(dep$rho12_pos)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # "BREAK IT": Compare Independent BLCA vs Dependent BLCA on shared-target NAATs
-dat = pd.read_csv("shared/data/bayes_m15_imperfect_data.csv")
+dat = pd.read_csv("shared/data/bayes_m15_imperfect_data.csv" if __import__("os").path.exists("shared/data/bayes_m15_imperfect_data.csv") else "../../shared/data/bayes_m15_imperfect_data.csv")
 indep = dat[(dat["record_type"] == "blca_draws") & (dat["model"] == "Indep_BLCA_Flat")]
 dep   = dat[(dat["record_type"] == "blca_draws") & (dat["model"] == "Dep_BLCA_Flat")]
 
@@ -801,6 +797,65 @@ print("CLEAN  (Dep BLCA)  : Se2 =", fmt(dep["se2"], 0.800),
   </div>
   <pre id="breakit-m15-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Independent vs. Dependent BLCA Audit" to compare exact seed-2026 posterior bias when conditional dependence is omitted.</pre>
 </div>
+```
+
+---
+
+### Production Stan (`>= 2.32`) — Multi-Population ($G \ge 2$) Conditional-Dependence 3-Test BLCA
+
+Modern Stan implementation for $K = 3$ binary tests across $G \ge 2$ prevalence populations (`pop[i]`), with Fréchet-bounded conditional dependence between Test 1 and Test 2 in diseased subjects (`cov_12_pos`), `Sp > 0.5` label-switching prevention, and pointwise `log_lik` for PSIS-LOO comparison against a conditionally independent model:
+
+```stan
+data {
+  int<lower=1> N;
+  int<lower=2> G;                              // >= 2 distinct prevalence populations for identifiability
+  array[N] int<lower=1, upper=G> pop;
+  array[N, 3] int<lower=0, upper=1> Y;         // Columns: T1, T2 (paired mechanism), T3 (orthogonal anchor)
+}
+parameters {
+  vector<lower=0, upper=1>[G] pi;              // Population prevalences
+  vector<lower=0, upper=1>[3] se;              // Unconstrained on (0, 1) — never truncate Se > 0.5
+  vector<lower=0.5, upper=1>[3] sp;            // Sp > 0.5 prevents label switching cleanly
+  real<lower=0, upper=1> rho_frac_pos;         // Normalized Fréchet covariance fraction in D = 1
+}
+transformed parameters {
+  real max_cov_pos = fmin(se[1], se[2]) - se[1] * se[2];
+  real cov_12_pos  = rho_frac_pos * max_cov_pos;
+}
+model {
+  pi ~ beta(1, 1);
+  se ~ beta(1, 1);
+  sp[1] ~ beta(2, 1); sp[2] ~ beta(2, 1);
+  sp[3] ~ beta(98, 2);                         // Informative specificity anchor on T3 (e.g., culture)
+  rho_frac_pos ~ beta(1, 3);                   // Zero-shrinking prior on conditional dependence
+
+  for (i in 1:N) {
+    int g = pop[i];
+    // Joint P(T1, T2 | D=1) with Fréchet-bounded covariance, times P(T3 | D=1)
+    real p12_d1 = (Y[i,1] ? se[1] : 1 - se[1]) * (Y[i,2] ? se[2] : 1 - se[2])
+                + ((Y[i,1] == Y[i,2]) ? cov_12_pos : -cov_12_pos);
+    real p_d1 = pi[g] * fmax(1e-12, p12_d1) * (Y[i,3] ? se[3] : 1 - se[3]);
+    real p_d0 = (1 - pi[g])
+                * (Y[i,1] ? 1 - sp[1] : sp[1])
+                * (Y[i,2] ? 1 - sp[2] : sp[2])
+                * (Y[i,3] ? 1 - sp[3] : sp[3]);
+    target += log(p_d1 + p_d0);
+  }
+}
+generated quantities {
+  vector[N] log_lik;
+  for (i in 1:N) {
+    int g = pop[i];
+    real p12_d1 = (Y[i,1] ? se[1] : 1 - se[1]) * (Y[i,2] ? se[2] : 1 - se[2])
+                + ((Y[i,1] == Y[i,2]) ? cov_12_pos : -cov_12_pos);
+    real p_d1 = pi[g] * fmax(1e-12, p12_d1) * (Y[i,3] ? se[3] : 1 - se[3]);
+    real p_d0 = (1 - pi[g])
+                * (Y[i,1] ? 1 - sp[1] : sp[1])
+                * (Y[i,2] ? 1 - sp[2] : sp[2])
+                * (Y[i,3] ? 1 - sp[3] : sp[3]);
+    log_lik[i] = log(p_d1 + p_d0);
+  }
+}
 ```
 
 ---
@@ -886,8 +941,9 @@ print("CLEAN  (Dep BLCA)  : Se2 =", fmt(dep["se2"], 0.800),
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track IV · Module 15 Complete · Next: Module 16 Decision Theory &amp; Adaptive Stopping</span>
+  <a href="../14-overfitting-psis-loo-stacking/index.html">&larr; M14 · Overfitting, PSIS-LOO & Stacking</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../16-decision-theory-trial-monitoring/index.html">M16 · Decision Theory & Trial Monitoring &rarr;</a>
 </nav>
 
 <script>

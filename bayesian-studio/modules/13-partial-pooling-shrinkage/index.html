@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -230,10 +230,11 @@ window.Quarto = {
   <li><a href="#varying-intercepts-varying-slopes-multivariate-partial-pooling" id="toc-varying-intercepts-varying-slopes-multivariate-partial-pooling" class="nav-link" data-scroll-target="#varying-intercepts-varying-slopes-multivariate-partial-pooling">3.4 Varying Intercepts &amp; Varying Slopes (Multivariate Partial Pooling)</a></li>
   <li><a href="#advanced-fellow-bridge-steins-paradox-hyperpriors-on-tau-neals-funnel" id="toc-advanced-fellow-bridge-steins-paradox-hyperpriors-on-tau-neals-funnel" class="nav-link" data-scroll-target="#advanced-fellow-bridge-steins-paradox-hyperpriors-on-tau-neals-funnel">3.5 Advanced Fellow Bridge: Stein’s Paradox, Hyperpriors on <span class="math inline">\tau</span> &amp; Neal’s Funnel</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-exact-hierarchical-logit-normal-grid-bayes-zero-compilers-needed" id="toc-lab-4a-exact-hierarchical-logit-normal-grid-bayes-zero-compilers-needed" class="nav-link" data-scroll-target="#lab-4a-exact-hierarchical-logit-normal-grid-bayes-zero-compilers-needed">Lab 4A — Exact Hierarchical Logit-Normal Grid Bayes (Zero Compilers Needed)</a></li>
   <li><a href="#lab-4b-break-it-cell-raw-league-tables-crown-condemn-small-hospitals-by-noise" id="toc-lab-4b-break-it-cell-raw-league-tables-crown-condemn-small-hospitals-by-noise" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-raw-league-tables-crown-condemn-small-hospitals-by-noise">Lab 4B — “Break It” Cell: Raw League Tables Crown &amp; Condemn Small Hospitals by Noise</a></li>
+  <li><a href="#production-stan-2.32-non-centered-varying-intercept-varying-slope-model-lkj2" id="toc-production-stan-2.32-non-centered-varying-intercept-varying-slope-model-lkj2" class="nav-link" data-scroll-target="#production-stan-2.32-non-centered-varying-intercept-varying-slope-model-lkj2">Production Stan (<code>&gt;= 2.32</code>) — Non-Centered Varying-Intercept &amp; Varying-Slope Model (<code>LKJ(2)</code>)</a></li>
   </ul></li>
   <li><a href="#stage-5-hierarchical-modeling-checklist" id="toc-stage-5-hierarchical-modeling-checklist" class="nav-link" data-scroll-target="#stage-5-hierarchical-modeling-checklist">Stage 5 — Hierarchical Modeling Checklist</a></li>
   <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
@@ -635,18 +636,18 @@ p_j \mid k_j, \alpha, \beta \;\sim\; \text{Beta}\bigl(\alpha + k_j,\; \beta + n_
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-label">Stage 4 · Transparent Grid-Bayes Estimator &amp; Break-It Lab</span>
 <section id="lab-4a-exact-hierarchical-logit-normal-grid-bayes-zero-compilers-needed" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-exact-hierarchical-logit-normal-grid-bayes-zero-compilers-needed">Lab 4A — Exact Hierarchical Logit-Normal Grid Bayes (Zero Compilers Needed)</h3>
 <p>Reproduce the full hierarchical Bayes estimates (<code>\hat{\mu}</code>, <code>\hat{\tau}</code>, per-hospital shrinkage <code>B_j</code>, and 95% credible intervals) directly from <code>shared/data/bayes_m13_hierarchical.csv</code> in transparent, dependency-light R and Python.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Transparent 2D Grid-Bayes Hierarchical Logit-Normal Model (Seed 2026)</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m13_hierarchical.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m13_hierarchical.csv"</span>)) <span class="st">"shared/data/bayes_m13_hierarchical.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m13_hierarchical.csv"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>hosp <span class="ot">&lt;-</span> <span class="fu">subset</span>(dat, dataset <span class="sc">==</span> <span class="st">"ward_mortality_12"</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>inv_logit <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>x))</span>
@@ -712,7 +713,7 @@ p_j \mid k_j, \alpha, \beta \;\sim\; \text{Beta}\bigl(\alpha + k_j,\; \beta + n_
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Transparent 2D Grid-Bayes Hierarchical Logit-Normal Model (Seed 2026)</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m13_hierarchical.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m13_hierarchical.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m13_hierarchical.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m13_hierarchical.csv"</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>hosp <span class="op">=</span> dat[dat[<span class="st">"dataset"</span>] <span class="op">==</span> <span class="st">"ward_mortality_12"</span>].reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> inv_logit(x):</span>
@@ -774,7 +775,7 @@ p_j \mid k_j, \alpha, \beta \;\sim\; \text{Beta}\bigl(\alpha + k_j,\; \beta + n_
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-raw-league-tables-crown-condemn-small-hospitals-by-noise">Lab 4B — “Break It” Cell: Raw League Tables Crown &amp; Condemn Small Hospitals by Noise</h3>
 <p>What happens when a health system ranks 12 hospitals from “Best” to “Worst” using <strong>No Pooling</strong> raw mortality rates—even when <strong>every single hospital has the exact same true mortality rate (<code>15.0%</code>)</strong>? Small wards (<code>n = 6, 10, 18</code>) overwhelmingly dominate <em>both</em> the #1 Best and #12 Worst slots purely from binomial coin-flip variance!</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": 500 simulated networks where ALL 12 hospitals have IDENTICAL true mortality = 15%</span></span>
@@ -830,6 +831,40 @@ p_j \mid k_j, \alpha, \beta \;\sim\; \text{Beta}\bigl(\alpha + k_j,\; \beta + n_
   </div>
   <pre id="breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Simulate 500 Raw League Tables" to see how often the 3 smallest wards (n = 6, 10, 18) falsely capture BOTH #1 Best and #12 Worst when all 12 hospitals are genuinely identical.</pre>
 </div>
+<hr>
+</section>
+<section id="production-stan-2.32-non-centered-varying-intercept-varying-slope-model-lkj2" class="level3">
+<h3 class="anchored" data-anchor-id="production-stan-2.32-non-centered-varying-intercept-varying-slope-model-lkj2">Production Stan (<code>&gt;= 2.32</code>) — Non-Centered Varying-Intercept &amp; Varying-Slope Model (<code>LKJ(2)</code>)</h3>
+<p>When extending hospital partial pooling to correlated varying intercepts and varying treatment slopes across <span class="math inline">J</span> centers, use the <strong>Cholesky-factored LKJ prior</strong> (<code>lkj_corr_cholesky(2)</code>) in non-centered form to prevent funnel divergences:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stan code-with-copy"><code class="sourceCode stan"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt; N;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt; J;</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>, <span class="kw">upper</span>=J&gt; hosp;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] x;                     <span class="co">// Centered treatment or severity covariate</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt; y;</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">parameters</span> {</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[<span class="dv">2</span>] gamma;                 <span class="co">// Grand intercept &amp; slope</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[<span class="dv">2</span>] tau;          <span class="co">// Between-hospital SDs</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">cholesky_factor_corr</span>[<span class="dv">2</span>] L_Omega; <span class="co">// Cholesky correlation factor</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">matrix</span>[<span class="dv">2</span>, J] z;                  <span class="co">// Standard-normal latent matrix</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="kw">transformed parameters</span> {</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">matrix</span>[J, <span class="dv">2</span>] u = (diag_pre_multiply(tau, L_Omega) * z)';</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="kw">model</span> {</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  gamma   ~ normal(<span class="dv">0</span>, <span class="fl">1.5</span>);</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  tau     ~ normal(<span class="dv">0</span>, <span class="fl">0.5</span>);</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  L_Omega ~ lkj_corr_cholesky(<span class="fl">2.0</span>);</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  to_vector(z) ~ std_normal();</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span>:N) {</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> eta = (gamma[<span class="dv">1</span>] + u[hosp[n], <span class="dv">1</span>]) + (gamma[<span class="dv">2</span>] + u[hosp[n], <span class="dv">2</span>]) * x[n];</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    y[n] ~ bernoulli_logit(eta);</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="kw">generated quantities</span> {</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">corr_matrix</span>[<span class="dv">2</span>] Omega = multiply_lower_tri_self_transpose(L_Omega);</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
@@ -901,8 +936,9 @@ p_j \mid k_j, \alpha, \beta \;\sim\; \text{Beta}\bigl(\alpha + k_j,\; \beta + n_
 <li>Gelman A. Prior distributions for variance parameters in hierarchical models. <em>Bayesian Analysis</em>. 2006;1(3):515–534.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track IV · Module 13 Complete · Next: Model Comparison (WAIC &amp; PSIS-LOO)</span>
+  <a href="../12-diagnostics-neals-funnel/">← M12 · Diagnostics &amp; Neal's Funnel</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../14-overfitting-psis-loo-stacking/">M14 · Overfitting, PSIS-LOO &amp; Stacking →</a>
 </nav>
 
 <script>

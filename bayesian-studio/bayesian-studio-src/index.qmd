@@ -157,14 +157,14 @@ The curriculum spans 16 modules organized into four progressive tracks. Each mod
         <p class="bs-module-desc">Prior–likelihood negotiation across Beta–Binomial, Gamma–Poisson, and Normal–Normal families, grid resolution, and log-odds transformation traps.</p>
       </article>
     </a>
-    <article class="bs-module-card">
+    <a class="bs-module-card bs-module-card--link" href="modules/03-reading-the-posterior/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M03</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Gamma–Poisson &amp; Normal–Normal</div>
-      <p class="bs-module-desc">Event-rate updating, continuous measurements, and precision-weighted pooling intuition.</p>
-    </article>
+      <div class="bs-module-name">Reading the Posterior: ETI, HPDI, ROPE &amp; Decision Summaries</div>
+      <p class="bs-module-desc">Slicing posteriors cleanly with ETI vs. HPDI, Probability of Direction (pd), ROPE, and nonlinear transform traps.</p>
+    </a>
     <article class="bs-module-card">
       <div class="bs-module-top">
         <span class="bs-module-code">M04</span>
@@ -239,22 +239,22 @@ The curriculum spans 16 modules organized into four progressive tracks. Each mod
       <div class="bs-module-name">Why We Sample: Curse of Dimensionality &amp; The Typical Set</div>
       <p class="bs-module-desc">Grid explosion (100^D), Density &times; Volume concentration into the Typical Set shell near &radic;D, Log-Sum-Exp stability, and why MAP misleads in high dimensions.</p>
     </a>
-    <article class="bs-module-card">
+    <a class="bs-module-card bs-module-card--link" href="modules/10-metropolis-hastings-random-walk/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M10</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
+      </div>
+      <div class="bs-module-name">Metropolis–Hastings &amp; Random-Walk MCMC</div>
+      <p class="bs-module-desc">Animated proposal tuning, Goldilocks acceptance rates, autocorrelation, and multimodal trapping.</p>
+    </a>
+    <a class="bs-module-card bs-module-card--link" href="modules/11-hmc-and-nuts/index.html">
+      <div class="bs-module-top">
+        <span class="bs-module-code">M11</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
       <div class="bs-module-name">Hamiltonian Monte Carlo &amp; NUTS</div>
       <p class="bs-module-desc">Leapfrog integration, momentum trajectories, and why gradient geometry scales to high dimensions.</p>
-    </article>
-    <article class="bs-module-card">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M11</span>
-        <span class="bs-status bs-status--planned">Planned</span>
-      </div>
-      <div class="bs-module-name">Neal's Funnel &amp; Divergent Transitions</div>
-      <p class="bs-module-desc">Visualizing step-size failures in hierarchical necks and fixing them via non-centered reparameterization.</p>
-    </article>
+    </a>
     <article class="bs-module-card">
       <div class="bs-module-top">
         <span class="bs-module-code">M12</span>
@@ -291,22 +291,22 @@ The curriculum spans 16 modules organized into four progressive tracks. Each mod
       <div class="bs-module-name">Overfitting, PSIS-LOO &amp; Stacking</div>
       <p class="bs-module-desc">Out-of-sample predictive accuracy, importance-sampling Pareto-k warnings, and Bayesian model stacking.</p>
     </a>
-    <article class="bs-module-card">
+    <a class="bs-module-card bs-module-card--link" href="modules/15-imperfect-data-latent-classes/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M15</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Bayesian Latent Class Analysis (BLCA)</div>
-      <p class="bs-module-desc">Estimating diagnostic sensitivity and specificity without an error-free reference standard.</p>
-    </article>
-    <article class="bs-module-card">
+      <div class="bs-module-name">Imperfect Data &amp; Bayesian Latent Class Analysis (BLCA)</div>
+      <p class="bs-module-desc">Measurement error, MAR missingness, and estimating diagnostic sensitivity and specificity without a gold standard.</p>
+    </a>
+    <a class="bs-module-card bs-module-card--link" href="modules/16-decision-theory-trial-monitoring/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M16</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Decision Theory &amp; Adaptive Stopping</div>
-      <p class="bs-module-desc">Asymmetric clinical loss functions, expected utility maximization, and Bayesian trial stopping rules.</p>
-    </article>
+      <div class="bs-module-name">Decision Theory &amp; Adaptive Trial Monitoring</div>
+      <p class="bs-module-desc">Asymmetric clinical loss functions, expected utility maximization, PPoS, and Bayesian trial stopping rules.</p>
+    </a>
   </div>
 </section>
 ```

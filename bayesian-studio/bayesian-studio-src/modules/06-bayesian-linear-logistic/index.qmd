@@ -283,7 +283,7 @@ Adding a weakly informative prior $\beta_{\text{trt}} \sim \mathcal{N}(0, 1.5^2)
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · From-Scratch Bayesian Linear &amp; Logistic Regression + Break-It Lab</span>
@@ -295,11 +295,10 @@ Both scripts below require **zero heavy compilers or MCMC backends**. They load 
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 set.seed(2026)
-df <- read.csv("shared/data/bayes_m06_lin_log.csv")
+df <- read.csv(if (file.exists("shared/data/bayes_m06_lin_log.csv")) "shared/data/bayes_m06_lin_log.csv" else "../../shared/data/bayes_m06_lin_log.csv")
 
 # ==============================================================================
 # 1. EXACT BAYESIAN LINEAR REGRESSION (Closed-Form Precision Matrix)
@@ -376,14 +375,13 @@ cat(sprintf("  High-Risk (z=+1.2): ARR = %+.1f pp (95%% CrI: [%+.1f, %+.1f] pp)\
             100 * mean(arr_hi), 100 * quantile(arr_hi, 0.025), 100 * quantile(arr_hi, 0.975)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(2026)
-df = pd.read_csv("shared/data/bayes_m06_lin_log.csv")
+df = pd.read_csv("shared/data/bayes_m06_lin_log.csv" if __import__("os").path.exists("shared/data/bayes_m06_lin_log.csv") else "../../shared/data/bayes_m06_lin_log.csv")
 
 # ==============================================================================
 # 1. EXACT BAYESIAN LINEAR REGRESSION (Closed-Form Precision Matrix)
@@ -463,9 +461,25 @@ Construct a small surgical cohort with **complete separation** (`0/22` deaths in
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
+#### R
 
 ```r
+# Self-contained guard so this cell runs standalone
+if (!exists("fit_bayes_logit")) {
+  fit_bayes_logit <- function(X, y, mu0, sd0, max_iter = 25) {
+    P0 <- diag(1 / (sd0^2), ncol(X)); b <- mu0
+    for (it in seq_len(max_iter)) {
+      p <- plogis(as.numeric(X %*% b))
+      W <- p * (1 - p)
+      H <- crossprod(X, X * W) + P0
+      g <- as.numeric(crossprod(X, y - p) - P0 %*% (b - mu0))
+      step <- solve(H, g); b <- b + step
+      if (max(abs(step)) < 1e-8) break
+    }
+    list(map = b, cov = solve(H))
+  }
+}
+
 # "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)
 y_sep    <- c(rep(0, 22), rep(1, 4), rep(0, 20))
 open_arm <- c(rep(0, 22), rep(1, 24)) # 1 = Open surgery, 0 = Minimally invasive
@@ -486,10 +500,26 @@ cat(sprintf("CLEAN  Bayes Weak Prior : log-OR = %+.3f (SD = %.3f), OR = %.2f (95
             b_map, b_sd, exp(b_map), exp(b_map - 1.96 * b_sd), exp(b_map + 1.96 * b_sd)))
 ```
 
-#### Python (`{pyodide-python}`)
+#### Python
 
 ```python
 import numpy as np
+
+# Self-contained guard so this cell runs standalone
+if "fit_bayes_logit" not in globals():
+    def fit_bayes_logit(X, y, mu0, sd0, max_iter=25):
+        P0 = np.diag(1.0 / (sd0 ** 2))
+        b = mu0.astype(float).copy()
+        for _ in range(max_iter):
+            p = 1.0 / (1.0 + np.exp(-np.clip(X @ b, -30, 30)))
+            W = p * (1.0 - p)
+            H = X.T @ (X * W[:, None]) + P0
+            g = X.T @ (y - p) - P0 @ (b - mu0)
+            step = np.linalg.solve(H, g)
+            b += step
+            if np.max(np.abs(step)) < 1e-8:
+                break
+        return b, np.linalg.inv(H)
 
 # "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)
 y_sep = np.array([0]*22 + [1]*4 + [0]*20)
@@ -525,6 +555,39 @@ print(f"CLEAN  Bayes Weak Prior  : log-OR = {bmap[1]:+.3f} (SD = {sd_b:.3f}), "
   </div>
   <pre id="m06-sep-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run MLE vs. Bayes Separation Check" to watch unregularized Newton-Raphson diverge to OR &gt; 10^8 while a N(0, 1.5^2) prior stabilizes the posterior immediately.</pre>
 </div>
+```
+
+---
+
+### Production Stan (`>= 2.32`) — Weakly Informative Bayesian Logistic Regression
+
+When moving from Laplace approximation to full HMC/NUTS sampling (including complete-separation surgical cohorts), fit the exact model in modern Stan with `bernoulli_logit_glm`, posterior predictive draws `y_rep`, and pointwise `log_lik`:
+
+```stan
+data {
+  int<lower=1> N;
+  int<lower=1> P;
+  matrix[N, P] X;                  // Centered/standardized covariates
+  array[N] int<lower=0, upper=1> y;
+}
+parameters {
+  real alpha;
+  vector[P] beta;
+}
+model {
+  alpha ~ normal(0, 2.5);          // Weakly informative intercept
+  beta  ~ normal(0, 1.5);          // Regularizes complete separation cleanly
+  y ~ bernoulli_logit_glm(X, alpha, beta);
+}
+generated quantities {
+  array[N] int y_rep;
+  vector[N] log_lik;
+  vector[N] eta = alpha + X * beta;
+  for (n in 1:N) {
+    y_rep[n]   = bernoulli_logit_rng(eta[n]);
+    log_lik[n] = bernoulli_logit_lpmf(y[n] | eta[n]);
+  }
+}
 ```
 
 ---
@@ -606,8 +669,9 @@ print(f"CLEAN  Bayes Weak Prior  : log-OR = {bmap[1]:+.3f} (SD = {sd_b:.3f}), "
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 06 Complete · Bayesian Linear &amp; Logistic Regression</span>
+  <a href="../05-prior-predictive-checks/index.html">&larr; M05 · Prior Predictive Checks</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../07-posterior-predictive-checks/index.html">M07 · Posterior Predictive Checks &rarr;</a>
 </nav>
 
 <script>

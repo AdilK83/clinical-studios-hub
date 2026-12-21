@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -226,7 +226,7 @@ window.Quarto = {
   <li><a href="#iterative-model-expansion-turning-visual-defects-into-better-likelihoods" id="toc-iterative-model-expansion-turning-visual-defects-into-better-likelihoods" class="nav-link" data-scroll-target="#iterative-model-expansion-turning-visual-defects-into-better-likelihoods">3.4 Iterative Model Expansion: Turning Visual Defects into Better Likelihoods</a></li>
   <li><a href="#complete-seed-2026-audit-summary-bayes_m07_ppc.csv" id="toc-complete-seed-2026-audit-summary-bayes_m07_ppc.csv" class="nav-link" data-scroll-target="#complete-seed-2026-audit-summary-bayes_m07_ppc.csv">3.5 Complete Seed-2026 Audit Summary (<code>bayes_m07_ppc.csv</code>)</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" id="toc-lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" class="nav-link" data-scroll-target="#lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify">Lab 4A — Complete PPC Workflow: Fit Naive <span class="math inline">\to</span> Simulate <code>200</code> <code>y_rep</code> Matrices <span class="math inline">\to</span> Upgrade &amp; Verify</a></li>
   <li><a href="#lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los" id="toc-lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los">Lab 4B — “Break It” Cell: Checking Only <code>T(y) = mean(y)</code> on Skewed Hospital LOS</a></li>
@@ -604,19 +604,19 @@ Warning
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-tag">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
 <section id="lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify">Lab 4A — Complete PPC Workflow: Fit Naive <span class="math inline">\to</span> Simulate <code>200</code> <code>y_rep</code> Matrices <span class="math inline">\to</span> Upgrade &amp; Verify</h3>
 <p>Run the full Posterior Predictive Check pipeline on <code>shared/data/bayes_m07_ppc.csv</code>: fit a Naive Normal model to Skewed LOS, generate <code>200</code> posterior predictive datasets, audit <code>mean</code>, <code>sd</code>, <code>min</code>, <code>max</code>, and <code>prop_zero</code>, then upgrade to a shifted Log-Normal likelihood and confirm that every test quantity snaps into harmony.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete PPC Workflow (Seed 2026)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)) <span class="st">"shared/data/bayes_m07_ppc.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m07_ppc.csv"</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>y_los <span class="ot">&lt;-</span> dat<span class="sc">$</span>y_obs[dat<span class="sc">$</span>scenario <span class="sc">==</span> <span class="st">"skewed_los"</span>]</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(y_los)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="dv">200</span></span>
@@ -672,7 +672,7 @@ Warning
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete PPC Workflow (Seed 2026)</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m07_ppc.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m07_ppc.csv"</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>y_los <span class="op">=</span> dat.loc[dat[<span class="st">"scenario"</span>] <span class="op">==</span> <span class="st">"skewed_los"</span>, <span class="st">"y_obs"</span>].to_numpy()</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(y_los)</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> <span class="dv">200</span></span>
@@ -733,12 +733,12 @@ Warning
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los">Lab 4B — “Break It” Cell: Checking Only <code>T(y) = mean(y)</code> on Skewed Hospital LOS</h3>
 <p>What happens when an analyst fits a Gaussian model to skewed hospital Length of Stay and certifies the model using <em>only</em> <code>T(y) = mean(y)</code>? Run the code—or click the live browser audit button below—to watch <code>mean(y)</code> hand out a spotless <strong><code>p_B ≈ 0.50</code></strong> while silently missing that <strong><code>~17–18%</code> of predicted hospital stays are negative days</strong>!</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Certifying a Normal LOS model using ONLY T(y) = mean(y)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)) <span class="st">"shared/data/bayes_m07_ppc.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m07_ppc.csv"</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>y_los <span class="ot">&lt;-</span> dat<span class="sc">$</span>y_obs[dat<span class="sc">$</span>scenario <span class="sc">==</span> <span class="st">"skewed_los"</span>]</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(y_los); S <span class="ot">&lt;-</span> <span class="dv">200</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
@@ -767,7 +767,7 @@ Warning
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Certifying a Normal LOS model using ONLY T(y) = mean(y)</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m07_ppc.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m07_ppc.csv"</span>)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>y_los <span class="op">=</span> dat.loc[dat[<span class="st">"scenario"</span>] <span class="op">==</span> <span class="st">"skewed_los"</span>, <span class="st">"y_obs"</span>].to_numpy()</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>n, S <span class="op">=</span> <span class="bu">len</span>(y_los), <span class="dv">200</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
@@ -919,8 +919,9 @@ Warning
 <li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapters 3 and 12.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 07: Posterior Predictive Checks</span>
+  <a href="../06-bayesian-linear-logistic/">← M06 · Bayesian Linear &amp; Logistic Regression</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../08-interactions-nonlinearity-dags/">M08 · Interactions, Nonlinearity &amp; DAGs →</a>
 </nav>
 
 <script>

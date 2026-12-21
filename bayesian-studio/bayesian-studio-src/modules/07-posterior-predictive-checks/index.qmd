@@ -265,7 +265,7 @@ Because observation $y_i$ is held out when computing its predictive distribution
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-tag">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
@@ -277,12 +277,11 @@ Run the full Posterior Predictive Check pipeline on `shared/data/bayes_m07_ppc.c
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Complete PPC Workflow (Seed 2026)
 set.seed(2026)
-dat <- read.csv("shared/data/bayes_m07_ppc.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m07_ppc.csv")) "shared/data/bayes_m07_ppc.csv" else "../../shared/data/bayes_m07_ppc.csv")
 y_los <- dat$y_obs[dat$scenario == "skewed_los"]
 n <- length(y_los)
 S <- 200
@@ -332,8 +331,7 @@ lines(density(y_los), col = "#D55E00", lwd = 3)
 abline(v = 0, col = "#D55E00", lty = 2, lwd = 1.5)
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
@@ -341,7 +339,7 @@ import matplotlib.pyplot as plt
 
 # Complete PPC Workflow (Seed 2026)
 rng = np.random.default_rng(2026)
-dat = pd.read_csv("shared/data/bayes_m07_ppc.csv")
+dat = pd.read_csv("shared/data/bayes_m07_ppc.csv" if __import__("os").path.exists("shared/data/bayes_m07_ppc.csv") else "../../shared/data/bayes_m07_ppc.csv")
 y_los = dat.loc[dat["scenario"] == "skewed_los", "y_obs"].to_numpy()
 n = len(y_los)
 S = 200
@@ -404,12 +402,11 @@ What happens when an analyst fits a Gaussian model to skewed hospital Length of 
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Certifying a Normal LOS model using ONLY T(y) = mean(y)
 set.seed(2026)
-dat <- read.csv("shared/data/bayes_m07_ppc.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m07_ppc.csv")) "shared/data/bayes_m07_ppc.csv" else "../../shared/data/bayes_m07_ppc.csv")
 y_los <- dat$y_obs[dat$scenario == "skewed_los"]
 n <- length(y_los); S <- 200
 
@@ -433,15 +430,14 @@ cat(sprintf("TAIL CHECK   T = max(y)   -> Obs = %.2f d | Rep mean = %.2f d | p_B
             max(y_los), mean(apply(y_rep, 2, max)), p_b_max))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # "BREAK IT": Certifying a Normal LOS model using ONLY T(y) = mean(y)
 rng = np.random.default_rng(2026)
-dat = pd.read_csv("shared/data/bayes_m07_ppc.csv")
+dat = pd.read_csv("shared/data/bayes_m07_ppc.csv" if __import__("os").path.exists("shared/data/bayes_m07_ppc.csv") else "../../shared/data/bayes_m07_ppc.csv")
 y_los = dat.loc[dat["scenario"] == "skewed_los", "y_obs"].to_numpy()
 n, S = len(y_los), 200
 
@@ -600,8 +596,9 @@ print(f"TAIL CHECK   T = max(y)   -> Obs = {y_los.max():.2f} d | Rep mean = {y_r
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 07: Posterior Predictive Checks</span>
+  <a href="../06-bayesian-linear-logistic/index.html">&larr; M06 · Bayesian Linear & Logistic Regression</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../08-interactions-nonlinearity-dags/index.html">M08 · Interactions, Nonlinearity & DAGs &rarr;</a>
 </nav>
 
 <script>

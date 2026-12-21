@@ -3,10 +3,6 @@ project:
   output-dir: ..
   render:
     - "*.qmd"
-    - "modules/*.qmd"
-    - "modules/**/*.qmd"
-    - "modules/**/*.qmd"
-    - "modules/**/*.qmd"
     - "modules/*/*.qmd"
   resources:
     - "shared/data/*.csv"

@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -228,7 +228,7 @@ window.Quarto = {
   <li><a href="#the-log-sum-exp-numerical-stability-trick" id="toc-the-log-sum-exp-numerical-stability-trick" class="nav-link" data-scroll-target="#the-log-sum-exp-numerical-stability-trick">3.3 The Log-Sum-Exp Numerical Stability Trick</a></li>
   <li><a href="#advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists" id="toc-advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists" class="nav-link" data-scroll-target="#advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists">3.4 Advanced Fellow Bridge: Importance Sampling Collapse &amp; Why MCMC Exists</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-simulating-the-typical-set-across-d-2-10-50-100" id="toc-lab-4a-simulating-the-typical-set-across-d-2-10-50-100" class="nav-link" data-scroll-target="#lab-4a-simulating-the-typical-set-across-d-2-10-50-100">Lab 4A — Simulating the Typical Set Across <code>D = 2, 10, 50, 100</code></a></li>
   <li><a href="#lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0" id="toc-lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0">Lab 4B — “Break It” Cell: <code>D = 8</code> Grid Memory Guard &amp; Un-Logged Underflow to <code>0</code></a></li>
@@ -597,14 +597,14 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
 <section id="lab-4a-simulating-the-typical-set-across-d-2-10-50-100" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-simulating-the-typical-set-across-d-2-10-50-100">Lab 4A — Simulating the Typical Set Across <code>D = 2, 10, 50, 100</code></h3>
 <p>Simulate <code>10,000</code> draws from <span class="math inline">\mathcal{N}(\mathbf{0}, \mathbf{I}_D)</span> across four dimensions (seed <code>2026</code>), overlay the theoretical <span class="math inline">\sqrt{D}</span> Typical Set radius, and prove that <code>&lt; 0.1%</code> of draws land within <span class="math inline">r \le 1</span> of the MAP mode once <span class="math inline">D \ge 10</span>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproducible Typical Set simulation (Seed 2026)</span></span>
@@ -634,7 +634,7 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-check with packaged seed-2026 analytical CSV</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>df_m09 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>df_m09 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span>)) <span class="st">"shared/data/bayes_m09_typical_set.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m09_typical_set.csv"</span>)</span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_m09[df_m09<span class="sc">$</span>dimension <span class="sc">==</span> <span class="dv">50</span> <span class="sc">&amp;</span> df_m09<span class="sc">$</span>radius <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">7</span>), ], <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -672,7 +672,7 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-check with packaged seed-2026 analytical CSV</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>df_m09 <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>df_m09 <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m09_typical_set.csv"</span>)</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_m09[(df_m09[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="dv">50</span>) <span class="op">&amp;</span> (df_m09[<span class="st">"radius"</span>].isin([<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">7.0</span>]))][</span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"dimension"</span>, <span class="st">"radius"</span>, <span class="st">"log_density"</span>, <span class="st">"mass_density"</span>, <span class="st">"sim_empirical_density"</span>]</span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -684,7 +684,7 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0">Lab 4B — “Break It” Cell: <code>D = 8</code> Grid Memory Guard &amp; Un-Logged Underflow to <code>0</code></h3>
 <p>Watch two classic numerical disasters happen immediately: (1) trying to allocate a modest <code>D = 8</code> grid with <code>100</code> bins per axis, and (2) multiplying <code>500</code> Normal likelihood terms without taking logarithms.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT #1: Guarded D = 8 grid allocation (100 bins per axis)</span></span>
@@ -832,8 +832,9 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
 <li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013. Chapter 10 (“Introduction to Bayesian Computation”).</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track III · Module 09 Complete · Next: Module 10 Hamiltonian Monte Carlo &amp; NUTS</span>
+  <a href="../08-interactions-nonlinearity-dags/">← M08 · Interactions, Nonlinearity &amp; DAGs</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../10-metropolis-hastings-random-walk/">M10 · Metropolis–Hastings &amp; Random Walk →</a>
 </nav>
 
 <script>

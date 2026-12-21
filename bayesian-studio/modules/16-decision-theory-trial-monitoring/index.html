@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -130,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -140,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -502,242 +537,275 @@ window.Quarto = {
 <li>A <strong>“Break It” cell</strong> demonstrating what happens when an investigator sets an over-aggressive early success rule (<code>P(RD &gt; 0) &gt; 0.90</code> starting at <code>n = 30</code> with repeated peeking) under a <strong>strictly null drug (<code>p_ctrl = p_trt = 0.40</code>)</strong> over <code>500</code> simulated trials!</li>
 </ol>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<pre class="{webr-r}"><code># Load deterministic seed-2026 Module 16 dataset (with standalone fallback)
-csv_path &lt;- "../../shared/data/bayes_m16_decision_monitoring.csv"
-if (file.exists(csv_path)) {
-  raw_df &lt;- read.csv(csv_path, stringsAsFactors = FALSE)
-  stream &lt;- subset(raw_df, dataset == "trial_stream")
-} else {
-  stream &lt;- data.frame(
-    scenario = c("promising", "futile"),
-    n_total  = c(120, 120),
-    n_arm    = c(60, 60),
-    y_ctrl   = c(18, 18),
-    y_trt    = c(29, 15)
-  )
-}
-
-# Exact analytical P(Beta(a_t, b_t) - Beta(a_c, b_c) &gt; thresh) via Normal match
-beta_diff_prob &lt;- function(a_t, b_t, a_c, b_c, thresh = 0) {
-  mu_t &lt;- a_t / (a_t + b_t); var_t &lt;- (a_t * b_t) / ((a_t + b_t)^2 * (a_t + b_t + 1))
-  mu_c &lt;- a_c / (a_c + b_c); var_c &lt;- (a_c * b_c) / ((a_c + b_c)^2 * (a_c + b_c + 1))
-  1 - pnorm((thresh - (mu_t - mu_c)) / sqrt(var_t + var_c))
-}
-
-# Transparent Monte Carlo PPoS monitor at interim look n_curr out of N_final = 300
-compute_ppos &lt;- function(y_c, y_t, n_arm, n_final_arm = 150,
-                         a0 = 2, b0 = 2, gamma_final = 0.975, S = 4000, seed = 2026) {
-  set.seed(seed)
-  a_c &lt;- a0 + y_c; b_c &lt;- b0 + (n_arm - y_c)
-  a_t &lt;- a0 + y_t; b_t &lt;- b0 + (n_arm - y_t)
-  n_rem &lt;- n_final_arm - n_arm
-
-  # Step 1: Draw (p_c, p_t) from current posteriors
-  p_c &lt;- rbeta(S, a_c, b_c)
-  p_t &lt;- rbeta(S, a_t, b_t)
-
-  # Step 2: Simulate remaining un-enrolled patients
-  yc_rem &lt;- rbinom(S, n_rem, p_c)
-  yt_rem &lt;- rbinom(S, n_rem, p_t)
-
-  # Step 3 &amp; 4: Update to N_final and check final efficacy threshold
-  p_final &lt;- beta_diff_prob(a_t + yt_rem, b_t + (n_rem - yt_rem),
-                            a_c + yc_rem, b_c + (n_rem - yc_rem), thresh = 0)
-  list(
-    prob_gt_0    = beta_diff_prob(a_t, b_t, a_c, b_c, 0),
-    prob_gt_mcid = beta_diff_prob(a_t, b_t, a_c, b_c, 0.05),
-    ppos         = mean(p_final &gt; gamma_final)
-  )
-}
-
-cat("=== Interim PPoS Monitor at n = 120 / 300 ===\n")
-for (sc in c("promising", "borderline", "futile")) {
-  row &lt;- subset(stream, scenario == sc &amp; n_total == 120)
-  if (nrow(row) == 0) next
-  res &lt;- compute_ppos(row$y_ctrl[1], row$y_trt[1], row$n_arm[1])
-  verdict &lt;- if (res$ppos &gt;= 0.95) "STOP: SUCCESS" else if (res$ppos &lt;= 0.10) "STOP: FUTILITY" else "CONTINUE"
-  cat(sprintf("%-10s | y_c=%2d/60, y_t=%2d/60 | P(&gt;0)=%5.1f%% | P(&gt;MCID)=%5.1f%% | PPoS=%5.1f%% -&gt; %s\n",
-              sc, row$y_ctrl[1], row$y_trt[1],
-              100 * res$prob_gt_0, 100 * res$prob_gt_mcid, 100 * res$ppos, verdict))
-}
-
-# Bayes Optimal Action across 3 clinical profiles for the EXACT SAME posterior Beta(6, 24)
-set.seed(2026)
-p_draws &lt;- rbeta(10000, 6, 24) # E[p | y] = 20.0%
-profiles &lt;- data.frame(
-  name = c("Symmetrical (1:1)", "Sepsis (10:1 FN:FP)", "Toxic Chemo (1:4 FN:FP)"),
-  L_FN = c(1, 10, 1),
-  L_FP = c(1, 1, 4)
-)
-cat("\n=== Bayes Action Rule on Fixed Posterior Beta(6, 24) (Mean p = 20.0%) ===\n")
-for (i in seq_len(nrow(profiles))) {
-  el_treat &lt;- mean((1 - p_draws) * profiles$L_FP[i])
-  el_wait  &lt;- mean(p_draws * profiles$L_FN[i])
-  pt &lt;- profiles$L_FP[i] / (profiles$L_FN[i] + profiles$L_FP[i])
-  act &lt;- ifelse(el_treat &lt;= el_wait, "TREAT", "WITHHOLD")
-  cat(sprintf("%-24s | p_t=%5.1f%% | E[L|Treat]=%.2f | E[L|Wait]=%.2f -&gt; %s\n",
-              profiles$name[i], 100 * pt, el_treat, el_wait, act))
-}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 Module 16 dataset (with standalone fallback)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>csv_path <span class="ot">&lt;-</span> <span class="st">"../../shared/data/bayes_m16_decision_monitoring.csv"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">file.exists</span>(csv_path)) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  raw_df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(csv_path, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  stream <span class="ot">&lt;-</span> <span class="fu">subset</span>(raw_df, dataset <span class="sc">==</span> <span class="st">"trial_stream"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  stream <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">scenario =</span> <span class="fu">c</span>(<span class="st">"promising"</span>, <span class="st">"futile"</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_total  =</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">120</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_arm    =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">60</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y_ctrl   =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">18</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y_trt    =</span> <span class="fu">c</span>(<span class="dv">29</span>, <span class="dv">15</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Exact analytical P(Beta(a_t, b_t) - Beta(a_c, b_c) &gt; thresh) via Normal match</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>beta_diff_prob <span class="ot">&lt;-</span> <span class="cf">function</span>(a_t, b_t, a_c, b_c, <span class="at">thresh =</span> <span class="dv">0</span>) {</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  mu_t <span class="ot">&lt;-</span> a_t <span class="sc">/</span> (a_t <span class="sc">+</span> b_t); var_t <span class="ot">&lt;-</span> (a_t <span class="sc">*</span> b_t) <span class="sc">/</span> ((a_t <span class="sc">+</span> b_t)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (a_t <span class="sc">+</span> b_t <span class="sc">+</span> <span class="dv">1</span>))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  mu_c <span class="ot">&lt;-</span> a_c <span class="sc">/</span> (a_c <span class="sc">+</span> b_c); var_c <span class="ot">&lt;-</span> (a_c <span class="sc">*</span> b_c) <span class="sc">/</span> ((a_c <span class="sc">+</span> b_c)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (a_c <span class="sc">+</span> b_c <span class="sc">+</span> <span class="dv">1</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>((thresh <span class="sc">-</span> (mu_t <span class="sc">-</span> mu_c)) <span class="sc">/</span> <span class="fu">sqrt</span>(var_t <span class="sc">+</span> var_c))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Transparent Monte Carlo PPoS monitor at interim look n_curr out of N_final = 300</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>compute_ppos <span class="ot">&lt;-</span> <span class="cf">function</span>(y_c, y_t, n_arm, <span class="at">n_final_arm =</span> <span class="dv">150</span>,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                         <span class="at">a0 =</span> <span class="dv">2</span>, <span class="at">b0 =</span> <span class="dv">2</span>, <span class="at">gamma_final =</span> <span class="fl">0.975</span>, <span class="at">S =</span> <span class="dv">4000</span>, <span class="at">seed =</span> <span class="dv">2026</span>) {</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  a_c <span class="ot">&lt;-</span> a0 <span class="sc">+</span> y_c; b_c <span class="ot">&lt;-</span> b0 <span class="sc">+</span> (n_arm <span class="sc">-</span> y_c)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  a_t <span class="ot">&lt;-</span> a0 <span class="sc">+</span> y_t; b_t <span class="ot">&lt;-</span> b0 <span class="sc">+</span> (n_arm <span class="sc">-</span> y_t)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  n_rem <span class="ot">&lt;-</span> n_final_arm <span class="sc">-</span> n_arm</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 1: Draw (p_c, p_t) from current posteriors</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  p_c <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(S, a_c, b_c)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  p_t <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(S, a_t, b_t)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 2: Simulate remaining un-enrolled patients</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  yc_rem <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(S, n_rem, p_c)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  yt_rem <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(S, n_rem, p_t)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 3 &amp; 4: Update to N_final and check final efficacy threshold</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  p_final <span class="ot">&lt;-</span> <span class="fu">beta_diff_prob</span>(a_t <span class="sc">+</span> yt_rem, b_t <span class="sc">+</span> (n_rem <span class="sc">-</span> yt_rem),</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>                            a_c <span class="sc">+</span> yc_rem, b_c <span class="sc">+</span> (n_rem <span class="sc">-</span> yc_rem), <span class="at">thresh =</span> <span class="dv">0</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">prob_gt_0    =</span> <span class="fu">beta_diff_prob</span>(a_t, b_t, a_c, b_c, <span class="dv">0</span>),</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">prob_gt_mcid =</span> <span class="fu">beta_diff_prob</span>(a_t, b_t, a_c, b_c, <span class="fl">0.05</span>),</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">ppos         =</span> <span class="fu">mean</span>(p_final <span class="sc">&gt;</span> gamma_final)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Interim PPoS Monitor at n = 120 / 300 ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (sc <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"promising"</span>, <span class="st">"borderline"</span>, <span class="st">"futile"</span>)) {</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  row <span class="ot">&lt;-</span> <span class="fu">subset</span>(stream, scenario <span class="sc">==</span> sc <span class="sc">&amp;</span> n_total <span class="sc">==</span> <span class="dv">120</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">nrow</span>(row) <span class="sc">==</span> <span class="dv">0</span>) <span class="cf">next</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">compute_ppos</span>(row<span class="sc">$</span>y_ctrl[<span class="dv">1</span>], row<span class="sc">$</span>y_trt[<span class="dv">1</span>], row<span class="sc">$</span>n_arm[<span class="dv">1</span>])</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  verdict <span class="ot">&lt;-</span> <span class="cf">if</span> (res<span class="sc">$</span>ppos <span class="sc">&gt;=</span> <span class="fl">0.95</span>) <span class="st">"STOP: SUCCESS"</span> <span class="cf">else</span> <span class="cf">if</span> (res<span class="sc">$</span>ppos <span class="sc">&lt;=</span> <span class="fl">0.10</span>) <span class="st">"STOP: FUTILITY"</span> <span class="cf">else</span> <span class="st">"CONTINUE"</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"%-10s | y_c=%2d/60, y_t=%2d/60 | P(&gt;0)=%5.1f%% | P(&gt;MCID)=%5.1f%% | PPoS=%5.1f%% -&gt; %s</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>              sc, row<span class="sc">$</span>y_ctrl[<span class="dv">1</span>], row<span class="sc">$</span>y_trt[<span class="dv">1</span>],</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>              <span class="dv">100</span> <span class="sc">*</span> res<span class="sc">$</span>prob_gt_0, <span class="dv">100</span> <span class="sc">*</span> res<span class="sc">$</span>prob_gt_mcid, <span class="dv">100</span> <span class="sc">*</span> res<span class="sc">$</span>ppos, verdict))</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="co"># Bayes Optimal Action across 3 clinical profiles for the EXACT SAME posterior Beta(6, 24)</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>p_draws <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(<span class="dv">10000</span>, <span class="dv">6</span>, <span class="dv">24</span>) <span class="co"># E[p | y] = 20.0%</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>profiles <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"Symmetrical (1:1)"</span>, <span class="st">"Sepsis (10:1 FN:FP)"</span>, <span class="st">"Toxic Chemo (1:4 FN:FP)"</span>),</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">L_FN =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">1</span>),</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">L_FP =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">4</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== Bayes Action Rule on Fixed Posterior Beta(6, 24) (Mean p = 20.0%) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(profiles))) {</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  el_treat <span class="ot">&lt;-</span> <span class="fu">mean</span>((<span class="dv">1</span> <span class="sc">-</span> p_draws) <span class="sc">*</span> profiles<span class="sc">$</span>L_FP[i])</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>  el_wait  <span class="ot">&lt;-</span> <span class="fu">mean</span>(p_draws <span class="sc">*</span> profiles<span class="sc">$</span>L_FN[i])</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  pt <span class="ot">&lt;-</span> profiles<span class="sc">$</span>L_FP[i] <span class="sc">/</span> (profiles<span class="sc">$</span>L_FN[i] <span class="sc">+</span> profiles<span class="sc">$</span>L_FP[i])</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  act <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(el_treat <span class="sc">&lt;=</span> el_wait, <span class="st">"TREAT"</span>, <span class="st">"WITHHOLD"</span>)</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"%-24s | p_t=%5.1f%% | E[L|Treat]=%.2f | E[L|Wait]=%.2f -&gt; %s</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>              profiles<span class="sc">$</span>name[i], <span class="dv">100</span> <span class="sc">*</span> pt, el_treat, el_wait, act))</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="break-it-cell-aggressive-early-stopping-under-a-null-drug-r" class="level4">
 <h4 class="anchored" data-anchor-id="break-it-cell-aggressive-early-stopping-under-a-null-drug-r">“Break It” Cell: Aggressive Early Stopping Under a Null Drug (R)</h4>
-<pre class="{webr-r}"><code># Simulate 500 trials of a COMPLETELY NULL drug (p_ctrl = p_trt = 0.40)
-# Compare:
-#   (A) Over-aggressive early rule: stop &amp; declare efficacy if P(RD &gt; 0) &gt; 0.90 at n = 30, 60, 120, 180, 240, 300
-#   (B) Calibrated final-only rule: declare efficacy only at N = 300 if P(RD &gt; 0) &gt; 0.975
-set.seed(2026)
-n_trials &lt;- 500
-looks_arm &lt;- c(15, 30, 60, 90, 120, 150) # total n = 30, 60, 120, 180, 240, 300
-false_pos_aggressive &lt;- 0
-false_pos_at_n30     &lt;- 0
-false_pos_calibrated &lt;- 0
-
-for (tr in seq_len(n_trials)) {
-  yc_stream &lt;- cumsum(rbinom(150, 1, 0.40))
-  yt_stream &lt;- cumsum(rbinom(150, 1, 0.40))
-
-  # Check aggressive peeking rule P(RD &gt; 0) &gt; 0.90
-  hit_early &lt;- FALSE
-  for (k in looks_arm) {
-    p_gt0 &lt;- beta_diff_prob(2 + yt_stream[k], 2 + k - yt_stream[k],
-                            2 + yc_stream[k], 2 + k - yc_stream[k], 0)
-    if (k == 15 &amp;&amp; p_gt0 &gt; 0.90) false_pos_at_n30 &lt;- false_pos_at_n30 + 1
-    if (p_gt0 &gt; 0.90) { hit_early &lt;- TRUE; break }
-  }
-  if (hit_early) false_pos_aggressive &lt;- false_pos_aggressive + 1
-
-  # Check calibrated rule at N = 300
-  p_fin &lt;- beta_diff_prob(2 + yt_stream[150], 2 + 150 - yt_stream[150],
-                          2 + yc_stream[150], 2 + 150 - yc_stream[150], 0)
-  if (p_fin &gt; 0.975) false_pos_calibrated &lt;- false_pos_calibrated + 1
-}
-
-cat("=== Operating Characteristics Under NULL Drug (True RD = 0, 500 Trials) ===\n")
-cat(sprintf("Early rule P(RD&gt;0) &gt; 0.90 at n=30 alone         : %5.1f%% false positives\n",
-            100 * false_pos_at_n30 / n_trials))
-cat(sprintf("Aggressive peeking P(RD&gt;0) &gt; 0.90 (n=30..300)   : %5.1f%% false positives  &lt;-- SEVERELY INFLATED!\n",
-            100 * false_pos_aggressive / n_trials))
-cat(sprintf("Calibrated rule P(RD&gt;0) &gt; 0.975 at N=300        : %5.1f%% false positives  (target ~2.5%%)\n",
-            100 * false_pos_calibrated / n_trials))</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-contained guard so this cell runs standalone</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">exists</span>(<span class="st">"beta_diff_prob"</span>)) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  beta_diff_prob <span class="ot">&lt;-</span> <span class="cf">function</span>(a1, b1, a2, b2, <span class="at">delta =</span> <span class="dv">0</span>, <span class="at">S =</span> <span class="dv">2000</span>L) {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(<span class="fu">rbeta</span>(S, a1, b1) <span class="sc">-</span> <span class="fu">rbeta</span>(S, a2, b2) <span class="sc">&gt;</span> delta)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate 500 trials of a COMPLETELY NULL drug (p_ctrl = p_trt = 0.40)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#   (A) Over-aggressive early rule: stop &amp; declare efficacy if P(RD &gt; 0) &gt; 0.90 at n = 30, 60, 120, 180, 240, 300</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#   (B) Calibrated final-only rule: declare efficacy only at N = 300 if P(RD &gt; 0) &gt; 0.975</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>n_trials <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>looks_arm <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">90</span>, <span class="dv">120</span>, <span class="dv">150</span>) <span class="co"># total n = 30, 60, 120, 180, 240, 300</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>false_pos_aggressive <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>false_pos_at_n30     <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>false_pos_calibrated <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (tr <span class="cf">in</span> <span class="fu">seq_len</span>(n_trials)) {</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  yc_stream <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">rbinom</span>(<span class="dv">150</span>, <span class="dv">1</span>, <span class="fl">0.40</span>))</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  yt_stream <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">rbinom</span>(<span class="dv">150</span>, <span class="dv">1</span>, <span class="fl">0.40</span>))</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Check aggressive peeking rule P(RD &gt; 0) &gt; 0.90</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  hit_early <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> looks_arm) {</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    p_gt0 <span class="ot">&lt;-</span> <span class="fu">beta_diff_prob</span>(<span class="dv">2</span> <span class="sc">+</span> yt_stream[k], <span class="dv">2</span> <span class="sc">+</span> k <span class="sc">-</span> yt_stream[k],</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>                            <span class="dv">2</span> <span class="sc">+</span> yc_stream[k], <span class="dv">2</span> <span class="sc">+</span> k <span class="sc">-</span> yc_stream[k], <span class="dv">0</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (k <span class="sc">==</span> <span class="dv">15</span> <span class="sc">&amp;&amp;</span> p_gt0 <span class="sc">&gt;</span> <span class="fl">0.90</span>) false_pos_at_n30 <span class="ot">&lt;-</span> false_pos_at_n30 <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (p_gt0 <span class="sc">&gt;</span> <span class="fl">0.90</span>) { hit_early <span class="ot">&lt;-</span> <span class="cn">TRUE</span>; <span class="cf">break</span> }</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (hit_early) false_pos_aggressive <span class="ot">&lt;-</span> false_pos_aggressive <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Check calibrated rule at N = 300</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  p_fin <span class="ot">&lt;-</span> <span class="fu">beta_diff_prob</span>(<span class="dv">2</span> <span class="sc">+</span> yt_stream[<span class="dv">150</span>], <span class="dv">2</span> <span class="sc">+</span> <span class="dv">150</span> <span class="sc">-</span> yt_stream[<span class="dv">150</span>],</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>                          <span class="dv">2</span> <span class="sc">+</span> yc_stream[<span class="dv">150</span>], <span class="dv">2</span> <span class="sc">+</span> <span class="dv">150</span> <span class="sc">-</span> yc_stream[<span class="dv">150</span>], <span class="dv">0</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (p_fin <span class="sc">&gt;</span> <span class="fl">0.975</span>) false_pos_calibrated <span class="ot">&lt;-</span> false_pos_calibrated <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Operating Characteristics Under NULL Drug (True RD = 0, 500 Trials) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Early rule P(RD&gt;0) &gt; 0.90 at n=30 alone         : %5.1f%% false positives</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> false_pos_at_n30 <span class="sc">/</span> n_trials))</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Aggressive peeking P(RD&gt;0) &gt; 0.90 (n=30..300)   : %5.1f%% false positives  &lt;-- SEVERELY INFLATED!</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> false_pos_aggressive <span class="sc">/</span> n_trials))</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Calibrated rule P(RD&gt;0) &gt; 0.975 at N=300        : %5.1f%% false positives  (target ~2.5%%)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> false_pos_calibrated <span class="sc">/</span> n_trials))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<pre class="{pyodide-python}"><code>import csv, math, random
-from pathlib import Path
-
-def normal_cdf(x):
-    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
-
-def beta_diff_prob(a_t, b_t, a_c, b_c, thresh=0.0):
-    mu_t = a_t / (a_t + b_t)
-    var_t = (a_t * b_t) / ((a_t + b_t) ** 2 * (a_t + b_t + 1.0))
-    mu_c = a_c / (a_c + b_c)
-    var_c = (a_c * b_c) / ((a_c + b_c) ** 2 * (a_c + b_c + 1.0))
-    return 1.0 - normal_cdf((thresh - (mu_t - mu_c)) / math.sqrt(var_t + var_c))
-
-def rbinom(rng, n, p):
-    return sum(1 for _ in range(n) if rng.random() &lt; p)
-
-def compute_ppos(y_c, y_t, n_arm, n_final_arm=150, a0=2.0, b0=2.0,
-                 gamma_final=0.975, S=4000, seed=2026):
-    rng = random.Random(seed)
-    a_c, b_c = a0 + y_c, b0 + (n_arm - y_c)
-    a_t, b_t = a0 + y_t, b0 + (n_arm - y_t)
-    n_rem = n_final_arm - n_arm
-
-    hits = 0
-    for _ in range(S):
-        p_c = rng.betavariate(a_c, b_c)
-        p_t = rng.betavariate(a_t, b_t)
-        yc_rem = rbinom(rng, n_rem, p_c)
-        yt_rem = rbinom(rng, n_rem, p_t)
-        p_fin = beta_diff_prob(a_t + yt_rem, b_t + (n_rem - yt_rem),
-                               a_c + yc_rem, b_c + (n_rem - yc_rem), 0.0)
-        if p_fin &gt; gamma_final:
-            hits += 1
-    return {
-        "prob_gt_0": beta_diff_prob(a_t, b_t, a_c, b_c, 0.0),
-        "prob_gt_mcid": beta_diff_prob(a_t, b_t, a_c, b_c, 0.05),
-        "ppos": hits / S,
-    }
-
-# Load seed-2026 CSV (with standalone fallback)
-csv_path = Path("../../shared/data/bayes_m16_decision_monitoring.csv")
-stream_120 = {}
-if csv_path.exists():
-    with csv_path.open() as f:
-        for r in csv.DictReader(f):
-            if r["dataset"] == "trial_stream" and int(r["n_total"]) == 120:
-                stream_120[r["scenario"]] = (int(r["y_ctrl"]), int(r["y_trt"]), int(r["n_arm"]))
-else:
-    stream_120 = {"promising": (18, 29, 60), "borderline": (18, 22, 60), "futile": (18, 15, 60)}
-
-print("=== Interim PPoS Monitor at n = 120 / 300 ===")
-for sc in ["promising", "borderline", "futile"]:
-    y_c, y_t, n_arm = stream_120[sc]
-    res = compute_ppos(y_c, y_t, n_arm)
-    verdict = "STOP: SUCCESS" if res["ppos"] &gt;= 0.95 else ("STOP: FUTILITY" if res["ppos"] &lt;= 0.10 else "CONTINUE")
-    print(f"{sc:10s} | y_c={y_c:2d}/60, y_t={y_t:2d}/60 | P(&gt;0)={100*res['prob_gt_0']:5.1f}% | "
-          f"P(&gt;MCID)={100*res['prob_gt_mcid']:5.1f}% | PPoS={100*res['ppos']:5.1f}% -&gt; {verdict}")
-
-# Bayes Optimal Action across 3 clinical profiles on fixed posterior Beta(6, 24)
-rng = random.Random(2026)
-p_draws = [rng.betavariate(6, 24) for _ in range(10000)]
-profiles = [
-    ("Symmetrical (1:1)", 1.0, 1.0),
-    ("Sepsis (10:1 FN:FP)", 10.0, 1.0),
-    ("Toxic Chemo (1:4 FN:FP)", 1.0, 4.0),
-]
-print("\n=== Bayes Action Rule on Fixed Posterior Beta(6, 24) (Mean p = 20.0%) ===")
-for name, l_fn, l_fp in profiles:
-    el_treat = sum((1.0 - p) * l_fp for p in p_draws) / len(p_draws)
-    el_wait = sum(p * l_fn for p in p_draws) / len(p_draws)
-    pt = l_fp / (l_fn + l_fp)
-    act = "TREAT" if el_treat &lt;= el_wait else "WITHHOLD"
-    print(f"{name:24s} | p_t={100*pt:5.1f}% | E[L|Treat]={el_treat:.2f} | E[L|Wait]={el_wait:.2f} -&gt; {act}")</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, math, random</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> normal_cdf(x):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">0.5</span> <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">+</span> math.erf(x <span class="op">/</span> math.sqrt(<span class="fl">2.0</span>)))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> beta_diff_prob(a_t, b_t, a_c, b_c, thresh<span class="op">=</span><span class="fl">0.0</span>):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    mu_t <span class="op">=</span> a_t <span class="op">/</span> (a_t <span class="op">+</span> b_t)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    var_t <span class="op">=</span> (a_t <span class="op">*</span> b_t) <span class="op">/</span> ((a_t <span class="op">+</span> b_t) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> (a_t <span class="op">+</span> b_t <span class="op">+</span> <span class="fl">1.0</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    mu_c <span class="op">=</span> a_c <span class="op">/</span> (a_c <span class="op">+</span> b_c)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    var_c <span class="op">=</span> (a_c <span class="op">*</span> b_c) <span class="op">/</span> ((a_c <span class="op">+</span> b_c) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> (a_c <span class="op">+</span> b_c <span class="op">+</span> <span class="fl">1.0</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">1.0</span> <span class="op">-</span> normal_cdf((thresh <span class="op">-</span> (mu_t <span class="op">-</span> mu_c)) <span class="op">/</span> math.sqrt(var_t <span class="op">+</span> var_c))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rbinom(rng, n, p):</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n) <span class="cf">if</span> rng.random() <span class="op">&lt;</span> p)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_ppos(y_c, y_t, n_arm, n_final_arm<span class="op">=</span><span class="dv">150</span>, a0<span class="op">=</span><span class="fl">2.0</span>, b0<span class="op">=</span><span class="fl">2.0</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                 gamma_final<span class="op">=</span><span class="fl">0.975</span>, S<span class="op">=</span><span class="dv">4000</span>, seed<span class="op">=</span><span class="dv">2026</span>):</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> random.Random(seed)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    a_c, b_c <span class="op">=</span> a0 <span class="op">+</span> y_c, b0 <span class="op">+</span> (n_arm <span class="op">-</span> y_c)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    a_t, b_t <span class="op">=</span> a0 <span class="op">+</span> y_t, b0 <span class="op">+</span> (n_arm <span class="op">-</span> y_t)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    n_rem <span class="op">=</span> n_final_arm <span class="op">-</span> n_arm</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    hits <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(S):</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        p_c <span class="op">=</span> rng.betavariate(a_c, b_c)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        p_t <span class="op">=</span> rng.betavariate(a_t, b_t)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        yc_rem <span class="op">=</span> rbinom(rng, n_rem, p_c)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        yt_rem <span class="op">=</span> rbinom(rng, n_rem, p_t)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        p_fin <span class="op">=</span> beta_diff_prob(a_t <span class="op">+</span> yt_rem, b_t <span class="op">+</span> (n_rem <span class="op">-</span> yt_rem),</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>                               a_c <span class="op">+</span> yc_rem, b_c <span class="op">+</span> (n_rem <span class="op">-</span> yc_rem), <span class="fl">0.0</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p_fin <span class="op">&gt;</span> gamma_final:</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>            hits <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prob_gt_0"</span>: beta_diff_prob(a_t, b_t, a_c, b_c, <span class="fl">0.0</span>),</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prob_gt_mcid"</span>: beta_diff_prob(a_t, b_t, a_c, b_c, <span class="fl">0.05</span>),</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ppos"</span>: hits <span class="op">/</span> S,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Load seed-2026 CSV (with standalone fallback)</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>csv_path <span class="op">=</span> Path(<span class="st">"../../shared/data/bayes_m16_decision_monitoring.csv"</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>stream_120 <span class="op">=</span> {}</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> csv_path.exists():</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> csv_path.<span class="bu">open</span>() <span class="im">as</span> f:</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> r <span class="kw">in</span> csv.DictReader(f):</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> r[<span class="st">"dataset"</span>] <span class="op">==</span> <span class="st">"trial_stream"</span> <span class="kw">and</span> <span class="bu">int</span>(r[<span class="st">"n_total"</span>]) <span class="op">==</span> <span class="dv">120</span>:</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>                stream_120[r[<span class="st">"scenario"</span>]] <span class="op">=</span> (<span class="bu">int</span>(r[<span class="st">"y_ctrl"</span>]), <span class="bu">int</span>(r[<span class="st">"y_trt"</span>]), <span class="bu">int</span>(r[<span class="st">"n_arm"</span>]))</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    stream_120 <span class="op">=</span> {<span class="st">"promising"</span>: (<span class="dv">18</span>, <span class="dv">29</span>, <span class="dv">60</span>), <span class="st">"borderline"</span>: (<span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">60</span>), <span class="st">"futile"</span>: (<span class="dv">18</span>, <span class="dv">15</span>, <span class="dv">60</span>)}</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Interim PPoS Monitor at n = 120 / 300 ==="</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sc <span class="kw">in</span> [<span class="st">"promising"</span>, <span class="st">"borderline"</span>, <span class="st">"futile"</span>]:</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    y_c, y_t, n_arm <span class="op">=</span> stream_120[sc]</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> compute_ppos(y_c, y_t, n_arm)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    verdict <span class="op">=</span> <span class="st">"STOP: SUCCESS"</span> <span class="cf">if</span> res[<span class="st">"ppos"</span>] <span class="op">&gt;=</span> <span class="fl">0.95</span> <span class="cf">else</span> (<span class="st">"STOP: FUTILITY"</span> <span class="cf">if</span> res[<span class="st">"ppos"</span>] <span class="op">&lt;=</span> <span class="fl">0.10</span> <span class="cf">else</span> <span class="st">"CONTINUE"</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>sc<span class="sc">:10s}</span><span class="ss"> | y_c=</span><span class="sc">{</span>y_c<span class="sc">:2d}</span><span class="ss">/60, y_t=</span><span class="sc">{</span>y_t<span class="sc">:2d}</span><span class="ss">/60 | P(&gt;0)=</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>res[<span class="st">'prob_gt_0'</span>]<span class="sc">:5.1f}</span><span class="ss">% | "</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"P(&gt;MCID)=</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>res[<span class="st">'prob_gt_mcid'</span>]<span class="sc">:5.1f}</span><span class="ss">% | PPoS=</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>res[<span class="st">'ppos'</span>]<span class="sc">:5.1f}</span><span class="ss">% -&gt; </span><span class="sc">{</span>verdict<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Bayes Optimal Action across 3 clinical profiles on fixed posterior Beta(6, 24)</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> random.Random(<span class="dv">2026</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>p_draws <span class="op">=</span> [rng.betavariate(<span class="dv">6</span>, <span class="dv">24</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10000</span>)]</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>profiles <span class="op">=</span> [</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Symmetrical (1:1)"</span>, <span class="fl">1.0</span>, <span class="fl">1.0</span>),</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Sepsis (10:1 FN:FP)"</span>, <span class="fl">10.0</span>, <span class="fl">1.0</span>),</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Toxic Chemo (1:4 FN:FP)"</span>, <span class="fl">1.0</span>, <span class="fl">4.0</span>),</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">=== Bayes Action Rule on Fixed Posterior Beta(6, 24) (Mean p = 20.0%) ==="</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, l_fn, l_fp <span class="kw">in</span> profiles:</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    el_treat <span class="op">=</span> <span class="bu">sum</span>((<span class="fl">1.0</span> <span class="op">-</span> p) <span class="op">*</span> l_fp <span class="cf">for</span> p <span class="kw">in</span> p_draws) <span class="op">/</span> <span class="bu">len</span>(p_draws)</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>    el_wait <span class="op">=</span> <span class="bu">sum</span>(p <span class="op">*</span> l_fn <span class="cf">for</span> p <span class="kw">in</span> p_draws) <span class="op">/</span> <span class="bu">len</span>(p_draws)</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    pt <span class="op">=</span> l_fp <span class="op">/</span> (l_fn <span class="op">+</span> l_fp)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    act <span class="op">=</span> <span class="st">"TREAT"</span> <span class="cf">if</span> el_treat <span class="op">&lt;=</span> el_wait <span class="cf">else</span> <span class="st">"WITHHOLD"</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:24s}</span><span class="ss"> | p_t=</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>pt<span class="sc">:5.1f}</span><span class="ss">% | E[L|Treat]=</span><span class="sc">{</span>el_treat<span class="sc">:.2f}</span><span class="ss"> | E[L|Wait]=</span><span class="sc">{</span>el_wait<span class="sc">:.2f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>act<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="break-it-cell-aggressive-early-stopping-under-a-null-drug-python" class="level4">
 <h4 class="anchored" data-anchor-id="break-it-cell-aggressive-early-stopping-under-a-null-drug-python">“Break It” Cell: Aggressive Early Stopping Under a Null Drug (Python)</h4>
-<pre class="{pyodide-python}"><code>rng = random.Random(2026)
-n_trials = 500
-looks_arm = [15, 30, 60, 90, 120, 150]  # total n = 30, 60, 120, 180, 240, 300
-fp_n30 = 0
-fp_aggressive = 0
-fp_calibrated = 0
-
-for _ in range(n_trials):
-    yc, yt = 0, 0
-    yc_at, yt_at = {}, {}
-    for i in range(1, 151):
-        yc += 1 if rng.random() &lt; 0.40 else 0
-        yt += 1 if rng.random() &lt; 0.40 else 0
-        if i in looks_arm:
-            yc_at[i], yt_at[i] = yc, yt
-
-    hit_early = False
-    for k in looks_arm:
-        p_gt0 = beta_diff_prob(2 + yt_at[k], 2 + k - yt_at[k],
-                               2 + yc_at[k], 2 + k - yc_at[k], 0.0)
-        if k == 15 and p_gt0 &gt; 0.90:
-            fp_n30 += 1
-        if p_gt0 &gt; 0.90:
-            hit_early = True
-            break
-    if hit_early:
-        fp_aggressive += 1
-
-    p_fin = beta_diff_prob(2 + yt_at[150], 2 + 150 - yt_at[150],
-                           2 + yc_at[150], 2 + 150 - yc_at[150], 0.0)
-    if p_fin &gt; 0.975:
-        fp_calibrated += 1
-
-print("=== Operating Characteristics Under NULL Drug (True RD = 0, 500 Trials) ===")
-print(f"Early rule P(RD&gt;0) &gt; 0.90 at n=30 alone         : {100*fp_n30/n_trials:5.1f}% false positives")
-print(f"Aggressive peeking P(RD&gt;0) &gt; 0.90 (n=30..300)   : {100*fp_aggressive/n_trials:5.1f}% false positives  &lt;-- SEVERELY INFLATED!")
-print(f"Calibrated rule P(RD&gt;0) &gt; 0.975 at N=300        : {100*fp_calibrated/n_trials:5.1f}% false positives  (target ~2.5%)")</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-contained guard so this cell runs standalone</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"beta_diff_prob"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> beta_diff_prob(a1, b1, a2, b2, delta<span class="op">=</span><span class="fl">0.0</span>, S<span class="op">=</span><span class="dv">1500</span>):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        _r <span class="op">=</span> random.Random(<span class="bu">int</span>(a1 <span class="op">*</span> <span class="dv">1009</span> <span class="op">+</span> b1 <span class="op">*</span> <span class="dv">37</span> <span class="op">+</span> a2 <span class="op">*</span> <span class="dv">13</span> <span class="op">+</span> b2))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(S) <span class="cf">if</span> (_r.betavariate(a1, b1) <span class="op">-</span> _r.betavariate(a2, b2)) <span class="op">&gt;</span> delta) <span class="op">/</span> S</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> random.Random(<span class="dv">2026</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>n_trials <span class="op">=</span> <span class="dv">500</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>looks_arm <span class="op">=</span> [<span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">90</span>, <span class="dv">120</span>, <span class="dv">150</span>]  <span class="co"># total n = 30, 60, 120, 180, 240, 300</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>fp_n30 <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>fp_aggressive <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>fp_calibrated <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_trials):</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    yc, yt <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    yc_at, yt_at <span class="op">=</span> {}, {}</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">151</span>):</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        yc <span class="op">+=</span> <span class="dv">1</span> <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.40</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        yt <span class="op">+=</span> <span class="dv">1</span> <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.40</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="kw">in</span> looks_arm:</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>            yc_at[i], yt_at[i] <span class="op">=</span> yc, yt</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    hit_early <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> looks_arm:</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        p_gt0 <span class="op">=</span> beta_diff_prob(<span class="dv">2</span> <span class="op">+</span> yt_at[k], <span class="dv">2</span> <span class="op">+</span> k <span class="op">-</span> yt_at[k],</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>                               <span class="dv">2</span> <span class="op">+</span> yc_at[k], <span class="dv">2</span> <span class="op">+</span> k <span class="op">-</span> yc_at[k], <span class="fl">0.0</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="dv">15</span> <span class="kw">and</span> p_gt0 <span class="op">&gt;</span> <span class="fl">0.90</span>:</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>            fp_n30 <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p_gt0 <span class="op">&gt;</span> <span class="fl">0.90</span>:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>            hit_early <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> hit_early:</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        fp_aggressive <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    p_fin <span class="op">=</span> beta_diff_prob(<span class="dv">2</span> <span class="op">+</span> yt_at[<span class="dv">150</span>], <span class="dv">2</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">-</span> yt_at[<span class="dv">150</span>],</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>                           <span class="dv">2</span> <span class="op">+</span> yc_at[<span class="dv">150</span>], <span class="dv">2</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">-</span> yc_at[<span class="dv">150</span>], <span class="fl">0.0</span>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p_fin <span class="op">&gt;</span> <span class="fl">0.975</span>:</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>        fp_calibrated <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Operating Characteristics Under NULL Drug (True RD = 0, 500 Trials) ==="</span>)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Early rule P(RD&gt;0) &gt; 0.90 at n=30 alone         : </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>fp_n30<span class="op">/</span>n_trials<span class="sc">:5.1f}</span><span class="ss">% false positives"</span>)</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Aggressive peeking P(RD&gt;0) &gt; 0.90 (n=30..300)   : </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>fp_aggressive<span class="op">/</span>n_trials<span class="sc">:5.1f}</span><span class="ss">% false positives  &lt;-- SEVERELY INFLATED!"</span>)</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Calibrated rule P(RD&gt;0) &gt; 0.975 at N=300        : </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>fp_calibrated<span class="op">/</span>n_trials<span class="sc">:5.1f}</span><span class="ss">% false positives  (target ~2.5%)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
+</div>
+</div>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Capstone Bridge: Bayesian Dynamic Borrowing (Power &amp; RMAP Priors) &amp; Assurance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When designing Phase II/III adaptive trials with historical control data or external registries (aligned with <strong>FDA 2019 Adaptive Designs</strong> and <strong>FDA 2026 Draft Guidance on Bayesian Methodology in Clinical Trials</strong>):</p>
+<ul>
+<li><strong>Power Priors &amp; Robust Meta-Analytic Predictive (RMAP) Priors:</strong> Never pool historical controls naively (<span class="math inline">w = 1</span>). Use a <strong>Robust MAP prior</strong>—a mixture <span class="math inline">(1 - w_{    ext{rob}})\,\text{MAP}(\theta) + w_{    ext{rob}}\,\text{Vague}(\theta)</span> (typically <span class="math inline">w_{    ext{rob}} \in [0.10, 0.25]</span>)—so borrowing automatically discounts itself (<em>dynamic borrowing</em>) whenever the concurrent control arm drifts from historical outcomes.</li>
+<li><strong>Bayesian Assurance (Hybrid Prior-Averaged Power):</strong> Classical power conditions on a single optimistic point estimate <span class="math inline">\theta = \theta_{\text{target}}</span>. <strong>Bayesian assurance</strong> integrates the trial’s probability of success across your realistic pre-trial prior <span class="math inline">\theta \sim p_{\text{design}}(\theta)</span>, exposing over-optimistic sample sizes before enrollment begins.</li>
+</ul>
 </div>
 </div>
 <hr>
@@ -817,8 +885,8 @@ Manuscript Excerpt Under Review
 <li>U.S. Food and Drug Administration (FDA). <em>Adaptive Designs for Clinical Trials of Drugs and Biologics: Guidance for Industry</em>. Center for Drug Evaluation and Research (CDER) / CBER; November 2019.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html#track-4">← Back to Track IV: Hierarchy &amp; Decisions</a>
-  <a href="../../index.html">Bayesian Studio Hub →</a>
+  <a href="../15-imperfect-data-latent-classes/">← M15 · Imperfect Data &amp; Latent Classes</a>
+  <a href="../../">Studio Hub →</a>
 </nav>
 
 <script>

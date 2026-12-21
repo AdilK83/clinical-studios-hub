@@ -270,7 +270,7 @@ $$
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
@@ -282,12 +282,11 @@ Reproduce the complete two-arm analysis from `shared/data/bayes_m04_sampling.csv
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Load deterministic seed-2026 posterior draws (or generate directly)
 set.seed(2026)
-draws <- read.csv("shared/data/bayes_m04_sampling.csv")
+draws <- read.csv(if (file.exists("shared/data/bayes_m04_sampling.csv")) "shared/data/bayes_m04_sampling.csv" else "../../shared/data/bayes_m04_sampling.csv")
 
 # 1. Derived nonlinear estimands computed row-by-row
 rd <- draws$theta_trt - draws$theta_ctrl
@@ -325,15 +324,14 @@ barplot(tbl, col = cols, border = NA,
 abline(v = which(names(tbl) == "30") * 1.2 - 0.6, col = "#D55E00", lwd = 2, lty = 2)
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 # Load deterministic seed-2026 posterior draws
-draws = pd.read_csv("shared/data/bayes_m04_sampling.csv")
+draws = pd.read_csv("shared/data/bayes_m04_sampling.csv" if __import__("os").path.exists("shared/data/bayes_m04_sampling.csv") else "../../shared/data/bayes_m04_sampling.csv")
 
 # 1. Derived nonlinear estimands computed row-by-row
 rd = draws["theta_trt"] - draws["theta_ctrl"]
@@ -380,8 +378,7 @@ What happens when a smaller pilot trial (`Control: 12/30`, `Treatment: 15/30`) h
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Pilot trial where RD crosses zero (Control 12/30 vs Treatment 15/30)
 set.seed(2026)
@@ -402,8 +399,7 @@ cat(sprintf("CLEAN  P(RD > 0)     = %.1f%%  |  P(RD > 0.10) = %.1f%%\n",
             100 * mean(rd_pilot > 0), 100 * mean(rd_pilot > 0.10)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 
@@ -513,8 +509,9 @@ print(f"CLEAN  P(RD > 0)     = {100*(rd_pilot > 0).mean():.1f}%  |  "
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track I · Module 04 Complete · Next: Track II Generative Regression</span>
+  <a href="../03-reading-the-posterior/index.html">&larr; M03 · Reading the Posterior</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../05-prior-predictive-checks/index.html">M05 · Prior Predictive Checks &rarr;</a>
 </nav>
 
 <script>

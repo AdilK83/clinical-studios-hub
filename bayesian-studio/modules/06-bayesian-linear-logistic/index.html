@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -224,10 +224,11 @@ window.Quarto = {
   <li><a href="#bayesian-logistic-regression-exact-likelihood-log-odds-symmetry" id="toc-bayesian-logistic-regression-exact-likelihood-log-odds-symmetry" class="nav-link" data-scroll-target="#bayesian-logistic-regression-exact-likelihood-log-odds-symmetry">3.2 Bayesian Logistic Regression: Exact Likelihood &amp; Log-Odds Symmetry</a></li>
   <li><a href="#advanced-fellow-bridge-complete-quasi-complete-separation" id="toc-advanced-fellow-bridge-complete-quasi-complete-separation" class="nav-link" data-scroll-target="#advanced-fellow-bridge-complete-quasi-complete-separation">3.3 Advanced Fellow Bridge: Complete &amp; Quasi-Complete Separation</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch" id="toc-lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch" class="nav-link" data-scroll-target="#lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch">Lab 4A — Exact Bayesian Linear &amp; Laplace Logistic Regression from Scratch</a></li>
   <li><a href="#lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior" id="toc-lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior">Lab 4B — “Break It” Cell: Complete Separation Exploding <code>glm()</code> vs.&nbsp;Calm Bayesian Posterior</a></li>
+  <li><a href="#production-stan-2.32-weakly-informative-bayesian-logistic-regression" id="toc-production-stan-2.32-weakly-informative-bayesian-logistic-regression" class="nav-link" data-scroll-target="#production-stan-2.32-weakly-informative-bayesian-logistic-regression">Production Stan (<code>&gt;= 2.32</code>) — Weakly Informative Bayesian Logistic Regression</a></li>
   </ul></li>
   <li><a href="#stage-5-modeling-hygiene-checklist" id="toc-stage-5-modeling-hygiene-checklist" class="nav-link" data-scroll-target="#stage-5-modeling-hygiene-checklist">Stage 5 — Modeling Hygiene Checklist</a></li>
   <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
@@ -511,18 +512,18 @@ Warning
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-label">Stage 4 · From-Scratch Bayesian Linear &amp; Logistic Regression + Break-It Lab</span>
 <section id="lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch">Lab 4A — Exact Bayesian Linear &amp; Laplace Logistic Regression from Scratch</h3>
 <p>Both scripts below require <strong>zero heavy compilers or MCMC backends</strong>. They load <code>shared/data/bayes_m06_lin_log.csv</code>, compute the exact Bayesian linear regression precision matrix, fit Bayesian logistic regression via Newton–Raphson MAP + Hessian covariance sampling, and translate posterior draws into Low-Risk vs.&nbsp;High-Risk <code>ARR</code> intervals.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span>)) <span class="st">"shared/data/bayes_m06_lin_log.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m06_lin_log.csv"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. EXACT BAYESIAN LINEAR REGRESSION (Closed-Form Precision Matrix)</span></span>
@@ -603,7 +604,7 @@ Warning
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m06_lin_log.csv"</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. EXACT BAYESIAN LINEAR REGRESSION (Closed-Form Precision Matrix)</span></span>
@@ -681,51 +682,83 @@ Warning
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior">Lab 4B — “Break It” Cell: Complete Separation Exploding <code>glm()</code> vs.&nbsp;Calm Bayesian Posterior</h3>
 <p>Construct a small surgical cohort with <strong>complete separation</strong> (<code>0/22</code> deaths in minimally invasive arm vs.&nbsp;<code>4/24</code> in open arm). Watch standard unregularized logistic regression (<code>glm()</code>) explode to <span class="math inline">\text{OR} \approx 10^8</span> (when coding open vs.&nbsp;minimally invasive) with <span class="math inline">\text{SE} &gt; 3{,}700</span>, while weakly informative Bayesian logistic regression returns a calm, finite posterior.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y_sep    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>open_arm <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">24</span>)) <span class="co"># 1 = Open surgery, 0 = Minimally invasive</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Standard frequentist glm() explodes to OR ~ 1.7e+08 with SE ~ 3,780!</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fit_mle <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y_sep <span class="sc">~</span> open_arm, <span class="at">family =</span> <span class="fu">binomial</span>()))</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>b_mle   <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_mle)[<span class="st">"open_arm"</span>]</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>se_mle  <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_mle)<span class="sc">$</span>coefficients[<span class="st">"open_arm"</span>, <span class="st">"Std. Error"</span>]</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN Frequentist glm(): log-OR = %+.2f (SE = %.1f), OR = %.2e</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            b_mle, se_mle, <span class="fu">exp</span>(b_mle)))</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Weakly informative Bayesian logistic prior N(0, 1.5^2) on log-OR</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>X_sep <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, open_arm)</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>fit_b <span class="ot">&lt;-</span> <span class="fu">fit_bayes_logit</span>(X_sep, y_sep, <span class="at">mu0 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">sd0 =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">1.5</span>))</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>b_map <span class="ot">&lt;-</span> fit_b<span class="sc">$</span>map[<span class="dv">2</span>]</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>b_sd  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(fit_b<span class="sc">$</span>cov[<span class="dv">2</span>, <span class="dv">2</span>])</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  Bayes Weak Prior : log-OR = %+.3f (SD = %.3f), OR = %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            b_map, b_sd, <span class="fu">exp</span>(b_map), <span class="fu">exp</span>(b_map <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> b_sd), <span class="fu">exp</span>(b_map <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> b_sd)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-contained guard so this cell runs standalone</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">exists</span>(<span class="st">"fit_bayes_logit"</span>)) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  fit_bayes_logit <span class="ot">&lt;-</span> <span class="cf">function</span>(X, y, mu0, sd0, <span class="at">max_iter =</span> <span class="dv">25</span>) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    P0 <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">1</span> <span class="sc">/</span> (sd0<span class="sc">^</span><span class="dv">2</span>), <span class="fu">ncol</span>(X)); b <span class="ot">&lt;-</span> mu0</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (it <span class="cf">in</span> <span class="fu">seq_len</span>(max_iter)) {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">as.numeric</span>(X <span class="sc">%*%</span> b))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      W <span class="ot">&lt;-</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      H <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(X, X <span class="sc">*</span> W) <span class="sc">+</span> P0</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">crossprod</span>(X, y <span class="sc">-</span> p) <span class="sc">-</span> P0 <span class="sc">%*%</span> (b <span class="sc">-</span> mu0))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>      step <span class="ot">&lt;-</span> <span class="fu">solve</span>(H, g); b <span class="ot">&lt;-</span> b <span class="sc">+</span> step</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="fu">max</span>(<span class="fu">abs</span>(step)) <span class="sc">&lt;</span> <span class="fl">1e-8</span>) <span class="cf">break</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">map =</span> b, <span class="at">cov =</span> <span class="fu">solve</span>(H))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>y_sep    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>open_arm <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">24</span>)) <span class="co"># 1 = Open surgery, 0 = Minimally invasive</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Standard frequentist glm() explodes to OR ~ 1.7e+08 with SE ~ 3,780!</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>fit_mle <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y_sep <span class="sc">~</span> open_arm, <span class="at">family =</span> <span class="fu">binomial</span>()))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>b_mle   <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_mle)[<span class="st">"open_arm"</span>]</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>se_mle  <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_mle)<span class="sc">$</span>coefficients[<span class="st">"open_arm"</span>, <span class="st">"Std. Error"</span>]</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN Frequentist glm(): log-OR = %+.2f (SE = %.1f), OR = %.2e</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            b_mle, se_mle, <span class="fu">exp</span>(b_mle)))</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Weakly informative Bayesian logistic prior N(0, 1.5^2) on log-OR</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>X_sep <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, open_arm)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>fit_b <span class="ot">&lt;-</span> <span class="fu">fit_bayes_logit</span>(X_sep, y_sep, <span class="at">mu0 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">sd0 =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">1.5</span>))</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>b_map <span class="ot">&lt;-</span> fit_b<span class="sc">$</span>map[<span class="dv">2</span>]</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>b_sd  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(fit_b<span class="sc">$</span>cov[<span class="dv">2</span>, <span class="dv">2</span>])</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  Bayes Weak Prior : log-OR = %+.3f (SD = %.3f), OR = %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>            b_map, b_sd, <span class="fu">exp</span>(b_map), <span class="fu">exp</span>(b_map <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> b_sd), <span class="fu">exp</span>(b_map <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> b_sd)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>y_sep <span class="op">=</span> np.array([<span class="dv">0</span>]<span class="op">*</span><span class="dv">22</span> <span class="op">+</span> [<span class="dv">1</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="dv">0</span>]<span class="op">*</span><span class="dv">20</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>open_arm <span class="op">=</span> np.array([<span class="dv">0</span>]<span class="op">*</span><span class="dv">22</span> <span class="op">+</span> [<span class="dv">1</span>]<span class="op">*</span><span class="dv">24</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>X_sep <span class="op">=</span> np.column_stack([np.ones(<span class="dv">46</span>), open_arm])</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Unregularized MLE (12 Newton-Raphson iterations -&gt; diverges toward +infinity!)</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>beta_mle <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>):</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    eta <span class="op">=</span> np.clip(X_sep <span class="op">@</span> beta_mle, <span class="op">-</span><span class="dv">30</span>, <span class="dv">30</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>eta))</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> X_sep.T <span class="op">@</span> (X_sep <span class="op">*</span> (p <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> p))[:, <span class="va">None</span>]) <span class="op">+</span> <span class="fl">1e-12</span> <span class="op">*</span> np.eye(<span class="dv">2</span>)</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    beta_mle <span class="op">+=</span> np.linalg.solve(H, X_sep.T <span class="op">@</span> (y_sep <span class="op">-</span> p))</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>se_mle <span class="op">=</span> np.sqrt(np.linalg.inv(H)[<span class="dv">1</span>, <span class="dv">1</span>])</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BROKEN Unregularized MLE : log-OR = </span><span class="sc">{</span>beta_mle[<span class="dv">1</span>]<span class="sc">:+.2f}</span><span class="ss"> (SE = </span><span class="sc">{</span>se_mle<span class="sc">:.1f}</span><span class="ss">), OR = </span><span class="sc">{</span>np<span class="sc">.</span>exp(beta_mle[<span class="dv">1</span>])<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Weakly informative Bayesian logistic prior N(0, 1.5^2) on log-OR</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>bmap, cov <span class="op">=</span> fit_bayes_logit(X_sep, y_sep, np.zeros(<span class="dv">2</span>), np.array([<span class="fl">2.5</span>, <span class="fl">1.5</span>]))</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>sd_b <span class="op">=</span> np.sqrt(cov[<span class="dv">1</span>, <span class="dv">1</span>])</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLEAN  Bayes Weak Prior  : log-OR = </span><span class="sc">{</span>bmap[<span class="dv">1</span>]<span class="sc">:+.3f}</span><span class="ss"> (SD = </span><span class="sc">{</span>sd_b<span class="sc">:.3f}</span><span class="ss">), "</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"OR = </span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss"> (95% CrI: [</span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>]<span class="op">-</span><span class="fl">1.96</span><span class="op">*</span>sd_b)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>]<span class="op">+</span><span class="fl">1.96</span><span class="op">*</span>sd_b)<span class="sc">:.2f}</span><span class="ss">])"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-contained guard so this cell runs standalone</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"fit_bayes_logit"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> fit_bayes_logit(X, y, mu0, sd0, max_iter<span class="op">=</span><span class="dv">25</span>):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        P0 <span class="op">=</span> np.diag(<span class="fl">1.0</span> <span class="op">/</span> (sd0 <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        b <span class="op">=</span> mu0.astype(<span class="bu">float</span>).copy()</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(max_iter):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            p <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>np.clip(X <span class="op">@</span> b, <span class="op">-</span><span class="dv">30</span>, <span class="dv">30</span>)))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            W <span class="op">=</span> p <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> p)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>            H <span class="op">=</span> X.T <span class="op">@</span> (X <span class="op">*</span> W[:, <span class="va">None</span>]) <span class="op">+</span> P0</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            g <span class="op">=</span> X.T <span class="op">@</span> (y <span class="op">-</span> p) <span class="op">-</span> P0 <span class="op">@</span> (b <span class="op">-</span> mu0)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            step <span class="op">=</span> np.linalg.solve(H, g)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            b <span class="op">+=</span> step</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(step)) <span class="op">&lt;</span> <span class="fl">1e-8</span>:</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> b, np.linalg.inv(H)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>y_sep <span class="op">=</span> np.array([<span class="dv">0</span>]<span class="op">*</span><span class="dv">22</span> <span class="op">+</span> [<span class="dv">1</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="dv">0</span>]<span class="op">*</span><span class="dv">20</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>open_arm <span class="op">=</span> np.array([<span class="dv">0</span>]<span class="op">*</span><span class="dv">22</span> <span class="op">+</span> [<span class="dv">1</span>]<span class="op">*</span><span class="dv">24</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>X_sep <span class="op">=</span> np.column_stack([np.ones(<span class="dv">46</span>), open_arm])</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Unregularized MLE (12 Newton-Raphson iterations -&gt; diverges toward +infinity!)</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>beta_mle <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>):</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    eta <span class="op">=</span> np.clip(X_sep <span class="op">@</span> beta_mle, <span class="op">-</span><span class="dv">30</span>, <span class="dv">30</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>eta))</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> X_sep.T <span class="op">@</span> (X_sep <span class="op">*</span> (p <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> p))[:, <span class="va">None</span>]) <span class="op">+</span> <span class="fl">1e-12</span> <span class="op">*</span> np.eye(<span class="dv">2</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    beta_mle <span class="op">+=</span> np.linalg.solve(H, X_sep.T <span class="op">@</span> (y_sep <span class="op">-</span> p))</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>se_mle <span class="op">=</span> np.sqrt(np.linalg.inv(H)[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BROKEN Unregularized MLE : log-OR = </span><span class="sc">{</span>beta_mle[<span class="dv">1</span>]<span class="sc">:+.2f}</span><span class="ss"> (SE = </span><span class="sc">{</span>se_mle<span class="sc">:.1f}</span><span class="ss">), OR = </span><span class="sc">{</span>np<span class="sc">.</span>exp(beta_mle[<span class="dv">1</span>])<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Weakly informative Bayesian logistic prior N(0, 1.5^2) on log-OR</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>bmap, cov <span class="op">=</span> fit_bayes_logit(X_sep, y_sep, np.zeros(<span class="dv">2</span>), np.array([<span class="fl">2.5</span>, <span class="fl">1.5</span>]))</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>sd_b <span class="op">=</span> np.sqrt(cov[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLEAN  Bayes Weak Prior  : log-OR = </span><span class="sc">{</span>bmap[<span class="dv">1</span>]<span class="sc">:+.3f}</span><span class="ss"> (SD = </span><span class="sc">{</span>sd_b<span class="sc">:.3f}</span><span class="ss">), "</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"OR = </span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss"> (95% CrI: [</span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>]<span class="op">-</span><span class="fl">1.96</span><span class="op">*</span>sd_b)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>]<span class="op">+</span><span class="fl">1.96</span><span class="op">*</span>sd_b)<span class="sc">:.2f}</span><span class="ss">])"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -738,6 +771,35 @@ Warning
   </div>
   <pre id="m06-sep-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run MLE vs. Bayes Separation Check" to watch unregularized Newton-Raphson diverge to OR &gt; 10^8 while a N(0, 1.5^2) prior stabilizes the posterior immediately.</pre>
 </div>
+<hr>
+</section>
+<section id="production-stan-2.32-weakly-informative-bayesian-logistic-regression" class="level3">
+<h3 class="anchored" data-anchor-id="production-stan-2.32-weakly-informative-bayesian-logistic-regression">Production Stan (<code>&gt;= 2.32</code>) — Weakly Informative Bayesian Logistic Regression</h3>
+<p>When moving from Laplace approximation to full HMC/NUTS sampling (including complete-separation surgical cohorts), fit the exact model in modern Stan with <code>bernoulli_logit_glm</code>, posterior predictive draws <code>y_rep</code>, and pointwise <code>log_lik</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stan code-with-copy"><code class="sourceCode stan"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt; N;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt; P;</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">matrix</span>[N, P] X;                  <span class="co">// Centered/standardized covariates</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt; y;</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">parameters</span> {</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">real</span> alpha;</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[P] beta;</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">model</span> {</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  alpha ~ normal(<span class="dv">0</span>, <span class="fl">2.5</span>);          <span class="co">// Weakly informative intercept</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  beta  ~ normal(<span class="dv">0</span>, <span class="fl">1.5</span>);          <span class="co">// Regularizes complete separation cleanly</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  y ~ bernoulli_logit_glm(X, alpha, beta);</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="kw">generated quantities</span> {</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span> y_rep;</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] log_lik;</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] eta = alpha + X * beta;</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span>:N) {</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    y_rep[n]   = bernoulli_logit_rng(eta[n]);</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    log_lik[n] = bernoulli_logit_lpmf(y[n] | eta[n]);</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
@@ -812,8 +874,9 @@ Warning
 <li>Spiegelhalter DJ, Abrams KR, Myles JP. <em>Bayesian Approaches to Clinical Trials and Health-Care Evaluation</em>. John Wiley &amp; Sons; 2004. Chapters 3 and 5.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 06 Complete · Bayesian Linear &amp; Logistic Regression</span>
+  <a href="../05-prior-predictive-checks/">← M05 · Prior Predictive Checks</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../07-posterior-predictive-checks/">M07 · Posterior Predictive Checks →</a>
 </nav>
 
 <script>

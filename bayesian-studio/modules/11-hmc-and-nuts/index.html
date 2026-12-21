@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -226,7 +226,7 @@ window.Quarto = {
   <li><a href="#nuts-no-u-turn-sampler-mass-matrix-adaptation-e-bfmi" id="toc-nuts-no-u-turn-sampler-mass-matrix-adaptation-e-bfmi" class="nav-link" data-scroll-target="#nuts-no-u-turn-sampler-mass-matrix-adaptation-e-bfmi">3.4 NUTS (No-U-Turn Sampler), Mass Matrix Adaptation &amp; E-BFMI</a></li>
   <li><a href="#verified-seed-2026-benchmark-summary-bayes_m11_hmc_trajectories.csv" id="toc-verified-seed-2026-benchmark-summary-bayes_m11_hmc_trajectories.csv" class="nav-link" data-scroll-target="#verified-seed-2026-benchmark-summary-bayes_m11_hmc_trajectories.csv">3.5 Verified Seed-2026 Benchmark Summary (<code>bayes_m11_hmc_trajectories.csv</code>)</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression" id="toc-lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression" class="nav-link" data-scroll-target="#lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression">Lab 4A — 40-Line From-Scratch Leapfrog HMC (Correlated 2D Gaussian + Bayesian Logistic Regression)</a></li>
   <li><a href="#lab-4b-break-it-cell-exploding-epsilon-naive-euler-spiral" id="toc-lab-4b-break-it-cell-exploding-epsilon-naive-euler-spiral" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-exploding-epsilon-naive-euler-spiral">Lab 4B — “Break It” Cell: Exploding <code>epsilon</code> &amp; Naive Euler Spiral</a></li>
@@ -800,14 +800,14 @@ p(t + \epsilon) &amp;= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-tag">Stage 4 · From-Scratch Leapfrog HMC &amp; Break-It Lab</span>
 <section id="lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression">Lab 4A — 40-Line From-Scratch Leapfrog HMC (Correlated 2D Gaussian + Bayesian Logistic Regression)</h3>
 <p>This self-contained implementation runs the exact Leapfrog integrator on our <span class="math inline">\rho = 0.94</span> correlated valley (logging <span class="math inline">\Delta H</span>, acceptance rate, and ESS vs.&nbsp;Metropolis) and shows how dropping in any differentiable clinical log-posterior—such as Bayesian logistic regression—requires changing only two functions (<code>U</code> and <code>grad_U</code>).</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># From-scratch Leapfrog HMC vs. Random-Walk Metropolis (Seed 2026)</span></span>
@@ -924,7 +924,7 @@ p(t + \epsilon) &amp;= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-exploding-epsilon-naive-euler-spiral">Lab 4B — “Break It” Cell: Exploding <code>epsilon</code> &amp; Naive Euler Spiral</h3>
 <p>Two classic ways to break Hamiltonian integration: (1) doubling <code>eps</code> past the stability threshold <span class="math inline">2\sqrt{1-\rho} \approx 0.49</span> until <span class="math inline">\Delta H</span> explodes, and (2) replacing symplectic <strong>Leapfrog</strong> with naive <strong>Euler</strong> integration so energy spirals upward even at a safe step size (<code>eps = 0.20</code>).</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Compare Leapfrog vs. Naive Euler &amp; Doubling epsilon</span></span>
@@ -1056,8 +1056,9 @@ p(t + \epsilon) &amp;= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}
 <li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapter 9 (“Markov Chain Monte Carlo”).</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track III · Module 11 Complete · Next: Module 12 Neal's Funnel &amp; Divergent Transitions</span>
+  <a href="../10-metropolis-hastings-random-walk/">← M10 · Metropolis–Hastings &amp; Random Walk</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../12-diagnostics-neals-funnel/">M12 · Diagnostics &amp; Neal's Funnel →</a>
 </nav>
 
 <script>

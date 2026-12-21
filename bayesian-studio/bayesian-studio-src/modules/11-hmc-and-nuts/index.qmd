@@ -521,7 +521,7 @@ $$(q_+ - q_-) \cdot p_+ < 0 \qquad \text{or} \qquad (q_+ - q_-) \cdot p_- < 0$$
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-tag">Stage 4 · From-Scratch Leapfrog HMC &amp; Break-It Lab</span>
@@ -533,8 +533,7 @@ This self-contained implementation runs the exact Leapfrog integrator on our $\r
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # From-scratch Leapfrog HMC vs. Random-Walk Metropolis (Seed 2026)
 set.seed(2026)
@@ -590,8 +589,7 @@ cat(sprintf("HMC Logistic : acc = %.1f%% | beta0 = %.2f, beta1 = %.2f | div = %d
             100 * hmc_l$acc, mean(hmc_l$draws[, 1]), mean(hmc_l$draws[, 2]), hmc_l$div))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 
@@ -655,8 +653,7 @@ Two classic ways to break Hamiltonian integration: (1) doubling `eps` past the s
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Compare Leapfrog vs. Naive Euler & Doubling epsilon
 rho <- 0.94; invS <- solve(matrix(c(1, rho, rho, 1), 2, 2))
@@ -685,8 +682,7 @@ for (eps in c(0.05, 0.20, 0.40, 0.80)) {
 }
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 
@@ -799,8 +795,9 @@ for eps in [0.05, 0.20, 0.40, 0.80]:
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track III · Module 11 Complete · Next: Module 12 Neal's Funnel &amp; Divergent Transitions</span>
+  <a href="../10-metropolis-hastings-random-walk/index.html">&larr; M10 · Metropolis–Hastings & Random Walk</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../12-diagnostics-neals-funnel/index.html">M12 · Diagnostics & Neal's Funnel &rarr;</a>
 </nav>
 
 <script>

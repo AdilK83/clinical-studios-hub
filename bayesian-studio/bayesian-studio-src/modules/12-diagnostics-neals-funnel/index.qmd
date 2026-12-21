@@ -267,7 +267,7 @@ Non-centered is not universally superior! The choice depends on how strongly the
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
@@ -279,11 +279,10 @@ Reproduce the complete Vehtari et al. (2021) diagnostic audit directly on `share
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Exact Vehtari et al. (2021) Diagnostics on shared/data/bayes_m12_diagnostics_funnel.csv
-df <- read.csv("shared/data/bayes_m12_diagnostics_funnel.csv")
+df <- read.csv(if (file.exists("shared/data/bayes_m12_diagnostics_funnel.csv")) "shared/data/bayes_m12_diagnostics_funnel.csv" else "../../shared/data/bayes_m12_diagnostics_funnel.csv")
 
 rank_norm <- function(mat) {
   # mat: n_draws x n_chains
@@ -362,14 +361,13 @@ report <- do.call(rbind, lapply(split(df, df$suite), audit_suite))
 print(report, row.names = FALSE)
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 from scipy.stats import norm, rankdata
 
-df = pd.read_csv("shared/data/bayes_m12_diagnostics_funnel.csv")
+df = pd.read_csv("shared/data/bayes_m12_diagnostics_funnel.csv" if __import__("os").path.exists("shared/data/bayes_m12_diagnostics_funnel.csv") else "../../shared/data/bayes_m12_diagnostics_funnel.csv")
 
 def rank_norm(mat):
     # mat shape: (n_chains, n_draws)
@@ -445,11 +443,10 @@ What happens if an analyst shrugs off `42` divergent transitions (*"42 out of 4,
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Ignoring divergences in a hierarchical hospital mortality study
-df <- read.csv("shared/data/bayes_m12_diagnostics_funnel.csv")
+df <- read.csv(if (file.exists("shared/data/bayes_m12_diagnostics_funnel.csv")) "shared/data/bayes_m12_diagnostics_funnel.csv" else "../../shared/data/bayes_m12_diagnostics_funnel.csv")
 cen <- subset(df, suite == "centered_funnel")
 ncp <- subset(df, suite == "noncentered_funnel")
 
@@ -466,14 +463,13 @@ cat(sprintf("Upward bias from ignoring funnel geometry: +%.1f%%\n",
             100 * (mean(cen$tau) - mean(ncp$tau)) / mean(ncp$tau)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # "BREAK IT": Ignoring divergences in a hierarchical hospital mortality study
-df = pd.read_csv("shared/data/bayes_m12_diagnostics_funnel.csv")
+df = pd.read_csv("shared/data/bayes_m12_diagnostics_funnel.csv" if __import__("os").path.exists("shared/data/bayes_m12_diagnostics_funnel.csv") else "../../shared/data/bayes_m12_diagnostics_funnel.csv")
 cen = df[df["suite"] == "centered_funnel"]
 ncp = df[df["suite"] == "noncentered_funnel"]
 cen_drop = cen[cen["divergent"] == 0]
@@ -501,6 +497,43 @@ print(f"Upward bias from ignoring funnel geometry: +{bias_pct:.1f}%")
   <pre id="m12-breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Live Funnel Bias Audit" to compare Centered (ignoring divergences), Centered (naively deleting divergent rows), and Non-Centered (zero divergences).</pre>
 </div>
 ```
+
+---
+
+### Production Stan (`>= 2.32`) — Non-Centered Reparameterization to Cure Neal's Funnel
+
+Replace the centered parameterization (`theta ~ normal(mu, tau)`) with the **non-centered** parameterization (`z ~ std_normal(); theta = mu + tau * z;`) so HMC samples an isotropic standard-normal geometry even when $\tau \to 0$:
+
+```stan
+data {
+  int<lower=1> J;                  // Number of hospitals / clusters
+  array[J] int<lower=0> n;         // Patients per hospital
+  array[J] int<lower=0> y;         // Events per hospital
+}
+parameters {
+  real mu;
+  real<lower=0> tau;
+  vector[J] z;                     // Uncorrelated standard-normal latent effects
+}
+transformed parameters {
+  vector[J] theta = mu + tau * z;  // Non-centered hospital log-odds
+}
+model {
+  mu  ~ normal(-2.0, 1.0);
+  tau ~ normal(0, 0.5);            // Half-normal via <lower=0>
+  z   ~ std_normal();
+  y   ~ binomial_logit(n, theta);
+}
+generated quantities {
+  array[J] int y_rep;
+  for (j in 1:J) y_rep[j] = binomial_rng(n[j], inv_logit(theta[j]));
+}
+```
+
+::: {.callout-note}
+### Practical Sign-Off Gates: E-BFMI, Tail-ESS & `cmdstanr`'s Default 90% Intervals
+Alongside $\widehat{R} \le 1.01$, zero divergent transitions, and bulk/tail $\text{ESS} \ge 400$ (raise to $\ge 1{,}000$ when reporting 95% interval bounds for clinical decision thresholds), always audit **E-BFMI $\ge 0.3$** (Energy-Bayesian Fraction of Missing Information; values `< 0.3` warn that momentum resampling is failing to traverse the energy distribution). Finally, note that **`cmdstanr::summary()` prints 90% credible intervals (`q5`–`q95`) by default**—always request `q2.5` and `q97.5` explicitly when reporting 95% CrIs in clinical manuscripts.
+:::
 
 ---
 
@@ -585,8 +618,9 @@ print(f"Upward bias from ignoring funnel geometry: +{bias_pct:.1f}%")
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track III · Module 12 Complete · Next: Track IV Hierarchy &amp; Decisions</span>
+  <a href="../11-hmc-and-nuts/index.html">&larr; M11 · HMC & NUTS</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../13-partial-pooling-shrinkage/index.html">M13 · Partial Pooling & Shrinkage &rarr;</a>
 </nav>
 
 <script>

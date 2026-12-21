@@ -278,7 +278,7 @@ Centering and standardizing predictors transforms opaque parameters into bedside
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Reproducible Simulation &amp; Break-It Lab</span>
@@ -290,12 +290,11 @@ Simulate prior-predictive datasets using the predictor coordinates from `shared/
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Stage 4A: Prior Predictive Audit (Linear + Logistic) — NEVER peek at y!
 set.seed(2026)
-dat <- read.csv("shared/data/bayes_m05_prior_pred.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m05_prior_pred.csv")) "shared/data/bayes_m05_prior_pred.csv" else "../../shared/data/bayes_m05_prior_pred.csv")
 
 # Extract predictor coordinates ONLY (lock away observed outcomes)
 cohort <- dat[dat$record_type == "cohort_template", ]
@@ -337,15 +336,14 @@ audit_logistic("Weakly Info (0.50)",   a_mu = -1.4, a_sd = 0.75, b_sd = 0.50)
 audit_logistic("Over-tight (0.05)",    a_mu = -1.4, a_sd = 0.05, b_sd = 0.05)
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # Stage 4A: Prior Predictive Audit (Linear + Logistic) — NEVER peek at y!
 rng = np.random.default_rng(2026)
-dat = pd.read_csv("shared/data/bayes_m05_prior_pred.csv")
+dat = pd.read_csv("shared/data/bayes_m05_prior_pred.csv" if __import__("os").path.exists("shared/data/bayes_m05_prior_pred.csv") else "../../shared/data/bayes_m05_prior_pred.csv")
 
 # Extract predictor coordinates ONLY (lock away observed outcomes)
 cohort = dat[dat["record_type"] == "cohort_template"]
@@ -395,8 +393,7 @@ What happens when an analyst forgets to center calendar `year` (`2020–2026`) a
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Uncentered calendar year (2020-2026) with sigma = 100 prior
 set.seed(2026)
@@ -425,8 +422,7 @@ cat(sprintf("FIXED  Height (cm)  | Median: %.1f cm | Range: [%.1f cm, %.1f cm] |
             100 * mean(height_fix >= 120 & height_fix <= 220)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 
@@ -559,8 +555,9 @@ print(f"FIXED  Height (cm)  | Median: {np.median(height_fix):.1f} cm "
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 05 Complete · Next: M06 Posterior Predictive Checks</span>
+  <a href="../04-sampling-from-the-posterior/index.html">&larr; M04 · Sampling from the Posterior</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../06-bayesian-linear-logistic/index.html">M06 · Bayesian Linear & Logistic Regression &rarr;</a>
 </nav>
 
 <script>

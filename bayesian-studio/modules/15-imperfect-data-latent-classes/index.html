@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -227,10 +227,11 @@ window.Quarto = {
   <li><a href="#conditional-dependence-exact-fréchet-covariance-bounds" id="toc-conditional-dependence-exact-fréchet-covariance-bounds" class="nav-link" data-scroll-target="#conditional-dependence-exact-fréchet-covariance-bounds">3.5 Conditional Dependence &amp; Exact Fréchet Covariance Bounds</a></li>
   <li><a href="#advanced-fellow-bridge-identifiability-label-switching-mnar-stard-blcm" id="toc-advanced-fellow-bridge-identifiability-label-switching-mnar-stard-blcm" class="nav-link" data-scroll-target="#advanced-fellow-bridge-identifiability-label-switching-mnar-stard-blcm">3.6 Advanced Fellow Bridge: Identifiability, Label-Switching, MNAR &amp; STARD-BLCM</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-bayesian-errors-in-variables-updater-3-test-blca-with-log_sum_exp-contraction" id="toc-lab-4a-bayesian-errors-in-variables-updater-3-test-blca-with-log_sum_exp-contraction" class="nav-link" data-scroll-target="#lab-4a-bayesian-errors-in-variables-updater-3-test-blca-with-log_sum_exp-contraction">Lab 4A — Bayesian Errors-in-Variables Updater &amp; 3-Test BLCA with <code>log_sum_exp</code> Contraction</a></li>
   <li><a href="#lab-4b-break-it-cell-omitting-conditional-dependence-rho_12-mid-d-0.40" id="toc-lab-4b-break-it-cell-omitting-conditional-dependence-rho_12-mid-d-0.40" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-omitting-conditional-dependence-rho_12-mid-d-0.40">Lab 4B — “Break It” Cell: Omitting Conditional Dependence (<span class="math inline">\rho_{12 \mid D+} = 0.40</span>)</a></li>
+  <li><a href="#production-stan-2.32-multi-population-g-ge-2-conditional-dependence-3-test-blca" id="toc-production-stan-2.32-multi-population-g-ge-2-conditional-dependence-3-test-blca" class="nav-link" data-scroll-target="#production-stan-2.32-multi-population-g-ge-2-conditional-dependence-3-test-blca">Production Stan (<code>&gt;= 2.32</code>) — Multi-Population (<span class="math inline">G \ge 2</span>) Conditional-Dependence 3-Test BLCA</a></li>
   </ul></li>
   <li><a href="#stage-5-imperfect-data-audit-checklist" id="toc-stage-5-imperfect-data-audit-checklist" class="nav-link" data-scroll-target="#stage-5-imperfect-data-audit-checklist">Stage 5 — Imperfect-Data Audit Checklist</a></li>
   <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
@@ -792,27 +793,27 @@ Warning
 <p><strong>Four Non-Negotiable Safeguards for Fellow-Level Imperfect-Data Models:</strong></p>
 <ol type="1">
 <li><strong>Identifiability Degrees of Freedom (<span class="math inline">P(2^K - 1) \ge \text{params}</span>):</strong> A <span class="math inline">K</span>-test study across <span class="math inline">P</span> populations with distinct prevalences supplies <span class="math inline">P(2^K - 1)</span> independent cell proportions. Our 2-population, 3-test cohort gives <span class="math inline">2 \times (2^3 - 1) = 14\text{ df}</span> to estimate <span class="math inline">9</span> parameters (<span class="math inline">\pi_1, \pi_2, Se_{1..3}, Sp_{1..3}, \rho_{12 \mid D+}</span>)—comfortably identifiable! By contrast, a 1-population, 3-test study has only <span class="math inline">7\text{ df}</span> for <span class="math inline">8</span> dependent-BLCA parameters and <em>cannot</em> be identified without strong informative priors.</li>
-<li><strong>Label-Switching Constraints (<span class="math inline">Se_k + Sp_k &gt; 1</span>):</strong> Every latent class likelihood is mathematically symmetric under flipping the label <span class="math inline">D \leftrightarrow 1 - D</span> (which swaps <span class="math inline">\pi \leftrightarrow 1-\pi</span> and <span class="math inline">Se_k \leftrightarrow 1 - Sp_k</span>). Always enforce <span class="math inline">Se_k + Sp_k &gt; 1</span> (tests perform better than a coin flip) or anchor one test’s specificity via an informative prior.</li>
-<li><strong>MNAR Selection Models:</strong> If missingness <span class="math inline">M_i</span> depends directly on the unobserved value <span class="math inline">X_i</span> itself (e.g., patients with the most extreme biomarker values die before phlebotomy), MAR fails. You must add an explicit selection sub-model <span class="math inline">P(M_i = 1 \mid X_i, Z_i) = \text{logit}^{-1}(\psi_0 + \psi_1 X_i + \psi_2 Z_i)</span> and run tipping-point sensitivity analyses across plausible <span class="math inline">\psi_1</span> values.</li>
-<li><strong>STARD-BLCM Target Definition (Kostoulas et al.&nbsp;2017):</strong> BLCA estimates accuracy against the <strong>latent class jointly defined by the assays in the panel</strong> (<em>latent infection / target-positive state</em>), not necessarily <em>microbiologically confirmed disease</em>. In clinical manuscripts, BLCA complements—never blindly replaces—strict non-incorporating Composite Reference Standard (<code>CRS</code>) reporting.</li>
+<li><strong>Label-Switching Constraints (Truncate <code>Sp &gt; 0.5</code>, Never <code>Se &gt; 0.5</code>):</strong> Every latent class likelihood is mathematically symmetric under flipping the label <span class="math inline">D \leftrightarrow 1 - D</span> (which swaps <span class="math inline">\pi \leftrightarrow 1-\pi</span> and <span class="math inline">Se_k \leftrightarrow 1 - Sp_k</span>). For paucibacillary or early-phase assays (e.g., AFB smear, Urine LF-LAM, blood culture in invasive candidiasis), true sensitivity can legitimately sit below <code>50%</code>, so truncating <code>Se &gt; 0.5</code> causes severe boundary bias. Instead enforce <code>Sp &gt; 0.5</code> (or <span class="math inline">Se_k + Sp_k &gt; 1</span>) and anchor one high-specificity reference assay with an informative prior.</li>
+<li><strong>MNAR Selection Models &amp; Cost-Saving Factored-MAR Verification:</strong> If missingness <span class="math inline">M_i</span> depends on the unobserved value <span class="math inline">X_i</span> itself, add an explicit selection sub-model and tipping-point sensitivity analysis. Conversely, if an expensive 3rd assay <span class="math inline">T_3</span> (e.g., PCR/QBC) is run on <strong>100% of <span class="math inline">(T_1, T_2)</span> discordants plus a random 20%–25% sample of concordants</strong>, verification is MAR given <span class="math inline">(T_1, T_2)</span> and the exact likelihood factors cleanly into <span class="math inline">\prod P(T_{1i}, T_{2i}) \times \prod_{V_i=1} P(T_{3i} \mid T_{1i}, T_{2i})</span>.</li>
+<li><strong>STARD-BLCM Target Definition &amp; Regulatory PPA/NPA Rule (FDA 2007 / CLSI EP12-Ed3):</strong> BLCA estimates accuracy against the <strong>latent class jointly defined by the assays in the panel</strong> (<em>latent infection / target-positive state</em>), not necessarily <em>microbiologically confirmed disease</em>. Whenever reporting raw <span class="math inline">2 \times 2</span> agreement against a single imperfect comparator (without BLCA), regulatory standards (<strong>FDA 2007</strong>, <strong>CLSI EP12-Ed3</strong>) mandate labeling those proportions <strong>Positive Percent Agreement (PPA)</strong> and <strong>Negative Percent Agreement (NPA)</strong> rather than sensitivity and specificity.</li>
 </ol>
 </div>
 </div>
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
 <section id="lab-4a-bayesian-errors-in-variables-updater-3-test-blca-with-log_sum_exp-contraction" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-bayesian-errors-in-variables-updater-3-test-blca-with-log_sum_exp-contraction">Lab 4A — Bayesian Errors-in-Variables Updater &amp; 3-Test BLCA with <code>log_sum_exp</code> Contraction</h3>
 <p>Run the exact seed-2026 workflow on <code>shared/data/bayes_m15_imperfect_data.csv</code>: (1) grid/importance-sampling Bayesian Errors-in-Variables regression recovering true <span class="math inline">\beta = 1.50</span> from noisy <span class="math inline">X_{\text{obs}}</span>, and (2) 3-test Hui–Walter EM/Laplace BLCA with exact <code>log_sum_exp</code> marginalization plus Prior–Posterior Contraction % audit.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 imperfect-data archive</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>)) <span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># =========================================================================</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># PART 1: Bayesian Errors-in-Variables (Grid / Marginal Likelihood Updater)</span></span>
@@ -893,7 +894,7 @@ Warning
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 imperfect-data archive</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># =========================================================================</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># PART 1: Bayesian Errors-in-Variables (Exact Marginal Likelihood Grid)</span></span>
@@ -967,11 +968,11 @@ Warning
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-omitting-conditional-dependence-rho_12-mid-d-0.40">Lab 4B — “Break It” Cell: Omitting Conditional Dependence (<span class="math inline">\rho_{12 \mid D+} = 0.40</span>)</h3>
 <p>What happens when two nucleic-acid assays (<code>T1: Xpert Ultra</code> and <code>T2: In-house PCR</code>) share a biological target (<span class="math inline">\rho_{12 \mid D+} = 0.40</span>), but the analyst fits a standard <strong>Independent BLCA</strong>? Run the code—or click the live browser comparison button below—to watch both <code>Se₁</code> and <code>Se₂</code> inflate optimistically above the true sensitivities (<code>0.86</code> and <code>0.80</code>)!</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Compare Independent BLCA vs Dependent BLCA on shared-target NAATs</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>)) <span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>indep <span class="ot">&lt;-</span> <span class="fu">subset</span>(dat, record_type <span class="sc">==</span> <span class="st">"blca_draws"</span> <span class="sc">&amp;</span> model <span class="sc">==</span> <span class="st">"Indep_BLCA_Flat"</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>dep   <span class="ot">&lt;-</span> <span class="fu">subset</span>(dat, record_type <span class="sc">==</span> <span class="st">"blca_draws"</span> <span class="sc">&amp;</span> model <span class="sc">==</span> <span class="st">"Dep_BLCA_Flat"</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
@@ -994,7 +995,7 @@ Warning
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Compare Independent BLCA vs Dependent BLCA on shared-target NAATs</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m15_imperfect_data.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m15_imperfect_data.csv"</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>indep <span class="op">=</span> dat[(dat[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"blca_draws"</span>) <span class="op">&amp;</span> (dat[<span class="st">"model"</span>] <span class="op">==</span> <span class="st">"Indep_BLCA_Flat"</span>)]</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>dep   <span class="op">=</span> dat[(dat[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"blca_draws"</span>) <span class="op">&amp;</span> (dat[<span class="st">"model"</span>] <span class="op">==</span> <span class="st">"Dep_BLCA_Flat"</span>)]</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -1018,6 +1019,61 @@ Warning
   </div>
   <pre id="breakit-m15-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Independent vs. Dependent BLCA Audit" to compare exact seed-2026 posterior bias when conditional dependence is omitted.</pre>
 </div>
+<hr>
+</section>
+<section id="production-stan-2.32-multi-population-g-ge-2-conditional-dependence-3-test-blca" class="level3">
+<h3 class="anchored" data-anchor-id="production-stan-2.32-multi-population-g-ge-2-conditional-dependence-3-test-blca">Production Stan (<code>&gt;= 2.32</code>) — Multi-Population (<span class="math inline">G \ge 2</span>) Conditional-Dependence 3-Test BLCA</h3>
+<p>Modern Stan implementation for <span class="math inline">K = 3</span> binary tests across <span class="math inline">G \ge 2</span> prevalence populations (<code>pop[i]</code>), with Fréchet-bounded conditional dependence between Test 1 and Test 2 in diseased subjects (<code>cov_12_pos</code>), <code>Sp &gt; 0.5</code> label-switching prevention, and pointwise <code>log_lik</code> for PSIS-LOO comparison against a conditionally independent model:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stan code-with-copy"><code class="sourceCode stan"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>&gt; N;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">2</span>&gt; G;                              <span class="co">// &gt;= 2 distinct prevalence populations for identifiability</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">1</span>, <span class="kw">upper</span>=G&gt; pop;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N, <span class="dv">3</span>] <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt; Y;         <span class="co">// Columns: T1, T2 (paired mechanism), T3 (orthogonal anchor)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">parameters</span> {</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt;[G] pi;              <span class="co">// Population prevalences</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt;[<span class="dv">3</span>] se;              <span class="co">// Unconstrained on (0, 1) — never truncate Se &gt; 0.5</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="fl">0.5</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt;[<span class="dv">3</span>] sp;            <span class="co">// Sp &gt; 0.5 prevents label switching cleanly</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>, <span class="kw">upper</span>=<span class="dv">1</span>&gt; rho_frac_pos;         <span class="co">// Normalized Fréchet covariance fraction in D = 1</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="kw">transformed parameters</span> {</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">real</span> max_cov_pos = fmin(se[<span class="dv">1</span>], se[<span class="dv">2</span>]) - se[<span class="dv">1</span>] * se[<span class="dv">2</span>];</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">real</span> cov_12_pos  = rho_frac_pos * max_cov_pos;</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="kw">model</span> {</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  pi ~ beta(<span class="dv">1</span>, <span class="dv">1</span>);</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  se ~ beta(<span class="dv">1</span>, <span class="dv">1</span>);</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  sp[<span class="dv">1</span>] ~ beta(<span class="dv">2</span>, <span class="dv">1</span>); sp[<span class="dv">2</span>] ~ beta(<span class="dv">2</span>, <span class="dv">1</span>);</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  sp[<span class="dv">3</span>] ~ beta(<span class="dv">98</span>, <span class="dv">2</span>);                         <span class="co">// Informative specificity anchor on T3 (e.g., culture)</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  rho_frac_pos ~ beta(<span class="dv">1</span>, <span class="dv">3</span>);                   <span class="co">// Zero-shrinking prior on conditional dependence</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span>:N) {</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> g = pop[i];</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Joint P(T1, T2 | D=1) with Fréchet-bounded covariance, times P(T3 | D=1)</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> p12_d1 = (Y[i,<span class="dv">1</span>] ? se[<span class="dv">1</span>] : <span class="dv">1</span> - se[<span class="dv">1</span>]) * (Y[i,<span class="dv">2</span>] ? se[<span class="dv">2</span>] : <span class="dv">1</span> - se[<span class="dv">2</span>])</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                + ((Y[i,<span class="dv">1</span>] == Y[i,<span class="dv">2</span>]) ? cov_12_pos : -cov_12_pos);</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> p_d1 = pi[g] * fmax(<span class="fl">1e-12</span>, p12_d1) * (Y[i,<span class="dv">3</span>] ? se[<span class="dv">3</span>] : <span class="dv">1</span> - se[<span class="dv">3</span>]);</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> p_d0 = (<span class="dv">1</span> - pi[g])</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>                * (Y[i,<span class="dv">1</span>] ? <span class="dv">1</span> - sp[<span class="dv">1</span>] : sp[<span class="dv">1</span>])</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>                * (Y[i,<span class="dv">2</span>] ? <span class="dv">1</span> - sp[<span class="dv">2</span>] : sp[<span class="dv">2</span>])</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>                * (Y[i,<span class="dv">3</span>] ? <span class="dv">1</span> - sp[<span class="dv">3</span>] : sp[<span class="dv">3</span>]);</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">target +=</span> log(p_d1 + p_d0);</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="kw">generated quantities</span> {</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] log_lik;</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span>:N) {</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> g = pop[i];</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> p12_d1 = (Y[i,<span class="dv">1</span>] ? se[<span class="dv">1</span>] : <span class="dv">1</span> - se[<span class="dv">1</span>]) * (Y[i,<span class="dv">2</span>] ? se[<span class="dv">2</span>] : <span class="dv">1</span> - se[<span class="dv">2</span>])</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>                + ((Y[i,<span class="dv">1</span>] == Y[i,<span class="dv">2</span>]) ? cov_12_pos : -cov_12_pos);</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> p_d1 = pi[g] * fmax(<span class="fl">1e-12</span>, p12_d1) * (Y[i,<span class="dv">3</span>] ? se[<span class="dv">3</span>] : <span class="dv">1</span> - se[<span class="dv">3</span>]);</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="dt">real</span> p_d0 = (<span class="dv">1</span> - pi[g])</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>                * (Y[i,<span class="dv">1</span>] ? <span class="dv">1</span> - sp[<span class="dv">1</span>] : sp[<span class="dv">1</span>])</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>                * (Y[i,<span class="dv">2</span>] ? <span class="dv">1</span> - sp[<span class="dv">2</span>] : sp[<span class="dv">2</span>])</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>                * (Y[i,<span class="dv">3</span>] ? <span class="dv">1</span> - sp[<span class="dv">3</span>] : sp[<span class="dv">3</span>]);</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>    log_lik[i] = log(p_d1 + p_d0);</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
@@ -1096,8 +1152,9 @@ Warning
 <li>Carroll RJ, Ruppert D, Stefanski LA, Crainiceanu CM. <em>Measurement Error in Nonlinear Models: A Modern Perspective</em>. 2nd ed.&nbsp;CRC Press; 2006.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track IV · Module 15 Complete · Next: Module 16 Decision Theory &amp; Adaptive Stopping</span>
+  <a href="../14-overfitting-psis-loo-stacking/">← M14 · Overfitting, PSIS-LOO &amp; Stacking</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../16-decision-theory-trial-monitoring/">M16 · Decision Theory &amp; Trial Monitoring →</a>
 </nav>
 
 <script>

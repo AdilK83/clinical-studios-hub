@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -226,7 +226,7 @@ window.Quarto = {
   <li><a href="#scale-matching-prior-predictive-sanity-screening" id="toc-scale-matching-prior-predictive-sanity-screening" class="nav-link" data-scroll-target="#scale-matching-prior-predictive-sanity-screening">3.4 Scale-Matching &amp; Prior Predictive Sanity Screening</a></li>
   <li><a href="#advanced-fellow-bridge-joint-prior-correlation-bayes-factor-sensitivity" id="toc-advanced-fellow-bridge-joint-prior-correlation-bayes-factor-sensitivity" class="nav-link" data-scroll-target="#advanced-fellow-bridge-joint-prior-correlation-bayes-factor-sensitivity">3.5 Advanced Fellow Bridge: Joint Prior Correlation &amp; Bayes Factor Sensitivity</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-auditing-linear-logistic-priors-before-touching-y" id="toc-lab-4a-auditing-linear-logistic-priors-before-touching-y" class="nav-link" data-scroll-target="#lab-4a-auditing-linear-logistic-priors-before-touching-y">Lab 4A — Auditing Linear &amp; Logistic Priors Before Touching <code>y</code></a></li>
   <li><a href="#lab-4b-break-it-cell-uncentered-year-20202026-sigma-100" id="toc-lab-4b-break-it-cell-uncentered-year-20202026-sigma-100" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-uncentered-year-20202026-sigma-100">Lab 4B — “Break It” Cell: Uncentered <code>year</code> (<code>2020–2026</code>) + <code>sigma = 100</code></a></li>
@@ -556,19 +556,19 @@ window.Quarto = {
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-label">Stage 4 · Reproducible Simulation &amp; Break-It Lab</span>
 <section id="lab-4a-auditing-linear-logistic-priors-before-touching-y" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-auditing-linear-logistic-priors-before-touching-y">Lab 4A — Auditing Linear &amp; Logistic Priors Before Touching <code>y</code></h3>
 <p>Simulate prior-predictive datasets using the predictor coordinates from <code>shared/data/bayes_m05_prior_pred.csv</code> (seed <code>2026</code>), and compute the exact <code>% of simulated outcomes falling in plausible clinical bounds</code> across all three presets.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stage 4A: Prior Predictive Audit (Linear + Logistic) — NEVER peek at y!</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m05_prior_pred.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m05_prior_pred.csv"</span>)) <span class="st">"shared/data/bayes_m05_prior_pred.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m05_prior_pred.csv"</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract predictor coordinates ONLY (lock away observed outcomes)</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>cohort <span class="ot">&lt;-</span> dat[dat<span class="sc">$</span>record_type <span class="sc">==</span> <span class="st">"cohort_template"</span>, ]</span>
@@ -615,7 +615,7 @@ window.Quarto = {
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Stage 4A: Prior Predictive Audit (Linear + Logistic) — NEVER peek at y!</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m05_prior_pred.csv"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m05_prior_pred.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m05_prior_pred.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m05_prior_pred.csv"</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract predictor coordinates ONLY (lock away observed outcomes)</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>cohort <span class="op">=</span> dat[dat[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"cohort_template"</span>]</span>
@@ -663,7 +663,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-uncentered-year-20202026-sigma-100">Lab 4B — “Break It” Cell: Uncentered <code>year</code> (<code>2020–2026</code>) + <code>sigma = 100</code></h3>
 <p>What happens when an analyst forgets to center calendar <code>year</code> (<code>2020–2026</code>) and drops a textbook “vague” <code>Normal(0, 100^2)</code> prior on both intercept and slope? Run the code (or click the live browser test button below) to watch predicted adult heights explode into <strong>hundreds of kilometers</strong> and logistic probabilities lock at exact <code>0.000000</code> or <code>1.000000</code>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Uncentered calendar year (2020-2026) with sigma = 100 prior</span></span>
@@ -815,8 +815,9 @@ window.Quarto = {
 <li>Lemoine NP. Moving beyond noninformative priors: why and how to choose weakly informative priors in Bayesian analyses. <em>Oikos</em>. 2019;128(7):912–928.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 05 Complete · Next: M06 Posterior Predictive Checks</span>
+  <a href="../04-sampling-from-the-posterior/">← M04 · Sampling from the Posterior</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../06-bayesian-linear-logistic/">M06 · Bayesian Linear &amp; Logistic Regression →</a>
 </nav>
 
 <script>

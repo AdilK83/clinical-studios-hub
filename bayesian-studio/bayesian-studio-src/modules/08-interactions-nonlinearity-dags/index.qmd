@@ -521,7 +521,7 @@ $$\text{ATE}^{(s)} \;=\; \frac{1}{N} \sum_{i=1}^{N} \Bigl[\,\hat{\mu}_i^{(s)}\bi
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
@@ -533,12 +533,11 @@ Run all six DAG adjustment sets side by side, fit a penalized cubic B-spline fro
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Load deterministic seed-2026 cohorts
 set.seed(2026)
-dat <- read.csv("shared/data/bayes_m08_dags_splines.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m08_dags_splines.csv")) "shared/data/bayes_m08_dags_splines.csv" else "../../shared/data/bayes_m08_dags_splines.csv")
 dag <- subset(dat, cohort == "dag_junctions")
 tri <- subset(dat, cohort == "interaction_trial")
 spl <- subset(dat, cohort == "nonlinear_spline")
@@ -620,14 +619,13 @@ cat(sprintf("G-Computation ATE = %+.3f (95%% CrI: [%+.3f, %+.3f]), P(ATE > 0) = 
             mean(ate_draws > 0)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # Load deterministic seed-2026 cohorts
-dat = pd.read_csv("shared/data/bayes_m08_dags_splines.csv")
+dat = pd.read_csv("shared/data/bayes_m08_dags_splines.csv" if __import__("os").path.exists("shared/data/bayes_m08_dags_splines.csv") else "../../shared/data/bayes_m08_dags_splines.csv")
 dag = dat[dat["cohort"] == "dag_junctions"].reset_index(drop=True)
 tri = dat[dat["cohort"] == "interaction_trial"].reset_index(drop=True)
 spl = dat[dat["cohort"] == "nonlinear_spline"].reset_index(drop=True)
@@ -709,11 +707,10 @@ Even if you know the exact true prior center ($\beta_X \sim \mathcal{N}(1.0, 0.5
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Even an informative prior centered at the TRUE effect (+1.0) fails!
-dat <- read.csv("shared/data/bayes_m08_dags_splines.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m08_dags_splines.csv")) "shared/data/bayes_m08_dags_splines.csv" else "../../shared/data/bayes_m08_dags_splines.csv")
 dag <- subset(dat, cohort == "dag_junctions")
 
 # Fit Y ~ 1 + X + Z + C with informative prior beta_X ~ N(1.0, 0.5^2)
@@ -733,14 +730,13 @@ cat(sprintf("  beta_X = %+.3f (SD %.3f), 95%% CrI = [%+.3f, %+.3f], R2 = %.3f\n"
             1 - sum(fit$residuals^2) / sum((dag$Y - mean(dag$Y))^2)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # "BREAK IT": Even an informative prior centered at the TRUE effect (+1.0) fails!
-dat = pd.read_csv("shared/data/bayes_m08_dags_splines.csv")
+dat = pd.read_csv("shared/data/bayes_m08_dags_splines.csv" if __import__("os").path.exists("shared/data/bayes_m08_dags_splines.csv") else "../../shared/data/bayes_m08_dags_splines.csv")
 dag = dat[dat["cohort"] == "dag_junctions"]
 
 Xm = np.column_stack([np.ones(len(dag)), dag["X"], dag["Z"], dag["C"]])
@@ -855,8 +851,9 @@ print(f"  beta_X = {mu_post[1]:+.3f} (SD {sd_post[1]:.3f}), "
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track II · Module 08 Complete · Next: Track III Inside MCMC</span>
+  <a href="../07-posterior-predictive-checks/index.html">&larr; M07 · Posterior Predictive Checks</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../09-curse-dimensionality-typical-set/index.html">M09 · Curse of Dimensionality & Typical Set &rarr;</a>
 </nav>
 
 <script>

@@ -360,7 +360,7 @@ An isotropic proposal tuned to avoid slamming into the canyon walls ($\sigma_{\t
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
@@ -372,8 +372,7 @@ Suppose a clinical pilot study observes **`19 / 30` responses** under a weakly i
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 set.seed(2026)
 
@@ -418,7 +417,7 @@ cat(sprintf("MH 95%% CrI         : [%.4f, %.4f]  (Exact: [%.4f, %.4f])\n",
             qbeta(0.025, 21, 13), qbeta(0.975, 21, 13)))
 
 # 3. Verify pre-computed 2D regimes from shared/data/bayes_m10_mh_walk.csv
-mh_df <- read.csv("shared/data/bayes_m10_mh_walk.csv")
+mh_df <- read.csv(if (file.exists("shared/data/bayes_m10_mh_walk.csv")) "shared/data/bayes_m10_mh_walk.csv" else "../../shared/data/bayes_m10_mh_walk.csv")
 chains <- subset(mh_df, record_type == "chain" & target == "round_bowl")
 for (reg in c("too_small", "goldilocks", "too_large")) {
   sub <- subset(chains, regime == reg)
@@ -428,8 +427,7 @@ for (reg in c("too_small", "goldilocks", "too_large")) {
 }
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
@@ -475,7 +473,7 @@ print(f"MH Posterior SD    : {theta_draws.std(ddof=1):.4f}  (Exact analytical: {
 print(f"MH 95% CrI         : [{lo:.4f}, {hi:.4f}]")
 
 # 3. Verify pre-computed 2D regimes from shared/data/bayes_m10_mh_walk.csv
-mh_df = pd.read_csv("shared/data/bayes_m10_mh_walk.csv")
+mh_df = pd.read_csv("shared/data/bayes_m10_mh_walk.csv" if __import__("os").path.exists("shared/data/bayes_m10_mh_walk.csv") else "../../shared/data/bayes_m10_mh_walk.csv")
 chains = mh_df[(mh_df["record_type"] == "chain") & (mh_df["target"] == "round_bowl")]
 for reg in ["too_small", "goldilocks", "too_large"]:
     sub = chains[chains["regime"] == reg]
@@ -493,8 +491,7 @@ What happens when a single Metropolis chain explores **Twin Peaks** (equal 50/50
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Single-chain Metropolis on Twin Peaks (5,000 steps)
 set.seed(2026)
@@ -524,8 +521,7 @@ cat(sprintf("Estimated mean(t1): %+.3f  (TRUE global mean = 0.000!)\n", mean(t1)
 cat(sprintf("Estimated sd(t1)  : %.3f   (TRUE global SD   = 2.074!)\n", sd(t1)))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 
@@ -653,8 +649,9 @@ print(f"Estimated sd(t1)  : {t1.std(ddof=1):.3f}   (TRUE global SD   = 2.074!)")
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track III · Module 10 Complete · Next: Module 11 Hamiltonian Monte Carlo &amp; NUTS</span>
+  <a href="../09-curse-dimensionality-typical-set/index.html">&larr; M09 · Curse of Dimensionality & Typical Set</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../11-hmc-and-nuts/index.html">M11 · HMC & NUTS &rarr;</a>
 </nav>
 
 <script>

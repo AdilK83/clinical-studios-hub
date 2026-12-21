@@ -300,7 +300,7 @@ Setting $\eta = 2$ (weakly regularizing **LKJ(2)** prior) gently skeptically shr
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Transparent Grid-Bayes Estimator &amp; Break-It Lab</span>
@@ -312,11 +312,10 @@ Reproduce the full hierarchical Bayes estimates (`\hat{\mu}`, `\hat{\tau}`, per-
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Transparent 2D Grid-Bayes Hierarchical Logit-Normal Model (Seed 2026)
-dat <- read.csv("shared/data/bayes_m13_hierarchical.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m13_hierarchical.csv")) "shared/data/bayes_m13_hierarchical.csv" else "../../shared/data/bayes_m13_hierarchical.csv")
 hosp <- subset(dat, dataset == "ward_mortality_12")
 
 inv_logit <- function(x) 1 / (1 + exp(-x))
@@ -378,14 +377,13 @@ out <- data.frame(
 print(out, row.names = FALSE)
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
 
 # Transparent 2D Grid-Bayes Hierarchical Logit-Normal Model (Seed 2026)
-dat = pd.read_csv("shared/data/bayes_m13_hierarchical.csv")
+dat = pd.read_csv("shared/data/bayes_m13_hierarchical.csv" if __import__("os").path.exists("shared/data/bayes_m13_hierarchical.csv") else "../../shared/data/bayes_m13_hierarchical.csv")
 hosp = dat[dat["dataset"] == "ward_mortality_12"].reset_index(drop=True)
 
 def inv_logit(x):
@@ -449,8 +447,7 @@ What happens when a health system ranks 12 hospitals from "Best" to "Worst" usin
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": 500 simulated networks where ALL 12 hospitals have IDENTICAL true mortality = 15%
 set.seed(2026)
@@ -478,8 +475,7 @@ cat(sprintf("  Shamed #12 'WORST' by raw rate: %d / %d (%.1f%% of networks!)\n",
             small_is_worst, n_sims, 100 * small_is_worst / n_sims))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 
@@ -510,6 +506,44 @@ print(f"  Shamed #12 'WORST' by raw rate: {100*worst_small:.1f}% of networks!")
   </div>
   <pre id="breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Simulate 500 Raw League Tables" to see how often the 3 smallest wards (n = 6, 10, 18) falsely capture BOTH #1 Best and #12 Worst when all 12 hospitals are genuinely identical.</pre>
 </div>
+```
+
+---
+
+### Production Stan (`>= 2.32`) — Non-Centered Varying-Intercept & Varying-Slope Model (`LKJ(2)`)
+
+When extending hospital partial pooling to correlated varying intercepts and varying treatment slopes across $J$ centers, use the **Cholesky-factored LKJ prior** (`lkj_corr_cholesky(2)`) in non-centered form to prevent funnel divergences:
+
+```stan
+data {
+  int<lower=1> N;
+  int<lower=1> J;
+  array[N] int<lower=1, upper=J> hosp;
+  vector[N] x;                     // Centered treatment or severity covariate
+  array[N] int<lower=0, upper=1> y;
+}
+parameters {
+  vector[2] gamma;                 // Grand intercept & slope
+  vector<lower=0>[2] tau;          // Between-hospital SDs
+  cholesky_factor_corr[2] L_Omega; // Cholesky correlation factor
+  matrix[2, J] z;                  // Standard-normal latent matrix
+}
+transformed parameters {
+  matrix[J, 2] u = (diag_pre_multiply(tau, L_Omega) * z)';
+}
+model {
+  gamma   ~ normal(0, 1.5);
+  tau     ~ normal(0, 0.5);
+  L_Omega ~ lkj_corr_cholesky(2.0);
+  to_vector(z) ~ std_normal();
+  for (n in 1:N) {
+    real eta = (gamma[1] + u[hosp[n], 1]) + (gamma[2] + u[hosp[n], 2]) * x[n];
+    y[n] ~ bernoulli_logit(eta);
+  }
+}
+generated quantities {
+  corr_matrix[2] Omega = multiply_lower_tri_self_transpose(L_Omega);
+}
 ```
 
 ---
@@ -588,8 +622,9 @@ print(f"  Shamed #12 'WORST' by raw rate: {100*worst_small:.1f}% of networks!")
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track IV · Module 13 Complete · Next: Model Comparison (WAIC &amp; PSIS-LOO)</span>
+  <a href="../12-diagnostics-neals-funnel/index.html">&larr; M12 · Diagnostics & Neal's Funnel</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../14-overfitting-psis-loo-stacking/index.html">M14 · Overfitting, PSIS-LOO & Stacking &rarr;</a>
 </nav>
 
 <script>

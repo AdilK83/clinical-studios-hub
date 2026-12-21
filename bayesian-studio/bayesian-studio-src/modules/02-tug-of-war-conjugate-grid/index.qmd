@@ -344,7 +344,7 @@ $$\min(\mu_0, \bar{y}) \;\le\; w\,\mu_0 + (1-w)\,\bar{y} \;\le\; \max(\mu_0, \ba
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 All computations below use our deterministic seed-2026 reference dataset: [bayes_m02_tugofwar.csv](../../shared/data/bayes_m02_tugofwar.csv).
 
@@ -384,11 +384,10 @@ Verify that 200-bin discrete grid integration matches the exact closed-form conj
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
-```{.r .webr-r}
+#### R
+```r
 # Load deterministic seed-2026 reference dataset
-dat <- read.csv("../../shared/data/bayes_m02_tugofwar.csv")
+dat <- read.csv(if (file.exists("shared/data/bayes_m02_tugofwar.csv")) "shared/data/bayes_m02_tugofwar.csv" else "../../shared/data/bayes_m02_tugofwar.csv")
 M <- 200
 
 # 1. Beta-Binomial: Prior Beta(3, 7) + binom_n50 (n = 50, k = 33)
@@ -455,14 +454,13 @@ data.frame(
 # 3 Normal-Normal  7.095200   7.095200 6.26e-11 1.788854
 ```
 
-#### Python (`{pyodide-python}`)
-
-```{.python .pyodide-python}
+#### Python
+```python
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-dat = pd.read_csv("../../shared/data/bayes_m02_tugofwar.csv").set_index("scenario_id")
+dat = pd.read_csv("shared/data/bayes_m02_tugofwar.csv" if __import__("os").path.exists("shared/data/bayes_m02_tugofwar.csv") else "../../shared/data/bayes_m02_tugofwar.csv").set_index("scenario_id")
 M = 200
 
 # 1. Beta-Binomial: Prior Beta(3, 7) + binom_n50 (n = 50, k = 33)
@@ -525,9 +523,8 @@ What happens when an investigator encodes an ultra-dogmatic prior `Beta(100, 100
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
-```{.r .webr-r}
+#### R
+```r
 # "Break It" experiment: Ultra-dogmatic prior Beta(100, 100) vs. 13/15 real patients
 a0 <- 100; b0 <- 100
 n  <- 15;  k  <- 13
@@ -560,9 +557,8 @@ cat(sprintf("Prior Predictive Tail  : P(K >= 13 | Prior) = %.4f (severe conflict
 # Prior Predictive Tail  : P(K >= 13 | Prior) = 0.0048 (severe conflict!)
 ```
 
-#### Python (`{pyodide-python}`)
-
-```{.python .pyodide-python}
+#### Python
+```python
 from scipy import stats
 
 a0, b0 = 100, 100
@@ -743,6 +739,14 @@ Before accepting a posterior driven by a strongly informative prior ($n_0 \ge n$
 2. McElreath R. *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. CRC Press; 2020 (Chapters 2–3: Small Worlds and Large Worlds; Sampling the Imaginary).
 3. Kass RE, Wasserman L. The selection of prior distributions by formal rules. *Journal of the American Statistical Association*. 1996;91(435):1343–1370.
 4. Jeffreys H. An invariant form for the prior probability in estimation problems. *Proceedings of the Royal Society of London, Series A*. 1946;186(1007):453–461.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../01-garden-of-forking-data/index.html">&larr; M01 · Garden of Forking Data</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../03-reading-the-posterior/index.html">M03 · Reading the Posterior &rarr;</a>
+</nav>
+```
 
 ```{=html}
 <script>

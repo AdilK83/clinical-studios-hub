@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -130,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -140,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -528,187 +563,213 @@ Fellow Bridge: Why ETI Is Strictly Monotone-Transformation Invariant, While HPDI
 <h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <p>Every summary in Stages 1–3 can be computed from raw posterior draws in ~20 lines of base R or pure Python—no black-box libraries required. Both tabs below load <code>shared/data/bayes_m03_summaries.csv</code> (deterministic seed 2026, <span class="math inline">n = 4{,}000</span> draws per posterior) with a self-contained fallback generator, then run a <strong>“Break It” cell</strong> exposing the <code>log-OR</code> <span class="math inline">\to</span> <code>OR</code> transformation asymmetry.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<pre class="{webr-r}"><code># Load deterministic seed-2026 posterior draws (with standalone fallback)
-csv_path &lt;- "../../shared/data/bayes_m03_summaries.csv"
-if (file.exists(csv_path)) {
-  df &lt;- read.csv(csv_path)
-} else {
-  set.seed(2026)
-  n &lt;- 4000
-  z &lt;- rbinom(n, 1, 0.55)
-  df &lt;- data.frame(
-    symmetric       = rnorm(n, 0.50, 0.08),
-    skewed          = rbeta(n, 1.4, 10.3),
-    bimodal         = ifelse(z == 1, rnorm(n, 0.24, 0.055), rnorm(n, 0.73, 0.065)),
-    clinical_rd     = rnorm(n, 0.014, 0.008),
-    clinical_log_or = rnorm(n, 0.60, 0.55)
-  )
-}
-
-# 1. Exact Equal-Tailed Interval (ETI)
-eti &lt;- function(draws, prob = 0.95) {
-  alpha &lt;- (1 - prob) / 2
-  unname(quantile(draws, probs = c(alpha, 1 - alpha)))
-}
-
-# 2. Exact Sliding-Window HPDI on sorted draws (unimodal shortest span)
-hpdi &lt;- function(draws, prob = 0.95) {
-  s &lt;- sort(draws)
-  n &lt;- length(s)
-  m &lt;- floor(prob * n)
-  widths &lt;- s[(m + 1):n] - s[1:(n - m)]
-  i_min &lt;- which.min(widths)
-  c(s[i_min], s[i_min + m])
-}
-
-# 3. KDE Mode (MAP), pd, and % inside ROPE
-posterior_summary &lt;- function(draws, prob = 0.95, rope = c(-0.02, 0.02)) {
-  dens &lt;- density(draws)
-  map  &lt;- dens$x[which.max(dens$y)]
-  pd   &lt;- max(mean(draws &gt; 0), mean(draws &lt; 0))
-  in_rope &lt;- mean(draws &gt;= rope[1] &amp; draws &lt;= rope[2])
-  list(
-    mean    = mean(draws),
-    median  = median(draws),
-    map     = map,
-    eti     = eti(draws, prob),
-    hpdi    = hpdi(draws, prob),
-    pd      = pd,
-    pct_rope = 100 * in_rope
-  )
-}
-
-# Compare Symmetric, Skewed, and Clinical RD posteriors
-for (nm in c("symmetric", "skewed", "clinical_rd")) {
-  s &lt;- posterior_summary(df[[nm]])
-  cat(sprintf(
-    "%-12s | mean=%.4f  med=%.4f  MAP=%.4f | ETI95=[%.4f, %.4f] | HPDI95=[%.4f, %.4f] | pd=%.1f%% | ROPE=%.1f%%\n",
-    nm, s$mean, s$median, s$map,
-    s$eti[1], s$eti[2], s$hpdi[1], s$hpdi[2],
-    100 * s$pd, s$pct_rope
-  ))
-}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 posterior draws (with standalone fallback)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>csv_path <span class="ot">&lt;-</span> <span class="st">"../../shared/data/bayes_m03_summaries.csv"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">file.exists</span>(csv_path)) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(csv_path)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="dv">4000</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fl">0.55</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">symmetric       =</span> <span class="fu">rnorm</span>(n, <span class="fl">0.50</span>, <span class="fl">0.08</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">skewed          =</span> <span class="fu">rbeta</span>(n, <span class="fl">1.4</span>, <span class="fl">10.3</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">bimodal         =</span> <span class="fu">ifelse</span>(z <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">rnorm</span>(n, <span class="fl">0.24</span>, <span class="fl">0.055</span>), <span class="fu">rnorm</span>(n, <span class="fl">0.73</span>, <span class="fl">0.065</span>)),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">clinical_rd     =</span> <span class="fu">rnorm</span>(n, <span class="fl">0.014</span>, <span class="fl">0.008</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">clinical_log_or =</span> <span class="fu">rnorm</span>(n, <span class="fl">0.60</span>, <span class="fl">0.55</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Exact Equal-Tailed Interval (ETI)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>eti <span class="ot">&lt;-</span> <span class="cf">function</span>(draws, <span class="at">prob =</span> <span class="fl">0.95</span>) {</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  alpha <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> prob) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unname</span>(<span class="fu">quantile</span>(draws, <span class="at">probs =</span> <span class="fu">c</span>(alpha, <span class="dv">1</span> <span class="sc">-</span> alpha)))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Exact Sliding-Window HPDI on sorted draws (unimodal shortest span)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>hpdi <span class="ot">&lt;-</span> <span class="cf">function</span>(draws, <span class="at">prob =</span> <span class="fl">0.95</span>) {</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sort</span>(draws)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(s)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">floor</span>(prob <span class="sc">*</span> n)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  widths <span class="ot">&lt;-</span> s[(m <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n] <span class="sc">-</span> s[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> m)]</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  i_min <span class="ot">&lt;-</span> <span class="fu">which.min</span>(widths)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(s[i_min], s[i_min <span class="sc">+</span> m])</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. KDE Mode (MAP), pd, and % inside ROPE</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>posterior_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(draws, <span class="at">prob =</span> <span class="fl">0.95</span>, <span class="at">rope =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.02</span>, <span class="fl">0.02</span>)) {</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  dens <span class="ot">&lt;-</span> <span class="fu">density</span>(draws)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  map  <span class="ot">&lt;-</span> dens<span class="sc">$</span>x[<span class="fu">which.max</span>(dens<span class="sc">$</span>y)]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  pd   <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">mean</span>(draws <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="fu">mean</span>(draws <span class="sc">&lt;</span> <span class="dv">0</span>))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  in_rope <span class="ot">&lt;-</span> <span class="fu">mean</span>(draws <span class="sc">&gt;=</span> rope[<span class="dv">1</span>] <span class="sc">&amp;</span> draws <span class="sc">&lt;=</span> rope[<span class="dv">2</span>])</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean    =</span> <span class="fu">mean</span>(draws),</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">median  =</span> <span class="fu">median</span>(draws),</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">map     =</span> map,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">eti     =</span> <span class="fu">eti</span>(draws, prob),</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">hpdi    =</span> <span class="fu">hpdi</span>(draws, prob),</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">pd      =</span> pd,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_rope =</span> <span class="dv">100</span> <span class="sc">*</span> in_rope</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare Symmetric, Skewed, and Clinical RD posteriors</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"symmetric"</span>, <span class="st">"skewed"</span>, <span class="st">"clinical_rd"</span>)) {</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">posterior_summary</span>(df[[nm]])</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">"%-12s | mean=%.4f  med=%.4f  MAP=%.4f | ETI95=[%.4f, %.4f] | HPDI95=[%.4f, %.4f] | pd=%.1f%% | ROPE=%.1f%%</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    nm, s<span class="sc">$</span>mean, s<span class="sc">$</span>median, s<span class="sc">$</span>map,</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    s<span class="sc">$</span>eti[<span class="dv">1</span>], s<span class="sc">$</span>eti[<span class="dv">2</span>], s<span class="sc">$</span>hpdi[<span class="dv">1</span>], s<span class="sc">$</span>hpdi[<span class="dv">2</span>],</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="dv">100</span> <span class="sc">*</span> s<span class="sc">$</span>pd, s<span class="sc">$</span>pct_rope</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="break-it-cell-transforming-log-or-to-or-r" class="level4">
 <h4 class="anchored" data-anchor-id="break-it-cell-transforming-log-or-to-or-r">“Break It” Cell: Transforming <code>log-OR</code> <span class="math inline">\to</span> <code>OR</code> (R)</h4>
-<pre class="{webr-r}"><code>log_or &lt;- df$clinical_log_or
-or_draws &lt;- exp(log_or)
-
-# Quantiles / ETI / Median ARE transformation-invariant:
-cat("=== Transformation-Invariant (Exact Match) ===\n")
-cat(sprintf("exp(median(log_or)) = %.4f  vs  median(OR) = %.4f\n",
-            exp(median(log_or)), median(or_draws)))
-cat(sprintf("exp(ETI(log_or))    = [%.4f, %.4f]  vs  ETI(OR) = [%.4f, %.4f]\n",
-            exp(eti(log_or))[1], exp(eti(log_or))[2],
-            eti(or_draws)[1], eti(or_draws)[2]))
-
-# Mean and HPDI BREAK under nonlinear transformation!
-h_exp &lt;- exp(hpdi(log_or))
-h_or  &lt;- hpdi(or_draws)
-cat("\n=== Non-Invariant (BROKEN by exp() Jacobian &amp; Jensen's Inequality) ===\n")
-cat(sprintf("exp(mean(log_or))   = %.4f  vs  mean(OR)   = %.4f  (Jensen gap!)\n",
-            exp(mean(log_or)), mean(or_draws)))
-cat(sprintf("exp(HPDI(log_or))   = [%.4f, %.4f] (width=%.3f)\n",
-            h_exp[1], h_exp[2], diff(h_exp)))
-cat(sprintf("HPDI(OR) directly   = [%.4f, %.4f] (width=%.3f)  &lt;-- TRUE shortest 95%% OR region!\n",
-            h_or[1], h_or[2], diff(h_or)))</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-contained guard so this cell runs standalone</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">exists</span>(<span class="st">"df"</span>) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.data.frame</span>(df) <span class="sc">||</span> <span class="sc">!</span><span class="fu">exists</span>(<span class="st">"eti"</span>) <span class="sc">||</span> <span class="sc">!</span><span class="fu">exists</span>(<span class="st">"hpdi"</span>)) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m03_summaries.csv"</span>)) <span class="st">"shared/data/bayes_m03_summaries.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m03_summaries.csv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  eti  <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">prob =</span> <span class="fl">0.95</span>) <span class="fu">as.numeric</span>(<span class="fu">quantile</span>(x, <span class="fu">c</span>((<span class="dv">1</span> <span class="sc">-</span> prob) <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> prob) <span class="sc">/</span> <span class="dv">2</span>)))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  hpdi <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">prob =</span> <span class="fl">0.95</span>) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    xs <span class="ot">&lt;-</span> <span class="fu">sort</span>(x); n <span class="ot">&lt;-</span> <span class="fu">length</span>(xs); m <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">1</span>L, <span class="fu">floor</span>(prob <span class="sc">*</span> n))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    w <span class="ot">&lt;-</span> xs[(m <span class="sc">+</span> <span class="dv">1</span>L)<span class="sc">:</span>n] <span class="sc">-</span> xs[<span class="dv">1</span>L<span class="sc">:</span>(n <span class="sc">-</span> m)]; i <span class="ot">&lt;-</span> <span class="fu">which.min</span>(w)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(xs[i], xs[i <span class="sc">+</span> m])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>log_or <span class="ot">&lt;-</span> df<span class="sc">$</span>clinical_log_or</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>or_draws <span class="ot">&lt;-</span> <span class="fu">exp</span>(log_or)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Quantiles / ETI / Median ARE transformation-invariant:</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Transformation-Invariant (Exact Match) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"exp(median(log_or)) = %.4f  vs  median(OR) = %.4f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>            <span class="fu">exp</span>(<span class="fu">median</span>(log_or)), <span class="fu">median</span>(or_draws)))</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"exp(ETI(log_or))    = [%.4f, %.4f]  vs  ETI(OR) = [%.4f, %.4f]</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            <span class="fu">exp</span>(<span class="fu">eti</span>(log_or))[<span class="dv">1</span>], <span class="fu">exp</span>(<span class="fu">eti</span>(log_or))[<span class="dv">2</span>],</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>            <span class="fu">eti</span>(or_draws)[<span class="dv">1</span>], <span class="fu">eti</span>(or_draws)[<span class="dv">2</span>]))</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean and HPDI BREAK under nonlinear transformation!</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>h_exp <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">hpdi</span>(log_or))</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>h_or  <span class="ot">&lt;-</span> <span class="fu">hpdi</span>(or_draws)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== Non-Invariant (BROKEN by exp() Jacobian &amp; Jensen's Inequality) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"exp(mean(log_or))   = %.4f  vs  mean(OR)   = %.4f  (Jensen gap!)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>            <span class="fu">exp</span>(<span class="fu">mean</span>(log_or)), <span class="fu">mean</span>(or_draws)))</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"exp(HPDI(log_or))   = [%.4f, %.4f] (width=%.3f)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>            h_exp[<span class="dv">1</span>], h_exp[<span class="dv">2</span>], <span class="fu">diff</span>(h_exp)))</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"HPDI(OR) directly   = [%.4f, %.4f] (width=%.3f)  &lt;-- TRUE shortest 95%% OR region!</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>            h_or[<span class="dv">1</span>], h_or[<span class="dv">2</span>], <span class="fu">diff</span>(h_or)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<pre class="{pyodide-python}"><code>import csv, math, random, statistics
-from pathlib import Path
-
-# Load deterministic seed-2026 posterior draws (with standalone fallback)
-csv_path = Path("../../shared/data/bayes_m03_summaries.csv")
-data = {k: [] for k in ["symmetric", "skewed", "bimodal", "clinical_rd", "clinical_log_or"]}
-
-if csv_path.exists():
-    with csv_path.open() as f:
-        for row in csv.DictReader(f):
-            for k in data:
-                data[k].append(float(row[k]))
-else:
-    rng = random.Random(2026)
-    for _ in range(4000):
-        data["symmetric"].append(rng.gauss(0.50, 0.08))
-        data["skewed"].append(rng.betavariate(1.4, 10.3))
-        data["bimodal"].append(
-            rng.gauss(0.24, 0.055) if rng.random() &lt; 0.55 else rng.gauss(0.73, 0.065)
-        )
-        data["clinical_rd"].append(rng.gauss(0.014, 0.008))
-        data["clinical_log_or"].append(rng.gauss(0.60, 0.55))
-
-def quantile(sorted_vals, p):
-    idx = p * (len(sorted_vals) - 1)
-    lo, hi = math.floor(idx), math.ceil(idx)
-    if lo == hi:
-        return sorted_vals[lo]
-    return sorted_vals[lo] * (1 - (idx - lo)) + sorted_vals[hi] * (idx - lo)
-
-# 1. Exact Equal-Tailed Interval (ETI)
-def eti(draws, prob=0.95):
-    s = sorted(draws)
-    a = (1.0 - prob) / 2.0
-    return (quantile(s, a), quantile(s, 1.0 - a))
-
-# 2. Exact Sliding-Window HPDI on sorted draws
-def hpdi(draws, prob=0.95):
-    s = sorted(draws)
-    n = len(s)
-    m = int(math.floor(prob * n))
-    best_i = min(range(n - m), key=lambda i: s[i + m] - s[i])
-    return (s[best_i], s[best_i + m])
-
-# 3. Lightweight Histogram-Smoothed MAP, pd, and % inside ROPE
-def posterior_summary(draws, prob=0.95, rope=(-0.02, 0.02)):
-    lo, hi = min(draws), max(draws)
-    bins = 120
-    counts = [0] * bins
-    for v in draws:
-        b = min(bins - 1, max(0, int((v - lo) / (hi - lo) * bins)))
-        counts[b] += 1
-    peak_b = max(range(bins), key=lambda b: counts[b])
-    map_est = lo + (peak_b + 0.5) * (hi - lo) / bins
-    pd = max(sum(v &gt; 0 for v in draws), sum(v &lt; 0 for v in draws)) / len(draws)
-    pct_rope = 100.0 * sum(rope[0] &lt;= v &lt;= rope[1] for v in draws) / len(draws)
-    return {
-        "mean": statistics.mean(draws),
-        "median": statistics.median(draws),
-        "map": map_est,
-        "eti": eti(draws, prob),
-        "hpdi": hpdi(draws, prob),
-        "pd": pd,
-        "pct_rope": pct_rope,
-    }
-
-for nm in ["symmetric", "skewed", "clinical_rd"]:
-    s = posterior_summary(data[nm])
-    print(
-        f"{nm:12s} | mean={s['mean']:.4f}  med={s['median']:.4f}  MAP={s['map']:.4f} | "
-        f"ETI95=[{s['eti'][0]:.4f}, {s['eti'][1]:.4f}] | "
-        f"HPDI95=[{s['hpdi'][0]:.4f}, {s['hpdi'][1]:.4f}] | "
-        f"pd={100*s['pd']:.1f}% | ROPE={s['pct_rope']:.1f}%"
-    )</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, math, random, statistics</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load deterministic seed-2026 posterior draws (with standalone fallback)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>csv_path <span class="op">=</span> Path(<span class="st">"../../shared/data/bayes_m03_summaries.csv"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {k: [] <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">"symmetric"</span>, <span class="st">"skewed"</span>, <span class="st">"bimodal"</span>, <span class="st">"clinical_rd"</span>, <span class="st">"clinical_log_or"</span>]}</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> csv_path.exists():</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> csv_path.<span class="bu">open</span>() <span class="im">as</span> f:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> k <span class="kw">in</span> data:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                data[k].append(<span class="bu">float</span>(row[k]))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> random.Random(<span class="dv">2026</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4000</span>):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        data[<span class="st">"symmetric"</span>].append(rng.gauss(<span class="fl">0.50</span>, <span class="fl">0.08</span>))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        data[<span class="st">"skewed"</span>].append(rng.betavariate(<span class="fl">1.4</span>, <span class="fl">10.3</span>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        data[<span class="st">"bimodal"</span>].append(</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            rng.gauss(<span class="fl">0.24</span>, <span class="fl">0.055</span>) <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.55</span> <span class="cf">else</span> rng.gauss(<span class="fl">0.73</span>, <span class="fl">0.065</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        data[<span class="st">"clinical_rd"</span>].append(rng.gauss(<span class="fl">0.014</span>, <span class="fl">0.008</span>))</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        data[<span class="st">"clinical_log_or"</span>].append(rng.gauss(<span class="fl">0.60</span>, <span class="fl">0.55</span>))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> quantile(sorted_vals, p):</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> p <span class="op">*</span> (<span class="bu">len</span>(sorted_vals) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> math.floor(idx), math.ceil(idx)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> lo <span class="op">==</span> hi:</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> sorted_vals[lo]</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sorted_vals[lo] <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> (idx <span class="op">-</span> lo)) <span class="op">+</span> sorted_vals[hi] <span class="op">*</span> (idx <span class="op">-</span> lo)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Exact Equal-Tailed Interval (ETI)</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eti(draws, prob<span class="op">=</span><span class="fl">0.95</span>):</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> <span class="bu">sorted</span>(draws)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">-</span> prob) <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (quantile(s, a), quantile(s, <span class="fl">1.0</span> <span class="op">-</span> a))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Exact Sliding-Window HPDI on sorted draws</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hpdi(draws, prob<span class="op">=</span><span class="fl">0.95</span>):</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> <span class="bu">sorted</span>(draws)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(s)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="bu">int</span>(math.floor(prob <span class="op">*</span> n))</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    best_i <span class="op">=</span> <span class="bu">min</span>(<span class="bu">range</span>(n <span class="op">-</span> m), key<span class="op">=</span><span class="kw">lambda</span> i: s[i <span class="op">+</span> m] <span class="op">-</span> s[i])</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (s[best_i], s[best_i <span class="op">+</span> m])</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Lightweight Histogram-Smoothed MAP, pd, and % inside ROPE</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> posterior_summary(draws, prob<span class="op">=</span><span class="fl">0.95</span>, rope<span class="op">=</span>(<span class="op">-</span><span class="fl">0.02</span>, <span class="fl">0.02</span>)):</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> <span class="bu">min</span>(draws), <span class="bu">max</span>(draws)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    bins <span class="op">=</span> <span class="dv">120</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> bins</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> draws:</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>        b <span class="op">=</span> <span class="bu">min</span>(bins <span class="op">-</span> <span class="dv">1</span>, <span class="bu">max</span>(<span class="dv">0</span>, <span class="bu">int</span>((v <span class="op">-</span> lo) <span class="op">/</span> (hi <span class="op">-</span> lo) <span class="op">*</span> bins)))</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>        counts[b] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    peak_b <span class="op">=</span> <span class="bu">max</span>(<span class="bu">range</span>(bins), key<span class="op">=</span><span class="kw">lambda</span> b: counts[b])</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    map_est <span class="op">=</span> lo <span class="op">+</span> (peak_b <span class="op">+</span> <span class="fl">0.5</span>) <span class="op">*</span> (hi <span class="op">-</span> lo) <span class="op">/</span> bins</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    pd <span class="op">=</span> <span class="bu">max</span>(<span class="bu">sum</span>(v <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">for</span> v <span class="kw">in</span> draws), <span class="bu">sum</span>(v <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">for</span> v <span class="kw">in</span> draws)) <span class="op">/</span> <span class="bu">len</span>(draws)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    pct_rope <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> <span class="bu">sum</span>(rope[<span class="dv">0</span>] <span class="op">&lt;=</span> v <span class="op">&lt;=</span> rope[<span class="dv">1</span>] <span class="cf">for</span> v <span class="kw">in</span> draws) <span class="op">/</span> <span class="bu">len</span>(draws)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mean"</span>: statistics.mean(draws),</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>        <span class="st">"median"</span>: statistics.median(draws),</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>        <span class="st">"map"</span>: map_est,</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>        <span class="st">"eti"</span>: eti(draws, prob),</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>        <span class="st">"hpdi"</span>: hpdi(draws, prob),</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pd"</span>: pd,</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pct_rope"</span>: pct_rope,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nm <span class="kw">in</span> [<span class="st">"symmetric"</span>, <span class="st">"skewed"</span>, <span class="st">"clinical_rd"</span>]:</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> posterior_summary(data[nm])</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>nm<span class="sc">:12s}</span><span class="ss"> | mean=</span><span class="sc">{</span>s[<span class="st">'mean'</span>]<span class="sc">:.4f}</span><span class="ss">  med=</span><span class="sc">{</span>s[<span class="st">'median'</span>]<span class="sc">:.4f}</span><span class="ss">  MAP=</span><span class="sc">{</span>s[<span class="st">'map'</span>]<span class="sc">:.4f}</span><span class="ss"> | "</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"ETI95=[</span><span class="sc">{</span>s[<span class="st">'eti'</span>][<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>s[<span class="st">'eti'</span>][<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">] | "</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"HPDI95=[</span><span class="sc">{</span>s[<span class="st">'hpdi'</span>][<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>s[<span class="st">'hpdi'</span>][<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">] | "</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"pd=</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>s[<span class="st">'pd'</span>]<span class="sc">:.1f}</span><span class="ss">% | ROPE=</span><span class="sc">{</span>s[<span class="st">'pct_rope'</span>]<span class="sc">:.1f}</span><span class="ss">%"</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="break-it-cell-transforming-log-or-to-or-python" class="level4">
 <h4 class="anchored" data-anchor-id="break-it-cell-transforming-log-or-to-or-python">“Break It” Cell: Transforming <code>log-OR</code> <span class="math inline">\to</span> <code>OR</code> (Python)</h4>
-<pre class="{pyodide-python}"><code>log_or = data["clinical_log_or"]
-or_draws = [math.exp(x) for x in log_or]
-
-e_exp = tuple(math.exp(x) for x in eti(log_or))
-e_or  = eti(or_draws)
-h_exp = tuple(math.exp(x) for x in hpdi(log_or))
-h_or  = hpdi(or_draws)
-
-print("=== Transformation-Invariant (Exact Match) ===")
-print(f"exp(median(log_or)) = {math.exp(statistics.median(log_or)):.4f}  vs  median(OR) = {statistics.median(or_draws):.4f}")
-print(f"exp(ETI(log_or))    = [{e_exp[0]:.4f}, {e_exp[1]:.4f}]  vs  ETI(OR)    = [{e_or[0]:.4f}, {e_or[1]:.4f}]")
-
-print("\n=== Non-Invariant (BROKEN by exp() Jacobian &amp; Jensen's Inequality) ===")
-print(f"exp(mean(log_or))   = {math.exp(statistics.mean(log_or)):.4f}  vs  mean(OR)   = {statistics.mean(or_draws):.4f}  (Jensen gap!)")
-print(f"exp(HPDI(log_or))   = [{h_exp[0]:.4f}, {h_exp[1]:.4f}] (width={h_exp[1]-h_exp[0]:.3f})")
-print(f"HPDI(OR) directly   = [{h_or[0]:.4f}, {h_or[1]:.4f}] (width={h_or[1]-h_or[0]:.3f})  &lt;-- TRUE shortest 95% OR region!")</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, math, os, statistics</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Self-contained guard so this cell runs standalone</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"data"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>() <span class="kw">or</span> <span class="st">"eti"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>() <span class="kw">or</span> <span class="st">"hpdi"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>():</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    _p <span class="op">=</span> <span class="st">"shared/data/bayes_m03_summaries.csv"</span> <span class="cf">if</span> os.path.exists(<span class="st">"shared/data/bayes_m03_summaries.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m03_summaries.csv"</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(_p, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> _f:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        _rows <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(_f))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> {k: [<span class="bu">float</span>(r[k]) <span class="cf">for</span> r <span class="kw">in</span> _rows] <span class="cf">for</span> k <span class="kw">in</span> _rows[<span class="dv">0</span>]}</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> eti(x, prob<span class="op">=</span><span class="fl">0.95</span>):</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        xs <span class="op">=</span> <span class="bu">sorted</span>(x)<span class="op">;</span> n <span class="op">=</span> <span class="bu">len</span>(xs)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (xs[<span class="bu">int</span>((<span class="dv">1</span> <span class="op">-</span> prob) <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>))], xs[<span class="bu">int</span>((<span class="dv">1</span> <span class="op">-</span> (<span class="dv">1</span> <span class="op">-</span> prob) <span class="op">/</span> <span class="dv">2</span>) <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>))])</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> hpdi(x, prob<span class="op">=</span><span class="fl">0.95</span>):</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        xs <span class="op">=</span> <span class="bu">sorted</span>(x)<span class="op">;</span> n <span class="op">=</span> <span class="bu">len</span>(xs)<span class="op">;</span> m <span class="op">=</span> <span class="bu">max</span>(<span class="dv">1</span>, <span class="bu">int</span>(prob <span class="op">*</span> n))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> <span class="bu">min</span>(<span class="bu">range</span>(n <span class="op">-</span> m), key<span class="op">=</span><span class="kw">lambda</span> i: xs[i <span class="op">+</span> m] <span class="op">-</span> xs[i])</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (xs[best], xs[best <span class="op">+</span> m])</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>log_or <span class="op">=</span> data[<span class="st">"clinical_log_or"</span>]</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>or_draws <span class="op">=</span> [math.exp(x) <span class="cf">for</span> x <span class="kw">in</span> log_or]</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>e_exp <span class="op">=</span> <span class="bu">tuple</span>(math.exp(x) <span class="cf">for</span> x <span class="kw">in</span> eti(log_or))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>e_or  <span class="op">=</span> eti(or_draws)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>h_exp <span class="op">=</span> <span class="bu">tuple</span>(math.exp(x) <span class="cf">for</span> x <span class="kw">in</span> hpdi(log_or))</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>h_or  <span class="op">=</span> hpdi(or_draws)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Transformation-Invariant (Exact Match) ==="</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"exp(median(log_or)) = </span><span class="sc">{</span>math<span class="sc">.</span>exp(statistics.median(log_or))<span class="sc">:.4f}</span><span class="ss">  vs  median(OR) = </span><span class="sc">{</span>statistics<span class="sc">.</span>median(or_draws)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"exp(ETI(log_or))    = [</span><span class="sc">{</span>e_exp[<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>e_exp[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">]  vs  ETI(OR)    = [</span><span class="sc">{</span>e_or[<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>e_or[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">]"</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">=== Non-Invariant (BROKEN by exp() Jacobian &amp; Jensen's Inequality) ==="</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"exp(mean(log_or))   = </span><span class="sc">{</span>math<span class="sc">.</span>exp(statistics.mean(log_or))<span class="sc">:.4f}</span><span class="ss">  vs  mean(OR)   = </span><span class="sc">{</span>statistics<span class="sc">.</span>mean(or_draws)<span class="sc">:.4f}</span><span class="ss">  (Jensen gap!)"</span>)</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"exp(HPDI(log_or))   = [</span><span class="sc">{</span>h_exp[<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>h_exp[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">] (width=</span><span class="sc">{</span>h_exp[<span class="dv">1</span>]<span class="op">-</span>h_exp[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"HPDI(OR) directly   = [</span><span class="sc">{</span>h_or[<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>h_or[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">] (width=</span><span class="sc">{</span>h_or[<span class="dv">1</span>]<span class="op">-</span>h_or[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">)  &lt;-- TRUE shortest 95% OR region!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 </div>
@@ -784,6 +845,11 @@ Manuscript Excerpt Under Review
 <li>Kruschke JK. Rejecting or accepting parameter values in Bayesian estimation. <em>Advances in Methods and Practices in Psychological Science</em>. 2018;1(2):270–280.</li>
 <li>Makowski D, Ben-Shachar MS, Chen SHA, Lüdecke D. Indices of effect existence and significance in the Bayesian framework. <em>Frontiers in Psychology</em>. 2019;10:2767.</li>
 </ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../02-tug-of-war-conjugate-grid/">← M02 · Beta–Binomial &amp; Grid Approximation</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../04-sampling-from-the-posterior/">M04 · Sampling from the Posterior →</a>
+</nav>
 <script>
 (function () {
   "use strict";

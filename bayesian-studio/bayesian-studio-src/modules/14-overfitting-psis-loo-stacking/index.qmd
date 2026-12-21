@@ -309,7 +309,7 @@ Notice why Stacking shines in our dataset: **`M4` (59.7%)** guards against extre
 
 ---
 
-## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+## Stage 4 — Dual-Language Code Lab (R & Python)
 
 ```{=html}
 <span class="bs-stage-label">Stage 4 · Transparent PSIS-LOO, Exact Refit &amp; Break-It Lab</span>
@@ -321,12 +321,11 @@ Load the pre-computed `S = 1,000` pointwise log-likelihood matrices (`bayes_m14_
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # Load benchmark & S = 1000 pointwise log-likelihood matrices (Seed 2026)
-df <- read.csv("shared/data/bayes_m14_psis_loo.csv")
-ll_all <- read.csv("shared/data/bayes_m14_loglik_s1000.csv")
+df <- read.csv(if (file.exists("shared/data/bayes_m14_psis_loo.csv")) "shared/data/bayes_m14_psis_loo.csv" else "../../shared/data/bayes_m14_psis_loo.csv")
+ll_all <- read.csv(if (file.exists("shared/data/bayes_m14_loglik_s1000.csv")) "shared/data/bayes_m14_loglik_s1000.csv" else "../../shared/data/bayes_m14_loglik_s1000.csv")
 
 logsumexp <- function(x) {
   m <- max(x)
@@ -388,8 +387,7 @@ cat(sprintf("\nPatient 47 (M2 Normal, k = %.3f): PSIS = %.3f vs Exact Refit LOO 
             df$pareto_k_m2[47], df$elpd_loo_m2[47], exact_loo_47))
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import numpy as np
 import pandas as pd
@@ -397,8 +395,8 @@ from scipy.special import logsumexp
 from scipy.stats import norm
 
 # Load benchmark & S = 1000 pointwise log-likelihood matrices (Seed 2026)
-df = pd.read_csv("shared/data/bayes_m14_psis_loo.csv")
-ll_all = pd.read_csv("shared/data/bayes_m14_loglik_s1000.csv")
+df = pd.read_csv("shared/data/bayes_m14_psis_loo.csv" if __import__("os").path.exists("shared/data/bayes_m14_psis_loo.csv") else "../../shared/data/bayes_m14_psis_loo.csv")
+ll_all = pd.read_csv("shared/data/bayes_m14_loglik_s1000.csv" if __import__("os").path.exists("shared/data/bayes_m14_loglik_s1000.csv") else "../../shared/data/bayes_m14_loglik_s1000.csv")
 
 for m in ["M1", "M2", "M3", "M4"]:
     sub = ll_all[ll_all["model"] == m].iloc[:, 2:].to_numpy()
@@ -455,11 +453,10 @@ Watch what happens when an analyst selects the overfitted polynomial **`M3`** be
 
 ::: {.panel-tabset}
 
-#### R (`{webr-r}`)
-
+#### R
 ```r
 # "BREAK IT": Pick the winner by naive in-sample deviance (-2 * lppd) & R^2
-df <- read.csv("shared/data/bayes_m14_psis_loo.csv")
+df <- read.csv(if (file.exists("shared/data/bayes_m14_psis_loo.csv")) "shared/data/bayes_m14_psis_loo.csv" else "../../shared/data/bayes_m14_psis_loo.csv")
 ss_tot <- sum((df$y_biomarker - mean(df$y_biomarker))^2)
 
 for (m in c("m1", "m2", "m3", "m4")) {
@@ -475,13 +472,12 @@ for (m in c("m1", "m2", "m3", "m4")) {
 # M3 wins In-Sample R2 (0.882) & Deviance (187.72) -> CRASHES to -112.07 out-of-sample!
 ```
 
-#### Python (`{pyodide-python}`)
-
+#### Python
 ```python
 import pandas as pd
 
 # "BREAK IT": Pick the winner by naive in-sample deviance (-2 * lppd) & R^2
-df = pd.read_csv("shared/data/bayes_m14_psis_loo.csv")
+df = pd.read_csv("shared/data/bayes_m14_psis_loo.csv" if __import__("os").path.exists("shared/data/bayes_m14_psis_loo.csv") else "../../shared/data/bayes_m14_psis_loo.csv")
 ss_tot = ((df["y_biomarker"] - df["y_biomarker"].mean()) ** 2).sum()
 
 for m in ["m1", "m2", "m3", "m4"]:
@@ -506,6 +502,26 @@ for m in ["m1", "m2", "m3", "m4"]:
   <pre id="m14-audit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Overfitting &amp; Pareto-k Audit" to inspect how naive R² / deviance crowns M3 while PSIS-LOO exposes its collapse (p_loo = 18.21, 4 bad k values).</pre>
 </div>
 ```
+
+---
+
+### Production Stan (`>= 2.32`) — Wiring Pointwise `log_lik[N]` Directly into `loo` & `ArviZ`
+
+To run exact Pareto-Smoothed Importance Sampling LOO (`loo::loo()` in R or `arviz.loo()` in Python) and Bayesian stacking without re-coding likelihoods outside Stan, emit the pointwise log-likelihood vector inside `generated quantities`:
+
+```stan
+generated quantities {
+  vector[N] log_lik;
+  array[N] real y_rep;
+  for (n in 1:N) {
+    real mu_n = alpha + dot_product(X[n], beta);
+    log_lik[n] = student_t_lpdf(y[n] | nu, mu_n, sigma); // Replace with normal_lpdf / bernoulli_logit_lpmf as needed
+    y_rep[n]   = student_t_rng(nu, mu_n, sigma);
+  }
+}
+```
+
+Then compare nested models on the exact same observations `y` in R (`loo::loo_compare(loo_m1, loo_m4)` and `loo::loo_model_weights(..., method = "stacking")`) or Python (`az.compare({"M1": idata_1, "M4": idata_4}, method="stacking")`), inspecting every observation with Pareto $k > 0.7$.
 
 ---
 
@@ -590,8 +606,9 @@ for m in ["m1", "m2", "m3", "m4"]:
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track IV · Module 14 Complete · Next: Module 15 Bayesian Latent Class Analysis</span>
+  <a href="../13-partial-pooling-shrinkage/index.html">&larr; M13 · Partial Pooling & Shrinkage</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../15-imperfect-data-latent-classes/index.html">M15 · Imperfect Data & Latent Classes &rarr;</a>
 </nav>
 
 <script>

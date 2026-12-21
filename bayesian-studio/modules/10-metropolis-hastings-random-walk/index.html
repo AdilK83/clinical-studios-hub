@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../index.html">
+    <a class="navbar-brand" href="../../">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-1"> 
+    <a class="nav-link" href="../../#track-1"> 
 <span class="menu-text">Track I: Counting &amp; Updating</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-2"> 
+    <a class="nav-link" href="../../#track-2"> 
 <span class="menu-text">Track II: Generative Regression</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-3"> 
+    <a class="nav-link" href="../../#track-3"> 
 <span class="menu-text">Track III: Inside MCMC</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#track-4"> 
+    <a class="nav-link" href="../../#track-4"> 
 <span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
+    <a class="nav-link" href="../../../"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -225,7 +225,7 @@ window.Quarto = {
   <li><a href="#why-random-walk-dies-in-correlated-valleys" id="toc-why-random-walk-dies-in-correlated-valleys" class="nav-link" data-scroll-target="#why-random-walk-dies-in-correlated-valleys">3.3 Why Random Walk Dies in Correlated Valleys</a></li>
   <li><a href="#advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling" id="toc-advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling" class="nav-link" data-scroll-target="#advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling">3.4 Advanced Fellow Bridge: Asymmetric Proposals, Gibbs Sampling &amp; Optimal Scaling</a></li>
   </ul></li>
-  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <li><a href="#stage-4-dual-language-code-lab-r-python" id="toc-stage-4-dual-language-code-lab-r-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</a>
   <ul class="collapse">
   <li><a href="#lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth" id="toc-lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth" class="nav-link" data-scroll-target="#lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth">Lab 4A — From-Scratch Log-Space Metropolis–Hastings Sampler (Verified Against Analytical Truth)</a></li>
   <li><a href="#lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps" id="toc-lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps">Lab 4B — “Break It” Cell: Trapped on One Peak of a Bimodal Posterior (5,000 Steps)</a></li>
@@ -582,14 +582,14 @@ window.Quarto = {
 <hr>
 </section>
 </section>
-<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
-<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
 <section id="lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth">Lab 4A — From-Scratch Log-Space Metropolis–Hastings Sampler (Verified Against Analytical Truth)</h3>
 <p>Suppose a clinical pilot study observes <strong><code>19 / 30</code> responses</strong> under a weakly informative <span class="math inline">\text{Beta}(2, 2)</span> prior. Analytically, the exact conjugate posterior is <span class="math inline">\text{Beta}(21, 13)</span> with exact mean <code>21 / 34 = 0.6176</code> and exact SD <code>0.0821</code>. Below is a clean <strong>25-line log-space Metropolis–Hastings sampler</strong> operating on the unconstrained logit scale <span class="math inline">\phi = \text{logit}(\theta)</span> (including the exact log-Jacobian <span class="math inline">\log \theta + \log(1 - \theta)</span> so symmetric Gaussian proposals require zero boundary reflections!), verified against the analytical truth and against <code>bayes_m10_mh_walk.csv</code>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -635,7 +635,7 @@ window.Quarto = {
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            <span class="fu">qbeta</span>(<span class="fl">0.025</span>, <span class="dv">21</span>, <span class="dv">13</span>), <span class="fu">qbeta</span>(<span class="fl">0.975</span>, <span class="dv">21</span>, <span class="dv">13</span>)))</span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Verify pre-computed 2D regimes from shared/data/bayes_m10_mh_walk.csv</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>mh_df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>mh_df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span>)) <span class="st">"shared/data/bayes_m10_mh_walk.csv"</span> <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m10_mh_walk.csv"</span>)</span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>chains <span class="ot">&lt;-</span> <span class="fu">subset</span>(mh_df, record_type <span class="sc">==</span> <span class="st">"chain"</span> <span class="sc">&amp;</span> target <span class="sc">==</span> <span class="st">"round_bowl"</span>)</span>
 <span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (reg <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"too_small"</span>, <span class="st">"goldilocks"</span>, <span class="st">"too_large"</span>)) {</span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> <span class="fu">subset</span>(chains, regime <span class="sc">==</span> reg)</span>
@@ -689,7 +689,7 @@ window.Quarto = {
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"MH 95% CrI         : [</span><span class="sc">{</span>lo<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:.4f}</span><span class="ss">]"</span>)</span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Verify pre-computed 2D regimes from shared/data/bayes_m10_mh_walk.csv</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>mh_df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span>)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>mh_df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span> <span class="cf">if</span> <span class="bu">__import__</span>(<span class="st">"os"</span>).path.exists(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span>) <span class="cf">else</span> <span class="st">"../../shared/data/bayes_m10_mh_walk.csv"</span>)</span>
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>chains <span class="op">=</span> mh_df[(mh_df[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"chain"</span>) <span class="op">&amp;</span> (mh_df[<span class="st">"target"</span>] <span class="op">==</span> <span class="st">"round_bowl"</span>)]</span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> reg <span class="kw">in</span> [<span class="st">"too_small"</span>, <span class="st">"goldilocks"</span>, <span class="st">"too_large"</span>]:</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> chains[chains[<span class="st">"regime"</span>] <span class="op">==</span> reg]</span>
@@ -705,7 +705,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps">Lab 4B — “Break It” Cell: Trapped on One Peak of a Bimodal Posterior (5,000 Steps)</h3>
 <p>What happens when a single Metropolis chain explores <strong>Twin Peaks</strong> (equal 50/50 modes at <code>(-2, -2)</code> and <code>(+2, +2)</code>, <span class="math inline">\sigma = 0.55</span>, true global mean <code>0.00</code>, true global SD <code>2.07</code>)? Run 5,000 steps below—the chain stays trapped on Peak A for all 5,000 iterations while reporting a <strong>falsely reassuring acceptance rate (~50%) and ESS (~450)</strong>!</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Single-chain Metropolis on Twin Peaks (5,000 steps)</span></span>
@@ -853,8 +853,9 @@ window.Quarto = {
 <li>Roberts GO, Gelman A, Gilks WR. Weak convergence and optimal scaling of random walk Metropolis algorithms. <em>Annals of Applied Probability</em>. 1997;7(1):110–120.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
-  <span style="color:#6B7280;">Track III · Module 10 Complete · Next: Module 11 Hamiltonian Monte Carlo &amp; NUTS</span>
+  <a href="../09-curse-dimensionality-typical-set/">← M09 · Curse of Dimensionality &amp; Typical Set</a>
+  <a href="../../">Studio Hub</a>
+  <a href="../11-hmc-and-nuts/">M11 · HMC &amp; NUTS →</a>
 </nav>
 
 <script>

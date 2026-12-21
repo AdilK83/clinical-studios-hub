@@ -389,8 +389,7 @@ Both tabs below implement the exact same transparent counting function on the 5-
 
 ::: {.panel-tabset}
 
-### R (`{webr-r}`)
-
+### R
 ```r
 # Transparent sequential path-counting engine (zero calculus)
 update_garden <- function(outcomes, k_vals = 0:4, urn_size = 4, prior_ways = rep(1, 5)) {
@@ -466,8 +465,7 @@ print(data.frame(theta = theta_grid, posterior = round(posterior, 6)))
 # Notice: theta = 0.75 stays PERMANENTLY stuck at 0.000000!
 ```
 
-### Python (`{pyodide-python}`)
-
+### Python
 ```python
 import pandas as pd
 
@@ -645,8 +643,8 @@ $$
 
 ```{=html}
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../../index.html">← Back to Studio Hub</a>
-  <span style="color: var(--muted);">Next: Module 02 · Beta–Binomial &amp; Grid Approximation (Planned)</span>
+  <a href="../../index.html">&larr; Studio Hub</a>
+  <a href="../02-tug-of-war-conjugate-grid/index.html">M02 · Beta–Binomial & Grid Approximation &rarr;</a>
 </nav>
 
 <script>

@@ -330,9 +330,8 @@ Every summary in Stages 1–3 can be computed from raw posterior draws in ~20 li
 
 ::: {.panel-tabset}
 
-### R (`{webr-r}`)
-
-```{webr-r}
+### R
+```r
 # Load deterministic seed-2026 posterior draws (with standalone fallback)
 csv_path <- "../../shared/data/bayes_m03_summaries.csv"
 if (file.exists(csv_path)) {
@@ -397,7 +396,17 @@ for (nm in c("symmetric", "skewed", "clinical_rd")) {
 
 #### "Break It" Cell: Transforming `log-OR` $\to$ `OR` (R)
 
-```{webr-r}
+```r
+# Self-contained guard so this cell runs standalone
+if (!exists("df") || !is.data.frame(df) || !exists("eti") || !exists("hpdi")) {
+  df <- read.csv(if (file.exists("shared/data/bayes_m03_summaries.csv")) "shared/data/bayes_m03_summaries.csv" else "../../shared/data/bayes_m03_summaries.csv")
+  eti  <- function(x, prob = 0.95) as.numeric(quantile(x, c((1 - prob) / 2, 1 - (1 - prob) / 2)))
+  hpdi <- function(x, prob = 0.95) {
+    xs <- sort(x); n <- length(xs); m <- max(1L, floor(prob * n))
+    w <- xs[(m + 1L):n] - xs[1L:(n - m)]; i <- which.min(w)
+    c(xs[i], xs[i + m])
+  }
+}
 log_or <- df$clinical_log_or
 or_draws <- exp(log_or)
 
@@ -421,9 +430,8 @@ cat(sprintf("HPDI(OR) directly   = [%.4f, %.4f] (width=%.3f)  <-- TRUE shortest 
             h_or[1], h_or[2], diff(h_or)))
 ```
 
-### Python (`{pyodide-python}`)
-
-```{pyodide-python}
+### Python
+```python
 import csv, math, random, statistics
 from pathlib import Path
 
@@ -502,7 +510,23 @@ for nm in ["symmetric", "skewed", "clinical_rd"]:
 
 #### "Break It" Cell: Transforming `log-OR` $\to$ `OR` (Python)
 
-```{pyodide-python}
+```python
+import csv, math, os, statistics
+
+# Self-contained guard so this cell runs standalone
+if "data" not in globals() or "eti" not in globals() or "hpdi" not in globals():
+    _p = "shared/data/bayes_m03_summaries.csv" if os.path.exists("shared/data/bayes_m03_summaries.csv") else "../../shared/data/bayes_m03_summaries.csv"
+    with open(_p, newline="") as _f:
+        _rows = list(csv.DictReader(_f))
+    data = {k: [float(r[k]) for r in _rows] for k in _rows[0]}
+    def eti(x, prob=0.95):
+        xs = sorted(x); n = len(xs)
+        return (xs[int((1 - prob) / 2 * (n - 1))], xs[int((1 - (1 - prob) / 2) * (n - 1))])
+    def hpdi(x, prob=0.95):
+        xs = sorted(x); n = len(xs); m = max(1, int(prob * n))
+        best = min(range(n - m), key=lambda i: xs[i + m] - xs[i])
+        return (xs[best], xs[best + m])
+
 log_or = data["clinical_log_or"]
 or_draws = [math.exp(x) for x in log_or]
 
@@ -598,6 +622,14 @@ You are peer-reviewing a Phase II single-arm rare-disease trial ($n = 18$ patien
 1. McElreath R. *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. CRC Press; 2020. Chapter 3: *Sampling the Imaginary*.
 2. Kruschke JK. Rejecting or accepting parameter values in Bayesian estimation. *Advances in Methods and Practices in Psychological Science*. 2018;1(2):270–280.
 3. Makowski D, Ben-Shachar MS, Chen SHA, Lüdecke D. Indices of effect existence and significance in the Bayesian framework. *Frontiers in Psychology*. 2019;10:2767.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../02-tug-of-war-conjugate-grid/index.html">&larr; M02 · Beta–Binomial &amp; Grid Approximation</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../04-sampling-from-the-posterior/index.html">M04 · Sampling from the Posterior &rarr;</a>
+</nav>
+```
 
 ```{=html}
 <script>

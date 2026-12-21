@@ -64,27 +64,89 @@ a:visited{color:var(--accent)}
 .ddi-row{display:flex;align-items:flex-start;gap:8px;margin:5px 0;line-height:1.35}
 .ddi-row input{margin-top:3px;flex:0 0 auto}
 .ddi-row label{flex:1;min-width:0;word-wrap:break-word}
-@media print{nav,header .btn,.no-print{display:none!important}body{background:#fff;color:#000}.card,.case-card,pre.ehr{border-color:#ccc;background:#fff;color:#000}}
+
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;z-index:9999;padding:8px 14px;background:var(--accent);color:#fff;border-radius:6px;text-decoration:none;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hxb2-map-wrap{overflow-x:auto;padding:8px 4px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-top:8px}
+.pk-timeline{display:grid;gap:10px;margin-top:8px}
+.pk-bar-row{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;font-size:.84rem}
+.pk-track{position:relative;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--border);overflow:hidden;display:flex}
+.pk-seg{display:flex;align-items:center;justify-content:center;font-size:.73rem;font-weight:600;white-space:nowrap;padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.pk-seg--bad{background:rgba(213,94,0,.22);color:var(--bad);border-right:1px solid var(--border)}
+.pk-seg--warn{background:rgba(230,159,0,.22);color:var(--warn);border-right:1px solid var(--border)}
+.pk-seg--ok{background:rgba(0,158,115,.18);color:var(--ok)}
+@media (max-width:720px){
+  header{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  header h1{font-size:1.05rem}
+  nav#tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding:6px 10px}
+  nav#tabs button{white-space:nowrap;flex:0 0 auto;font-size:.82rem;padding:7px 10px}
+  main{padding:10px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .card{padding:12px}
+  .pk-bar-row{grid-template-columns:1fr;gap:4px}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media print{nav,header .btn,.no-print,.skip-link{display:none!important}body{background:#fff;color:#000}.card,.case-card,pre.ehr{border-color:#ccc;background:#fff;color:#000}}
+
+/* ---- Phase 2 Studio Upgrades CSS ---- */
+.p2-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.p2-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.p2-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg2,rgba(127,127,127,.06))}
+.p2-rank{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;font-weight:700;font-size:12px;background:var(--accent,#0072B2);color:#fff;margin-right:6px}
+.p2-badge-ok{background:rgba(0,158,115,.16);color:var(--ok,#009E73);border:1px solid rgba(0,158,115,.4);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.p2-badge-warn{background:rgba(230,159,0,.16);color:var(--warn,#E69F00);border:1px solid rgba(230,159,0,.4);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.p2-badge-bad{background:rgba(213,94,0,.18);color:var(--bad,#D55E00);border:1px solid rgba(213,94,0,.45);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.p2-svg-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--bg2,rgba(127,127,127,.04))}
+.p2-svg-wrap svg{width:100%;height:auto;display:block;min-width:560px}
+.p2-ddi-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.p2-ddi-tbl th,.p2-ddi-tbl td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.p2-vl-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.p2-vl-tbl th,.p2-vl-tbl td{padding:5px 6px;border-bottom:1px solid var(--border)}
+.p2-vl-tbl input{width:100%;box-sizing:border-box;padding:4px 6px;font-size:12px}
+.p2-pill-btn{border:1px solid var(--border);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.p2-pill-btn.active{background:var(--accent,#0072B2);color:#fff;border-color:var(--accent,#0072B2);font-weight:600}
+.p2-toast{position:fixed;bottom:18px;right:18px;z-index:9999;background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);display:none}
+#printConsultSheet{display:none}
+@media (max-width:960px){.p2-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-grid-3{grid-template-columns:1fr}}
+@media (max-width:640px){.p2-grid-4{grid-template-columns:1fr}}
+@media print{
+  body.print-consult-only > *:not(#printConsultSheet){display:none!important}
+  body.print-consult-only #printConsultSheet{display:block!important;color:#000;background:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:11px;line-height:1.35;padding:0;margin:0}
+  #printConsultSheet h1{font-size:16px;margin:0 0 4px}
+  #printConsultSheet h2{font-size:12px;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:2px;text-transform:uppercase;letter-spacing:.4px}
+  #printConsultSheet table{width:100%;border-collapse:collapse;font-size:10.5px;margin:4px 0}
+  #printConsultSheet th,#printConsultSheet td{border:1px solid #bbb;padding:3px 6px;text-align:left}
+  #printConsultSheet .pcs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #printConsultSheet .pcs-box{border:1px solid #bbb;padding:6px 8px;border-radius:4px}
+}
+
 </style>
 </head>
 <body>
+<a href="#mainContent" class="skip-link">Skip to main content</a>
 <header>
   <div class="row" style="margin:0;gap:10px">
     <h1>HIV Drug Resistance &amp; Salvage Studio</h1>
-    <span id="algBadge" class="pill warn">XML Not Loaded (0/3 Official ASI2)</span>
+    <span id="algBadge" class="pill warn" aria-live="polite">XML Not Loaded (0/3 Official ASI2)</span>
   </div>
-  <button class="btn ghost" id="themeToggle">Toggle theme</button>
+  <div class="row no-print" style="margin:0;gap:6px">
+    <button class="btn ghost" id="shareLinkBtn" title="Copy de-identified shareable case link (zero PHI)">Share link</button>
+    <button class="btn ghost" id="themeToggle" aria-label="Toggle dark or light color theme">Toggle theme</button>
+  </div>
 </header>
 <div class="disclaimer"><b>Clinical Decision-Support &amp; Educational Workbench</b></div>
-<nav id="tabs">
-  <button data-tab="lab" class="active">Genotype &amp; Archive Lab</button>
-  <button data-tab="matrix">Multi-Algorithm &amp; Epistasis Matrix</button>
-  <button data-tab="builder">Salvage Regimen Builder</button>
-  <button data-tab="cases">Case Simulator</button>
-  <button data-tab="ref">Bedside Reference</button>
-  <button data-tab="refs">References</button>
+<nav id="tabs" role="tablist" aria-label="Primary workbench sections">
+  <button data-tab="lab" role="tab" aria-selected="true" aria-controls="tab-lab" class="active">Genotype &amp; Archive Lab</button>
+  <button data-tab="matrix" role="tab" aria-selected="false" aria-controls="tab-matrix">Multi-Algorithm &amp; Epistasis Matrix</button>
+  <button data-tab="builder" role="tab" aria-selected="false" aria-controls="tab-builder">Salvage Regimen Builder</button>
+  <button data-tab="cases" role="tab" aria-selected="false" aria-controls="tab-cases">Case Simulator</button>
+  <button data-tab="ref" role="tab" aria-selected="false" aria-controls="tab-ref">Bedside Reference</button>
+  <button data-tab="refs" role="tab" aria-selected="false" aria-controls="tab-refs">References</button>
 </nav>
-<main>
+<main id="mainContent">
   <section class="tab active" id="tab-lab">
     <div id="storageNotice"></div>
     <div id="pruneNotice"></div>
@@ -110,7 +172,7 @@ a:visited{color:var(--accent)}
       <details class="acc" open>
         <summary>Official Algorithm Loader (Stanford HIVdb, ANRS &amp; Rega ASI2 XML)</summary>
         <div class="acc-body">
-          <p class="small" style="margin-top:0">ASI2 XML rule sets for <b>Stanford HIVdb (v10.2, 2026-04-26)</b>, <b>ANRS (v34 bundled; v36 October 2026 supported)</b> and <b>Rega (v10.0.0, May 2017)</b> are <b>bundled with this file</b>. Bundled data is distinguished from anything you upload, paste, or serve from <code>./asi2/*.xml</code>: user-supplied XML is labelled <b>authenticity unverified</b> everywhere it is used, because this tool cannot authenticate it. No cryptographic verification is performed.</p>
+          <p class="small" style="margin-top:0">ASI2 XML rule sets for <b>Stanford HIVdb (v10.2, 2026-04-26)</b>, <b>ANRS (v34 bundled — latest official Stanford HIValg ASI2 XML; v36 Oct 2026 PDF tables supported via upload)</b> and <b>Rega (v10.0.0, May 2017)</b> are <b>bundled with this file</b>. Bundled data is distinguished from anything you upload, paste, or serve from <code>./asi2/*.xml</code>: user-supplied XML is labelled <b>authenticity unverified</b> everywhere it is used, because this tool cannot authenticate it. No cryptographic verification is performed.</p>
           <div id="asiSlotBadges" class="row" style="margin:6px 0"></div>
           <div class="row">
             <label for="asiTargetSel" class="small">Algorithm Slot</label>
@@ -142,6 +204,7 @@ a:visited{color:var(--accent)}
       <div style="margin:4px 0"><input type="checkbox" id="cOff"> <label for="cOff">Sampled &gt;4 weeks after stopping ART (reversion risk — always test while on failing ART or ≤4 weeks after stopping)</label></div>
       <div style="margin:4px 0"><input type="checkbox" id="cProv"> <label for="cProv">Proviral DNA (PBMC) assay</label></div>
       <div style="margin:4px 0"><input type="checkbox" id="cIba"> <label for="cIba">Prior Ibalizumab failure / gp120 V5-loop glycosylation loss archived</label></div>
+      <div style="margin:4px 0"><input type="checkbox" id="cHiv2"> <label for="cHiv2"><b>HIV-2 (or HIV-1/HIV-2 dual infection) mode</b> — blocks NNRTIs, T20 &amp; fostemsavir; flags lenacapavir/ATV/FPV</label></div>
       <div class="row"><label for="cHla">HLA-B*5701 status</label> <select id="cHla"><option value="unknown">Not documented / unknown</option><option value="negative">Negative</option><option value="positive">Positive</option></select> <span class="small">Required before abacavir.</span></div>
       <div class="row"><label for="cVl">Viral load context</label> <select id="cVl"><option value="none">Not specified</option><option value="llv">Low-level viremia (&gt;LLOD [20–50] to &lt;200 copies/mL)</option><option value="vf">Confirmed virologic failure (≥200 copies/mL)</option></select></div>
       <div id="caveats"></div>
@@ -158,7 +221,26 @@ a:visited{color:var(--accent)}
       <div id="cascadeInspector"></div>
     </div>
     <div class="card"><h3>Quick-select chips <span class="small">(click to toggle in timepoint &amp; inspect in cascade above)</span></h3><div id="chips"></div></div>
-    <div class="card"><h3>Cumulative Master Genotype</h3><div id="master"></div><div id="clonalDiff" style="margin-top:10px"></div></div>
+    <div class="card"><h3>Cumulative Master Genotype</h3><div id="master"></div><div id="clonalDiff" style="margin-top:10px"></div>
+      <div id="hxb2MapBox" class="hxb2-map-wrap" aria-label="HXB2 genome mutation and epistasis map"></div></div>
+    <details class="card" id="fastaDetails" style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:700;font-size:15px">Client-Side FASTA / Nucleotide Aligner, Codon Translator &amp; APOBEC3G/F Hypermutation Detector (Offline HXB2 PR / RT / IN)</summary>
+      <div class="small" style="margin:6px 0 8px">Paste raw Sanger/NGS consensus nucleotide FASTA (PR, RT, IN, or full <i>pol</i>). Runs 100% locally in-browser with IUPAC ambiguity mixture expansion, premature stop-codon detection, APOBEC3G/F dinucleotide index, and subtype hint. Zero sequence data leaves your device.</div>
+      <div class="row" style="gap:6px;margin-bottom:6px;flex-wrap:wrap">
+        <button class="btn ghost" id="fastaDemoSubC" type="button">Load Demo: Subtype C 1st-Line Failure (K65R+M184V+K103N+V106M)</button>
+        <button class="btn ghost" id="fastaDemoApobec" type="button">Load Demo: APOBEC3G Hypermutated Proviral DNA (M184I+G190E+W*)</button>
+        <button class="btn" id="fastaAlignBtn" type="button">Align &amp; Call DRMs</button>
+        <button class="btn ghost" id="fastaImportBtn" type="button" disabled>Import Called DRMs to Active Timepoint</button>
+      </div>
+      <textarea id="fastaInput" rows="4" placeholder=">Sample_Pol_Consensus&#10;CCTCAAGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGG..." style="width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px"></textarea>
+      <div id="fastaOut" style="margin-top:8px"></div>
+    </details>
+    <details class="card" id="vlDetails" style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:700;font-size:15px">Longitudinal Viral Load, CD4 &amp; ART History Timeline (Synced to 5 Archive Timepoints)</summary>
+      <div class="small" style="margin:6px 0 8px">Track log<sub>10</sub> HIV-1 RNA against the 50 c/mL suppression line, 50–200 c/mL LLV zone, and 200 c/mL virologic failure threshold alongside ART history and cumulative mutations per timepoint.</div>
+      <div id="vlSvgWrap" class="p2-svg-wrap" aria-label="Longitudinal viral load and ART timeline chart"></div>
+      <div style="overflow-x:auto"><table class="p2-vl-tbl" id="vlEditTbl"></table></div>
+    </details>
   </section>
   <section class="tab" id="tab-matrix">
     <div class="card">
@@ -212,6 +294,17 @@ a:visited{color:var(--accent)}
     <div class="card">
       <h3>New Switch &amp; Emerging Agents Context (IDVYNSO [Doravirine/Islatravir], Bictegravir/Lenacapavir, Entry/Capsid)</h3>
       <div id="emergingBox"></div>
+    </div>
+    <div class="card" id="pathwayCard" style="margin-top:12px">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0">Mutational Pathways, Genetic Barrier &amp; Interactive Enzyme Pocket Schematic</h3>
+          <div class="small">Select a resistance pathway to inspect exact HXB2 codon nucleotide steps, replication fitness trade-offs, and binding-pocket mechanics. Mutations active in your current genotype highlight automatically.</div>
+        </div>
+      </div>
+      <div id="pathwayBtns" class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"></div>
+      <div id="pathwaySvgBox" class="p2-svg-wrap" aria-label="Mutational pathway and enzyme pocket schematic"></div>
+      <div id="pathwayDetail" class="small" style="margin-top:8px"></div>
     </div>
   </section>
   <section class="tab" id="tab-builder">
@@ -284,6 +377,59 @@ a:visited{color:var(--accent)}
         <div id="ddiWarnings"></div>
       </div>
     </div>
+    <div class="card" id="optimizerCard">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0">Automated Ranked Salvage Regimen Optimizer</h3>
+          <div class="small">Constrained multi-agent solver over the full catalog respecting active mutations, HBV, TB rifamycins, CKD/HD, pregnancy, HLA-B*5701, tropism, HIV-2, and pediatric age/weight bands.</div>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <select id="optScopeSel" aria-label="Optimizer formulary scope">
+            <option value="all">All FDA / DHHS Agents</option>
+            <option value="naco">NACO India Public Formulary</option>
+            <option value="oral">Oral Only (No Injectables / IV)</option>
+          </select>
+          <button class="btn" id="runOptBtn" type="button">Suggest Top 5 Regimens</button>
+        </div>
+      </div>
+      <div id="optResults" style="margin-top:8px"></div>
+    </div>
+    <div class="card" id="switchWizardCard">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0">Suppressed-Switch Eligibility Wizard (VL &lt;50 copies/mL)</h3>
+          <div class="small">Live eligibility check across 4 landmark switch regimens including the Cutrell/Orkin multivariable CAB/RPV LA failure model and FDA 2026 IDVYNSO (DOR/ISL) guardrails.</div>
+        </div>
+        <div class="row small" style="gap:12px;flex-wrap:wrap">
+          <label class="inline"><input type="checkbox" id="swBmi30"> BMI ≥30 kg/m²</label>
+          <label class="inline"><input type="checkbox" id="swPriorVf"> Prior Virologic Failure / Unconfirmed Archive</label>
+        </div>
+      </div>
+      <div id="switchGrid" class="p2-grid-4" style="margin-top:10px"></div>
+    </div>
+    <div class="card" id="wardDdiCard">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0">Searchable Ward Co-Med DDI Matrix (Liverpool-Style Quick Drawer)</h3>
+          <div class="small">Cross-checks 28 high-stakes inpatient/ICU co-medications live against your currently selected ART regimen.</div>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <input id="wardDdiSearch" placeholder="Search ward drug (e.g. atorvastatin, apixaban, rifampicin, tacrolimus)..." style="width:280px">
+          <select id="wardDdiCat" aria-label="Ward drug category">
+            <option value="all">All Categories (28)</option>
+            <option value="Antimicrobial / TB">Antimicrobial / TB</option>
+            <option value="Cardiovascular">Cardiovascular</option>
+            <option value="Anticoagulant / Antiplatelet">Anticoagulant / Antiplatelet</option>
+            <option value="CNS / Psych">CNS / Psych</option>
+            <option value="GI / Endocrine / Steroid">GI / Endocrine / Steroid</option>
+            <option value="Transplant / Pain">Transplant / Pain</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;margin-top:8px;max-height:360px;overflow-y:auto">
+        <table class="p2-ddi-tbl" id="wardDdiTbl"></table>
+      </div>
+    </div>
     <div class="card">
       <h3>Built-In Regimen Instruction &amp; Prescribing Card</h3>
       <div id="rxCard"></div>
@@ -293,7 +439,9 @@ a:visited{color:var(--accent)}
         <h3 style="margin:0">One-Click EHR / ID Consult Note Export</h3>
         <div class="row no-print">
           <button class="btn" id="copyEhr">Copy note</button>
-          <button class="btn ghost" id="printEhr">Print / Save PDF</button>
+          <button class="btn ghost" id="printConsultBtn">Print 1-Page SACEP Consult</button>
+          <button class="btn ghost" id="shareLinkBtn2">Copy Share Link</button>
+          <button class="btn ghost" id="printEhr">Print Full Page</button>
         </div>
       </div>
       <pre class="ehr" id="ehrOut"></pre>
@@ -309,6 +457,7 @@ a:visited{color:var(--accent)}
         <div class="row">
           <button class="btn" id="modeChallenge">Challenge Mode</button>
           <button class="btn ghost" id="modeGuided">Guided Walkthrough</button>
+          <button class="btn" id="modeViva" style="background:#0072B2;color:#fff">Timed Board Viva (10)</button>
         </div>
       </div>
       <div class="row">
@@ -326,6 +475,7 @@ a:visited{color:var(--accent)}
         </select>
       </div>
     </div>
+    <div id="vivaPanel" style="display:none;margin-bottom:12px"></div>
     <div id="activeCaseBanner"></div>
     <div id="caseGrid" class="grid-2"></div>
   </section>
@@ -368,7 +518,7 @@ a:visited{color:var(--accent)}
         <summary>Trap 3: Proviral DNA (PBMC) Assay — APOBEC3G G→A Hypermutation &amp; Sampling Limits</summary>
         <div class="acc-body">
           <ul>
-            <li><b>False-Positive Hypermutation:</b> Host APOBEC3G induces G→A hypermutation in defective, non-replicating proviruses—classically generating artefactual <code>M184I</code> (ATG→ATA) and <code>M230I</code> calls alongside premature stop codons. Always check the report for hypermutation/stop-codon flags before acting.</li>
+            <li><b>False-Positive Hypermutation:</b> Host APOBEC3G/F induces G→A hypermutation (GG→AG / GA→AA dinucleotide context) in defective, non-replicating proviruses—classically generating artefactual <code>M184I</code> (ATG→ATA), <code>M230I</code>, <code>G190E</code>, <code>IN:G118R</code>, <code>IN:R263K</code>, <code>IN:E138K</code>, <code>IN:G140S</code>, and <code>PR:D30N/M46I/G48S/G73S</code> alongside premature stop codons. Always inspect hypermutation/stop-codon flags before acting on proviral DNA calls.</li>
             <li><b>False-Negative Sampling Gap:</b> A single blood draw samples only a tiny fraction of latent CD4+ reservoirs; absence of a historical mutation on proviral DNA does <b>not</b> erase prior plasma RNA genotypes.</li>
           </ul>
         </div>
@@ -413,7 +563,7 @@ a:visited{color:var(--accent)}
             <td>RNA Trofile (&gt;1,000 c/mL) or Proviral DNA Trofile / V3 genotypic (&lt;1,000 c/mL)</td>
             <td>R5-tropic vs. Dual/Mixed (D/M) vs. X4-tropic</td>
             <td>Mandatory before initiating <b>Maraviroc</b> (R5-only activity)</td>
-            <td>Proviral DNA tropism is slightly less sensitive for low-level X4 variants than phenotypic RNA Trofile; never use MVC if any historical D/M or X4 result exists.</td>
+            <td>Proviral DNA tropism is slightly less sensitive for low-level X4 variants than phenotypic RNA Trofile; for V3 genotypic tropism (<b>Geno2pheno</b>), use FPR cutoff <b>10%</b> (single sequence) or <b>5.75%</b> (triplicate/NGS). Subtype D and advanced CRF01_AE carry higher natural X4/DM prevalence; never use MVC if any historical D/M or X4 result exists.</td>
           </tr>
         </table>
       </div>
@@ -513,9 +663,9 @@ a:visited{color:var(--accent)}
         <div class="alert warn" style="margin:0">
           <b>HIV-2 Intrinsic Resistance &amp; Management Note:</b>
           <ul class="small" style="margin:6px 0 0;padding-left:18px">
-            <li><b>Intrinsically resistant</b> to <b>all NNRTIs</b> (EFV, NVP, RPV, ETR, DOR) and <b>enfuvirtide (T20)</b> — never use NNRTIs for HIV-2 or HIV-1/HIV-2 dual infection.</li>
-            <li><b>Protease inhibitors:</b> reduced susceptibility to several PIs (e.g., ATV, FPV); if a PI is required, use <b>DRV/r (600/100 BID)</b> or <b>LPV/r</b>.</li>
-            <li><b>Preferred anchors:</b> <b>DTG</b> or <b>BIC</b> + 2 NRTIs (TDF/TAF + 3TC/FTC).</li>
+            <li>Intrinsically resistant to <b>all NNRTIs</b> (EFV, NVP, RPV, ETR, DOR), <b>enfuvirtide (T20)</b>, and <b>fostemsavir (FTR / temsavir)</b> — never use NNRTIs or FTR for HIV-2 or HIV-1/HIV-2 dual infection.</li>
+          <li><b>Capsid &amp; Protease inhibitors:</b> <b>lenacapavir (LEN)</b> shows ~10–15× reduced potency against HIV-2 vs HIV-1 (avoid as a primary HIV-2 anchor); several PIs (ATV, FPV, NFV, TPV) have reduced HIV-2 activity — if a PI is required, use <b>DRV/r (600/100 BID)</b> or <b>LPV/r</b>.</li>
+          <li><b>Preferred anchors:</b> <b>DTG</b> or <b>BIC</b> + 2 NRTIs (TDF/TAF + 3TC/FTC). Note HIV-2 resistance pathways frequently co-select <code>K65R + Q151M + M184V</code> (NRTI) and <code>Y143C / Q148R / N155H</code> (INSTI).</li>
             <li><b>Assays:</b> HIV-1 viral load and HIV-1 resistance algorithms (HIVdb/ANRS/Rega HIV-1) do <b>not</b> quantify or interpret HIV-2; use dedicated HIV-2 RNA and HIV-2 resistance tools.</li>
           </ul>
         </div>
@@ -526,9 +676,48 @@ a:visited{color:var(--accent)}
             <li><b>Subtype A6:</b> carries natural <code>IN: L74I</code> consensus polymorphism — elevates <b>CAB/RPV LA</b> failure risk when paired with BMI ≥30 kg/m² or archived RPV/INSTI RAMs.</li>
             <li><b>CRF01_AE:</b> naturally harbors gp120 <code>S375H + M475I</code> polymorphisms that reduce baseline susceptibility to <b>fostemsavir (temsavir)</b>.</li>
             <li><b>Non-B PR polymorphisms:</b> <code>M36I</code>, <code>K20I</code>, <code>H69K</code>, <code>L89M</code> are wild-type consensus residues in many non-B clades and do not confer PI resistance alone.</li>
+            <li><b>Subtype D &amp; CRF01_AE Tropism:</b> Subtype D exhibits higher baseline CXCR4-using prevalence, and CRF01_AE shifts rapidly to X4/DM tropism at low CD4 counts.</li>
           </ul>
         </div>
       </div>
+    </div>
+    <div class="card">
+      <h2>PK-Tail, Enzyme Washout &amp; Cation-Spacing Visual Clock</h2>
+      <p class="small">High-stakes pharmacokinetic windows that routinely cause silent virologic failure or resistance emergence if overlooked.</p>
+      <div class="pk-timeline">
+        <div class="pk-bar-row">
+          <div><b>Rifampicin Washout Tail</b><div class="small">CYP3A4 / UGT1A1 induction</div></div>
+          <div class="pk-track">
+            <div class="pk-seg pk-seg--bad" style="width:45%">Days 1–7: Peak induction (avoid BIC/PI/DOR/LEN)</div>
+            <div class="pk-seg pk-seg--warn" style="width:35%">Days 8–14: Keep DTG 50 mg BID</div>
+            <div class="pk-seg pk-seg--ok" style="width:20%">Day 15+: Step down</div>
+          </div>
+        </div>
+        <div class="pk-bar-row">
+          <div><b>INSTI + Polyvalent Cations</b><div class="small">Mg/Al antacids, Ca/Fe/Zn</div></div>
+          <div class="pk-track">
+            <div class="pk-seg pk-seg--ok" style="width:25%">≥2 h BEFORE cation</div>
+            <div class="pk-seg pk-seg--bad" style="width:50%">0 to +6 h: Chelation zone (Ca/Fe w/ meal OK for DTG/BIC)</div>
+            <div class="pk-seg pk-seg--ok" style="width:25%">≥6 h AFTER cation</div>
+          </div>
+        </div>
+        <div class="pk-bar-row">
+          <div><b>CAB-LA / LEN-SC PK Tail</b><div class="small">Missed injection window</div></div>
+          <div class="pk-track">
+            <div class="pk-seg pk-seg--ok" style="width:28%">Therapeutic (q2m CAB / q6m LEN)</div>
+            <div class="pk-seg pk-seg--warn" style="width:22%">Grace window (+7d CAB / +2w LEN)</div>
+            <div class="pk-seg pk-seg--bad" style="width:50%">Subtherapeutic tail (6–12+ mo): bridge oral ART/PrEP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>NACO (India) Programmatic Second- &amp; Third-Line Salvage Quick Reference</h2>
+      <ul class="small" style="line-height:1.55">
+        <li><b>First-Line Programmatic Anchor:</b> <code>TLD</code> (TDF 300 / 3TC 300 / DTG 50 mg QD); with TB rifampicin, add evening <b>DTG 50 mg</b> (total 50 mg BID) and continue for <b>14 days after stopping rifampicin</b>.</li>
+        <li><b>Confirmed Failure on TLD (VL ≥1,000 copies/mL after 3 months EAC):</b> Refer for SACEP review &amp; HIV-1 genotyping. If INSTI-naïve/susceptible or isolated M184V+K65R without major INSTI RAMs, optimize adherence/DDIs or switch backbone per NADIA principles; if major INSTI RAMs (e.g., <code>G118R</code>, <code>R263K</code>, <code>Q148</code>) emerge in Subtype C, switch to <b>DRV/r 600/100 mg BID + optimized NRTI backbone</b> (keep TDF/3TC if HBsAg+).</li>
+        <li><b>Third-Line Programmatic Salvage (SACEP):</b> Genotype-guided <b>DRV/r 600/100 mg BID + DTG 50 mg BID</b> (if DTG retains partial/full activity) ± <b>ETR</b> (only with DRV/r, never with rifabutin) + NRTIs; where accessible, specialty HTE rescue adds <b>Lenacapavir SC</b> (generic LEN tentative FDA approval Nov 2026 expanding LMIC access).</li>
+      </ul>
     </div>
   </section>
   <section class="tab" id="tab-refs">
@@ -566,13 +755,17 @@ const KB = { PR: {
   V82L:{type:'major'}, V82S:{type:'major'}, V82T:{type:'major'},
   I85V:{type:'accessory'}, N88D:{type:'major'}, N88S:{type:'major'},
   L90M:{type:'major'},
+  D30N:{type:'major'}, I47A:{type:'major'}, G48V:{type:'major'}, G48M:{type:'major'}, G48S:{type:'major'},
+  I54V:{type:'major'}, Q58E:{type:'accessory'}, G73S:{type:'accessory'}, I84A:{type:'major'}, I84C:{type:'major'},
+  L10F:{type:'accessory'}, K20T:{type:'accessory'}, A71V:{type:'accessory'},
   M36I:{type:'poly'}, K20I:{type:'poly'}, L63P:{type:'poly'}, H69K:{type:'poly'}, L89M:{type:'poly'}
 }};
 // ---- Knowledge base: RT NRTI-associated. tam: thymidine analogue mutation pathway ----
 KB.RT_NRTI = {};
 [
   ['M41L','tam'],['A62V','mdr'],['K65R','k65'],['K65E','k65'],['K65N','k65'],
-  ['D67N','tam'],['D67G','tam'],['D67E','tam'],['T69D','other'],['T69ins','mdr'],
+  ['D67N','tam'],['D67G','tam'],['D67E','tam'],['D67del','mdr'],['T69D','other'],['T69ins','mdr'],['T69del','mdr'],
+  ['A114S','isl'],
   ['K70E','k65'],['K70G','k65'],['K70R','tam'],['K70T','other'],
   ['L74V','other'],['L74I','other'],['V75I','mdr'],['V75M','other'],['V75T','other'],['V75A','other'],
   ['F77L','mdr'],['Y115F','other'],['F116Y','mdr'],['Q151M','mdr'],
@@ -582,14 +775,14 @@ KB.RT_NRTI = {};
 ].forEach(([m,p])=>KB.RT_NRTI[m]={pathway:p});
 // ---- Knowledge base: RT NNRTI-associated (positions in RT polymerase domain) ----
 KB.RT_NNRTI = {};
-('L100I K101E K101H K101P K103N K103S V106A V106M V106I V108I E138A E138G E138K E138Q E138R '+
- 'V179D V179E V179F V179L V179T Y181C Y181I Y181V Y188C Y188H Y188L G190A G190C G190E G190Q G190S '+
- 'H221Y P225H F227C F227L M230I M230L K238N K238T Y318F').split(' ').forEach(m=>KB.RT_NNRTI[m]={});
+('A98G L100I K101E K101H K101P K103N K103R K103S V106A V106M V106I V108I E138A E138G E138K E138Q E138R '+
+ 'V179D V179E V179F V179I V179L V179T Y181C Y181I Y181V Y188C Y188H Y188L G190A G190C G190E G190Q G190S '+
+ 'H221Y P225H F227C F227L M230I M230L L234I K238N K238T Y318F').split(' ').forEach(m=>KB.RT_NNRTI[m]={});
 // ---- Knowledge base: RT connection / RNase H domain ----
 KB.RT_CONN = { N348I:{}, G335C:{}, G335D:{} };
 // ---- Helper: register a space-separated mutation list under a gene key ----
 const addList=(key,str)=>{KB[key]=KB[key]||{};str.split(' ').forEach(m=>KB[key][m]={});};
-addList('IN','T66A T66I T66K L74I L74M E92G E92Q T97A G118R E138A E138K E138T G140A G140C G140S Y143C Y143H Y143R Y143S S147G Q148H Q148K Q148R N155H N155S R263K');
+addList('IN','M50I H51Y T66A T66I T66K L74I L74M E92G E92Q T97A G118R F121Y E138A E138K E138T G140A G140C G140S Y143C Y143H Y143R Y143S Q146P Q146R Q146L Q146I S147G Q148H Q148K Q148R S153F S153Y N155H N155S E157Q G163R G163K S230R D232N R263K');
 addList('CA','L56I M66I Q67H Q67K Q67N K70N K70R K70S N74D N74H N74K A105E A105S A105T T107A T107C T107N T107S');
 addList('GP120','S375H S375I S375M S375N S375T M426L M426R M434I M475I');
 addList('GP41','G36D G36E G36S V38A V38E V38M Q40H N43D L45M');
@@ -624,7 +817,18 @@ const PEN_SRC = {
  'RT_NNRTI:H221Y':'RPV=15 ETR=10 NVP=10', 'RT_NNRTI:P225H':'EFV=45 NVP=45 DOR=15', 'RT_NNRTI:F227C':'DOR=60 NVP=15 ETR=15 RPV=15', 'RT_NNRTI:F227L':'EFV=15 NVP=15 DOR=30',
  'RT_NNRTI:M230I':'EFV=30 NVP=45 ETR=30 RPV=45 DOR=15', 'RT_NNRTI:M230L':'EFV=45 NVP=45 ETR=30 RPV=45 DOR=30', 'RT_NNRTI:K238N':'EFV=10 NVP=15', 'RT_NNRTI:K238T':'EFV=10 NVP=15', 'RT_NNRTI:Y318F':'DOR=30 EFV=10 NVP=30',
  // Connection domain: amplifies TAM/NNRTI resistance (further modelled in epistasis rules)
- 'RT_CONN:N348I':'ZDV=10 EFV=10', 'RT_CONN:G335C':'ZDV=5', 'RT_CONN:G335D':'ZDV=5'
+ 'RT_CONN:N348I':'ZDV=10 EFV=10', 'RT_CONN:G335C':'ZDV=5', 'RT_CONN:G335D':'ZDV=5',
+ // Newly synced HIVDB v10.2 key DRMs (fallback estimates; official HIVDB v10.2 XML supersedes when loaded)
+ 'RT_NRTI:A114S':'ISL=15', 'RT_NRTI:D67del':'ZDV=30 ABC=15 TDF=15', 'RT_NRTI:T69del':'ZDV=30 ABC=15 TDF=15',
+ 'RT_NNRTI:A98G':'EFV=10 NVP=30 ETR=10 RPV=10', 'RT_NNRTI:L234I':'DOR=30 ETR=30 RPV=15',
+ 'IN:M50I':'DTG=10 BIC=10 CAB=10', 'IN:H51Y':'DTG=10 BIC=10 CAB=15 RAL=15 EVG=15',
+ 'IN:F121Y':'RAL=60 EVG=60 DTG=15 BIC=15 CAB=30',
+ 'IN:Q146P':'BIC=5 DTG=5 CAB=10 EVG=30 RAL=15', 'IN:Q146R':'BIC=5 DTG=5 CAB=10 EVG=30 RAL=15',
+ 'IN:Q146L':'BIC=5 DTG=5 CAB=10 EVG=30 RAL=15', 'IN:Q146I':'BIC=5 DTG=5 CAB=10 EVG=30 RAL=15',
+ 'IN:S153F':'DTG=15 BIC=15 CAB=15 EVG=15 RAL=15', 'IN:S153Y':'DTG=15 BIC=15 CAB=15 EVG=15 RAL=15',
+ 'IN:E157Q':'RAL=15 EVG=15', 'IN:G163R':'RAL=15 EVG=15', 'IN:G163K':'RAL=15 EVG=15', 'IN:S230R':'DTG=10 BIC=10 CAB=10 RAL=15 EVG=15',
+ 'PR:D30N':'ATV=0', 'PR:I47A':'LPV=60 DRV=15', 'PR:G48V':'ATV=30 LPV=30', 'PR:G48M':'ATV=30 LPV=30',
+ 'PR:I54V':'LPV=30 ATV=15', 'PR:I84A':'DRV=45 LPV=45 ATV=45', 'PR:I84C':'DRV=45 LPV=45 ATV=45', 'PR:G73S':'ATV=15'
 };
 // PI / INSTI / capsid / envelope weights added separately for readability
 Object.assign(PEN_SRC, {
@@ -1381,12 +1585,23 @@ function regaCall(d,set,sc){
 const SCHEMA_VERSION=4;
 const TIMEPOINTS=['Baseline / Historical','Prior Failure #1','Prior Failure #2','Current Plasma RNA','Proviral DNA Archive'];
 const GENE_LABEL={PR:'Protease',RT_NRTI:'RT – NRTI',RT_NNRTI:'RT – NNRTI',RT_CONN:'RT Connection/RNase H',IN:'Integrase',CA:'Capsid',GP120:'gp120',GP41:'gp41',GAG:'Gag cleavage',ISL:'NRTTI (Islatravir)'};
-const DEFAULT_STATE={schemaVersion:SCHEMA_VERSION,tp:{},subtype:'Subtype B',tropism:'Not Tested',offArt:false,proviral:false,ibaArchive:false,vl:'none',activeTp:TIMEPOINTS[3],regimen:[],ddi:{},phenoFc:{},activeCase:null,challengeMode:true,revealed:false,showTrapHint:false,gssMode:'literature',gssWeights:{anchor:1.5,support:1.0,nrti:0.5},popMode:'adult',weightKg:20,ageMonths:84,pretermPma:false,hla:'unknown'};
+const DEFAULT_STATE={schemaVersion:SCHEMA_VERSION,tp:{},subtype:'Subtype B',tropism:'Not Tested',offArt:false,proviral:false,ibaArchive:false,hiv2:false,vl:'none',activeTp:TIMEPOINTS[3],regimen:[],ddi:{},phenoFc:{},activeCase:null,challengeMode:true,revealed:false,showTrapHint:false,gssMode:'literature',gssWeights:{anchor:1.5,support:1.0,nrti:0.5},popMode:'adult',weightKg:20,ageMonths:84,pretermPma:false,hla:'unknown'};
 window.PRUNED_KEYS=[];
 window.MIGRATED_FROM=null;
 function loadInitialState(){
   let parsed={};
   try{const raw=safeGet('hdrs-state');if(raw)parsed=JSON.parse(raw)||{};}catch(e){parsed={};}
+  try{
+    if(typeof location!=='undefined'&&location.hash&&location.hash.startsWith('#state=')){
+      const b64=location.hash.slice(7).replace(/-/g,'+').replace(/_/g,'/');
+      const pad=b64.length%4?'='.repeat(4-(b64.length%4)):'';
+      const bin=atob(b64+pad);
+      const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+      const jsonStr=typeof TextDecoder!=='undefined'?new TextDecoder().decode(bytes):decodeURIComponent(escape(bin));
+      const shared=JSON.parse(jsonStr);
+      if(shared&&typeof shared==='object'){parsed={...parsed,...shared};window.LOADED_FROM_SHARE=true;}
+    }
+  }catch(e){}
   const prevVer=Number(parsed.schemaVersion||0);
   if(prevVer>0&&prevVer<SCHEMA_VERSION)window.MIGRATED_FROM=prevVer;
   const rawW={...DEFAULT_STATE.gssWeights,...(parsed.gssWeights||{})};
@@ -1415,8 +1630,44 @@ function renderNotices(){
     $('pruneNotice').innerHTML=window.PRUNED_KEYS.length?`<div class="alert"><b>Schema Migration Notice${window.MIGRATED_FROM?' (v'+window.MIGRATED_FROM+' → v'+SCHEMA_VERSION+')':''}:</b> Pruned ${window.PRUNED_KEYS.length} obsolete/unknown mutation key(s) from saved state: <code>${escHtml(window.PRUNED_KEYS.join(', '))}</code>.</div>`:'';
   }
 }
-function lookup(tok){const [g,m]=tok.includes(':')?tok.split(':'):[null,tok];
-  return Object.keys(GENE_LABEL).filter(k=>(!g||k===g||k.startsWith(g))&&KB[k]&&KB[k][m]).map(k=>k+':'+m);}
+const APOBEC_DRMS=new Set(['RT_NRTI:M184I','RT_NNRTI:M230I','RT_NNRTI:G190E','IN:G118R','IN:R263K','IN:E138K','IN:G140S','PR:D30N','PR:M46I','PR:G48S','PR:G73S']);
+function normalizeMutAtom(raw){
+  let s=String(raw||'').trim();
+  if(!s)return [];
+  let g=null, m=s;
+  if(s.includes(':')){const parts=s.split(':');g=parts[0].trim().toUpperCase();m=parts.slice(1).join(':').trim();}
+  if(g==='ENV')g='GP120';
+  if(g==='PR_PI')g='PR';
+  // Normalize insertion/deletion shorthands: 69i, T69i, T69SSS, T69INS -> T69ins; 67d/D67DEL -> D67del; 69d/T69DEL -> T69del
+  if(/^T?69(I|INS|S{2,})$/i.test(m))return [g?`${g}:T69ins`:'T69ins'];
+  if(/^D?67(D|DEL)$/i.test(m))return [g?`${g}:D67del`:'D67del'];
+  if(/^T?69(D|DEL)$/i.test(m))return [g?`${g}:T69del`:'T69del'];
+  // Handle mixtures: M184V/I, K103K/N, M184MV, K103KN
+  const mixSlash=m.match(/^([A-Z]?)(\d+)([A-Z](?:\/[A-Z])+)$/i);
+  if(mixSlash){
+    const wt=mixSlash[1].toUpperCase(), pos=mixSlash[2], aas=mixSlash[3].toUpperCase().split('/');
+    return aas.filter(a=>a!==wt).map(a=>g?`${g}:${wt}${pos}${a}`:`${wt}${pos}${a}`);
+  }
+  const mixMulti=m.match(/^([A-Z])(\d+)([A-Z]{2,3})$/i);
+  if(mixMulti&&!/^(ins|del)$/i.test(mixMulti[3])){
+    const wt=mixMulti[1].toUpperCase(), pos=mixMulti[2], aas=mixMulti[3].toUpperCase().split('');
+    return aas.filter((a,i,arr)=>a!==wt&&arr.indexOf(a)===i).map(a=>g?`${g}:${wt}${pos}${a}`:`${wt}${pos}${a}`);
+  }
+  const normM=m.toUpperCase().replace(/INS$/,'ins').replace(/DEL$/,'del');
+  return [g?`${g}:${normM}`:normM];
+}
+function lookup(tok){
+  const atoms=normalizeMutAtom(tok);
+  const res=[];
+  atoms.forEach(a=>{
+    const [g,m]=a.includes(':')?a.split(':'):[null,a];
+    // Prefer RT_NRTI:A114S over legacy ISL:A114S so A114S never triggers ambiguity
+    let hits=Object.keys(GENE_LABEL).filter(k=>(!g||k===g||k.startsWith(g))&&KB[k]&&KB[k][m]).map(k=>k+':'+m);
+    if(hits.includes('RT_NRTI:A114S')&&hits.includes('ISL:A114S'))hits=hits.filter(h=>h!=='ISL:A114S');
+    hits.forEach(h=>{if(!res.includes(h))res.push(h);});
+  });
+  return res;
+}
 function cumulative(){const map={};TIMEPOINTS.forEach(t=>STATE.tp[t].forEach(m=>{(map[m]=map[m]||[]).push(t);}));return map;}
 // ---- Tab 1 rendering ----
 const fillSel=(el,opts,val)=>{el.innerHTML=opts.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('');};
@@ -1459,7 +1710,7 @@ function updateAsiUi(){
     const dtStr=fmtAlgDate(a);
     const age=dtStr?`Release date ${escHtml(dtStr)}${c.months!==null?` (~${c.months} months old)`:''}.`:'Release date not stated.';
     if(c.isCurrent&&c.known)return `<div class="alert ok"><b>${escHtml(fmtAlgVer(a))} (${escHtml(dtStr||c.known.date)}) is active</b> — current official release.</div>`;
-    if(c.behind)return `<div class="alert bad"><b>${escHtml(ALG_NAMES[s])} data is superseded.</b> Loaded: <b>${escHtml(fmtAlgVer(a))}</b>${dtStr?` (${escHtml(dtStr)})`:''}. Latest official release known to this tool: <b>v${escHtml(c.known.version)} (${escHtml(c.known.date)})</b> (see References tab). Load the current XML into this slot to update.</div>`;
+    if(c.behind)return `<div class="alert warn"><b>${escHtml(ALG_NAMES[s])} PDF/web tables updated (v${escHtml(c.known.version)}, ${escHtml(c.known.date)}):</b> Loaded <b>${escHtml(fmtAlgVer(a))}</b>${dtStr?` (${escHtml(dtStr)})`:''}, which is the latest official Stanford HIValg–published ASI2 XML. Upload an official v${escHtml(c.known.version)} ASI2 XML into this slot once released.</div>`;
     if(c.months!==null&&c.months>12)return `<div class="alert"><b>${escHtml(ALG_NAMES[s])}:</b> ${age} Verify currency against the publisher (see References tab).</div>`;
     return `<div class="small">${escHtml(ALG_NAMES[s])}: ${age}</div>`;
   }).filter(Boolean).join('');
@@ -1571,9 +1822,53 @@ $('asiFetchBtn').onclick=()=>{autoFetchLocalAsi2(false);};
 $('asiClearBtn').onclick=()=>{const slot=$('asiTargetSel').value;window.ASI2_ALGS[slot]=null;safeSet(ASI2_STORAGE_KEYS[slot],'__CLEARED__');$('asiPaste').value='';$('asiStatus').innerHTML=`<div class="small">Cleared ${escHtml(ALG_NAMES[slot])} ASI2 XML slot (set to Fallback).</div>`;updateAsiUi();renderLab();};
 $('asiClearAllBtn').onclick=()=>{['hivdb','anrs','rega'].forEach(s=>{window.ASI2_ALGS[s]=null;safeSet(ASI2_STORAGE_KEYS[s],'__CLEARED__');});$('asiPaste').value='';$('asiStatus').innerHTML='<div class="small">Cleared all ASI2 XML slots (Fallback mode).</div>';updateAsiUi();renderLab();};
 
+function renderHxb2Map(keys){
+  const el=$('hxb2MapBox');
+  if(!el)return;
+  const tracks=[
+    {id:'PR',label:'PR (1–99)',x:10,w:125,max:99,color:'#0072B2'},
+    {id:'RT',label:'RT (1–440)',x:148,w:250,max:440,color:'#E69F00'},
+    {id:'IN',label:'IN (1–288)',x:411,w:175,max:288,color:'#009E73'},
+    {id:'CA',label:'CA (1–231)',x:599,w:135,max:231,color:'#CC79A7'},
+    {id:'ENV',label:'gp120/41',x:747,w:105,max:550,color:'#D55E00'}
+  ];
+  const pts=[];
+  const byKey={};
+  keys.forEach(k=>{
+    const [g,m]=k.split(':');
+    const pos=parseInt((m||'').replace(/\D+/g,''),10);
+    if(!pos)return;
+    const tid=(g.startsWith('RT')||g==='ISL')?'RT':((g==='GP120'||g==='GP41')?'ENV':(g==='GAG'?'CA':g));
+    const tr=tracks.find(t=>t.id===tid);
+    if(!tr)return;
+    const px=tr.x+Math.max(4,Math.min(tr.w-4,(pos/tr.max)*tr.w));
+    const pt={k,m,px,color:tr.color,apobec:STATE.proviral&&APOBEC_DRMS.has(k)};
+    pts.push(pt); byKey[k]=pt;
+  });
+  const arcs=[];
+  [['RT_NRTI:M184V','RT_NRTI:K65R','Hypersensitization','#009E73'],
+   ['RT_NRTI:M184V','RT_NRTI:A114S','ISL Synergy','#D55E00'],
+   ['IN:R263K','IN:M50I','Fitness Restore','#D55E00'],
+   ['IN:Q148H','IN:G140S','Compensatory','#D55E00'],
+   ['IN:Q148R','IN:G140S','Compensatory','#D55E00']].forEach(([a,b,lbl,col])=>{
+    if(byKey[a]&&byKey[b]){
+      const x1=byKey[a].px, x2=byKey[b].px, mx=(x1+x2)/2;
+      arcs.push(`<path d="M ${x1.toFixed(1)} 44 Q ${mx.toFixed(1)} 10 ${x2.toFixed(1)} 44" fill="none" stroke="${col}" stroke-width="1.8" stroke-dasharray="3 2"/><text x="${mx.toFixed(1)}" y="16" text-anchor="middle" font-size="9" font-weight="600" fill="${col}">${lbl}</text>`);
+    }
+  });
+  const trackSvg=tracks.map(t=>`<rect x="${t.x}" y="44" width="${t.w}" height="14" rx="4" fill="${t.color}" opacity="0.22" stroke="${t.color}" stroke-width="1.2"/><text x="${t.x+t.w/2}" y="72" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">${t.label}</text>`).join('');
+  const mutSvg=pts.map((p,i)=>{
+    const ly=(i%2===0)?37:90;
+    const col=p.apobec?'#D55E00':p.color;
+    return `<line x1="${p.px.toFixed(1)}" y1="42" x2="${p.px.toFixed(1)}" y2="60" stroke="${col}" stroke-width="2.2"/><circle cx="${p.px.toFixed(1)}" cy="51" r="3.5" fill="${col}"/><text x="${p.px.toFixed(1)}" y="${ly}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${escHtml(p.m)}</text>`;
+  }).join('');
+  el.innerHTML=`<div class="small" style="margin-bottom:4px"><b>HXB2 Genome &amp; Epistasis Map</b> (${pts.length} plotted mutation${pts.length===1?'':'s'}${STATE.hiv2?' · <span style="color:var(--bad);font-weight:700">HIV-2 Mode Active</span>':''})</div>
+    <svg viewBox="0 0 865 98" width="100%" style="max-width:865px;min-width:560px;height:auto;display:block" role="img" aria-label="HXB2 HIV genome mutation map">${trackSvg}${arcs.join('')}${mutSvg}</svg>`;
+}
 function renderLab(){
   fillSel($('tpSel'),TIMEPOINTS,STATE.activeTp);fillSel($('subSel'),SUBTYPES,STATE.subtype);fillSel($('tropSel'),TROPISM,STATE.tropism);
-  $('cOff').checked=STATE.offArt;$('cProv').checked=STATE.proviral;$('cIba').checked=!!STATE.ibaArchive;$('cVl').value=STATE.vl;
+  $('cOff').checked=STATE.offArt;$('cProv').checked=STATE.proviral;$('cIba').checked=!!STATE.ibaArchive;
+  if($('cHiv2'))$('cHiv2').checked=!!STATE.hiv2;$('cVl').value=STATE.vl;
   if($('cHla'))$('cHla').value=STATE.hla||'unknown';
   $('tpSummary').innerHTML=TIMEPOINTS.map(t=>`<span class="pill chip${t===STATE.activeTp?' on':''}" role="button" tabindex="0" data-tp="${escHtml(t)}" title="Switch active timepoint to ${escHtml(t)}">${escHtml(t)}: ${STATE.tp[t].length}</span>`).join('');
   const cur=STATE.tp[STATE.activeTp];
@@ -1619,6 +1914,13 @@ function renderLab(){
   if(STATE.subtype==='Subtype A6')cav+='<div class="alert info"><b>Subtype A6 Note:</b> natural IN:L74I consensus polymorphism elevates CAB/RPV LA failure risk when paired with BMI ≥30 kg/m² or archived RPV/INSTI RAMs.</div>';
   if(STATE.subtype==='Other / Unknown')cav+='<div class="alert warn"><b>HIV-2 / Non-Standard Clade Check:</b> This workbench scores <b>HIV-1</b> only. If <b>HIV-2</b> or HIV-1/HIV-2 dual infection is possible, remember HIV-2 is intrinsically resistant to <b>all NNRTIs</b> and <b>enfuvirtide (T20)</b>, has reduced susceptibility to several PIs (prefer DTG/BIC or DRV/r BID / LPV/r), and requires HIV-2–specific RNA/resistance assays.</div>';
   $('caveats').innerHTML=cav;save();
+  renderHxb2Map(keys);
+  if(window.renderVlTimeline)window.renderVlTimeline();
+  if(STATE.proviral){
+    const apoHits=keys.filter(k=>APOBEC_DRMS.has(k));
+    if(apoHits.length&&$('caveats'))$('caveats').innerHTML+=`<div class="alert bad"><b>APOBEC3G/F Hypermutation Context Alert (Proviral DNA):</b> Detected ${apoHits.map(k=>`<code>${escHtml(k)}</code>`).join(', ')} — verify absence of premature stop codons / hypermutation flags on the PBMC report before excluding drugs.</div>`;
+  }
+  if(STATE.hiv2&&$('caveats'))$('caveats').innerHTML+=`<div class="alert bad"><b>HIV-2 Mode Active:</b> All NNRTIs, enfuvirtide (T20), and fostemsavir (FTR) are zeroed as intrinsically resistant; HIV-1 ASI2 algorithms do not score HIV-2 directly.</div>`;
   renderMatrix();if(window.renderBuilder)window.renderBuilder();
 }
 $('chips').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;const a=STATE.tp[STATE.activeTp];
@@ -1631,6 +1933,7 @@ $('tropSel').onchange=e=>{STATE.tropism=e.target.value;renderLab();};
 $('cOff').onchange=e=>{STATE.offArt=e.target.checked;renderLab();};
 $('cProv').onchange=e=>{STATE.proviral=e.target.checked;renderLab();};
 $('cIba').onchange=e=>{STATE.ibaArchive=e.target.checked;renderLab();};
+if($('cHiv2'))$('cHiv2').onchange=e=>{STATE.hiv2=e.target.checked;save();renderLab();};
 $('cVl').onchange=e=>{STATE.vl=e.target.value;renderLab();};
 if($('cHla'))$('cHla').onchange=e=>{STATE.hla=e.target.value;renderLab();};
 $('clearTp').onclick=()=>{STATE.tp[STATE.activeTp]=[];renderLab();};
@@ -1671,14 +1974,31 @@ $('parseBtn').onclick=()=>{
       body=pm[2];
       usedMultiTp=true;
     }
-    const toks=body.split(/[\s,]+/).filter(Boolean).map(t=>t.toUpperCase().replace('INS','ins'));
+    // Pre-extract NGS allele frequencies like "K103N (2.8%)" or "M184V 94%"
+    const freqMap={};
+    const cleanedBody=body.replace(/([A-Za-z0-9_:]+\/?[A-Za-z]*)\s*(?:\(\s*([\d.]+)\s*%\s*\)|\s+([\d.]+)\s*%)/g,(_,tok,p1,p2)=>{
+      freqMap[tok.toUpperCase()]=parseFloat(p1||p2);
+      return tok;
+    });
+    const toks=cleanedBody.split(/[\s,]+/).filter(Boolean);
     toks.forEach(t=>{
-      const hits=lookup(t);
-      if(!hits.length){out.push(`<span class="pill bad">✗ ${escHtml(t)}</span>`);return;}
-      if(hits.length>1){out.push(`<span class="pill warn">⚠ Ambiguous ${escHtml(t)} — prefix required (${hits.map(h=>escHtml(h)).join(' or ')})</span>`);return;}
-      const k=hits[0];if(!STATE.tp[targetTp].includes(k))STATE.tp[targetTp].push(k);
-      const tpTag=usedMultiTp?` [${escHtml(targetTp.split(' ')[0])}]`:'';
-      out.push(`<span class="pill ok">✓ ${escHtml(GENE_LABEL[k.split(':')[0]])} ${escHtml(k.split(':')[1])}${tpTag}</span>`);
+      const freq=freqMap[t.toUpperCase()];
+      const atoms=normalizeMutAtom(t);
+      if(!atoms.length){out.push(`<span class="pill bad">✗ ${escHtml(t)}</span>`);return;}
+      atoms.forEach(atom=>{
+        const hits=lookup(atom);
+        if(!hits.length){out.push(`<span class="pill bad">✗ ${escHtml(atom)}</span>`);return;}
+        if(hits.length>1){out.push(`<span class="pill warn">⚠ Ambiguous ${escHtml(atom)} — prefix required (${hits.map(h=>escHtml(h)).join(' or ')})</span>`);return;}
+        const k=hits[0];if(!STATE.tp[targetTp].includes(k))STATE.tp[targetTp].push(k);
+        let tag=`✓ ${escHtml(k)}${usedMultiTp?` → ${escHtml(targetTp)}`:''}`;
+        let cls='ok';
+        if(freq!==undefined&&!Number.isNaN(freq)){
+          if(freq<15){cls='warn';tag+=` (NGS minority ${freq}% — <15% Sanger threshold)`;}
+          else{tag+=` (NGS ${freq}%)`;}
+        }
+        if(STATE.proviral&&APOBEC_DRMS.has(k)){cls='warn';tag+=' [APOBEC3G/F context!]';}
+        out.push(`<span class="pill ${cls}">${tag}</span>`);
+      });
     });
   });
   $('parseOut').innerHTML=out.join('')+(out.some(x=>x.includes('✗')||x.includes('⚠'))?' <span class="small">Fix unrecognized (red) or ambiguous (amber) tokens using gene prefixes (e.g. IN:L74I, RT_NNRTI:E138K).</span>':'');renderLab();};
@@ -1987,8 +2307,10 @@ function renderMatrix(){
   if(hasM(set,'PR:L76V'))hyper.push('<b>L76V → ATV Hypersensitization:</b> reduces DRV/LPV susceptibility while hypersensitizing protease to atazanavir.');
   if(hasAny(set,Q148)&&hasAny(set,['IN:G140S','IN:G140A','IN:G140C']))
     fit.push('<b>Q148H/K/R + G140S/A/C Compensatory Pair:</b> G140S rescues the severe catalytic fitness defect of Q148H/K/R while synergistically driving high-level cross-resistance to DTG, BIC, and CAB.');
-  if(hasM(set,'IN:R263K'))
-    fit.push('<b>R263K Integrase Fitness Penalty:</b> confers ~2–4 fold DTG/BIC resistance at the expense of markedly reduced integrase strand-transfer fitness and viral replication capacity.');
+  if(hasM(set,'IN:R263K')&&hasM(set,'IN:M50I'))
+    fit.push('<b>R263K + M50I Compensatory Pair:</b> M50I partially restores the replication fitness defect of R263K and further elevates DTG/BIC fold-change resistance — treat as higher-risk INSTI failure.');
+  else if(hasM(set,'IN:R263K'))
+    fit.push('<b>R263K Integrase Fitness Penalty:</b> confers ~2–4 fold DTG/BIC resistance at the expense of markedly reduced integrase strand-transfer fitness and viral replication capacity unless compensatory mutations (e.g., <code>M50I</code>, <code>H51Y</code>) emerge.');
   if(hasM(set,'RT_NNRTI:E138K')&&hasM(set,'RT_NRTI:M184I'))
     fit.push('<b>E138K + M184I Mutual Compensation:</b> E138K restores the dNTP-binding and replication fitness defect imposed by M184I, frequently co-selected on failing RPV + FTC/3TC regimens.');
   if(hasM(set,'RT_CONN:N348I')||hasAny(set,['RT_CONN:G335C','RT_CONN:G335D']))
@@ -2013,6 +2335,7 @@ function renderMatrix(){
   islNotes.push(`<b>Bictegravir / Lenacapavir (BIC/LEN — Investigational Phase 3 Switch):</b> investigational Phase 3 switch single-tablet regimen (<b>ARTISTRY-1 / ARTISTRY-2</b>, for virologically suppressed adults; <b>not yet FDA-approved and not indicated for virologic failure</b>). Current genotype status: BIC <b>${escHtml(scores.BIC.stanford.tier)}</b>, LEN <b>${escHtml(scores.LEN.stanford.tier)}</b>.`);
   $('emergingBox').innerHTML=islNotes.map(x=>`<div class="alert">${x}</div>`).join('');
   renderPhenoSandbox(scores);
+  if(window.renderPathwaySchematic)window.renderPathwaySchematic(set);
 }
 const PHENO_CUTOFFS=[
   {drug:'DRV', name:'Darunavir (DRV/r)', lcc:10, ucc:90, kind:'clinical', note:'PhenoSense validated clinical cutoffs (LCC 10× / UCC 90× for DRV/r BID)'},
@@ -2319,7 +2642,20 @@ const RX_CATALOG = [
    ],
    dose:'Standard: 300 mg PO BID | With boosted PI/CYP3A4 inhibitor (DRV/r, DRV/c, LPV/r, ATV/r): 150 mg PO BID | With strong CYP3A4 inducer (EFV, ETR without PI, rifampicin): 600 mg PO BID', pedDose:'FDA SELZENTRY / DHHS Pediatric: Full-term infants ≥2 kg with non-interacting ARVs (2–<4 kg: 30 mg BID; 4–<6 kg: 40 mg BID; 6–<10 kg: 100 mg BID oral solution); ≥10 kg with potent CYP3A inhibitors (10–<20 kg: 50 mg BID; 20–<25 kg: 75–100 mg BID; 25–<35 kg: 100–150 mg BID; ≥35 kg: 150 mg BID w/ boosted PI or 300 mg BID unboosted).', food:'With or without food',
    renal:'If CrCl <30 mL/min or HD: CONTRAINDICATED with potent CYP3A4 inhibitors/inducers; without them use 300 mg BID (reduce to 150 mg BID if postural hypotension).',
-   missed:'Take as soon as remembered unless near next BID dose.'}
+   missed:'Take as soon as remembered unless near next BID dose.'},
+  {id:'IDVYNSO (DOR/ISL)', cls:'NNRTI+NRTTI', drugs:['DOR','ISL'], role:'support', anchor:false,
+   pedMinKg:null, pedMinAge:'Adult-only approval (≥18 years; FDA 2026)', pedAlt:'Not approved in children/adolescents; use weight-band DTG + NRTI backbone.', pedBands:[],
+   dose:'1 tablet (doravirine 100 mg / islatravir 0.25 mg) PO once daily — COMPLETE SWITCH REGIMEN ONLY for virologically suppressed adults (<50 c/mL, no prior VF, no DOR/ISL RAMs). With rifabutin: add PIFELTRO (doravirine 100 mg) ~12h after IDVYNSO.',
+   pedDose:'Not FDA-approved in pediatric patients (<18 years).', food:'With or without food',
+   renal:'Safe if eGFR ≥30 mL/min/1.73 m²; NOT recommended if eGFR <30 mL/min/1.73 m² or on dialysis (unstudied).',
+   missed:'Take missed tablet as soon as remembered unless near next daily dose; never combine with 3TC or FTC (dCK antagonism depletes ISL-TP).'},
+  {id:'DTG/3TC', cls:'INSTI+NRTI', drugs:['DTG','3TC'], role:'anchor', anchor:true,
+   pedMinKg:25, pedMinAge:'≥12 years & ≥25 kg (FDA Dovato)', pedAlt:'Below 12 yrs or 25 kg, use weight-band DTG + 2 NRTIs (e.g., ABC/3TC or TDF/3TC).',
+   pedBands:[{min:25,max:999,band:'≥25 kg (≥12 yrs)',dose:'DTG/3TC 50/300 mg PO once daily',formulation:'Adult FDC tablet (FDA Dovato ≥12 yrs & ≥25 kg; HIV-1 RNA ≤500k if naïve, no M184V, HBsAg−)'}],
+   dose:'50/300 mg PO once daily — COMPLETE 2-DRUG REGIMEN (naïve with VL ≤500,000 c/mL or suppressed switch; NO M184V, NO INSTI RAMs, NO HBsAg+ HBV co-infection).',
+   pedDose:'≥12 years & ≥25 kg: 50/300 mg PO QD (no M184V, HBsAg−).', food:'With or without food (separate from Mg/Al antacids ≥2h before / ≥6h after)',
+   renal:'Avoid FDC if CrCl <30 mL/min (separate components to renally adjust 3TC).',
+   missed:'Take as soon as remembered unless near next daily dose.'}
 ];
 
 // [AUDIT-R2 1] Minimum AGE per agent, in months, so eligibility can be enforced rather than
@@ -2329,7 +2665,7 @@ const RX_CATALOG = [
 const PED_MIN_MONTHS={'TDF/3TC':24,'TAF/FTC':24,'ABC/3TC':1,'ZDV/3TC':1,'3TC/FTC alone':0,
   'DOR':null,'ETR':24,'RPV':24,'EFV':36,'DRV/r':36,'DRV/c':36,'ATV/r':3,'LPV/r':0.5,
   'DTG QD':1,'DTG BID':1,'BIC/FTC/TAF':24,'CAB/RPV LA':144,'Lenacapavir SC':null,
-  'Fostemsavir PO':null,'Ibalizumab IV':null,'Maraviroc PO':0};
+  'Fostemsavir PO':null,'Ibalizumab IV':null,'Maraviroc PO':0,'IDVYNSO (DOR/ISL)':null,'DTG/3TC':144};
 // Authoritative pediatric labeling / NIH-DHHS Appendix A provenance per agent.
 const PED_SRC={
   'TDF/3TC':SRC.pedTdf, 'TAF/FTC':SRC.fdaPedLabels, 'ABC/3TC':SRC.fdaPedLabels, 'ZDV/3TC':SRC.fdaPedLabels,
@@ -2337,7 +2673,8 @@ const PED_SRC={
   'EFV':SRC.fdaPedLabels, 'DRV/r':SRC.fdaPedLabels, 'DRV/c':SRC.fdaPedLabels, 'ATV/r':SRC.fdaPedLabels,
   'LPV/r':SRC.fdaPedLabels, 'DTG QD':SRC.fdaPedLabels, 'DTG BID':SRC.fdaPedLabels, 'BIC/FTC/TAF':SRC.fdaPedLabels,
   'CAB/RPV LA':SRC.cabRpvLA, 'Lenacapavir SC':SRC.fdaPedLabels, 'Fostemsavir PO':SRC.fdaPedLabels,
-  'Ibalizumab IV':SRC.fdaPedLabels, 'Maraviroc PO':SRC.fdaPedLabels
+  'Ibalizumab IV':SRC.fdaPedLabels, 'Maraviroc PO':SRC.fdaPedLabels,
+  'IDVYNSO (DOR/ISL)':SRC.idvynso, 'DTG/3TC':SRC.fdaPedLabels
 };
 RX_CATALOG.forEach(r=>{
   r.pedMinMonths=(PED_MIN_MONTHS[r.id]===undefined)?null:PED_MIN_MONTHS[r.id];
@@ -2409,7 +2746,7 @@ function fmtAgeThreshold(months){
 // but never evaluated, so a child below a drug's minimum age was shown an "approved" weight band.
 // Every returned band also carries its verification status: bands without a source in SRC are
 // explicitly marked as not checked against current official guidance.
-function evalPediatricBand(agent, weightKg, ageMonths){
+function evalPediatricBand(agent, weightKg, ageMonths, rxList=null){
   const stamp=o=>Object.assign(o,{
     srcProv:agent.pedSrc||SRC.unverifiedPed,
     unverified:agent.pedSrc?null:'Dose band NOT verified against current official guidance - clinician verification required before use.'
@@ -2460,7 +2797,7 @@ function evalPediatricBand(agent, weightKg, ageMonths){
       alt:agent.pedAlt||'Use RAL oral suspension / NVP or LPV/r once ≥14 days & ≥42 wks PMA per perinatal guidelines.'
     });
   }
-  const hasBoostedPI=Array.isArray(STATE.regimen)&&STATE.regimen.some(x=>['DRV/r','DRV/c','ATV/r','LPV/r'].includes(x));
+  const activeRx=Array.isArray(rxList)?rxList:(Array.isArray(STATE.regimen)?STATE.regimen:[]); const hasBoostedPI=activeRx.some(x=>['DRV/r','DRV/c','ATV/r','LPV/r'].includes(x));
   if(agent.id==='Maraviroc PO'&&wt<10&&hasBoostedPI){
     return stamp({
       approved:false, band:'<10 kg + Boosted PI', dose:'CONTRAINDICATED <10 kg with potent CYP3A inhibitor',
@@ -2519,10 +2856,10 @@ function pedBlockedReason(agent){
   return b.approved?null:b.reason;
 }
 
-function agentActivity(agent, scores, set, overrideW=null, overrideUnwt=null, forcePed=false){
+function agentActivity(agent, scores, set, overrideW=null, overrideUnwt=null, forcePed=false, rxList=null){
   const W=activeWeights(overrideW, overrideUnwt);
   const unwt=overrideUnwt!==null?overrideUnwt:(STATE.gssMode==='unweighted');
-  const pedBand=((overrideW===null||forcePed)&&STATE.popMode==='pediatric')?evalPediatricBand(agent, STATE.weightKg, STATE.ageMonths):null;
+  const activeRx=Array.isArray(rxList)?rxList:(Array.isArray(STATE.regimen)?STATE.regimen:[]); const pedBand=((overrideW===null||forcePed)&&STATE.popMode==='pediatric')?evalPediatricBand(agent, STATE.weightKg, STATE.ageMonths, activeRx):null;
   // [NIH/DHHS HLA-B*5701] Do not use abacavir-containing regimens when HLA-B*5701 is positive OR unknown.
   if(agent.drugs.indexOf('ABC')>=0&&STATE.hla!=='negative'){
     const bAbc=unwt?2.0:(W.nrti*2);
@@ -2537,6 +2874,35 @@ function agentActivity(agent, scores, set, overrideW=null, overrideUnwt=null, fo
   }
   const recycleBonus=(STATE.gssMode==='custom'&&overrideW===null)?(W.nrti*0.5):0.25;
   const primary = agent.drugs[0];
+  // [HIV-2 Mode] Intrinsic resistance to all NNRTIs, enfuvirtide (T20), and fostemsavir (FTR).
+  if(STATE.hiv2&&(agent.cls==='NNRTI'||agent.id==='IDVYNSO (DOR/ISL)'||agent.id==='CAB/RPV LA'||agent.id==='Fostemsavir PO'||agent.id==='T20')){
+    return {u:0,w:0,base:unwt?1.0:W.support,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:`HIV-2 intrinsic resistance — ${agent.id} is inactive (0.00)`};
+  }
+  if(agent.id==='IDVYNSO (DOR/ISL)'){
+    const baseIdv=unwt?2.0:(W.support+W.nrti);
+    const combinedOther=activeRx.some(x=>x!=='IDVYNSO (DOR/ISL)');
+    const hasXtc=activeRx.some(x=>['TDF/3TC','TAF/FTC','ABC/3TC','ZDV/3TC','3TC/FTC alone','BIC/FTC/TAF','DTG/3TC'].includes(x));
+    if(hasXtc)return {u:0,w:0,base:baseIdv,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:'CONTRAINDICATED with 3TC/FTC (dCK antagonism depletes ISL-TP) — 0.00'};
+    if(STATE.ddi.ckd)return {u:0,w:0,base:baseIdv,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:'Not recommended in eGFR <30 mL/min / HD (FDA IDVYNSO) — 0.00'};
+    if(STATE.vl==='vf'||STATE.vl==='llv'||combinedOther){
+      const why=(STATE.vl==='vf'||STATE.vl==='llv')?'IDVYNSO is a suppressed-switch regimen only (ineligible during viremia)':'IDVYNSO is a complete 2-drug regimen (do not combine with other ARVs)';
+      return {u:0,w:0,base:baseIdv,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:`${why} — 0.00`};
+    }
+    const aD=drugAct(scores.DOR), aI=scores.ISL?drugAct(scores.ISL):1;
+    const u=Math.min(aD,aI)*2;
+    const w=Math.min(aD,aI)*(W.support+W.nrti);
+    return {u,w,base:baseIdv,anchorActive:false,fullyActiveDrugs:(aD===1?1:0)+(aI===1?1:0),pedBand,lbl:`DOR: ${scores.DOR.stanford.tier} | ISL: ${scores.ISL?scores.ISL.stanford.tier:'Susceptible'}`};
+  }
+  if(agent.id==='DTG/3TC'){
+    const baseDov=unwt?2.0:(W.anchor+W.nrti);
+    const has184=hasAny(set,['RT_NRTI:M184V','RT_NRTI:M184I']);
+    if(STATE.ddi.hbv)return {u:0,w:0,base:baseDov,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:'DTG/3TC contraindicated in HBsAg+ HBV co-infection (requires TDF/TAF) — 0.00'};
+    if(has184)return {u:0,w:0,base:baseDov,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:'DTG/3TC contraindicated with archived/active M184V/I — 0.00'};
+    const aDtg=drugAct(scores.DTG), a3tc=drugAct(scores['3TC']);
+    const u=aDtg+a3tc;
+    const w=(aDtg===1?W.anchor:(aDtg===0.5?W.anchor*0.5:(aDtg===0.25?W.anchor*0.25:0)))+(a3tc===1?W.nrti:(a3tc===0.5?W.nrti*0.5:(a3tc===0.25?W.nrti*0.25:0)));
+    return {u,w,base:baseDov,anchorActive:(aDtg===1),fullyActiveDrugs:(aDtg===1?1:0)+(a3tc===1?1:0),pedBand,nrtiParts:[{drug:'3TC',u:a3tc,w:(a3tc===1?W.nrti:(a3tc===0.5?W.nrti*0.5:0)),fa:(a3tc===1?1:0)}],lbl:`DTG: ${scores.DTG.stanford.tier} | 3TC: ${scores['3TC'].stanford.tier}`};
+  }
   if(agent.id==='3TC/FTC alone'){
     const stObj=scores['3TC'].stanford;
     if(stObj.basis==='Not in loaded XML'){return {u:0,w:0,base:unwt?1.0:W.nrti,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:'3TC: Not in loaded XML'};}
@@ -2563,7 +2929,7 @@ function agentActivity(agent, scores, set, overrideW=null, overrideUnwt=null, fo
   if(agent.id==='CAB/RPV LA'){
     // [AUDIT-R2 2] Complete switch regimen for suppressed patients only: zero salvage GSS when viremic or combined with other agents.
     const baseLA=unwt?1.0:W.support;
-    const combinedOther=Array.isArray(STATE.regimen)&&STATE.regimen.some(x=>x!=='CAB/RPV LA');
+    const combinedOther=activeRx.some(x=>x!=='CAB/RPV LA');
     if(STATE.vl==='vf'||STATE.vl==='llv'||combinedOther){
       const whyInelig=(STATE.vl==='vf'||STATE.vl==='llv')?`CAB/RPV LA ineligible during ${STATE.vl==='vf'?'virologic failure':'low-level viremia'} (requires HIV-1 RNA <50 copies/mL)`:'CAB/RPV LA cannot be combined with other ARVs (complete regimen)';
       return {u:0,w:0,base:baseLA,anchorActive:false,fullyActiveDrugs:0,pedBand,lbl:`${whyInelig} — clinical contribution 0.00 (CAB: ${scores.CAB.stanford.tier}, RPV: ${scores.RPV.stanford.tier})`};
@@ -2629,14 +2995,23 @@ function agentActivity(agent, scores, set, overrideW=null, overrideUnwt=null, fo
 function evaluateRegimen(rxIds, scores, set, overrideW=null, overrideUnwt=null, forcePed=false){
   const list=Array.isArray(rxIds)?rxIds:[];
   const rawChosen=RX_CATALOG.filter(r=>list.includes(r.id));
-  // Order BIC/FTC/TAF before separate NRTIs so overlapping NRTIs are deducted from the redundant add-on
-  const chosen=[...rawChosen].sort((a,b)=>(a.id==='BIC/FTC/TAF'?-1:(b.id==='BIC/FTC/TAF'?1:0)));
+  // Order complete FDCs before separate components so overlapping drugs are deducted from redundant add-ons
+  const fdcRank=id=>(id==='BIC/FTC/TAF'?0:(id==='DTG/3TC'?1:2));
+  const chosen=[...rawChosen].sort((a,b)=>fdcRank(a.id)-fdcRank(b.id));
   const nrtiBucket=d=>(d==='TDF'||d==='TAF')?'TFV':((d==='3TC'||d==='FTC')?'XTC':((d==='ABC'||d==='ZDV')?d:null));
+  const classBucket=r=>{
+    if(['DTG QD','DTG BID','BIC/FTC/TAF','CAB/RPV LA','DTG/3TC'].includes(r.id))return 'INSTI';
+    if(['DRV/r','DRV/c','ATV/r','LPV/r'].includes(r.id))return 'PI';
+    if(['DOR','ETR','RPV','EFV','IDVYNSO (DOR/ISL)'].includes(r.id))return 'NNRTI';
+    return null;
+  };
   const seenNrtiBuckets={};
+  const seenClassBuckets={};
   const dupNrtiNotes=[];
+  const dupClassNotes=[];
   let uSum=0, pwSum=0, activeAnchors=0;
   const breakdown=chosen.map(r=>{
-    const a={...agentActivity(r,scores,set,overrideW,overrideUnwt,forcePed)};
+    const a={...agentActivity(r,scores,set,overrideW,overrideUnwt,forcePed,list)};
     const parts=a.nrtiParts||(r.id==='3TC/FTC alone'?[{drug:'3TC',u:a.u,w:a.w,fa:a.fullyActiveDrugs||0}]:null);
     if(parts&&!a.hlaBlocked&&!a.pedBlocked){
       let dedU=0, dedW=0, dedFa=0; const dupHere=[];
@@ -2658,11 +3033,21 @@ function evaluateRegimen(rxIds, scores, set, overrideW=null, overrideUnwt=null, 
         dupNrtiNotes.push(`${r.id} (${dupHere.join(', ')})`);
       }
     }
+    const cbk=classBucket(r);
+    if(cbk&&!a.pedBlocked&&(a.u>0||a.w>0)){
+      if(seenClassBuckets[cbk]){
+        a.u=0; a.w=0; a.anchorActive=false; a.fullyActiveDrugs=0;
+        a.lbl+=` [Duplicate ${cbk} deducted: overlaps ${seenClassBuckets[cbk]}]`;
+        dupClassNotes.push(`${r.id} overlaps ${seenClassBuckets[cbk]} (${cbk})`);
+      }else{
+        seenClassBuckets[cbk]=r.id;
+      }
+    }
     uSum+=a.u; pwSum+=a.w;
     if(a.anchorActive)activeAnchors++;
     return {r,a};
   });
-  return {chosen, breakdown, uSum, pwSum, activeAnchors, dupNrtiNotes};
+  return {chosen, breakdown, uSum, pwSum, activeAnchors, dupNrtiNotes, dupClassNotes};
 }
 
 function renderBuilder(){
@@ -2795,14 +3180,24 @@ function renderBuilder(){
     const instiCount=['DTG QD','DTG BID','BIC/FTC/TAF','CAB/RPV LA'].filter(hasRx).length;
     if(instiCount>1)alerts.push(['warn','<b>Duplicate INSTI Selected:</b> Avoid combining two integrase inhibitors in the same regimen.']);
     const piCount=['DRV/r','DRV/c','ATV/r','LPV/r'].filter(hasRx).length;
-    if(piCount>1)alerts.push(['warn','<b>Duplicate Boosted PI Selected:</b> Avoid combining multiple boosted protease inhibitors.']);
+    if(piCount>1)alerts.push(['warn','<b>Duplicate Boosted PI Selected:</b> Avoid combining multiple boosted protease inhibitors — duplicate class GSS deducted.']);
+    const nnrtiCount=['DOR','ETR','RPV','EFV','IDVYNSO (DOR/ISL)','CAB/RPV LA'].filter(hasRx).length;
+    if(nnrtiCount>1)alerts.push(['warn','<b>Duplicate NNRTI Selected:</b> Avoid combining two NNRTIs in the same regimen — duplicate class GSS deducted.']);
+    if(STATE.hiv2){
+      if(hasRx('Lenacapavir SC'))alerts.push(['warn','<b>HIV-2 + Lenacapavir Caution:</b> Lenacapavir displays ~10–15× reduced potency against HIV-2 vs HIV-1 — avoid relying on LEN as a primary HIV-2 anchor.']);
+      if(hasRx('ATV/r'))alerts.push(['warn','<b>HIV-2 + ATV/r Caution:</b> Atazanavir has reduced activity against HIV-2; prefer <b>DRV/r 600/100 BID</b> or <b>LPV/r</b> if a PI is required.']);
+    }
+    if(hasRx('IDVYNSO (DOR/ISL)')){
+      if(STATE.ddi.tb_rif==='rifampicin')alerts.push(['bad','<b>IDVYNSO + Rifampicin Contraindicated:</b> Strong CYP3A inducers severely reduce doravirine exposure.']);
+      else if(STATE.ddi.tb_rif==='rifabutin')alerts.push(['info','<b>IDVYNSO + Rifabutin Dosing:</b> Give IDVYNSO once daily PLUS one extra doravirine 100 mg (PIFELTRO) tablet ~12 hours later [FDA IDVYNSO 2026].']);
+    }
     const nrtiFdcCount=['TDF/3TC','TAF/FTC','ABC/3TC','ZDV/3TC'].filter(hasRx).length+(hasRx('BIC/FTC/TAF')?1:0);
     if(dupNrtiNotes.length||nrtiFdcCount>1){
       alerts.push(['bad',`<b>Duplicate / Overlapping NRTIs Selected:</b> ${dupNrtiNotes.length?escHtml(dupNrtiNotes.join(' | ')):'Multiple NRTI backbones selected'}. Do NOT combine dual tenofovir (TDF + TAF), dual cytidine analogues (3TC + FTC), triple/quadruple NRTI FDCs, or separate NRTIs on top of BIC/FTC/TAF — overlapping NRTI contributions are excluded from GSS.`]);
     }
     const hasPriorFailMuts=[TIMEPOINTS[0],TIMEPOINTS[1],TIMEPOINTS[2]].some(t=>(STATE.tp[t]||[]).length>0);
     if(hasRx('RPV')&&(STATE.vl==='vf'||hasPriorFailMuts||keys.length>0)){
-      alerts.push(['bad','<b>Oral Rilpivirine Not Indicated for Virologic Failure / Salvage:</b> Oral RPV (EDURANT / EDURANT PED) is FDA-approved <b>only for treatment-naïve patients with baseline HIV-1 RNA ≤100,000 copies/mL</b>, not treatment-experienced virologic failure/salvage. Prefer DOR, ETR, or a high-barrier INSTI / boosted PI.']);
+      alerts.push(['bad','<b>Oral Rilpivirine Not Indicated for Virologic Failure / Salvage:</b> Oral RPV (EDURANT / Odefsey / Juluca) is FDA-approved only for <b>treatment-naïve patients with baseline HIV-1 RNA ≤100,000 copies/mL</b> or <b>virologically suppressed switch (&lt;50 copies/mL, no prior VF/RPV RAMs)</b> — never for virologic failure/salvage. Prefer DOR, ETR, or a high-barrier INSTI / boosted PI.']);
     }
     const anyPedBoostedPI=hasRx('DRV/r')||hasRx('DRV/c')||hasRx('ATV/r')||hasRx('LPV/r');
     if(isPed&&wtKg!==null&&wtKg<35&&hasRx('TAF/FTC')&&anyPedBoostedPI){
@@ -3070,6 +3465,7 @@ function renderBuilder(){
   $('ehrOut').textContent=note;
   save();
   if(window.renderCaseChallengeStatus)window.renderCaseChallengeStatus();
+  if(window.renderPhase2Builder)window.renderPhase2Builder(scores, set);
 }
 
 $('rxPicker').addEventListener('click',e=>{const id=e.target.dataset.rx;if(!id)return;
@@ -3563,7 +3959,7 @@ const PREP_TREE = {
     src:SRC.cabPrEP
   },
   len:{
-    title:'Injectable Lenacapavir SC for PrEP (YEZTUGO)',
+    title:'Injectable Lenacapavir SC for PrEP (YEZTUGO, FDA 2025; first generic FDA tentative approval Nov 2026)',
     schedule:'<b>Initiation and continuation (FDA YEZTUGO label):</b> <b>Day 1 — 927 mg by subcutaneous injection (2 × 1.5 mL) AND 600 mg orally (2 × 300 mg tablets)</b>; <b>Day 2 — 600 mg orally (2 × 300 mg tablets)</b>; then <b>continuation 927 mg SC every 6 months (26 weeks)</b>. The injection is given on Day 1 together with the oral tablets — it does <b>not</b> follow a separate oral lead-in period. The complete initiation schedule of injection plus oral tablets is required, because efficacy has only been established with that schedule. If the Day 2 oral dose is missed, take it as soon as possible; do not take the Day 1 and Day 2 oral doses on the same day. Approved for adults and adolescents weighing at least 35 kg.',
     diag:'<b>Mandatory HIV-1 testing:</b> individuals <b>must have a negative HIV-1 test before initiating</b> YEZTUGO, and must be tested <b>before every subsequent injection</b>, and additionally as clinically appropriate, using a test approved or cleared for the diagnosis of <b>acute or primary</b> HIV-1 infection. The label carries a boxed warning on the risk of drug resistance if YEZTUGO is used for PrEP in undiagnosed HIV-1 infection. If breakthrough occurs, order dedicated <b>HIV-1 capsid (CA) sequencing</b> in addition to routine <i>pol</i> (PR/RT/IN) genotyping, since capsid is not covered by standard panels.',
     muts:'<b>Signature Breakthrough Mutations:</b> Capsid <code>CA: M66I</code> (&gt;1,000× resistance, high fitness cost), <code>Q67H + N74D</code>, or <code>K70N/R</code>. Importantly, <b>PR, RT, and Integrase (pol) remain fully susceptible</b>.',
@@ -3594,6 +3990,852 @@ document.addEventListener('keydown',e=>{
   const t=e.target;
   if(t&&t.getAttribute&&t.getAttribute('role')==='button'){e.preventDefault();t.click();}
 });
+// ==== PHASE 2 NEXT-LEVEL STUDIO UPGRADES ====
+(function(){
+  function showToast(msg){
+    const el=$('p2Toast');
+    if(!el)return;
+    el.textContent=msg;
+    el.style.display='block';
+    clearTimeout(el._t);
+    el._t=setTimeout(()=>{el.style.display='none';},3000);
+  }
+
+  // ---- 1. DE-IDENTIFIED SHAREABLE CASE LINK (#state=...) ----
+  function encodeShareState(){
+    const payload={
+      tp:STATE.tp||{},
+      subtype:STATE.subtype||'Subtype B',
+      tropism:STATE.tropism||'Not Tested',
+      offArt:Boolean(STATE.offArt),
+      proviral:Boolean(STATE.proviral),
+      ibaArchive:Boolean(STATE.ibaArchive),
+      hiv2:Boolean(STATE.hiv2),
+      vl:STATE.vl||'none',
+      regimen:Array.isArray(STATE.regimen)?STATE.regimen:[],
+      ddi:STATE.ddi||{},
+      popMode:STATE.popMode||'adult',
+      weightKg:STATE.weightKg,
+      ageMonths:STATE.ageMonths,
+      hla:STATE.hla||'unknown'
+    };
+    const json=JSON.stringify(payload);
+    const bytes=typeof TextEncoder!=='undefined'?new TextEncoder().encode(json):Uint8Array.from(unescape(encodeURIComponent(json)),c=>c.charCodeAt(0));
+    let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  window.encodeShareState=encodeShareState;
+  function copyShareLink(){
+    const hash='#state='+encodeShareState();
+    try{if(history&&history.replaceState)history.replaceState(null,'',hash);else location.hash=hash;}catch(e){}
+    const url=(typeof location!=='undefined'&&location.href)?location.href:hash;
+    if(navigator&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(()=>showToast('De-identified case link copied (zero PHI).')).catch(()=>{copyTextFallback(url);showToast('De-identified case link copied (zero PHI).');});
+    }else{copyTextFallback(url);showToast('De-identified case link copied (zero PHI).');}
+  }
+  if($('shareLinkBtn'))$('shareLinkBtn').onclick=copyShareLink;
+  if($('shareLinkBtn2'))$('shareLinkBtn2').onclick=copyShareLink;
+
+  // ---- 2. CLEAN 1-PAGE SACEP / ID PRINTABLE CONSULT SHEET ----
+  function buildPrintConsultSheet(){
+    const box=$('printConsultSheet');
+    if(!box)return;
+    const keys=Object.keys(cumulative()), set=new Set(keys), scores=scoreAll(keys);
+    const ev=evaluateRegimen(STATE.regimen,scores,set);
+    const byGene={};
+    keys.forEach(k=>{const [g,m]=k.split(':');if(!byGene[g])byGene[g]=[];byGene[g].push(m+(STATE.proviral&&APOBEC_DRMS.has(k)?' [APOBEC]':''));});
+    const geneRows=Object.keys(byGene).length?Object.keys(byGene).map(g=>`<tr><td><b>${escHtml(GENE_LABEL[g]||g)}</b></td><td>${escHtml(byGene[g].join(', '))}</td></tr>`).join(''):'<tr><td colspan="2">Wild-type / No resistance mutations entered</td></tr>';
+    const rxRows=ev.breakdown.length?ev.breakdown.map(b=>`<tr><td><b>${escHtml(b.r.id)}</b></td><td>${escHtml((b.a&&b.a.tier)||(b.a&&b.a.note)||'—')}</td><td>${Number((b.a&&b.a.w)||0).toFixed(2)}</td><td>${escHtml((STATE.popMode==='pediatric'&&b.a&&b.a.pedDose)||b.r.dose||'See label')}</td></tr>`).join(''):'<tr><td colspan="4">No salvage regimen selected</td></tr>';
+    const ddiActive=[];
+    if(STATE.ddi.tb_rif&&STATE.ddi.tb_rif!=='none')ddiActive.push('TB Rifamycin: '+STATE.ddi.tb_rif);
+    if(STATE.ddi.crcl)ddiActive.push('CrCl/eGFR: '+STATE.ddi.crcl+' mL/min');
+    if(STATE.ddi.hd)ddiActive.push('Hemodialysis');
+    DDI_LIST.forEach(d=>{if(STATE.ddi[d.id])ddiActive.push(d.label);});
+    const today=new Date().toISOString().slice(0,10);
+    box.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:4px">
+        <div><h1>HIV Drug Resistance &amp; Salvage ART Consult Sheet (De-Identified)</h1><div>Date: ${today} · Mode: ${STATE.popMode==='pediatric'?('Pediatric ('+STATE.weightKg+' kg, '+STATE.ageMonths+' mo)'):'Adult'} · ${STATE.hiv2?'<b>HIV-2 MODE</b>':'HIV-1 ('+escHtml(STATE.subtype)+')'} · Tropism: ${escHtml(STATE.tropism)} · HLA-B*5701: ${escHtml(STATE.hla)}</div></div>
+        <div style="text-align:right;font-size:10px"><b>HIV Drug Resistance &amp; Salvage Studio</b><br>Algorithms: HIVDB v10.2 / ANRS / Rega</div>
+      </div>
+      <div class="pcs-grid" style="margin-top:8px">
+        <div class="pcs-box">
+          <h2>Cumulative Resistance Genotype (${keys.length} mutations)</h2>
+          <table><thead><tr><th>Gene</th><th>Mutations</th></tr></thead><tbody>${geneRows}</tbody></table>
+          <div style="margin-top:4px">Context: VL=${escHtml(STATE.vl)} · Off-ART=${STATE.offArt?'Yes':'No'} · Proviral DNA=${STATE.proviral?'Yes':'No'}</div>
+        </div>
+        <div class="pcs-box">
+          <h2>Comorbidities &amp; DDI Guardrails</h2>
+          <div>${ddiActive.length?ddiActive.map(x=>'• '+escHtml(x)).join('<br>'):'None flagged'}</div>
+        </div>
+      </div>
+      <h2>Selected Salvage Regimen — PW-GSS: ${ev.pwSum.toFixed(2)} | Unweighted GSS: ${ev.uSum.toFixed(2)} | Active High-Barrier Anchors: ${ev.activeAnchors}</h2>
+      <table><thead><tr><th>Agent</th><th>Activity Tier</th><th>PW-GSS</th><th>Adult/Pediatric Dosing</th></tr></thead><tbody>${rxRows}</tbody></table>
+      <h2>Clinical &amp; Monitoring Plan</h2>
+      <div class="pcs-box">
+        • Repeat HIV-1 RNA viral load at 4–8 weeks post-switch to confirm ≥1 log<sub>10</sub> decay and suppression &lt;50 copies/mL by 12–24 weeks.<br>
+        • Reconcile all inpatient/outpatient co-medications (polyvalent cations, rifamycins, statins, DOACs, acid suppressants, steroids).<br>
+        • <i>Decision-support summary only; correlate with official laboratory genotype, prior ART adherence history, and SACEP / ID attending review.</i>
+      </div>`;
+  }
+  window.buildPrintConsultSheet=buildPrintConsultSheet;
+  if($('printConsultBtn'))$('printConsultBtn').onclick=()=>{
+    buildPrintConsultSheet();
+    document.body.classList.add('print-consult-only');
+    const cleanup=()=>{document.body.classList.remove('print-consult-only');window.removeEventListener('afterprint',cleanup);};
+    window.addEventListener('afterprint',cleanup);
+    window.print();
+    setTimeout(()=>document.body.classList.remove('print-consult-only'),1500);
+  };
+
+  // ---- 3. CLIENT-SIDE FASTA ALIGNER, CODON TRANSLATOR, APOBEC3G/F & SUBTYPE ----
+  const HXB2_REF={
+    PR:"PQVTLWQRPLVTIKIGGQLKEALLDTGADDTVLEEMSLPGRWKPKMIGGIGGFIKVRQYDQILIEICGHKAIGTVLVGPTPVNIIGRNLLTQIGCTLNF",
+    RT:"PISPIETVPVKLKPGMDGPKVKQWPLTEEKIKALVEICTEMEKEGKISKIGPENPYNTPVFAIKKKDSTKWRKLVDFRELNKRTQDFWEVQLGIPHPAGLKKKKSVTVLDVGDAYFSVPLDEDFRKYTAFTIPSINNETPGIRYQYNVLPQGWKGSPAIFQSSMTKILEPFRKQNPDIVIYQYMDDLYVGSDLEIGQHRTKIEELRQHLLRWGLTTPDKKHQKEPPFLWMGYELHPDKWTVQPIVLPEKDSWTVNDIQKLVGKLNWASQIYPGIKVRQLCKLLRGTKALTEVIPLTEEAELELAENREILKEPVHGVYYDPSKDLIAEIQKQGQGQWTYQIYQEPFKNLKTGKYARMRGAHTNDVKQLTEAVQKITTESIVIWGKTPKFKLPIQKETWETWWTEYWQATWIPEWEFVNTPPLVKLWYQLEKEPIVGAETF",
+    IN:"FLDGIDKAQDEHEKYHSNWRAMASDFNLPPVVAKEIVASCDKCQLKGEAMHGQVDCSPGIWQLDCTHLEGKVILVAVHVASGYIEAEVIPAETGQETAYFLLKLAGRWPVKTIHTDNGSNFTGATVRAACWWAGIKQEFGIPYNPQSQGVVESMNKELKKIIGQVRDQAEHLKTAVQMAVFIHNFKRKGGIGGYSAGERIVDIIATDIQTKELQKQITKIQNFRVYYRDSRNPLWKGPAKLLWKGEGAVVIQDNSDIKVVPRRKAKIIRDYGKQMAGDDCVASRQDED"
+  };
+  const CODON_TBL={TTT:'F',TTC:'F',TTA:'L',TTG:'L',CTT:'L',CTC:'L',CTA:'L',CTG:'L',ATT:'I',ATC:'I',ATA:'I',ATG:'M',GTT:'V',GTC:'V',GTA:'V',GTG:'V',TCT:'S',TCC:'S',TCA:'S',TCG:'S',CCT:'P',CCC:'P',CCA:'P',CCG:'P',ACT:'T',ACC:'T',ACA:'T',ACG:'T',GCT:'A',GCC:'A',GCA:'A',GCG:'A',TAT:'Y',TAC:'Y',TAA:'*',TAG:'*',CAT:'H',CAC:'H',CAA:'Q',CAG:'Q',AAT:'N',AAC:'N',AAA:'K',AAG:'K',GAT:'D',GAC:'D',GAA:'E',GAG:'E',TGT:'C',TGC:'C',TGA:'*',TGG:'W',CGT:'R',CGC:'R',CGA:'R',CGG:'R',AGT:'S',AGC:'S',AGA:'R',AGG:'R',GGT:'G',GGC:'G',GGA:'G',GGG:'G'};
+  const IUPAC_MAP={A:['A'],C:['C'],G:['G'],T:['T'],U:['T'],R:['A','G'],Y:['C','T'],S:['G','C'],W:['A','T'],K:['G','T'],M:['A','C'],B:['C','G','T'],D:['A','G','T'],H:['A','C','T'],V:['A','C','G'],N:['A','C','G','T']};
+  const AA_TO_CODON={F:'TTT',L:'CTG',I:'ATC',M:'ATG',V:'GTG',S:'AGC',P:'CCC',T:'ACC',A:'GCC',Y:'TAC',H:'CAC',Q:'CAG',N:'AAC',K:'AAA',D:'GAC',E:'GAA',C:'TGC',W:'TGG',R:'AGA',G:'GGG'};
+
+  function translateCodonIupac(tri){
+    if(!tri||tri.length<3)return ['X'];
+    const b0=IUPAC_MAP[tri[0]], b1=IUPAC_MAP[tri[1]], b2=IUPAC_MAP[tri[2]];
+    if(!b0||!b1||!b2)return ['X'];
+    if(b0.length*b1.length*b2.length>8)return ['X'];
+    const out=new Set();
+    for(const x of b0)for(const y of b1)for(const z of b2){const aa=CODON_TBL[x+y+z];if(aa)out.add(aa);}
+    return [...out];
+  }
+  function alignGene(ntSeq, gene){
+    const ref=HXB2_REF[gene];
+    let best={score:0,identity:0,frame:0,qStart:0,rStart:0,len:0,aaList:[],ntStart:0};
+    for(let frame=0;frame<3;frame++){
+      const codons=[], aas=[];
+      for(let i=frame;i+3<=ntSeq.length;i+=3){
+        const tri=ntSeq.slice(i,i+3);
+        codons.push(tri);
+        aas.push(translateCodonIupac(tri));
+      }
+      if(aas.length<18)continue;
+      // Offset d = rPos - qPos
+      for(let d=-aas.length+18;d<=ref.length-18;d++){
+        const q0=Math.max(0,-d), r0=Math.max(0,d);
+        const ov=Math.min(aas.length-q0,ref.length-r0);
+        if(ov<18)continue;
+        let matches=0;
+        for(let k=0;k<ov;k++){
+          const rAA=ref[r0+k];
+          if(aas[q0+k].includes(rAA))matches++;
+        }
+        const id=matches/ov;
+        if(id>=0.62&&matches>best.score){
+          best={score:matches,identity:id,frame,qStart:q0,rStart:r0,len:ov,aaList:aas.slice(q0,q0+ov),codons:codons.slice(q0,q0+ov),ntStart:frame+q0*3};
+        }
+      }
+    }
+    return best.score>=16?best:null;
+  }
+
+  function alignFastaToHxb2(raw){
+    const lines=String(raw||'').trim().split(/\r?\n/);
+    let header='Unnamed Sequence';
+    const seqParts=[];
+    for(const ln of lines){
+      const t=ln.trim();
+      if(!t)continue;
+      if(t.startsWith('>')){if(seqParts.length)break;header=t.slice(1).trim()||header;}
+      else seqParts.push(t.toUpperCase().replace(/[^ACGTRYKMSWBDHVN]/g,''));
+    }
+    const nt=seqParts.join('').replace(/U/g,'T');
+    if(nt.length<54)return {error:'Sequence too short (need ≥54 nucleotides / ≥18 codons).',header,ntLen:nt.length};
+    const hits={};
+    const calledDrms=[];
+    const stops=[];
+    const subC_markers=new Set();
+    let ggToAg=0, gaToAa=0, gSites=0;
+    ['PR','RT','IN'].forEach(gene=>{
+      const aln=alignGene(nt,gene);
+      if(!aln)return;
+      hits[gene]=aln;
+      const ref=HXB2_REF[gene];
+      for(let k=0;k<aln.len;k++){
+        const pos=aln.rStart+k+1;
+        const wt=ref[pos-1];
+        const aas=aln.aaList[k];
+        const tri=aln.codons[k];
+        if(aas.includes('*'))stops.push(`${gene}:${wt}${pos}* (${tri})`);
+        // APOBEC3G (GG->AG, e.g. TGG->TAG/TGA/TAA or ATG->ATA) / APOBEC3F (GA->AA) heuristic
+        if(wt==='W'&&aas.includes('*'))ggToAg+=2;
+        if((wt==='G'||wt==='E'||wt==='D'||wt==='R'||wt==='M')&&tri){
+          gSites++;
+          if(tri.startsWith('AG')||tri.startsWith('AA')||tri.endsWith('TA'))gaToAa++;
+        }
+        // Check Subtype C signature polymorphisms
+        if(gene==='RT'){
+          if((pos===35&&aas.includes('T'))||(pos===39&&aas.includes('E'))||(pos===173&&aas.includes('A'))||(pos===174&&aas.includes('K'))||(pos===177&&aas.includes('E'))||(pos===200&&aas.includes('A'))||(pos===207&&aas.includes('E'))||(pos===211&&aas.includes('K')))subC_markers.add(`RT:${wt}${pos}${aas[0]}`);
+        }
+        if(gene==='PR'){
+          if((pos===69&&aas.includes('K'))||(pos===89&&aas.includes('M'))||(pos===93&&aas.includes('L')))subC_markers.add(`PR:${wt}${pos}${aas[0]}`);
+        }
+        // Call DRMs present in KB
+        aas.forEach(aa=>{
+          if(aa===wt||aa==='X'||aa==='*')return;
+          const mut=`${wt}${pos}${aa}`;
+          const candidateGenes=gene==='RT'?['RT_NRTI','RT_NNRTI','RT_CONN','ISL']:[gene];
+          for(const cg of candidateGenes){
+            if(KB[cg]&&KB[cg][mut]){
+              const key=`${cg}:${mut}`;
+              if(!calledDrms.find(x=>x.key===key))calledDrms.push({key,gene:cg,mut,codon:tri,mixture:aas.length>1,apobec:APOBEC_DRMS.has(key)});
+              break;
+            }
+          }
+        });
+      }
+    });
+    const apobecDrmCount=calledDrms.filter(d=>d.apobec).length;
+    const apobecScore=stops.length*2 + apobecDrmCount*1.5 + (gSites>10?(gaToAa/gSites)*5:0);
+    const apobecRisk=apobecScore>=3.5?'HIGH':(apobecScore>=1.8?'MODERATE':'LOW');
+    const subtypeHint=subC_markers.size>=3?'Likely Subtype C (≥3 C-signature pol polymorphisms)':(Object.keys(hits).length?'Consistent with Subtype B / Non-C reference':'Unaligned');
+    return {header,ntLen:nt.length,hits,calledDrms,stops,apobecRisk,apobecDrmCount,subtypeHint,subCMarkers:[...subC_markers]};
+  }
+  window.alignFastaToHxb2=alignFastaToHxb2;
+
+  function makeDemoFasta(gene, muts, header){
+    let seq=HXB2_REF[gene].split('').map(aa=>AA_TO_CODON[aa]||'NNN');
+    Object.entries(muts).forEach(([pos,codon])=>{seq[Number(pos)-1]=codon;});
+    return `>${header}\n`+seq.join('').match(/.{1,72}/g).join('\n');
+  }
+  let LAST_FASTA_DRMS=[];
+  if($('fastaDemoSubC'))$('fastaDemoSubC').onclick=()=>{
+    // RT 1-240 with Subtype C polymorphisms (V35T, T39E, K173A, Q174K, T200A) + K65R (AGG) + K103N (AAC) + V106M (ATG) + M184V (GTG)
+    const full=makeDemoFasta('RT',{35:'ACC',39:'GAA',65:'AGG',103:'AAC',106:'ATG',173:'GCC',174:'AAA',184:'GTG',200:'GCC'},'Demo_SubtypeC_1stLine_VF_RT');
+    $('fastaInput').value=full.split('\n').slice(0,12).join('\n');
+    $('fastaAlignBtn').click();
+  };
+  if($('fastaDemoApobec'))$('fastaDemoApobec').onclick=()=>{
+    // RT 1-240 with APOBEC3G/F G->A signatures: W88* (TAG), M184I (ATA), G190E (GAA), W212* (TGA), M230I (ATA)
+    const full=makeDemoFasta('RT',{88:'TAG',184:'ATA',190:'GAA',212:'TGA',230:'ATA'},'Demo_APOBEC3G_Proviral_Hypermutated_RT');
+    $('fastaInput').value=full.split('\n').slice(0,12).join('\n');
+    $('fastaAlignBtn').click();
+  };
+  if($('fastaAlignBtn'))$('fastaAlignBtn').onclick=()=>{
+    const res=alignFastaToHxb2($('fastaInput').value);
+    const out=$('fastaOut');
+    if(res.error){out.innerHTML=`<div class="alert bad">${escHtml(res.error)}</div>`;LAST_FASTA_DRMS=[];$('fastaImportBtn').disabled=true;return;}
+    const alignedGenes=Object.keys(res.hits);
+    if(!alignedGenes.length){out.innerHTML=`<div class="alert warn">No HXB2 PR/RT/IN region aligned (≥62% AA identity required). Verify forward-strand HIV-1 <i>pol</i> nucleotide sequence.</div>`;LAST_FASTA_DRMS=[];$('fastaImportBtn').disabled=true;return;}
+    LAST_FASTA_DRMS=res.calledDrms.map(d=>d.key);
+    $('fastaImportBtn').disabled=LAST_FASTA_DRMS.length===0;
+    const geneSummary=alignedGenes.map(g=>{const h=res.hits[g];return `<b>${g}</b> (codons ${h.rStart+1}–${h.rStart+h.len}, ${(h.identity*100).toFixed(1)}% AA identity, frame +${h.frame+1})`;}).join(' · ');
+    const apoCls=res.apobecRisk==='HIGH'?'p2-badge-bad':(res.apobecRisk==='MODERATE'?'p2-badge-warn':'p2-badge-ok');
+    out.innerHTML=`
+      <div class="p2-card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <div><b>${escHtml(res.header)}</b> (${res.ntLen} nt) — ${geneSummary}</div>
+          <span class="${apoCls}">APOBEC3G/F Risk: ${res.apobecRisk}</span>
+        </div>
+        <div class="small" style="margin-top:6px"><b>Subtype Hint:</b> ${escHtml(res.subtypeHint)}${res.subCMarkers.length?' ('+escHtml(res.subCMarkers.join(', '))+')':''}</div>
+        <div class="small" style="margin-top:4px"><b>Called DRMs (${res.calledDrms.length}):</b> ${res.calledDrms.length?res.calledDrms.map(d=>`<span class="pill${d.apobec?' warn':''}" style="margin:2px">${escHtml(d.gene)}:${escHtml(d.mut)} (${escHtml(d.codon)}${d.mixture?' mix':''}${d.apobec?' APOBEC':''})</span>`).join(''):'None (Wild-Type across aligned region)'}</div>
+        ${res.stops.length?`<div class="alert bad" style="margin-top:6px"><b>Premature Stop Codons Detected (${res.stops.length}):</b> ${escHtml(res.stops.join(', '))}. Strong evidence of APOBEC3G/F-hypermutated replication-incompetent proviral DNA—do NOT over-interpret co-occurring G→A DRMs (e.g., M184I, G190E, M230I) as viable replicating resistance without plasma RNA confirmation.</div>`:''}
+      </div>`;
+  };
+  if($('fastaImportBtn'))$('fastaImportBtn').onclick=()=>{
+    if(!LAST_FASTA_DRMS.length)return;
+    const tp=STATE.activeTp||TIMEPOINTS[3];
+    if(!Array.isArray(STATE.tp[tp]))STATE.tp[tp]=[];
+    let added=0;
+    LAST_FASTA_DRMS.forEach(k=>{if(!STATE.tp[tp].includes(k)){STATE.tp[tp].push(k);added++;}});
+    renderLab();
+    showToast(`Imported ${added} DRM(s) into "${tp}".`);
+  };
+
+  // ---- 4. LONGITUDINAL VL / CD4 + ART HISTORY SVG CHART ----
+  const DEFAULT_VL_HIST=[
+    {date:'2022-01',vl:85000,cd4:210,art:'Naive / Pre-ART'},
+    {date:'2023-06',vl:14200,cd4:340,art:'TDF/3TC/EFV'},
+    {date:'2024-09',vl:140,cd4:460,art:'TDF/3TC/DTG'},
+    {date:'2026-11',vl:28400,cd4:385,art:'Current Regimen'},
+    {date:'2026-12',vl:20,cd4:420,art:'Proviral Archive'}
+  ];
+  function ensureVlHist(){
+    if(!Array.isArray(STATE.vlHistory)||STATE.vlHistory.length!==TIMEPOINTS.length){
+      STATE.vlHistory=DEFAULT_VL_HIST.map(x=>({...x}));
+    }
+    return STATE.vlHistory;
+  }
+  function renderVlTimeline(){
+    const svgBox=$('vlSvgWrap'), tbl=$('vlEditTbl');
+    if(!svgBox||!tbl)return;
+    const hist=ensureVlHist();
+    const W=760, H=245, padL=58, padR=24, padT=22, padB=58;
+    const plotW=W-padL-padR, plotH=H-padT-padB;
+    const yOf=vl=>{
+      const lv=Math.max(1.0,Math.min(6.0,Math.log10(Math.max(10,Number(vl)||10))));
+      return padT+plotH*((6.0-lv)/5.0);
+    };
+    const xOf=i=>padL+(plotW/(TIMEPOINTS.length-1))*i;
+    const y50=yOf(50), y200=yOf(200);
+    const pts=hist.map((h,i)=>({x:xOf(i),y:yOf(h.vl),h,tp:TIMEPOINTS[i],muts:(STATE.tp[TIMEPOINTS[i]]||[]).length}));
+    const poly=pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const yTicks=[1,2,3,4,5,6].map(lv=>{
+      const y=padT+plotH*((6-lv)/5);
+      const lbl=lv===1?'<20':(lv===2?'100':('10^'+lv));
+      return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12"/><text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.75">${lbl}</text>`;
+    }).join('');
+    const dots=pts.map((p,i)=>{
+      const col=p.h.vl>=200?'#D55E00':(p.h.vl>=50?'#E69F00':'#009E73');
+      const mutBadge=p.muts?`<rect x="${p.x-22}" y="${Math.max(4,p.y-24)}" width="44" height="15" rx="7" fill="#0072B2"/><text x="${p.x}" y="${Math.max(14,p.y-13)}" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="700">${p.muts} DRM</text>`:'';
+      return `<g>
+        <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>
+        ${mutBadge}
+        <text x="${p.x}" y="${H-34}" text-anchor="middle" font-size="10" fill="currentColor" font-weight="600">${escHtml(p.h.date||('T'+(i+1)))}</text>
+        <text x="${p.x}" y="${H-21}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.8">${escHtml((p.h.art||'').slice(0,16))}</text>
+        <text x="${p.x}" y="${H-8}" text-anchor="middle" font-size="9" fill="#0072B2">CD4 ${escHtml(String(p.h.cd4||'—'))}</text>
+      </g>`;
+    }).join('');
+    svgBox.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Viral load timeline">
+      <rect x="${padL}" y="${y200}" width="${plotW}" height="${Math.max(2,y50-y200)}" fill="#E69F00" fill-opacity="0.14"/>
+      ${yTicks}
+      <line x1="${padL}" y1="${y200}" x2="${W-padR}" y2="${y200}" stroke="#D55E00" stroke-dasharray="4 3" stroke-width="1.2"/>
+      <text x="${W-padR-2}" y="${y200-4}" text-anchor="end" font-size="9.5" fill="#D55E00" font-weight="600">200 c/mL (VF threshold)</text>
+      <line x1="${padL}" y1="${y50}" x2="${W-padR}" y2="${y50}" stroke="#009E73" stroke-dasharray="4 3" stroke-width="1.2"/>
+      <text x="${W-padR-2}" y="${y50+11}" text-anchor="end" font-size="9.5" fill="#009E73" font-weight="600">50 c/mL (Suppressed)</text>
+      <polyline points="${poly}" fill="none" stroke="#0072B2" stroke-width="2.4"/>
+      ${dots}
+      <text x="14" y="${padT+plotH/2}" transform="rotate(-90 14 ${padT+plotH/2})" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">HIV-1 RNA (log10 c/mL)</text>
+    </svg>`;
+    tbl.innerHTML=`<thead><tr><th>Archive Timepoint</th><th>Date</th><th>HIV RNA (c/mL)</th><th>CD4 (/µL)</th><th>ART Regimen</th><th>DRMs</th></tr></thead><tbody>`+
+      hist.map((h,i)=>`<tr>
+        <td><b>${escHtml(TIMEPOINTS[i])}</b></td>
+        <td><input data-vli="${i}" data-vlf="date" value="${escHtml(h.date||'')}"></td>
+        <td><input type="number" min="0" data-vli="${i}" data-vlf="vl" value="${escHtml(String(h.vl??''))}"></td>
+        <td><input type="number" min="0" data-vli="${i}" data-vlf="cd4" value="${escHtml(String(h.cd4??''))}"></td>
+        <td><input data-vli="${i}" data-vlf="art" value="${escHtml(h.art||'')}"></td>
+        <td>${(STATE.tp[TIMEPOINTS[i]]||[]).length}</td>
+      </tr>`).join('')+`</tbody>`;
+  }
+  window.renderVlTimeline=renderVlTimeline;
+  if($('vlEditTbl'))$('vlEditTbl').addEventListener('change',e=>{
+    const inp=e.target.closest('input[data-vli]');
+    if(!inp)return;
+    const i=Number(inp.dataset.vli), f=inp.dataset.vlf;
+    const hist=ensureVlHist();
+    hist[i][f]=(f==='vl'||f==='cd4')?Math.max(0,Number(inp.value)||0):inp.value;
+    save();
+    renderVlTimeline();
+  });
+
+  // ---- 5. MUTATIONAL PATHWAY, GENETIC BARRIER & ENZYME POCKET SVG (TAB 2) ----
+  const PATHWAYS=[
+    {id:'k103n',label:'RT: K103N',keys:['RT_NNRTI:K103N'],barrier:'Low (1 nt transversion)',
+     steps:[{mut:'WT K103',codon:'AAA',rc:100,note:'Open NNRTI pocket gate'},{mut:'K103N',codon:'AAC/AAT',rc:95,note:'H-bond closes pocket entrance; EFV/NVP >20× FC, DOR/RPV spared'}],
+     pocket:{enzyme:'HIV-1 Reverse Transcriptase (NNRTI Pocket)',site:'Allosteric Hydrophobic Pocket (p66 Palm)',drug:'EFV / NVP (blocked) · DOR (spared)',mech:'N103 forms a novel H-bond with Y188, stabilizing the closed pocket entrance and raising the energetic cost of NNRTI entry without impairing dNTP catalysis.'}},
+    {id:'m184v',label:'RT: M184V / I',keys:['RT_NRTI:M184V','RT_NRTI:M184I'],barrier:'Low (1 nt transition)',
+     steps:[{mut:'WT M184',codon:'ATG',rc:100,note:'YMDD catalytic motif'},{mut:'M184I (early/APOBEC)',codon:'ATA',rc:60,note:'Transient or APOBEC3G G→A; outcompeted by V'},{mut:'M184V',codon:'GTG',rc:72,note:'Steric clash with β-L-oxathiolane ring (3TC/FTC >100×); hypersensitizes TDF/ZDV'}],
+     pocket:{enzyme:'HIV-1 RT Active Site (YMDD Loop)',site:'Catalytic Triad (D110-D185-D186)',drug:'3TC / FTC (steric exclusion)',mech:'β-branched Val/Ile side chain clashes sterically with the L-enantiomer oxathiolane ring of 3TC/FTC, selectively excluding drug incorporation while also reducing RT processivity (viral fitness penalty).'}},
+    {id:'k65r',label:'RT: K65R (Subtype C)',keys:['RT_NRTI:K65R'],barrier:'Low in Subtype C (1 nt transition)',
+     steps:[{mut:'WT K65 (Sub C poly-A)',codon:'AAG (KKK: AAA-AAG-AAA)',rc:100,note:'Homopolymeric A-tract at codons 64–66'},{mut:'K65R',codon:'AGG',rc:68,note:'RT template dislocation → accelerated K65R selection on TDF; antagonized by M184V'}],
+     pocket:{enzyme:'HIV-1 RT Fingers Subdomain (β3–β4 Loop)',site:'Incoming dNTP / Tenofovir Binding',drug:'TDF / TAF / ABC',mech:'R65 forms a stacked guanidinium platform with R72 that discriminates against tenofovir-DP incorporation (reduced k_pol) while lowering pyrophosphorolysis (antagonizing TAMs).'}},
+    {id:'tam1',label:'RT: TAM-1 (41L+210W+215Y)',keys:['RT_NRTI:M41L','RT_NRTI:L210W','RT_NRTI:T215Y'],barrier:'High (2 nt at T215Y + 3-step accumulation)',
+     steps:[{mut:'WT T215',codon:'ACC',rc:100,note:'No ATP-excision pocket'},{mut:'T215S/D/C (revertant)',codon:'TCC/GAC',rc:96,note:'1-nt intermediate; marks prior ZDV/d4T selection'},{mut:'T215Y + M41L + L210W',codon:'TAC (2 nt)',rc:85,note:'Creates ATP-binding excision pocket → primer unblocking (ZDV/TDF cross-resistance)'}],
+     pocket:{enzyme:'HIV-1 RT Palm Subdomain',site:'ATP Pyrophosphorolysis Pocket',drug:'ZDV / TDF (excised after incorporation)',mech:'Aromatic Y215 + W210 stack with the adenine ring of intracellular ATP, positioning ATP β,γ-phosphates to attack and excise chain-terminating NRTIs from the 3′ primer terminus.'}},
+    {id:'q148h',label:'IN: Q148H → G140S → E138K',keys:['IN:Q148H','IN:G140S','IN:E138K'],barrier:'High (multi-step for DTG/BIC)',
+     steps:[{mut:'Q148H',codon:'CAA→CAT',rc:52,note:'Primary active-site hit; severe fitness drop, RAL/EVG resistant'},{mut:'Q148H + G140S',codon:'GGT→AGT',rc:92,note:'Compensatory 140s-loop lock restores fitness & reduces DTG/BIC (DTG BID needed)'},{mut:'+ E138K (2+ secondary)',codon:'GAA→AAA',rc:94,note:'Breaks DTG BID & BIC (~15–50× FC); requires boosted PI / novel class'}],
+     pocket:{enzyme:'HIV-1 Integrase Catalytic Core Domain',site:'DDE Triad (D64-D116-E152) + Two Mg²⁺ Ions',drug:'DTG / BIC / CAB (Mg²⁺ chelation disrupted)',mech:'H148 + S140 hydrogen-bond network rigidifies the 140s catalytic loop, shifting the Mg²⁺ coordination geometry and destabilizing the halogenated benzyl stacking of 2nd-gen INSTIs.'}},
+    {id:'r263k',label:'IN: R263K → M50I',keys:['IN:R263K','IN:M50I'],barrier:'Very High (DTG/BIC signature)',
+     steps:[{mut:'WT R263',codon:'AGA',rc:100,note:'Intact viral DNA strand-transfer binding'},{mut:'R263K',codon:'AAA',rc:65,note:'Low-level DTG/BIC FC (~2–3×) with marked fitness/integration defect'},{mut:'R263K + M50I',codon:'ATG→ATA',rc:82,note:'Compensatory epistasis partially restores viral fitness & raises DTG/BIC FC'}],
+     pocket:{enzyme:'HIV-1 Integrase C-Terminal Domain (CTD)',site:'Viral DNA-Binding Cleft',drug:'DTG / BIC (modest FC, high fitness cost)',mech:'R263K alters electrostatic contact with viral LTR DNA; M50I in the NTD-CCD linker compensates structurally without abolishing high-barrier INSTI suppression when paired with active backbone.'}},
+    {id:'drv',label:'PR: DRV High Barrier (I50V/I54M/I84V)',keys:['PR:I50V','PR:I54M','PR:I84V'],barrier:'Very High (≥3–4 RAMs required)',
+     steps:[{mut:'1–2 DRV RAMs',codon:'e.g. I84V',rc:88,note:'DRV/r 800/100 QD remains active (<10× FC)'},{mut:'3 DRV RAMs (I50V+I54M+I84V)',codon:'Active site + flap',rc:76,note:'Intermediate (10–90× FC) → escalate to DRV/r 600/100 mg BID'},{mut:'≥4 DRV RAMs + Flap',codon:'Expanded cleft',rc:70,note:'High-level (>90× FC) → add LEN / FTR / IBA salvage'}],
+     pocket:{enzyme:'HIV-1 Protease Homodimer (99 aa × 2)',site:'Active-Site Cleft (D25-T26-G27) + 46–54 Flaps',drug:'Darunavir (bis-THF H-bonds to backbone)',mech:'Darunavir forms tight hydrogen bonds with main-chain atoms of D29/D30; resistance requires concerted active-site enlargement (I84V/V32I) plus flap mobility mutations (I50V/I54M).'}},
+    {id:'len',label:'CA: M66I / Q67H + N74D (Lenacapavir)',keys:['CA:M66I','CA:Q67H','CA:N74D'],barrier:'Low if functional monotherapy',
+     steps:[{mut:'WT CA Hexamer',codon:'M66 / Q67 / N74',rc:100,note:'FG-binding pocket open to CPSF6 & LEN'},{mut:'M66I (rapid escape)',codon:'ATG→ATA/ATC',rc:6,note:'>1,000× LEN FC but ~94% replication capacity crash'},{mut:'Q67H + N74D',codon:'CAG→CAT + AAT→GAT',rc:72,note:'Fit dual-mutant escape (>100× LEN FC) when LEN lacks active partner'}],
+     pocket:{enzyme:'HIV-1 Capsid Hexamer (p24 NTD–CTD Interface)',site:'Inter-Subunit FG-Binding Pocket',drug:'Lenacapavir SC (hyper-stabilizes lattice)',mech:'M66I introduces a direct steric clash with LEN’s difluorobenzyl ring (>1,000× FC) at extreme fitness cost, whereas Q67H+N74D reshapes the pocket to restore capsid uncoating kinetics.'}}
+  ];
+  let ACTIVE_PATHWAY='q148h';
+  function renderPathwaySchematic(activeSet){
+    const btns=$('pathwayBtns'), svgBox=$('pathwaySvgBox'), det=$('pathwayDetail');
+    if(!btns||!svgBox||!det)return;
+    btns.innerHTML=PATHWAYS.map(p=>{
+      const hasHit=activeSet&&p.keys.some(k=>activeSet.has(k));
+      return `<button type="button" class="p2-pill-btn${p.id===ACTIVE_PATHWAY?' active':''}" data-pw="${p.id}">${escHtml(p.label)}${hasHit?' ●':''}</button>`;
+    }).join('');
+    const p=PATHWAYS.find(x=>x.id===ACTIVE_PATHWAY)||PATHWAYS[0];
+    const W=760, H=225;
+    const stepW=Math.floor((W-60)/p.steps.length);
+    const stepsSvg=p.steps.map((st,i)=>{
+      const x=20+i*stepW, bw=stepW-26;
+      const rcCol=st.rc>=80?'#009E73':(st.rc>=50?'#E69F00':'#D55E00');
+      const arrow=i<p.steps.length-1?`<line x1="${x+bw+3}" y1="54" x2="${x+stepW-4}" y2="54" stroke="#0072B2" stroke-width="2"/><polygon points="${x+stepW-4},50 ${x+stepW+2},54 ${x+stepW-4},58" fill="#0072B2"/>`:'';
+      return `<g>
+        <rect x="${x}" y="18" width="${bw}" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="#0072B2" stroke-width="1.3"/>
+        <text x="${x+10}" y="36" font-size="11.5" font-weight="700" fill="currentColor">${escHtml(st.mut)}</text>
+        <text x="${x+10}" y="51" font-size="10" font-family="ui-monospace,monospace" fill="#0072B2">${escHtml(st.codon)}</text>
+        <rect x="${x+10}" y="60" width="${bw-20}" height="7" rx="3.5" fill="currentColor" fill-opacity="0.14"/>
+        <rect x="${x+10}" y="60" width="${Math.round((bw-20)*(st.rc/100))}" height="7" rx="3.5" fill="${rcCol}"/>
+        <text x="${x+10}" y="82" font-size="9.5" fill="currentColor" opacity="0.8">Fitness ~${st.rc}%</text>
+        ${arrow}
+      </g>`;
+    }).join('');
+    svgBox.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(p.label)} pathway and pocket schematic">
+      <text x="20" y="12" font-size="10.5" font-weight="700" fill="currentColor">Codon Evolution &amp; Replication Capacity — Genetic Barrier: ${escHtml(p.barrier)}</text>
+      ${stepsSvg}
+      <rect x="20" y="108" width="${W-40}" height="104" rx="10" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.22"/>
+      <ellipse cx="145" cy="160" rx="102" ry="36" fill="#0072B2" fill-opacity="0.14" stroke="#0072B2" stroke-width="1.6"/>
+      <ellipse cx="155" cy="160" rx="52" ry="20" fill="#D55E00" fill-opacity="0.18" stroke="#D55E00" stroke-dasharray="3 2" stroke-width="1.4"/>
+      <text x="155" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D55E00">Binding Cleft</text>
+      <text x="270" y="132" font-size="11.5" font-weight="700" fill="currentColor">${escHtml(p.pocket.enzyme)}</text>
+      <text x="270" y="150" font-size="10.5" fill="#0072B2"><b>Target Site:</b> ${escHtml(p.pocket.site)}</text>
+      <text x="270" y="168" font-size="10.5" fill="#D55E00"><b>Drug Impact:</b> ${escHtml(p.pocket.drug)}</text>
+      <text x="270" y="190" font-size="10" fill="currentColor" opacity="0.85">${escHtml(p.steps.map(s=>s.mut+': '+s.note).join(' → ').slice(0,95))}...</text>
+    </svg>`;
+    det.innerHTML=`<b>Structural Mechanism:</b> ${escHtml(p.pocket.mech)}<br><b>Step Notes:</b> ${p.steps.map(s=>`<b>${escHtml(s.mut)}</b> (${escHtml(s.codon)}): ${escHtml(s.note)}`).join(' · ')}`;
+  }
+  window.renderPathwaySchematic=renderPathwaySchematic;
+  if($('pathwayBtns'))$('pathwayBtns').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-pw]');
+    if(!b)return;
+    ACTIVE_PATHWAY=b.dataset.pw;
+    renderPathwaySchematic(new Set(Object.keys(cumulative())));
+  });
+
+  // ---- 6. AUTOMATED RANKED SALVAGE REGIMEN OPTIMIZER (TAB 3) ----
+  const NACO_IDS=new Set(['TDF/3TC','ABC/3TC','ZDV/3TC','DTG QD','DTG BID','DRV/r','ATV/r','LPV/r','EFV']);
+  const INJECTABLE_IDS=new Set(['CAB/RPV LA','Lenacapavir SC','Ibalizumab IV']);
+
+  function isRegimenSafe(rxIds, scores, set){
+    const tbMode=['rifampicin','rifampicin_recent','rifabutin'].indexOf(STATE.ddi.tb_rif)>=0?STATE.ddi.tb_rif:'none';
+    const tbInduced=(tbMode==='rifampicin'||tbMode==='rifampicin_recent');
+    const crcl=(STATE.ddi.crcl!==null&&STATE.ddi.crcl!==undefined&&STATE.ddi.crcl!=='')?Number(STATE.ddi.crcl):null;
+    const isHd=Boolean(STATE.ddi.hd);
+    const has=id=>rxIds.includes(id);
+    if(STATE.hla==='positive'&&has('ABC/3TC'))return false;
+    if(STATE.hiv2&&(has('DOR')||has('ETR')||has('RPV')||has('EFV')||has('CAB/RPV LA')||has('IDVYNSO (DOR/ISL)')||has('Fostemsavir PO')))return false;
+    if(STATE.ddi.hbv&&!(has('TDF/3TC')||has('TAF/FTC')||has('BIC/FTC/TAF')))return false;
+    if(tbInduced&&(has('BIC/FTC/TAF')||has('TAF/FTC')||has('DRV/r')||has('DRV/c')||has('ATV/r')||has('LPV/r')||has('DOR')||has('ETR')||has('RPV')||has('CAB/RPV LA')||has('IDVYNSO (DOR/ISL)')||has('Lenacapavir SC')||has('Fostemsavir PO')||has('DTG QD')||has('DTG/3TC')))return false;
+    if(tbMode==='rifabutin'&&(has('BIC/FTC/TAF')||has('CAB/RPV LA')||has('RPV')))return false;
+    if(STATE.ddi.preg&&(has('DRV/c')||has('CAB/RPV LA')||has('IDVYNSO (DOR/ISL)')))return false;
+    if((STATE.ddi.ckd||(crcl!==null&&crcl<50)||isHd)&&has('TDF/3TC'))return false;
+    if((crcl!==null&&crcl<30)&&has('IDVYNSO (DOR/ISL)'))return false;
+    if((crcl!==null&&crcl<30&&!isHd)&&has('BIC/FTC/TAF'))return false;
+    if(STATE.ddi.acid&&(has('RPV')||has('ATV/r')))return false;
+    if(STATE.ddi.anticonv&&(has('BIC/FTC/TAF')||has('DRV/r')||has('DRV/c')||has('CAB/RPV LA')||has('IDVYNSO (DOR/ISL)')||has('DOR')||has('RPV')||has('Lenacapavir SC')||has('Fostemsavir PO')))return false;
+    if(has('Maraviroc PO')&&STATE.tropism!=='R5-tropic')return false;
+    if(has('IDVYNSO (DOR/ISL)')&&(has('TDF/3TC')||has('TAF/FTC')||has('ABC/3TC')||has('ZDV/3TC')||has('3TC/FTC alone')||has('BIC/FTC/TAF')||has('DTG/3TC')))return false;
+    if(STATE.vl==='vf'&&(has('CAB/RPV LA')||has('IDVYNSO (DOR/ISL)')))return false;
+    if(has('DTG/3TC')&&(set.has('RT_NRTI:M184V')||set.has('RT_NRTI:M184I')||STATE.ddi.hbv))return false;
+    return true;
+  }
+
+  function suggestBestRegimens(scope, scores, set){
+    const sc=scores||scoreAll(Object.keys(cumulative()));
+    const st=set||new Set(Object.keys(cumulative()));
+    const isPed=STATE.popMode==='pediatric';
+    const allow=id=>{
+      if(scope==='naco'&&!NACO_IDS.has(id))return false;
+      if(scope==='oral'&&INJECTABLE_IDS.has(id))return false;
+      return true;
+    };
+    const backbones=['TDF/3TC','TAF/FTC','ABC/3TC','ZDV/3TC'].filter(allow);
+    const anchors=['DTG QD','DTG BID','DRV/r','DRV/c','ATV/r','LPV/r'].filter(allow);
+    const thirds=['DOR','ETR','RPV','EFV'].filter(allow);
+    const novels=['Lenacapavir SC','Fostemsavir PO','Ibalizumab IV','Maraviroc PO'].filter(allow);
+    const cands=[];
+    const add=arr=>{if(arr.every(allow))cands.push(arr);};
+    // Complete FDCs & 2DRs
+    ['BIC/FTC/TAF','DTG/3TC','CAB/RPV LA','IDVYNSO (DOR/ISL)'].forEach(id=>add([id]));
+    // Backbone + Anchor
+    backbones.forEach(bb=>anchors.forEach(an=>add([bb,an])));
+    // Backbone + NNRTI
+    backbones.forEach(bb=>thirds.forEach(nn=>add([bb,nn])));
+    // Dual-anchor high-barrier salvage (DTG BID + DRV/r ± backbone)
+    ['DTG BID','DTG QD'].forEach(ins=>['DRV/r','DRV/c'].forEach(pi=>{
+      add([ins,pi]);
+      backbones.forEach(bb=>add([bb,ins,pi]));
+    }));
+    // HTE Novel Salvage combos (OBR + LEN/FTR/IBA/MVC)
+    novels.forEach(nv=>{
+      ['DTG BID','DRV/r','BIC/FTC/TAF'].forEach(an=>add([an,nv]));
+      backbones.slice(0,2).forEach(bb=>{add([bb,'DTG BID',nv]);add([bb,'DRV/r',nv]);});
+      add(['DTG BID','DRV/r',nv]);
+    });
+    if(allow('Lenacapavir SC')&&allow('Fostemsavir PO')){
+      add(['DRV/r','Lenacapavir SC','Fostemsavir PO']);
+      add(['DTG BID','Lenacapavir SC','Fostemsavir PO']);
+      if(allow('TDF/3TC'))add(['TDF/3TC','DRV/r','Lenacapavir SC']);
+      if(allow('TAF/FTC'))add(['TAF/FTC','DRV/r','Lenacapavir SC']);
+    }
+    if(allow('Lenacapavir SC')&&allow('Ibalizumab IV'))add(['DRV/r','Lenacapavir SC','Ibalizumab IV']);
+
+    const seen=new Set();
+    const ranked=[];
+    for(const cand of cands){
+      const key=[...cand].sort().join('+');
+      if(seen.has(key))continue;
+      seen.add(key);
+      if(!isRegimenSafe(cand,sc,st))continue;
+      const ev=evaluateRegimen(cand,sc,st);
+      if(ev.dupNrtiNotes&&ev.dupNrtiNotes.length)continue;
+      if(ev.dupClassNotes&&ev.dupClassNotes.length)continue;
+      if(isPed&&ev.breakdown.some(b=>b.a&&b.a.pedBlocked))continue;
+      // Avoid DTG QD if Q148 pathway present (prefer DTG BID)
+      const hasQ148=st.has('IN:Q148H')||st.has('IN:Q148K')||st.has('IN:Q148R');
+      if(hasQ148&&(cand.includes('DTG QD')||cand.includes('DTG/3TC')))continue;
+      let rankScore=Math.min(3.6,ev.pwSum)+(ev.activeAnchors>=1?1.2:0)+(ev.activeAnchors>=2&&ev.pwSum>=2.5?0.25:0);
+      rankScore -= 0.14*(cand.length-1);
+      const injCount=cand.filter(x=>INJECTABLE_IDS.has(x)).length;
+      if(injCount>0&&ev.pwSum<=3.0)rankScore -= 0.22*injCount;
+      // NADIA preference bonus
+      const tags=[];
+      if((st.has('RT_NRTI:K65R')||st.has('RT_NRTI:M184V'))&&!hasQ148&&cand.includes('TDF/3TC')&&cand.includes('DTG QD')){rankScore+=0.35;tags.push('NADIA-aligned NRTI recycling');}
+      if(ev.activeAnchors>=2)tags.push('Dual High-Barrier Anchor');
+      if(cand.some(x=>novels.includes(x)))tags.push('HTE Novel Class Salvage');
+      if(STATE.hiv2)tags.push('HIV-2 Active');
+      if(STATE.ddi.hbv)tags.push('HBV-Active Tenofovir');
+      if(STATE.ddi.preg)tags.push('Pregnancy-Compatible');
+      if(STATE.ddi.tb_rif==='rifampicin'||STATE.ddi.tb_rif==='rifampicin_recent')tags.push('Rifampicin-Compatible');
+      if(!tags.length)tags.push(cand.length===1?'Single-Tablet / 2-Drug FDC':'Standard High-Barrier Regimen');
+      ranked.push({rx:cand,pwSum:ev.pwSum,uSum:ev.uSum,activeAnchors:ev.activeAnchors,rankScore,tags});
+    }
+    ranked.sort((a,b)=>b.rankScore-a.rankScore||b.pwSum-a.pwSum||a.rx.length-b.rx.length);
+    return ranked.slice(0,5);
+  }
+  window.suggestBestRegimens=suggestBestRegimens;
+
+  function renderOptimizer(scores, set){
+    const box=$('optResults');
+    if(!box)return;
+    const scope=$('optScopeSel')?$('optScopeSel').value:'all';
+    const top=suggestBestRegimens(scope,scores,set);
+    if(!top.length){
+      box.innerHTML=`<div class="alert bad">No single regimen satisfied all hard safety constraints under the selected formulary scope. Broaden scope to <b>All FDA / DHHS Agents</b> or review active DDI/pediatric constraints.</div>`;
+      return;
+    }
+    box.innerHTML=top.map((item,idx)=>{
+      const gssCls=item.pwSum>=2.5?'p2-badge-ok':(item.pwSum>=2.0?'p2-badge-warn':'p2-badge-bad');
+      return `<div class="p2-card" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <span class="p2-rank">#${idx+1}</span>
+          <b>${escHtml(item.rx.join(' + '))}</b>
+          <span class="${gssCls}" style="margin-left:6px">PW-GSS ${item.pwSum.toFixed(2)}</span>
+          <span class="pill" style="margin-left:4px">Unwt ${item.uSum.toFixed(2)}</span>
+          <span class="pill" style="margin-left:4px">${item.activeAnchors} anchor${item.activeAnchors===1?'':'s'}</span>
+          <div class="small" style="margin-top:3px;opacity:.85">${escHtml(item.tags.join(' · '))}</div>
+        </div>
+        <button type="button" class="btn ghost" data-opt-load="${escHtml(JSON.stringify(item.rx))}">Load into Builder</button>
+      </div>`;
+    }).join('');
+  }
+  if($('runOptBtn'))$('runOptBtn').onclick=()=>renderOptimizer(scoreAll(Object.keys(cumulative())),new Set(Object.keys(cumulative())));
+  if($('optScopeSel'))$('optScopeSel').onchange=()=>renderOptimizer(scoreAll(Object.keys(cumulative())),new Set(Object.keys(cumulative())));
+  if($('optResults'))$('optResults').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-opt-load]');
+    if(!b)return;
+    try{STATE.regimen=JSON.parse(b.dataset.optLoad);renderBuilder();showToast('Loaded optimized regimen into Builder.');}catch(err){}
+  });
+
+  // ---- 7. SUPPRESSED-SWITCH ELIGIBILITY WIZARD (TAB 3) ----
+  function evaluateSwitchWizard(scores, set){
+    const bmi30=$('swBmi30')?$('swBmi30').checked:false;
+    const priorVf=$('swPriorVf')?$('swPriorVf').checked:(STATE.vl==='vf');
+    const tbMode=['rifampicin','rifampicin_recent','rifabutin'].indexOf(STATE.ddi.tb_rif)>=0?STATE.ddi.tb_rif:'none';
+    const tbInduced=(tbMode==='rifampicin'||tbMode==='rifampicin_recent');
+    const crcl=(STATE.ddi.crcl!==null&&STATE.ddi.crcl!==undefined&&STATE.ddi.crcl!=='')?Number(STATE.ddi.crcl):null;
+    const isHd=Boolean(STATE.ddi.hd);
+    const hasM184=set.has('RT_NRTI:M184V')||set.has('RT_NRTI:M184I');
+    const hasInRes=scores.DTG.stanford.score>=15||scores.BIC.stanford.score>=15;
+    const hasRpvRes=scores.RPV.stanford.score>=15;
+    const hasDorRes=scores.DOR.stanford.score>=15||set.has('RT_NRTI:A114S')||set.has('ISL:A114S');
+    const isSubA6=/A6|A1/i.test(STATE.subtype||'');
+
+    const cards=[];
+    // 1. BIC/FTC/TAF
+    {
+      const blocks=[], warns=[];
+      if(hasInRes)blocks.push('INSTI resistance (BIC score ≥15)');
+      if(tbInduced||tbMode==='rifabutin')blocks.push('Rifamycin contraindicated with BIC/TAF');
+      if(STATE.ddi.anticonv)blocks.push('Strong CYP3A/UGT1A1 inducer anticonvulsant');
+      if(crcl!==null&&crcl<30&&!isHd)blocks.push('CrCl <30 mL/min (non-HD)');
+      if(STATE.popMode==='pediatric'&&STATE.weightKg<14)blocks.push('Pediatric weight <14 kg');
+      if(hasM184)warns.push('M184V/I present: acceptable in suppressed switch (Study 4030) if INSTI-naive & no ≥3 TAMs');
+      if(STATE.ddi.hbv)warns.push('HBV-active (TAF/FTC) — ideal for HBsAg+ switch');
+      cards.push({id:'BIC/FTC/TAF',title:'BIC / FTC / TAF',status:blocks.length?'CONTRAINDICATED':(warns.length?'CAUTION / ELIGIBLE':'ELIGIBLE'),blocks,warns});
+    }
+    // 2. DTG/3TC
+    {
+      const blocks=[], warns=[];
+      if(hasM184)blocks.push('Historical/archived M184V/I excludes 2-drug DTG/3TC');
+      if(STATE.ddi.hbv)blocks.push('HBsAg+ (3TC monotherapy risks HBV resistance)');
+      if(hasInRes)blocks.push('INSTI resistance present');
+      if(tbInduced)blocks.push('Rifampicin requires DTG 50 mg BID (cannot use QD FDC)');
+      if(priorVf)warns.push('Prior VF: confirm zero archived NRTI/INSTI resistance before 2DR');
+      if(crcl!==null&&crcl<30)blocks.push('CrCl <30 mL/min (3TC dose adjustment needed)');
+      cards.push({id:'DTG/3TC',title:'DTG / 3TC (2DR)',status:blocks.length?'CONTRAINDICATED':(warns.length?'CAUTION':'ELIGIBLE'),blocks,warns});
+    }
+    // 3. IDVYNSO (DOR/ISL)
+    {
+      const blocks=[], warns=[];
+      if(hasDorRes)blocks.push('DOR or ISL resistance (e.g. V106A/M, Y188L, F227C/L, A114S)');
+      if(STATE.ddi.hbv)blocks.push('HBsAg+ (no HBV-active tenofovir)');
+      if(STATE.hiv2)blocks.push('HIV-2 intrinsically resistant to doravirine');
+      if(priorVf)blocks.push('FDA label requires virologic suppression with NO history of treatment failure');
+      if(tbInduced||STATE.ddi.anticonv)blocks.push('Strong CYP3A inducer contraindicated');
+      if(crcl!==null&&crcl<30)blocks.push('eGFR <30 mL/min/1.73 m² not recommended');
+      if(STATE.ddi.preg)blocks.push('Insufficient pregnancy PK/safety data');
+      if(tbMode==='rifabutin')warns.push('Rifabutin: add extra PIFELTRO (doravirine 100 mg) ~12h after IDVYNSO');
+      if(hasM184)warns.push('Note: M184V alone modestly lowers ISL susceptibility (~4–8×) — verify prior failure history');
+      cards.push({id:'IDVYNSO (DOR/ISL)',title:'IDVYNSO (DOR / ISL)',status:blocks.length?'CONTRAINDICATED':(warns.length?'CAUTION':'ELIGIBLE'),blocks,warns});
+    }
+    // 4. CAB/RPV LA
+    {
+      const blocks=[], warns=[];
+      if(STATE.ddi.hbv)blocks.push('HBsAg+ (no HBV coverage — risk of fatal HBV flare)');
+      if(STATE.hiv2)blocks.push('HIV-2 intrinsically resistant to RPV');
+      if(hasInRes)blocks.push('INSTI resistance present');
+      if(hasRpvRes)blocks.push('RPV RAMs present (high risk of dual-class LA failure)');
+      if(priorVf)blocks.push('Prior virologic failure / unconfirmed archive');
+      if(tbInduced||tbMode==='rifabutin'||STATE.ddi.anticonv)blocks.push('Rifamycins / strong CYP3A-UGT inducers contraindicated');
+      if(STATE.ddi.preg)blocks.push('Not recommended to initiate in pregnancy');
+      const cutrell=(hasRpvRes?1:0)+(isSubA6?1:0)+(bmi30?1:0);
+      if(cutrell>=2)blocks.push(`Cutrell/Orkin risk score ${cutrell}/3 (RPV RAMs / Subtype A6-A1 / BMI ≥30) → ~19% confirmed VF risk`);
+      else if(cutrell===1)warns.push(`Cutrell/Orkin risk factor 1/3 (${bmi30?'BMI ≥30 — use 2-inch needle':(isSubA6?'Subtype A6/A1':'RPV RAM')}); monitor VL closely`);
+      cards.push({id:'CAB/RPV LA',title:'CAB / RPV LA (Q2M)',status:blocks.length?'CONTRAINDICATED':(warns.length?'CAUTION':'ELIGIBLE'),blocks,warns});
+    }
+    return cards;
+  }
+  window.evaluateSwitchWizard=evaluateSwitchWizard;
+
+  function renderSwitchWizard(scores, set){
+    const grid=$('switchGrid');
+    if(!grid)return;
+    const cards=evaluateSwitchWizard(scores,set);
+    grid.innerHTML=cards.map(c=>{
+      const cls=c.status==='ELIGIBLE'?'p2-badge-ok':(c.status==='CONTRAINDICATED'?'p2-badge-bad':'p2-badge-warn');
+      const items=[...c.blocks.map(x=>`<li style="color:var(--bad,#D55E00)">${escHtml(x)}</li>`),...c.warns.map(x=>`<li style="color:var(--warn,#E69F00)">${escHtml(x)}</li>`)];
+      return `<div class="p2-card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="row" style="justify-content:space-between;align-items:center;gap:4px">
+            <b>${escHtml(c.title)}</b>
+            <span class="${cls}">${c.status}</span>
+          </div>
+          <ul class="small" style="margin:6px 0 8px;padding-left:16px">${items.length?items.join(''):'<li style="color:var(--ok,#009E73)">No contraindications detected in current profile</li>'}</ul>
+        </div>
+        <button type="button" class="btn ghost" data-sw-load="${escHtml(c.id)}"${c.status==='CONTRAINDICATED'?' disabled':''}>Load Switch</button>
+      </div>`;
+    }).join('');
+  }
+  if($('swBmi30'))$('swBmi30').onchange=()=>renderSwitchWizard(scoreAll(Object.keys(cumulative())),new Set(Object.keys(cumulative())));
+  if($('swPriorVf'))$('swPriorVf').onchange=()=>renderSwitchWizard(scoreAll(Object.keys(cumulative())),new Set(Object.keys(cumulative())));
+  if($('switchGrid'))$('switchGrid').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-sw-load]');
+    if(!b||b.disabled)return;
+    STATE.regimen=[b.dataset.swLoad];
+    renderBuilder();
+    showToast(`Loaded ${b.dataset.swLoad} into Builder.`);
+  });
+
+  // ---- 8. SEARCHABLE WARD CO-MED DDI MATRIX (28 DRUGS) ----
+  const WARD_DDIS=[
+    {name:'Rifampicin',cat:'Antimicrobial / TB',rules:{pi:'RED: Contraindicated (CYP3A induction ↓PI >80%)',bic:'RED: Contraindicated (↓BIC AUC ~75%)',dtg:'AMBER: Increase DTG to 50 mg BID',cab:'RED: Contraindicated',nnrti:'RED: Contraindicated with DOR/RPV/ETR (EFV OK)',taf:'RED: Contraindicated with TAF (use TDF)',len:'RED: Contraindicated (strong CYP3A/P-gp inducer)',ftr:'RED: Contraindicated',isl:'RED: Contraindicated (IDVYNSO)'}},
+    {name:'Rifabutin',cat:'Antimicrobial / TB',rules:{pi:'AMBER: Reduce rifabutin to 150 mg QD with DRV/r or ATV/r',bic:'RED: Contraindicated with BIC/FTC/TAF',dtg:'GREEN: DTG 50 mg QD OK (rifabutin 300 mg QD)',cab:'RED: Contraindicated',nnrti:'AMBER: RPV contraindicated; DOR → 100 mg BID',isl:'AMBER: Add extra PIFELTRO (DOR 100 mg) ~12h after IDVYNSO',len:'AMBER: Moderate inducer — avoid LEN if alternative exists'}},
+    {name:'Rifapentine (3HP / 1HP)',cat:'Antimicrobial / TB',rules:{pi:'RED: Contraindicated',bic:'RED: Contraindicated',dtg:'AMBER: Weekly 3HP OK with DTG QD (DOLPHIN); avoid daily 1HP with DTG QD',cab:'RED: Contraindicated',nnrti:'RED: Avoid with DOR/RPV/ETR',len:'RED: Contraindicated'}},
+    {name:'Clarithromycin',cat:'Antimicrobial / TB',rules:{pi:'AMBER: ↑Clarithromycin (reduce 50% if CrCl 30–60; prefer azithromycin)',nnrti:'AMBER: EFV/ETR ↓clarithromycin (prefer azithromycin)',mvc:'AMBER: Reduce MVC to 150 mg BID'}},
+    {name:'Voriconazole',cat:'Antimicrobial / TB',rules:{pi:'RED: Avoid with RTV (↓voriconazole); use posaconazole/isavuconazole',nnrti:'RED: Contraindicated with EFV 600 mg; monitor with ETR'}},
+    {name:'Fluconazole',cat:'Antimicrobial / TB',rules:{pi:'GREEN: Safe (monitor QTc if high-dose)',nnrti:'AMBER: ↑ETR exposure — monitor',dtg:'GREEN: No significant DDI'}},
+    {name:'Simvastatin / Lovastatin',cat:'Cardiovascular',rules:{pi:'RED: Contraindicated (rhabdomyolysis via CYP3A4 inhibition)',nnrti:'AMBER: EFV/ETR ↓statin exposure (titrate)',len:'AMBER: Moderate CYP3A4 inhibitor — avoid simvastatin'}},
+    {name:'Atorvastatin',cat:'Cardiovascular',rules:{pi:'AMBER: Start 10 mg QD, max 20 mg QD with DRV/r (max 10 mg with ATV/r)',nnrti:'AMBER: EFV/ETR ↓atorvastatin (titrate to lipids)',len:'AMBER: Start low, monitor for myopathy',dtg:'GREEN: No significant DDI'}},
+    {name:'Rosuvastatin',cat:'Cardiovascular',rules:{pi:'AMBER: Start 5 mg QD, max 10 mg QD with ATV/r or LPV/r; max 20 mg with DRV/r',dtg:'GREEN: Preferred statin with INSTIs'}},
+    {name:'Amlodipine / Nifedipine',cat:'Cardiovascular',rules:{pi:'AMBER: ↑CCB exposure — start 50% dose & monitor BP/edema',nnrti:'AMBER: EFV/ETR ↓CCB levels — titrate to BP'}},
+    {name:'Amiodarone',cat:'Cardiovascular',rules:{pi:'RED: Contraindicated with boosted PIs (arrhythmia/toxicity)',nnrti:'AMBER: QTc risk with RPV (avoid supratherapeutic RPV)',len:'AMBER: CYP3A4 inhibition ↑amiodarone — monitor levels/ECG'}},
+    {name:'Apixaban',cat:'Anticoagulant / Antiplatelet',rules:{pi:'RED: Avoid with DRV/r, DRV/c, ATV/r (major bleeding risk); switch to unboosted INSTI or LMWH',nnrti:'AMBER: EFV/ETR ↓apixaban (avoid)',len:'AMBER: Monitor for bleeding (moderate CYP3A4 inhibition)'}},
+    {name:'Rivaroxaban',cat:'Anticoagulant / Antiplatelet',rules:{pi:'RED: Contraindicated with RTV/COBI (major bleeding risk)',nnrti:'AMBER: EFV/ETR ↓rivaroxaban (avoid)'}},
+    {name:'Dabigatran',cat:'Anticoagulant / Antiplatelet',rules:{pi:'AMBER: Avoid with COBI if CrCl <50; separate by 2h with RTV or prefer unboosted INSTI'}},
+    {name:'Warfarin',cat:'Anticoagulant / Antiplatelet',rules:{pi:'AMBER: RTV ↓S-warfarin (CYP2C9 induction) — monitor INR closely',nnrti:'AMBER: EFV/ETR alter INR — monitor closely',dtg:'GREEN: No significant DDI'}},
+    {name:'Clopidogrel',cat:'Anticoagulant / Antiplatelet',rules:{pi:'RED: RTV/COBI block CYP2C19/3A4 bioactivation → stent thrombosis risk (use prasugrel with DRV/r or switch to unboosted INSTI)',nnrti:'AMBER: ETR ↓active metabolite — avoid'}},
+    {name:'Omeprazole / PPIs',cat:'GI / Endocrine / Steroid',rules:{nnrti:'RED: Contraindicated with oral RPV (↓RPV AUC >40%)',pi:'RED: Contraindicated with unboosted ATV; with ATV/r max omeprazole 20 mg QD separated ≥12h (DRV/r OK)',dtg:'GREEN: No significant DDI'}},
+    {name:'Calcium / Iron / Mg / Al Antacids',cat:'GI / Endocrine / Steroid',rules:{dtg:'AMBER: Separate DTG 2h before or 6h after cations (Ca/Fe OK with food)',bic:'AMBER: Take BIC 2h before Mg/Al antacids; Ca/Fe OK simultaneously WITH food',cab:'AMBER: Oral CAB separate 2h before / 4h after (IM CAB LA unaffected)'}},
+    {name:'Metformin',cat:'GI / Endocrine / Steroid',rules:{dtg:'AMBER: DTG inhibits OCT2/MATE1 (↑metformin ~79%) — max metformin 1,000 mg/day',bic:'AMBER: Mild OCT2 inhibition — monitor GI tolerance/lactate',dtg_low:'GREEN'}},
+    {name:'Fluticasone / Budesonide (Inhaled/Nasal)',cat:'GI / Endocrine / Steroid',rules:{pi:'RED: Contraindicated with RTV/COBI (iatrogenic Cushing syndrome & adrenal suppression — use beclomethasone)',len:'AMBER: Monitor for steroid excess'}},
+    {name:'Dexamethasone (Systemic >1 dose)',cat:'GI / Endocrine / Steroid',rules:{nnrti:'RED: Contraindicated with RPV (CYP3A induction ↓RPV)',pi:'AMBER: Multi-dose dexamethasone ↓PI levels & ↑steroid exposure',len:'AMBER: Multi-dose dexamethasone >16 mg/day induces CYP3A4 — avoid with LEN'}},
+    {name:'Ethinyl Estradiol (COCP)',cat:'GI / Endocrine / Steroid',rules:{pi:'AMBER: RTV ↓EE (use alternative/backup contraception); COBI alters progestins',nnrti:'AMBER: EFV ↓levonorgestrel/implant efficacy (backup needed)',dtg:'GREEN: No significant DDI'}},
+    {name:'Carbamazepine / Phenytoin',cat:'CNS / Psych',rules:{pi:'RED: Contraindicated (↓PI levels)',bic:'RED: Contraindicated',dtg:'AMBER: Increase DTG to 50 mg BID (if INSTI-naive; avoid if INSTI-experienced)',cab:'RED: Contraindicated',nnrti:'RED: Contraindicated with DOR/RPV/ETR',taf:'RED: Avoid TAF (use TDF)',len:'RED: Contraindicated',isl:'RED: Contraindicated'}},
+    {name:'Valproate / Levetiracetam',cat:'CNS / Psych',rules:{dtg:'GREEN: Preferred anticonvulsants with ART (no CYP3A/UGT induction)',pi:'GREEN: Safe (monitor valproate levels with LPV/r)'}},
+    {name:'Quetiapine',cat:'CNS / Psych',rules:{pi:'RED: Contraindicated with RTV/COBI (↑quetiapine >6× → sedation/QTc/coma; use 1/6 dose only if unavoidable)'}},
+    {name:'Midazolam (Oral)',cat:'CNS / Psych',rules:{pi:'RED: Contraindicated (prolonged respiratory depression; lorazepam/oxazepam safe)',len:'AMBER: Avoid oral midazolam'}},
+    {name:'Tacrolimus / Cyclosporine',cat:'Transplant / Pain',rules:{pi:'RED: Massive ↑CNI (up to 50–100× with RTV/COBI) — requires tiny weekly micro-dosing with TDM; strongly prefer unboosted DTG/BIC',len:'AMBER: Moderate CYP3A4 inhibitor — monitor CNI troughs',dtg:'GREEN: Preferred ART anchor in solid-organ transplant'}},
+    {name:'Methadone',cat:'Transplant / Pain',rules:{pi:'AMBER: RTV ↓methadone — monitor for opioid withdrawal',nnrti:'AMBER: EFV ↓methadone ~50% (withdrawal); RPV monitor QTc',dtg:'GREEN: No significant DDI'}}
+  ];
+  function getActiveRegimenTags(){
+    const rx=STATE.regimen||[];
+    const tags=new Set();
+    if(rx.some(x=>['DRV/r','DRV/c','ATV/r','LPV/r'].includes(x)))tags.add('pi');
+    if(rx.some(x=>['DTG QD','DTG BID','DTG/3TC'].includes(x)))tags.add('dtg');
+    if(rx.includes('BIC/FTC/TAF'))tags.add('bic');
+    if(rx.includes('CAB/RPV LA'))tags.add('cab');
+    if(rx.some(x=>['DOR','ETR','RPV','EFV'].includes(x)))tags.add('nnrti');
+    if(rx.some(x=>['TAF/FTC','BIC/FTC/TAF'].includes(x)))tags.add('taf');
+    if(rx.includes('Lenacapavir SC'))tags.add('len');
+    if(rx.includes('Fostemsavir PO'))tags.add('ftr');
+    if(rx.includes('Maraviroc PO'))tags.add('mvc');
+    if(rx.includes('IDVYNSO (DOR/ISL)'))tags.add('isl');
+    return tags;
+  }
+  function checkWardDrugDdi(drug, tags){
+    let worst='GREEN', notes=[];
+    tags.forEach(t=>{
+      const r=drug.rules[t];
+      if(!r)return;
+      if(r.startsWith('RED:')){worst='RED';notes.push(r.slice(4).trim());}
+      else if(r.startsWith('AMBER:')){if(worst!=='RED')worst='AMBER';notes.push(r.slice(6).trim());}
+      else if(r.startsWith('GREEN:')){notes.push(r.slice(6).trim());}
+    });
+    if(!tags.size)return {level:'NONE',text:'Select an ART regimen above to evaluate live DDIs.'};
+    if(!notes.length)return {level:'GREEN',text:'No clinically significant DDI expected with current ART regimen.'};
+    return {level:worst,text:notes.join(' | ')};
+  }
+  window.checkWardDrugDdi=checkWardDrugDdi;
+  window.WARD_DDIS=WARD_DDIS;
+
+  function renderWardDdiMatrix(){
+    const tbl=$('wardDdiTbl');
+    if(!tbl)return;
+    const q=($('wardDdiSearch')?$('wardDdiSearch').value:'').trim().toLowerCase();
+    const cat=$('wardDdiCat')?$('wardDdiCat').value:'all';
+    const tags=getActiveRegimenTags();
+    const rows=WARD_DDIS.filter(d=>(cat==='all'||d.cat===cat)&&(!q||d.name.toLowerCase().includes(q)||d.cat.toLowerCase().includes(q))).map(d=>{
+      const res=checkWardDrugDdi(d,tags);
+      const sevRank=res.level==='RED'?0:(res.level==='AMBER'?1:(res.level==='GREEN'?2:3));
+      return {d,res,sevRank};
+    }).sort((a,b)=>a.sevRank-b.sevRank||a.d.name.localeCompare(b.d.name));
+    tbl.innerHTML=`<thead><tr><th style="width:24%">Ward Co-Medication</th><th style="width:18%">Category</th><th style="width:14%">Flag</th><th>Active Regimen Guidance</th></tr></thead><tbody>`+
+      rows.map(({d,res})=>{
+        const bCls=res.level==='RED'?'p2-badge-bad':(res.level==='AMBER'?'p2-badge-warn':(res.level==='GREEN'?'p2-badge-ok':'pill'));
+        const lbl=res.level==='RED'?'DO NOT CO-ADMIN':(res.level==='AMBER'?'ADJUST / MONITOR':(res.level==='GREEN'?'SAFE':'SELECT ART'));
+        return `<tr><td><b>${escHtml(d.name)}</b></td><td class="small">${escHtml(d.cat)}</td><td><span class="${bCls}">${lbl}</span></td><td class="small">${escHtml(res.text)}</td></tr>`;
+      }).join('')+`</tbody>`;
+  }
+  if($('wardDdiSearch'))$('wardDdiSearch').oninput=renderWardDdiMatrix;
+  if($('wardDdiCat'))$('wardDdiCat').onchange=renderWardDdiMatrix;
+
+  window.renderPhase2Builder=function(scores, set){
+    renderSwitchWizard(scores,set);
+    renderWardDdiMatrix();
+    if($('optResults')&&!$('optResults').innerHTML.trim())renderOptimizer(scores,set);
+  };
+
+  // ---- 9. BOARD / VIVA TIMED EXAM MODE + SAFETY-TRAP SCORECARD (TAB 4) ----
+  let VIVA={active:false,cases:[],idx:0,answers:[],secLeft:900,timer:null,done:false,selectedRx:[]};
+  function startViva(){
+    const pool=[...CASES];
+    // Deterministic-friendly shuffle using Math.random
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    VIVA={active:true,cases:pool.slice(0,10),idx:0,answers:[],secLeft:900,timer:null,done:false,selectedRx:[]};
+    if($('vivaPanel'))$('vivaPanel').style.display='block';
+    clearInterval(VIVA.timer);
+    VIVA.timer=setInterval(()=>{
+      if(!VIVA.active||VIVA.done){clearInterval(VIVA.timer);return;}
+      VIVA.secLeft=Math.max(0,VIVA.secLeft-1);
+      const tEl=$('vivaClock');
+      if(tEl)tEl.textContent=fmtClock(VIVA.secLeft);
+      if(VIVA.secLeft===0){VIVA.done=true;clearInterval(VIVA.timer);renderViva();}
+    },1000);
+    renderViva();
+  }
+  function fmtClock(s){const m=Math.floor(s/60), r=s%60;return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;}
+  function gradeVivaCase(c, pickedRx){
+    const keys=[];
+    Object.values(c.tp||{}).forEach(arr=>(arr||[]).forEach(k=>{if(!keys.includes(k))keys.push(k);}));
+    const set=new Set(keys), scores=scoreAll(keys);
+    const ev=evaluateRegimen(pickedRx,scores,set);
+    const traps=(c.commonMistakes||[]).filter(m=>{try{return m.test(pickedRx,{...STATE,ddi:c.ddi||{},subtype:c.subtype||'Subtype B',tropism:c.tropism||'Not Tested',vl:c.vl||'vf'},scores);}catch(e){return false;}}).map(m=>m.critique);
+    const exactMatch=Array.isArray(c.expertRx)&&c.expertRx.length===pickedRx.length&&c.expertRx.every(x=>pickedRx.includes(x));
+    const pass=traps.length===0&&(exactMatch||(pickedRx.length>0&&ev.pwSum>=2.0&&ev.activeAnchors>=1));
+    return {caseId:c.id,title:c.title,cat:c.cat,pickedRx:[...pickedRx],expertRx:c.expertRx||[],pwSum:ev.pwSum,traps,pass};
+  }
+  window.gradeVivaCase=gradeVivaCase;
+
+  function renderViva(){
+    const box=$('vivaPanel');
+    if(!box||!VIVA.active)return;
+    if(VIVA.done||VIVA.idx>=VIVA.cases.length){
+      clearInterval(VIVA.timer);
+      const passed=VIVA.answers.filter(a=>a.pass).length;
+      const totalTraps=VIVA.answers.reduce((n,a)=>n+a.traps.length,0);
+      const elapsed=900-VIVA.secLeft;
+      const byCat={};
+      VIVA.answers.forEach(a=>{if(!byCat[a.cat])byCat[a.cat]={ok:0,tot:0};byCat[a.cat].tot++;if(a.pass)byCat[a.cat].ok++;});
+      box.innerHTML=`<div class="card" style="border:2px solid #0072B2">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Timed Board Viva Scorecard — ${passed} / ${VIVA.answers.length} Passed</h3>
+          <div class="row" style="gap:6px">
+            <span class="pill">Time: ${fmtClock(elapsed)}</span>
+            <span class="${totalTraps?'p2-badge-bad':'p2-badge-ok'}">Safety Traps Triggered: ${totalTraps}</span>
+            <button type="button" class="btn ghost" id="vivaCloseBtn">Exit Viva</button>
+          </div>
+        </div>
+        <div class="row small" style="gap:8px;flex-wrap:wrap;margin:8px 0">${Object.entries(byCat).map(([k,v])=>`<span class="pill">${escHtml(k)}: ${v.ok}/${v.tot}</span>`).join('')}</div>
+        <div style="overflow-x:auto"><table class="p2-ddi-tbl"><thead><tr><th>Case</th><th>Your Regimen</th><th>Expert Key</th><th>Result / Safety Traps</th></tr></thead><tbody>`+
+        VIVA.answers.map(a=>`<tr>
+          <td><b>${escHtml(a.title)}</b></td>
+          <td class="small">${escHtml(a.pickedRx.join(' + ')||'None')} (PW-GSS ${a.pwSum.toFixed(2)})</td>
+          <td class="small">${escHtml(a.expertRx.join(' + '))}</td>
+          <td class="small"><span class="${a.pass?'p2-badge-ok':'p2-badge-bad'}">${a.pass?'PASS':'MISS'}</span>${a.traps.length?'<br>'+escHtml(a.traps.join(' ')):''}</td>
+        </tr>`).join('')+`</tbody></table></div>
+      </div>`;
+      if($('vivaCloseBtn'))$('vivaCloseBtn').onclick=()=>{VIVA.active=false;box.style.display='none';};
+      return;
+    }
+    const c=VIVA.cases[VIVA.idx];
+    const muts=[];
+    Object.values(c.tp||{}).forEach(arr=>(arr||[]).forEach(k=>muts.push(k)));
+    const rxChoices=RX_CATALOG.map(r=>r.id);
+    box.innerHTML=`<div class="card" style="border:2px solid #0072B2">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <div><b>Board Viva Question ${VIVA.idx+1} of ${VIVA.cases.length}</b> · <span class="pill">${escHtml(c.cat)}</span></div>
+        <div class="row" style="gap:8px;align-items:center">
+          <span class="pill warn">Clock: <b id="vivaClock">${fmtClock(VIVA.secLeft)}</b></span>
+          <button type="button" class="btn ghost" id="vivaQuitBtn">Quit Viva</button>
+        </div>
+      </div>
+      <h3 style="margin:8px 0 4px">${escHtml(c.title)}</h3>
+      <p style="margin:0 0 8px">${escHtml(c.vignette)}</p>
+      <div class="small" style="margin-bottom:8px"><b>Mutations:</b> ${muts.length?muts.map(m=>`<code>${escHtml(m)}</code>`).join(', '):'Wild-Type'} · <b>Subtype:</b> ${escHtml(c.subtype||'B')} · <b>Tropism:</b> ${escHtml(c.tropism||'Not Tested')}</div>
+      <div class="small" style="margin-bottom:6px"><b>Select Your Salvage Regimen:</b></div>
+      <div id="vivaRxGrid" class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:10px">${rxChoices.map(id=>`<button type="button" class="p2-pill-btn${VIVA.selectedRx.includes(id)?' active':''}" data-vrx="${escHtml(id)}">${escHtml(id)}</button>`).join('')}</div>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="small">Selected: <b>${escHtml(VIVA.selectedRx.join(' + ')||'None')}</b></div>
+        <button type="button" class="btn" id="vivaSubmitBtn"${VIVA.selectedRx.length?'':' disabled'}>Submit &amp; Next →</button>
+      </div>
+    </div>`;
+    if($('vivaQuitBtn'))$('vivaQuitBtn').onclick=()=>{clearInterval(VIVA.timer);VIVA.active=false;box.style.display='none';};
+    if($('vivaRxGrid'))$('vivaRxGrid').onclick=e=>{
+      const b=e.target.closest('button[data-vrx]');
+      if(!b)return;
+      const id=b.dataset.vrx;
+      const i=VIVA.selectedRx.indexOf(id);
+      i<0?VIVA.selectedRx.push(id):VIVA.selectedRx.splice(i,1);
+      renderViva();
+    };
+    if($('vivaSubmitBtn'))$('vivaSubmitBtn').onclick=()=>{
+      VIVA.answers.push(gradeVivaCase(c,VIVA.selectedRx));
+      VIVA.idx++;
+      VIVA.selectedRx=[];
+      if(VIVA.idx>=VIVA.cases.length)VIVA.done=true;
+      renderViva();
+    };
+  }
+  if($('modeViva'))$('modeViva').onclick=startViva;
+
+  // Initial trigger for Phase 2 UI elements
+  setTimeout(()=>{
+    try{
+      if(window.LOADED_FROM_SHARE)showToast('Loaded shared de-identified case from URL.');
+      if(window.renderVlTimeline)window.renderVlTimeline();
+      if(window.renderPathwaySchematic)window.renderPathwaySchematic(new Set(Object.keys(cumulative())));
+    }catch(e){}
+  },0);
+})();
+
 renderPrepTree();
 renderCases();
 renderLab();
@@ -3601,7 +4843,7 @@ renderLab();
 <script>
 // ---- App shell: tab navigation + theme persistence ----
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('#tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false');});
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+b.dataset.tab));
 }));
 const root=document.documentElement;
@@ -3613,5 +4855,7 @@ document.getElementById('themeToggle').onclick=()=>{
   try{localStorage.setItem('hdrs-theme',root.dataset.theme);}catch(e){}
 };
 </script>
+<div id="printConsultSheet" aria-hidden="true"></div>
+<div id="p2Toast" class="p2-toast" role="status" aria-live="polite"></div>
 </body>
 </html>

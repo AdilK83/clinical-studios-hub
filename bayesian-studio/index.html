@@ -185,10 +185,10 @@ window.Quarto = {
     A self-contained, story-first interactive curriculum bridging intuitive probability counting and full hierarchical Bayesian inference. Every module opens with a live visual experiment, builds plain-English clinical intuition before introducing algebra, and pairs exact derivations with browser-executable R and Python code.
   </p>
   <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior (#56B4E9)</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood (#E69F00)</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior (#0072B2 / #009E73)</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Data / Warnings (#D55E00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Data / Warnings</span>
   </div>
 </header>
 <section id="visual-grammar-legend" class="level2">
@@ -216,7 +216,6 @@ window.Quarto = {
     <div class="bs-grammar-card">
       <div class="bs-grammar-head">
         <span class="bs-grammar-name">Prior</span>
-        <span class="bs-grammar-hex">#56B4E9 · dashed</span>
       </div>
       <canvas id="canvas-prior" class="bs-grammar-canvas" aria-label="Prior distribution curve"></canvas>
       <p class="bs-grammar-desc">Plausibility assigned to each parameter value before seeing the current dataset.</p>
@@ -225,7 +224,6 @@ window.Quarto = {
     <div class="bs-grammar-card">
       <div class="bs-grammar-head">
         <span class="bs-grammar-name">Likelihood</span>
-        <span class="bs-grammar-hex">#E69F00 · solid</span>
       </div>
       <canvas id="canvas-likelihood" class="bs-grammar-canvas" aria-label="Likelihood curve"></canvas>
       <p class="bs-grammar-desc">Relative support that the observed data provide across candidate parameter values.</p>
@@ -234,7 +232,6 @@ window.Quarto = {
     <div class="bs-grammar-card">
       <div class="bs-grammar-head">
         <span class="bs-grammar-name">Posterior</span>
-        <span class="bs-grammar-hex">#0072B2 · #009E73 fill</span>
       </div>
       <canvas id="canvas-posterior" class="bs-grammar-canvas" aria-label="Posterior distribution curve"></canvas>
       <p class="bs-grammar-desc" id="vg-post-caption">Compromise between prior and data, weighted by their respective sample sizes.</p>
@@ -243,7 +240,6 @@ window.Quarto = {
     <div class="bs-grammar-card">
       <div class="bs-grammar-head">
         <span class="bs-grammar-name">Data &amp; Warnings</span>
-        <span class="bs-grammar-hex">#D55E00 · vermilion</span>
       </div>
       <canvas id="canvas-alert" class="bs-grammar-canvas" aria-label="Observed data and prior-data conflict indicator"></canvas>
       <p class="bs-grammar-desc" id="vg-alert-caption">Observed summary ticks, tail conflicts, and MCMC divergent transitions.</p>

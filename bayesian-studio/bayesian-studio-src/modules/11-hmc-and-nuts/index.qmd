@@ -1,0 +1,1520 @@
+---
+title: "Module 11: Hamiltonian Monte Carlo (HMC) & NUTS"
+subtitle: "Surfing the Log-Posterior Bowl"
+pagetitle: "Module 11: Hamiltonian Monte Carlo & NUTS · Bayesian Studio"
+toc: true
+toc-depth: 3
+---
+
+```{=html}
+<style>
+  /* Module 11 Scoped Layout Helpers (inherits Okabe-Ito tokens from bayes-studio.css) */
+  .m11-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
+    gap: 1rem;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) {
+    .m11-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .m11-canvas-main {
+    width: 100%;
+    height: 390px;
+    display: block;
+  }
+  .m11-canvas-race {
+    width: 100%;
+    height: 310px;
+    display: block;
+  }
+  .m11-energy-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+  }
+  .m11-meter-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .m11-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(0, 158, 115, 0.14);
+    color: #006B4E;
+    border: 1px solid rgba(0, 158, 115, 0.35);
+  }
+  .m11-status-pill--warn {
+    background: rgba(230, 159, 0, 0.18);
+    color: #8A5A00;
+    border-color: rgba(230, 159, 0, 0.5);
+  }
+  .m11-status-pill--div {
+    background: rgba(213, 94, 0, 0.15);
+    color: #9C4200;
+    border-color: rgba(213, 94, 0, 0.55);
+  }
+  .m11-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  .m11-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    color: var(--ink-secondary);
+  }
+  .m11-bar-track {
+    width: 100%;
+    height: 11px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .m11-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 90ms linear, background-color 140ms ease;
+  }
+  .m11-energy-stack {
+    width: 100%;
+    height: 14px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+  .m11-energy-u {
+    background: var(--posterior);
+    height: 100%;
+    transition: width 90ms linear;
+  }
+  .m11-energy-k {
+    background: var(--likelihood);
+    height: 100%;
+    transition: width 90ms linear;
+  }
+  .m11-metric-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+  .m11-mini-stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.42rem 0.55rem;
+  }
+  .m11-mini-stat-label {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .m11-mini-stat-val {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .m11-dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 780px) {
+    .m11-dual-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .m11-panel-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.85rem;
+  }
+  .m11-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+  .m11-panel-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .m11-panel-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .m11-svg-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    margin: 0.9rem 0 1.2rem;
+    overflow-x: auto;
+  }
+</style>
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track III · Module 11 · Inside MCMC</div>
+  <h1 class="bs-hero-title">Hamiltonian Monte Carlo (HMC) &amp; NUTS: Surfing the Log-Posterior Bowl</h1>
+  <p class="bs-hero-lead">
+    Random-walk Metropolis wanders blindly through correlated clinical posteriors, taking hundreds of tiny zig-zags to cross a single valley. <strong>Hamiltonian Monte Carlo</strong>—the physics engine inside <code>Stan</code>, <code>PyMC</code>, <code>NumPyro</code>, and <code>brms</code>—flips the log-posterior upside down into a frictionless bowl and uses exact gradients to surf cleanly from one end of the posterior to the other in a single accepted leap.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Bowl Contours / Momentum (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Kinetic Energy / RW-MH (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> HMC Trajectory &amp; Accepted Draws (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Energy Divergence &amp; U-Turn Warnings (#D55E00)</span>
+  </div>
+</header>
+```
+
+::: {.callout-note appearance="minimal"}
+**Deterministic Benchmark Dataset (`bayes_m11_hmc_trajectories.csv`, Seed 2026):** Our target is a strongly correlated 2D clinical posterior $(\theta_1, \theta_2)^\top \sim \mathcal{N}\!\left(\mathbf{0}, \begin{bmatrix} 1 & 0.94 \\ 0.94 & 1 \end{bmatrix}\right)$—the geometry that arises whenever an intercept and slope, or baseline hazard and treatment effect, trade off tightly. Pre-computed target contours, leapfrog trajectories across $\epsilon \in \{0.05, 0.25, 0.85\}$, and 1,000-draw Random-Walk Metropolis vs. HMC chains are packaged in [`shared/data/bayes_m11_hmc_trajectories.csv`](../../shared/data/bayes_m11_hmc_trajectories.csv).
+:::
+
+---
+
+## Stage 1 — Live 2D HMC Puck Simulator
+
+```{=html}
+<span class="bs-stage-tag">Stage 1 · Hero Experiment · Frictionless Physics &amp; Gradient Surfing</span>
+
+<div class="bs-analogy-box">
+  <strong>Plain-English Analogy (Air-Hockey Puck in a Marble Bowl):</strong> Turn the mountain-shaped posterior upside down so the highest-probability region sits at the bottom of a smooth bowl. Place a frictionless puck at your current parameter draw, give it a random flick (momentum <em>p</em>), and let gravity (the gradient of the log-posterior) curve its glide around the valley. When the puck stops after <em>L</em> leapfrog hops, it lands far across the posterior—yet at nearly the exact same total energy <em>H</em>, so the proposal is accepted almost every time.
+</div>
+
+<section class="bs-widget" aria-label="Interactive 2D HMC Puck Simulator">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="HMC simulator controls">
+      <button type="button" class="bs-btn bs-btn--neg" id="m11-btn-flick">Flick Puck (Launch HMC)</button>
+      <button type="button" class="bs-btn" id="m11-btn-step">Step Leapfrog</button>
+      <button type="button" class="bs-btn bs-btn--pos" id="m11-btn-auto">Auto-Sample 25 Draws</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="m11-btn-reset">Reset</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Target bowl geometry">
+      <button type="button" class="bs-btn" id="m11-geo-valley" aria-pressed="true">Correlated Valley (&rho; = 0.94)</button>
+      <button type="button" class="bs-btn" id="m11-geo-round" aria-pressed="false">Round Bowl (&rho; = 0.00)</button>
+    </div>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m11-slider-eps">Step Size &epsilon; (leapfrog hop)</label>
+        <span class="bs-control-val" id="m11-val-eps">0.22</span>
+      </div>
+      <input type="range" id="m11-slider-eps" min="0.05" max="1.10" step="0.01" value="0.22" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m11-slider-L">Leapfrog Steps L (trajectory length)</label>
+        <span class="bs-control-val" id="m11-val-L">14</span>
+      </div>
+      <input type="range" id="m11-slider-L" min="1" max="40" step="1" value="14" />
+    </div>
+  </div>
+
+  <div class="m11-hero-grid">
+    <div class="bs-canvas-frame">
+      <canvas id="m11-canvas-puck" class="m11-canvas-main" aria-label="2D contour plot of inverted log-posterior bowl with animated HMC puck trajectory"></canvas>
+    </div>
+
+    <aside class="m11-energy-panel" aria-live="polite" aria-label="Hamiltonian energy conservation meter">
+      <div class="m11-meter-title">
+        <span>Energy Conservation Meter</span>
+        <span class="m11-status-pill" id="m11-status-pill">CONSERVED</span>
+      </div>
+
+      <div class="m11-bar-row">
+        <div class="m11-bar-head">
+          <span>H<sub>start</sub> (Initial Total)</span>
+          <strong id="m11-h-start">0.000</strong>
+        </div>
+        <div class="m11-bar-track">
+          <div class="m11-bar-fill" id="m11-bar-hstart" style="width:0%;background:#56B4E9;"></div>
+        </div>
+      </div>
+
+      <div class="m11-bar-row">
+        <div class="m11-bar-head">
+          <span>H<sub>current</sub> = U(q) + K(p)</span>
+          <strong id="m11-h-curr">0.000</strong>
+        </div>
+        <div class="m11-energy-stack" title="Blue = Potential U(q), Amber = Kinetic K(p)">
+          <div class="m11-energy-u" id="m11-bar-u" style="width:0%;"></div>
+          <div class="m11-energy-k" id="m11-bar-k" style="width:0%;"></div>
+        </div>
+        <div class="m11-bar-head" style="font-size:0.71rem;color:#6B7280;">
+          <span><span style="color:#0072B2;font-weight:700;">&#9632;</span> U(q) = <span id="m11-u-val">0.00</span></span>
+          <span><span style="color:#E69F00;font-weight:700;">&#9632;</span> K(p) = <span id="m11-k-val">0.00</span></span>
+        </div>
+      </div>
+
+      <div class="m11-metric-list">
+        <div class="m11-mini-stat">
+          <span class="m11-mini-stat-label">&Delta;H = H<sub>curr</sub> &minus; H<sub>start</sub></span>
+          <span class="m11-mini-stat-val" id="m11-dh-val">0.0000</span>
+        </div>
+        <div class="m11-mini-stat">
+          <span class="m11-mini-stat-label">Accept Prob min(1, e<sup>&minus;&Delta;H</sup>)</span>
+          <span class="m11-mini-stat-val" id="m11-acc-prob">100.0%</span>
+        </div>
+        <div class="m11-mini-stat">
+          <span class="m11-mini-stat-label">Accepted / Launches</span>
+          <span class="m11-mini-stat-val" id="m11-counts">0 / 0</span>
+        </div>
+        <div class="m11-mini-stat">
+          <span class="m11-mini-stat-label">Divergences / U-Turns</span>
+          <span class="m11-mini-stat-val" id="m11-warn-counts">0 / 0</span>
+        </div>
+      </div>
+
+      <div id="m11-meter-note" style="font-size:0.79rem;line-height:1.45;color:#374151;border-top:1px solid #E5E7EB;padding-top:0.55rem;">
+        Press <strong>Flick Puck</strong> to launch a trajectory. Notice how potential energy <em>U(q)</em> and kinetic energy <em>K(p)</em> trade back and forth while total <em>H</em> stays locked.
+      </div>
+    </aside>
+  </div>
+</section>
+```
+
+**Three experiments to try right now:**
+
+1. **Sweet Spot (`ε = 0.22`, `L = 14`, Correlated Valley):** Click **Flick Puck** or **Auto-Sample 25 Draws**. The puck surfs cleanly from the bottom-left end of the $\rho = 0.94$ valley all the way to the top-right end in a single leap, with $|\Delta H| \approx 0.01\text{–}0.10$ and acceptance $\approx 92\%$.
+2. **Trigger a Vermilion Divergence (`ε = 0.65` to `0.95`):** Slide `Step Size ε` past the stability ceiling $2\sqrt{1 - \rho} \approx 0.49$ and click **Flick Puck**. The discrete leapfrog step overshoots the steep canyon wall, total energy $H$ explodes toward $+\infty$, and the trajectory flashes **vermilion (`DIVERGENCE`)**.
+3. **Trigger a U-Turn (`ε = 0.22`, `L = 36`):** Push `Leapfrog Steps L` up to `36`–`40`. The puck climbs to the far end of the bowl, reverses direction, and orbits right back near where it started—wasting gradient evaluations and motivating **NUTS**!
+
+---
+
+## Stage 2 — Metropolis vs. HMC Head-to-Head Race
+
+```{=html}
+<span class="bs-stage-tag">Stage 2 · Simultaneous Race · Random-Walk Zig-Zags vs. Gradient Surfing</span>
+```
+
+Both samplers below start at the exact same point $(0, 0)$ inside the same $\rho = 0.94$ correlated valley and run for **100 draws**. Random-Walk Metropolis proposes blind circular steps (`sd = 0.55`): if it steps too wide, it slams into the steep walls and gets rejected; if it steps narrow enough to be accepted, it crawls along the ridge in tiny correlated zig-zags. HMC uses the valley's own slope to accelerate along the ridge and turn corners smoothly.
+
+```{=html}
+<section class="bs-widget" aria-label="Metropolis vs HMC Head-to-Head Race">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Race playback controls">
+      <button type="button" class="bs-btn bs-btn--neg" id="m11-race-start">Start 100-Draw Race</button>
+      <button type="button" class="bs-btn" id="m11-race-step">Step +10 Draws</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="m11-race-reset">Reset Race</button>
+    </div>
+    <span style="font-family:var(--font-mono);font-size:0.8rem;color:#374151;" id="m11-race-progress">Draw 0 / 100</span>
+  </div>
+
+  <div class="m11-dual-grid">
+    <div class="m11-panel-card">
+      <div class="m11-panel-head">
+        <span class="m11-panel-title">Random-Walk Metropolis (sd = 0.55)</span>
+        <span class="m11-panel-tag" style="color:#9A6700;">Blind Zig-Zags</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="m11-canvas-rw" class="m11-canvas-race" aria-label="Random-walk Metropolis trace on correlated valley"></canvas>
+      </div>
+    </div>
+
+    <div class="m11-panel-card">
+      <div class="m11-panel-head">
+        <span class="m11-panel-title">Hamiltonian Monte Carlo (&epsilon; = 0.22, L = 12)</span>
+        <span class="m11-panel-tag" style="color:#0072B2;">Gradient Surfing</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="m11-canvas-hmc" class="m11-canvas-race" aria-label="Hamiltonian Monte Carlo trace on correlated valley"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-row" aria-live="polite">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">RW-MH ESS / 100 Draws</div>
+      <div class="bs-kpi-val bs-kpi-val--lik" id="m11-race-rw-ess">—</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">RW-MH Lag-1 Autocorr</div>
+      <div class="bs-kpi-val bs-kpi-val--alert" id="m11-race-rw-acf">—</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">HMC ESS / 100 Draws</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="m11-race-hmc-ess">—</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">HMC Lag-1 Autocorr</div>
+      <div class="bs-kpi-val" style="color:#009E73;" id="m11-race-hmc-acf">—</div>
+    </div>
+  </div>
+</section>
+```
+
+**Why HMC can achieve `ESS > N` (Super-Efficiency):**
+In a well-tuned HMC leap, the puck slides from one side of the posterior to the *opposite* side, creating a **negative lag-1 autocorrelation** ($\rho_1 < 0$). Because consecutive draws antithetically balance each other around the true mean, the Monte Carlo variance of the sample mean is actually *smaller* than from independent draws—yielding $\text{ESS} = N / \bigl(1 + 2\sum_{k\ge 1}\rho_k\bigr) > N$!
+
+---
+
+## Stage 3 — Intuition-First Algebra & Symplectic Physics
+
+```{=html}
+<span class="bs-stage-tag">Stage 3 · Exact Derivations · Symplectic Integration &amp; NUTS</span>
+```
+
+### 3.1 Turning the Log-Posterior Upside Down: Hamiltonian Dynamics
+
+*One-sentence intuition:* Assign every parameter vector $q$ an auxiliary random momentum $p$, convert high probability into low elevation $U(q)$, and slide along a contour of constant total energy $H(q, p)$.
+
+Define the **potential energy** $U(q)$ as the negative log-posterior (up to an additive normalizing constant, which vanishes under differentiation) and the **kinetic energy** $K(p)$ using a symmetric positive-definite **mass matrix** $M$:
+
+$$
+\begin{aligned}
+U(q) &= -\log p(q \mid \text{data}) \\[4pt]
+K(p) &= \frac{1}{2} p^\top M^{-1} p, \qquad p \sim \mathcal{N}(\mathbf{0}, M) \\[4pt]
+H(q, p) &= U(q) + K(p)
+\end{aligned}
+$$
+
+Because $q$ and $p$ are independent in the augmented joint density $\pi(q, p) \propto \exp\bigl(-H(q, p)\bigr) = p(q \mid \text{data})\,\mathcal{N}(p \mid \mathbf{0}, M)$, marginalizing over $p$ recovers our exact target posterior $p(q \mid \text{data})$. Along continuous time $t$, **Hamilton's equations** evolve $(q, p)$ without friction:
+
+$$
+\begin{aligned}
+\frac{dq}{dt} &= +\frac{\partial H}{\partial p} \;=\; M^{-1} p \\[6pt]
+\frac{dp}{dt} &= -\frac{\partial H}{\partial q} \;=\; -\nabla_q U(q) \;=\; +\nabla_q \log p(q \mid \text{data})
+\end{aligned}
+$$
+
+Notice the clinical beauty of that second equation: the force pulling the puck is $+\nabla_q \log p(q \mid \text{data})$—it always accelerates back toward high posterior density! Differentiating $H$ along any exact trajectory confirms **exact energy conservation**:
+
+$$\frac{dH}{dt} \;=\; \left(\frac{\partial H}{\partial q}\right)^\top \frac{dq}{dt} + \left(\frac{\partial H}{\partial p}\right)^\top \frac{dp}{dt} \;=\; \left(\frac{\partial H}{\partial q}\right)^\top \left(\frac{\partial H}{\partial p}\right) - \left(\frac{\partial H}{\partial p}\right)^\top \left(\frac{\partial H}{\partial q}\right) \;=\; 0.$$
+
+### 3.2 The Leapfrog Integrator vs. Naive Euler Integration
+
+*One-sentence intuition:* Computers cannot simulate continuous time, so Leapfrog splits every discrete step $\epsilon$ into a half-kick of momentum, a full drift of position, and a second half-kick—keeping errors bounded forever instead of spiraling outward.
+
+Starting from $(q_0, p_0)$, one **Leapfrog step** of size $\epsilon$ executes three elementary updates:
+
+$$
+\begin{aligned}
+p\!\left(t + \tfrac{\epsilon}{2}\right) &= p(t) - \frac{\epsilon}{2}\,\nabla_q U\bigl(q(t)\bigr) && \text{(half-kick momentum)} \\[4pt]
+q(t + \epsilon) &= q(t) + \epsilon\, M^{-1} p\!\left(t + \tfrac{\epsilon}{2}\right) && \text{(full-drift position)} \\[4pt]
+p(t + \epsilon) &= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}{2}\,\nabla_q U\bigl(q(t + \epsilon)\bigr) && \text{(half-kick momentum)}
+\end{aligned}
+$$
+
+Why does Leapfrog dramatically outperform naive Euler integration ($q_{t+\epsilon} = q_t + \epsilon M^{-1} p_t$, $p_{t+\epsilon} = p_t - \epsilon \nabla U(q_t)$)?
+
+1. **Symplectic / Volume-Preserving ($\det J = 1$):** Each of the three Leapfrog sub-steps is a shear transformation with Jacobian determinant exactly $1$. Naive Euler expands phase-space volume on every step ($\det J > 1$), causing the puck to spiral outward with monotonically growing energy.
+2. **Exact Time-Reversibility:** Negating $p$ at the end of $L$ Leapfrog steps and running $L$ steps retraces the exact path back to $(q_0, -p_0)$, guaranteeing detailed balance!
+3. **Bounded $\mathcal{O}(\epsilon^2)$ Global Energy Error:** Provided $\epsilon$ stays below the curvature stability limit ($\epsilon < 2 / \sqrt{\lambda_{\max}}$ for a quadratic bowl—here $2\sqrt{1 - 0.94} \approx 0.490$), Leapfrog energy oscillates gently around $H_{\text{start}}$ instead of drifting away.
+
+### 3.3 Exact Metropolis Energy Correction
+
+*One-sentence intuition:* Because discrete Leapfrog hops introduce a tiny energy wobble $\Delta H = H_{\text{end}} - H_{\text{start}}$, a single Metropolis accept/reject check at the end of the trajectory removes 100% of discretization bias.
+
+After $L$ Leapfrog steps land at $(q^*, p^*)$, we accept $q^*$ with probability:
+
+$$\alpha\bigl((q_0, p_0) \to (q^*, p^*)\bigr) \;=\; \min\!\Bigl(1,\; \exp\bigl(H(q_0, p_0) - H(q^*, p^*)\bigr)\Bigr) \;=\; \min\!\Bigl(1,\; \exp(-\Delta H)\Bigr)$$
+
+When $\epsilon$ is well-tuned, $\Delta H \approx 0$, so $\alpha \approx 0.90\text{–}0.99$. When $\epsilon$ exceeds the local curvature limit, $H(q^*, p^*) \to +\infty$, $\Delta H \gg 100$, $\alpha \to 0$, and Stan/PyMC flags a **divergent transition**—signaling that the sampler failed to explore a sharp region of the posterior.
+
+### 3.4 NUTS (No-U-Turn Sampler), Mass Matrix Adaptation & E-BFMI
+
+*One-sentence intuition:* NUTS removes manual $L$ tuning by growing a balanced binary tree forward and backward in time until the trajectory's two endpoints start bending back toward each other.
+
+At each doubling step, NUTS chooses a random direction $v \in \{-1, +1\}$ (preserving time-reversibility) and doubles the leapfrog tree from $2^j$ to $2^{j+1}$ states until the **No-U-Turn stopping criterion** triggers on the leftmost endpoint $(q_-, p_-)$ and rightmost endpoint $(q_+, p_+)$:
+
+$$(q_+ - q_-) \cdot p_+ < 0 \qquad \text{or} \qquad (q_+ - q_-) \cdot p_- < 0$$
+
+```{=html}
+<div class="m11-svg-box" aria-label="NUTS binary tree doubling diagram showing forward and backward trajectories stopping at a U-turn">
+  <svg viewBox="0 0 760 215" width="100%" height="auto" role="img" aria-label="NUTS binary tree expansion and No-U-Turn stopping criterion">
+    <!-- Subtle Valley Bowl Background -->
+    <ellipse cx="380" cy="122" rx="310" ry="62" fill="rgba(86,180,233,0.08)" stroke="#56B4E9" stroke-dasharray="5 4" stroke-width="1.4"/>
+    <ellipse cx="380" cy="122" rx="225" ry="42" fill="rgba(86,180,233,0.08)" stroke="#56B4E9" stroke-dasharray="4 4" stroke-width="1.2"/>
+
+    <!-- Curved Trajectory Arc -->
+    <path d="M 140 142 Q 250 78 380 86 Q 515 94 612 136 Q 635 152 595 166" fill="none" stroke="#0072B2" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- U-turn dashed warning segment -->
+    <path d="M 612 136 Q 635 152 595 166" fill="none" stroke="#D55E00" stroke-width="3.2" stroke-dasharray="5 3"/>
+
+    <!-- Nodes along trajectory -->
+    <!-- Backward (-2, -1) -->
+    <circle cx="140" cy="142" r="7" fill="#009E73" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="242" cy="96" r="6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.8"/>
+    <!-- Start (0) -->
+    <circle cx="380" cy="86" r="8" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Forward (+1, +2, +3, +4 U-turn) -->
+    <circle cx="496" cy="98" r="6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="612" cy="136" r="7" fill="#009E73" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="595" cy="166" r="7" fill="#D55E00" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- Momentum Arrow at q+ turning back -->
+    <line x1="595" y1="166" x2="548" y2="171" stroke="#D55E00" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+    <!-- Chord vector q+ - q- -->
+    <line x1="148" y1="143" x2="585" y2="165" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+    <!-- Tree depth brackets -->
+    <text x="380" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#111827">NUTS Binary Tree Doubling: Forward (+1, +2, +4) &amp; Backward (-1, -2)</text>
+    <text x="380" y="67" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111827">q₀ (start)</text>
+    <text x="140" y="166" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#006B4E">q₋ (left end)</text>
+    <text x="616" y="122" text-anchor="start" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#006B4E">q₊ (far end)</text>
+    <text x="610" y="184" text-anchor="start" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#D55E00">U-TURN STOP!</text>
+    <text x="536" y="191" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" fill="#D55E00">(q₊ − q₋) · p₊ &lt; 0</text>
+    <text x="365" y="149" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#6B7280">span vector (q₊ − q₋)</text>
+
+    <defs>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#D55E00"/>
+      </marker>
+    </defs>
+  </svg>
+</div>
+```
+
+- **Mass Matrix Adaptation ($M$):** During warmup, Stan/PyMC estimates the posterior covariance $\widehat{\Sigma}$ and sets $M \approx \widehat{\Sigma}^{-1}$ (diagonal by default, or dense when parameters are tightly correlated). Because $K(p) = \frac{1}{2} p^\top M^{-1} p$, this linearly **preconditions** a steep, narrow $\rho = 0.94$ canyon into a friendly circular bowl—allowing much larger $\epsilon$ and shorter trees!
+- **E-BFMI (Energy Bayesian Fraction of Missing Information):** Measures how efficiently random momentum resampling explores across different energy levels $H$:
+  $$\widehat{\text{E-BFMI}} \;=\; \frac{\sum_{s=2}^{S} \bigl(H^{(s)} - H^{(s-1)}\bigr)^2}{\sum_{s=1}^{S} \bigl(H^{(s)} - \bar{H}\bigr)^2}$$
+  Values **below `0.3`** warn that momentum kicks are too weak to explore the tails of the posterior (often caused by heavy tails or an unadapted mass matrix).
+
+### 3.5 Verified Seed-2026 Benchmark Summary (`bayes_m11_hmc_trajectories.csv`)
+
+| Sampler / Trajectory | Tuning Settings | Acceptance Rate | Lag-1 Autocorr ($\rho_1$) | ESS (per 1,000 draws) | Max $|\Delta H|$ / Status |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Random-Walk Metropolis** | Isotropic `sd = 0.55` | `44.9%` | `+0.952` | **`17.3`** (`1.7%` eff.) | Blind zig-zags along $\rho = 0.94$ |
+| **HMC (Leapfrog)** | `ε = 0.22`, `L = 12` | `92.0%` | **`-0.180`** | **`1,340.7`** (`134%` super-eff.) | Mean $|\Delta H| = 0.135$ (**77× ESS!**) |
+| Leapfrog Trajectory (Slow) | `ε = 0.05`, `L = 40` | — | — | — | Max $|\Delta H| = 0.0021$ (Conserved) |
+| Leapfrog Trajectory (Sweet Spot) | `ε = 0.25`, `L = 25` | — | — | — | Max $|\Delta H| = 0.0491$ (Conserved) |
+| Leapfrog Trajectory (Explosive) | `ε = 0.85`, `L = 16` | — | — | — | **`|ΔH| = 82,847.9` at step 3 (DIVERGENT)** |
+
+---
+
+## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+
+```{=html}
+<span class="bs-stage-tag">Stage 4 · From-Scratch Leapfrog HMC &amp; Break-It Lab</span>
+```
+
+### Lab 4A — 40-Line From-Scratch Leapfrog HMC (Correlated 2D Gaussian + Bayesian Logistic Regression)
+
+This self-contained implementation runs the exact Leapfrog integrator on our $\rho = 0.94$ correlated valley (logging $\Delta H$, acceptance rate, and ESS vs. Metropolis) and shows how dropping in any differentiable clinical log-posterior—such as Bayesian logistic regression—requires changing only two functions (`U` and `grad_U`).
+
+::: {.panel-tabset}
+
+#### R (`{webr-r}`)
+
+```r
+# From-scratch Leapfrog HMC vs. Random-Walk Metropolis (Seed 2026)
+set.seed(2026)
+
+# Target 1: Correlated 2D Gaussian (rho = 0.94)
+rho <- 0.94
+Sigma <- matrix(c(1, rho, rho, 1), 2, 2)
+invS  <- solve(Sigma)
+U_gauss     <- function(q) 0.5 * as.numeric(t(q) %*% invS %*% q)
+gradU_gauss <- function(q) as.numeric(invS %*% q)
+
+# Target 2: Clinical Bayesian Logistic Regression (N(0, 2.5^2) prior)
+# y_i ~ Bernoulli(sigmoid(beta0 + beta1 * x_i))
+x_clin <- scale(c(22, 28, 35, 41, 48, 55, 62, 68, 74, 81))[, 1]
+y_clin <- c(0, 0, 0, 1, 0, 1, 1, 1, 1, 1)
+U_logit <- function(b) {
+  eta <- b[1] + b[2] * x_clin
+  -sum(y_clin * eta - log1p(exp(eta))) + 0.5 * sum(b^2) / (2.5^2)
+}
+gradU_logit <- function(b) {
+  p <- 1 / (1 + exp(-(b[1] + b[2] * x_clin)))
+  c(sum(p - y_clin), sum((p - y_clin) * x_clin)) + b / (2.5^2)
+}
+
+run_hmc <- function(U, gradU, q_init, n_draws = 1000, eps = 0.22, L = 12) {
+  d <- length(q_init); draws <- matrix(NA_real_, n_draws, d)
+  dH_vec <- numeric(n_draws); acc <- integer(n_draws); q <- q_init
+  for (s in seq_len(n_draws)) {
+    p <- rnorm(d); q_new <- q; p_new <- p
+    H0 <- U(q) + 0.5 * sum(p^2)
+    p_new <- p_new - 0.5 * eps * gradU(q_new)
+    for (i in seq_len(L)) {
+      q_new <- q_new + eps * p_new
+      if (i < L) p_new <- p_new - eps * gradU(q_new)
+    }
+    p_new <- p_new - 0.5 * eps * gradU(q_new)
+    dH <- (U(q_new) + 0.5 * sum(p_new^2)) - H0
+    dH_vec[s] <- dH
+    if (is.finite(dH) && log(runif(1)) < -dH) { q <- q_new; acc[s] <- 1L }
+    draws[s, ] <- q
+  }
+  list(draws = draws, acc = mean(acc), dH = dH_vec,
+       div = sum(!is.finite(dH_vec) | abs(dH_vec) > 50))
+}
+
+hmc_g <- run_hmc(U_gauss, gradU_gauss, c(0, 0), n_draws = 1000, eps = 0.22, L = 12)
+acf1  <- acf(hmc_g$draws[, 1], lag.max = 1, plot = FALSE)$acf[2]
+cat(sprintf("HMC 2D Valley: acc = %.1f%% | mean|dH| = %.4f | div = %d | lag-1 = %+.3f\n",
+            100 * hmc_g$acc, mean(abs(hmc_g$dH)), hmc_g$div, acf1))
+
+hmc_l <- run_hmc(U_logit, gradU_logit, c(0, 0), n_draws = 1000, eps = 0.18, L = 10)
+cat(sprintf("HMC Logistic : acc = %.1f%% | beta0 = %.2f, beta1 = %.2f | div = %d\n",
+            100 * hmc_l$acc, mean(hmc_l$draws[, 1]), mean(hmc_l$draws[, 2]), hmc_l$div))
+```
+
+#### Python (`{pyodide-python}`)
+
+```python
+import numpy as np
+
+# From-scratch Leapfrog HMC vs. Random-Walk Metropolis (Seed 2026)
+rng = np.random.default_rng(2026)
+
+# Target 1: Correlated 2D Gaussian (rho = 0.94)
+rho = 0.94
+invS = np.linalg.inv(np.array([[1.0, rho], [rho, 1.0]]))
+U_gauss     = lambda q: 0.5 * float(q @ invS @ q)
+gradU_gauss = lambda q: invS @ q
+
+# Target 2: Clinical Bayesian Logistic Regression (N(0, 2.5^2) prior)
+x_raw  = np.array([22, 28, 35, 41, 48, 55, 62, 68, 74, 81], dtype=float)
+x_clin = (x_raw - x_raw.mean()) / x_raw.std(ddof=1)
+y_clin = np.array([0, 0, 0, 1, 0, 1, 1, 1, 1, 1], dtype=float)
+
+def U_logit(b):
+    eta = b[0] + b[1] * x_clin
+    return -np.sum(y_clin * eta - np.logaddexp(0.0, eta)) + 0.5 * np.sum(b**2) / 6.25
+
+def gradU_logit(b):
+    p = 1.0 / (1.0 + np.exp(-(b[0] + b[1] * x_clin)))
+    return np.array([np.sum(p - y_clin), np.sum((p - y_clin) * x_clin)]) + b / 6.25
+
+def run_hmc(U, gradU, q_init, n_draws=1000, eps=0.22, L=12):
+    q = np.array(q_init, dtype=float)
+    draws = np.zeros((n_draws, len(q)))
+    dH_vec = np.zeros(n_draws)
+    acc = 0
+    for s in range(n_draws):
+        p = rng.normal(size=len(q))
+        q_new, p_new = q.copy(), p.copy()
+        H0 = U(q) + 0.5 * float(p @ p)
+        p_new -= 0.5 * eps * gradU(q_new)
+        for i in range(L):
+            q_new += eps * p_new
+            if i < L - 1:
+                p_new -= eps * gradU(q_new)
+        p_new -= 0.5 * eps * gradU(q_new)
+        dH = (U(q_new) + 0.5 * float(p_new @ p_new)) - H0
+        dH_vec[s] = dH
+        if np.isfinite(dH) and np.log(rng.random()) < -dH:
+            q = q_new; acc += 1
+        draws[s] = q
+    return draws, acc / n_draws, dH_vec, int(np.sum(~np.isfinite(dH_vec) | (np.abs(dH_vec) > 50)))
+
+draws_g, acc_g, dH_g, div_g = run_hmc(U_gauss, gradU_gauss, [0.0, 0.0], eps=0.22, L=12)
+lag1 = np.corrcoef(draws_g[:-1, 0], draws_g[1:, 0])[0, 1]
+print(f"HMC 2D Valley: acc = {100*acc_g:.1f}% | mean|dH| = {np.mean(np.abs(dH_g)):.4f} | div = {div_g} | lag-1 = {lag1:+.3f}")
+
+draws_l, acc_l, dH_l, div_l = run_hmc(U_logit, gradU_logit, [0.0, 0.0], eps=0.18, L=10)
+print(f"HMC Logistic : acc = {100*acc_l:.1f}% | beta0 = {draws_l[:,0].mean():.2f}, beta1 = {draws_l[:,1].mean():.2f} | div = {div_l}")
+```
+
+:::
+
+### Lab 4B — "Break It" Cell: Exploding `epsilon` & Naive Euler Spiral
+
+Two classic ways to break Hamiltonian integration: (1) doubling `eps` past the stability threshold $2\sqrt{1-\rho} \approx 0.49$ until $\Delta H$ explodes, and (2) replacing symplectic **Leapfrog** with naive **Euler** integration so energy spirals upward even at a safe step size (`eps = 0.20`).
+
+::: {.panel-tabset}
+
+#### R (`{webr-r}`)
+
+```r
+# "BREAK IT": Compare Leapfrog vs. Naive Euler & Doubling epsilon
+rho <- 0.94; invS <- solve(matrix(c(1, rho, rho, 1), 2, 2))
+U <- function(q) 0.5 * as.numeric(t(q) %*% invS %*% q)
+g <- function(q) as.numeric(invS %*% q)
+
+trace_energy <- function(eps, L = 25, method = "leapfrog") {
+  q <- c(-1.6, -1.4); p <- c(0.7, 0.9)
+  H0 <- U(q) + 0.5 * sum(p^2); max_dH <- 0
+  for (i in seq_len(L)) {
+    if (method == "leapfrog") {
+      p <- p - 0.5 * eps * g(q); q <- q + eps * p; p <- p - 0.5 * eps * g(q)
+    } else {
+      q_old <- q; q <- q + eps * p; p <- p - eps * g(q_old)  # Naive Euler!
+    }
+    dH <- (U(q) + 0.5 * sum(p^2)) - H0
+    max_dH <- max(max_dH, abs(dH))
+    if (!is.finite(dH) || abs(dH) > 1e6) break
+  }
+  max_dH
+}
+
+for (eps in c(0.05, 0.20, 0.40, 0.80)) {
+  cat(sprintf("eps = %.2f | Leapfrog max|dH| = %10.4f | Naive Euler max|dH| = %10.4f\n",
+              eps, trace_energy(eps, 25, "leapfrog"), trace_energy(eps, 25, "euler")))
+}
+```
+
+#### Python (`{pyodide-python}`)
+
+```python
+import numpy as np
+
+# "BREAK IT": Compare Leapfrog vs. Naive Euler & Doubling epsilon
+rho = 0.94
+invS = np.linalg.inv(np.array([[1.0, rho], [rho, 1.0]]))
+U = lambda q: 0.5 * float(q @ invS @ q)
+g = lambda q: invS @ q
+
+def trace_energy(eps, L=25, method="leapfrog"):
+    q, p = np.array([-1.6, -1.4]), np.array([0.7, 0.9])
+    H0 = U(q) + 0.5 * float(p @ p)
+    max_dH = 0.0
+    for _ in range(L):
+        if method == "leapfrog":
+            p = p - 0.5 * eps * g(q)
+            q = q + eps * p
+            p = p - 0.5 * eps * g(q)
+        else:
+            q_old = q.copy()
+            q = q + eps * p
+            p = p - eps * g(q_old)  # Naive Euler spirals outward!
+        dH = (U(q) + 0.5 * float(p @ p)) - H0
+        max_dH = max(max_dH, abs(dH))
+        if (not np.isfinite(dH)) or abs(dH) > 1e6:
+            break
+    return max_dH
+
+for eps in [0.05, 0.20, 0.40, 0.80]:
+    print(f"eps = {eps:.2f} | Leapfrog max|dH| = {trace_energy(eps, 25, 'leapfrog'):10.4f} "
+          f"| Naive Euler max|dH| = {trace_energy(eps, 25, 'euler'):10.4f}")
+```
+
+:::
+
+```{=html}
+<div class="bs-widget" aria-label="Interactive Break-It Leapfrog vs Euler benchmark">
+  <div class="bs-widget-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Check — Leapfrog vs. Naive Euler on &rho; = 0.94 Valley (L = 25 steps):</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="m11-btn-breakit">Run Energy Explosion Test</button>
+  </div>
+  <pre id="m11-breakit-out" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Energy Explosion Test" to compare max|ΔH| across ε = 0.05, 0.20, 0.40, and 0.80 for symplectic Leapfrog vs. naive Euler integration.</pre>
+</div>
+```
+
+---
+
+## Stage 5 — HMC Geometry Intuition Checklist
+
+```{=html}
+<span class="bs-stage-tag">Stage 5 · Clinical Modeling Verification Checklist</span>
+
+<div class="bs-checklist-grid" aria-label="HMC geometry intuition checklist">
+  <div class="bs-check-card">
+    <h4>1. Continuous, Differentiable Parameters Only</h4>
+    <p>HMC relies on smooth gradients &nabla;<sub><em>q</em></sub> log <em>p</em>(<em>q</em> | data). You <strong>cannot</strong> sample discrete latent class indicators (e.g., latent disease status <em>z<sub>i</sub></em> &isin; {0, 1}) directly inside HMC. Instead, <strong>marginalize</strong> discrete parameters out analytically via the Law of Total Probability (mixture log-sum-exp) and recover posterior class probabilities in <code>generated quantities</code>.</p>
+  </div>
+
+  <div class="bs-check-card bs-check-card--warn">
+    <h4>2. One Global &epsilon; Cannot Survive Sharp Curvature Shifts</h4>
+    <p>Leapfrog uses a single global step size &epsilon; tuned during warmup. If a hierarchical model has a wide mouth and a razor-thin neck—<strong>Neal's Funnel</strong> (Module 12)—an &epsilon; that surfs the mouth cleanly will overshoot the neck and trigger clusters of vermilion divergences.</p>
+  </div>
+
+  <div class="bs-check-card">
+    <h4>3. Standardize Predictors &amp; Use Mass Matrix Adaptation</h4>
+    <p>Putting age in years alongside biomarker levels in ng/mL stretches the posterior into an extreme ellipse. Center and scale continuous covariates, and allow Stan/PyMC sufficient warmup draws (e.g., 1,000) to adapt the diagonal or dense mass matrix <em>M</em>.</p>
+  </div>
+
+  <div class="bs-check-card bs-check-card--warn">
+    <h4>4. Separate Divergences from Treedepth &amp; E-BFMI</h4>
+    <p><strong>Divergences</strong> mean biased inference (missed regions of the posterior—never ignore them!). <strong>Max treedepth</strong> hits are an efficiency warning (slow U-turn trajectories, not bias). <strong>Low E-BFMI (&lt; 0.3)</strong> warns that momentum resampling cannot bridge the posterior's energy spread.</p>
+  </div>
+</div>
+```
+
+---
+
+## Stage 6 — Clinical Peer-Review Mini-Case
+
+```{=html}
+<span class="bs-stage-tag">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are reviewing a multicenter ICU sepsis phenotyping paper submitted to a critical care journal. The Statistical Methods section states:</p>
+  <blockquote class="bs-case-excerpt">
+    "We fit a two-class Bayesian latent mixture model in Stan, assigning each of the 420 ICU patients an explicit discrete latent phenotype indicator <em>z<sub>i</sub></em> &isin; {0, 1} sampled directly via NUTS alongside hierarchical center random effects. Initial runs reported 184 divergent transitions after warmup; to eliminate the slowdown and force chains to complete faster, we lowered <code>adapt_delta</code> from 0.80 to 0.55 and discarded the divergent draws post-hoc before computing posterior means."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Identify the three fundamental HMC/NUTS errors in this paragraph and recommend the exact methodological fixes.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; Revised Workflow</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Error 1 — Discrete Latent Parameter Inside HMC/NUTS:</strong> Hamiltonian Monte Carlo requires continuous, differentiable parameters to compute &nabla;<sub><em>q</em></sub> log <em>p</em>(<em>q</em> | data); Stan cannot sample discrete <em>z<sub>i</sub></em> &isin; {0, 1} with NUTS at all. The authors must <strong>marginalize</strong> <em>z<sub>i</sub></em> out of the log-likelihood using <code>log_mix(pi, normal_lpdf(...), normal_lpdf(...))</code> (summing over both latent classes), then compute each patient's posterior class probability <em>P</em>(<em>z<sub>i</sub></em> = 1 | data, &theta;) in <code>generated quantities</code>.</p>
+      <p><strong>Error 2 — Lowering <code>adapt_delta</code> Makes Divergences Worse:</strong> The tuning target <code>adapt_delta</code> sets the target Metropolis acceptance rate during step-size warmup. <em>Lowering</em> <code>adapt_delta</code> from 0.80 to 0.55 instructs Stan to pick a <strong>larger</strong> step size &epsilon;, which increases numerical overshoot and produces even more divergences! To take gentler, smaller steps, one <em>raises</em> <code>adapt_delta</code> (e.g., <code>0.95</code> or <code>0.99</code>)—and if hierarchical funnel geometry is the root cause, one must switch to a <strong>non-centered parameterization</strong> (Module 12).</p>
+      <p style="margin-bottom:0;"><strong>Error 3 — Discarding Divergent Draws Introduces Severe Selection Bias:</strong> Divergent transitions are not random noise; they cluster systematically in regions of high posterior curvature (such as small between-center variance &tau;). Deleting divergent draws silently censors that region of the posterior, biasing estimates of &tau; upward and understating clinical uncertainty. The model must be reparameterized until <strong>0 divergent transitions</strong> remain across all chains.</p>
+    </div>
+  </details>
+</section>
+```
+
+---
+
+## References
+
+1. Neal RM. MCMC Using Hamiltonian Dynamics. In: Brooks S, Gelman A, Jones GL, Meng XL, eds. *Handbook of Markov Chain Monte Carlo*. CRC Press; 2011:113–162.
+2. Hoffman MD, Gelman A. The No-U-Turn Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte Carlo. *Journal of Machine Learning Research*. 2014;15(1):1593–1623.
+3. Betancourt M. A Conceptual Introduction to Hamiltonian Monte Carlo. *arXiv:1701.02434*. 2017.
+4. McElreath R. *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. CRC Press; 2020. Chapter 9 ("Markov Chain Monte Carlo").
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track III · Module 11 Complete · Next: Module 12 Neal's Funnel &amp; Divergent Transitions</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    prior: "#56B4E9",
+    priorFill: "rgba(86, 180, 233, 0.10)",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Deterministic PRNG (Mulberry32) + Box-Muller Normal */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  /* 2D Target Potential U(q) and Gradient grad_U(q) */
+  function makeTarget(rho) {
+    const det = 1 - rho * rho;
+    const inv00 = 1 / det;
+    const inv01 = -rho / det;
+    return {
+      rho,
+      U(q1, q2) {
+        return 0.5 * (inv00 * q1 * q1 + 2 * inv01 * q1 * q2 + inv00 * q2 * q2);
+      },
+      gradU(q1, q2) {
+        return [inv00 * q1 + inv01 * q2, inv01 * q1 + inv00 * q2];
+      }
+    };
+  }
+
+  function K(p1, p2) {
+    return 0.5 * (p1 * p1 + p2 * p2);
+  }
+
+  /* Run complete Leapfrog trajectory (returns array of states) */
+  function computeLeapfrog(target, q1, q2, p1, p2, eps, L) {
+    const u0 = target.U(q1, q2);
+    const k0 = K(p1, p2);
+    const H0 = u0 + k0;
+    const pts = [{ step: 0, q1, q2, p1, p2, U: u0, K: k0, H: H0, dH: 0, diverged: false, uturn: false }];
+    let cq1 = q1, cq2 = q2, cp1 = p1, cp2 = p2;
+    let diverged = false;
+    let uturn = false;
+    for (let s = 1; s <= L; s++) {
+      let [g1, g2] = target.gradU(cq1, cq2);
+      cp1 -= 0.5 * eps * g1;
+      cp2 -= 0.5 * eps * g2;
+      cq1 += eps * cp1;
+      cq2 += eps * cp2;
+      [g1, g2] = target.gradU(cq1, cq2);
+      cp1 -= 0.5 * eps * g1;
+      cp2 -= 0.5 * eps * g2;
+
+      const u = target.U(cq1, cq2);
+      const k = K(cp1, cp2);
+      const H = u + k;
+      const dH = H - H0;
+      if (!Number.isFinite(H) || Math.abs(dH) > 50 || Math.abs(cq1) > 12 || Math.abs(cq2) > 12) {
+        diverged = true;
+      }
+      if (!diverged && s >= 3) {
+        const dot = (cq1 - q1) * cp1 + (cq2 - q2) * cp2;
+        if (dot < 0) uturn = true;
+      }
+      pts.push({ step: s, q1: cq1, q2: cq2, p1: cp1, p2: cp2, U: u, K: k, H, dH, diverged, uturn });
+      if (diverged && (Math.abs(cq1) > 14 || Math.abs(cq2) > 14 || !Number.isFinite(H))) {
+        break;
+      }
+    }
+    return pts;
+  }
+
+  /* Shared Canvas Coordinate Helper */
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(220, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawContours(ctx, w, h, rho, lim) {
+    const pad = 34;
+    const plotW = w - 2 * pad;
+    const plotH = h - 2 * pad;
+    const toX = (x) => pad + ((x + lim) / (2 * lim)) * plotW;
+    const toY = (y) => pad + ((lim - y) / (2 * lim)) * plotH;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    /* Subtle gridlines */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let v = -Math.floor(lim); v <= Math.floor(lim); v++) {
+      const gx = toX(v);
+      const gy = toY(v);
+      ctx.beginPath(); ctx.moveTo(gx, pad); ctx.lineTo(gx, h - pad); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(w - pad, gy); ctx.stroke();
+    }
+
+    /* Axes labels */
+    ctx.fillStyle = C.label;
+    ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("\u03B8\u2081 (parameter 1)", pad + plotW / 2, h - 8);
+    ctx.save();
+    ctx.translate(12, pad + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("\u03B8\u2082 (parameter 2)", 0, 0);
+    ctx.restore();
+
+    /* 50%, 80%, 95% credible ellipses */
+    const s2 = Math.SQRT2;
+    const lam1 = 1 + rho;
+    const lam2 = 1 - rho;
+    const levels = [
+      { chi2: 5.9915, fill: "rgba(86, 180, 233, 0.08)", stroke: "rgba(86, 180, 233, 0.72)", dash: [5, 4] },
+      { chi2: 3.2189, fill: "rgba(86, 180, 233, 0.11)", stroke: "rgba(86, 180, 233, 0.85)", dash: [4, 3] },
+      { chi2: 1.3863, fill: "rgba(0, 114, 178, 0.10)",  stroke: "rgba(0, 114, 178, 0.65)",  dash: [] }
+    ];
+    for (const lv of levels) {
+      const a = Math.sqrt(lv.chi2 * lam1);
+      const b = Math.sqrt(lv.chi2 * lam2);
+      ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        const ang = (2 * Math.PI * i) / 72;
+        const u1 = a * Math.cos(ang);
+        const u2 = b * Math.sin(ang);
+        const q1 = (u1 + u2) / s2;
+        const q2 = (u1 - u2) / s2;
+        const px = toX(q1), py = toY(q2);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = lv.fill;
+      ctx.fill();
+      ctx.setLineDash(lv.dash);
+      ctx.strokeStyle = lv.stroke;
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    return { toX, toY, pad, plotW, plotH };
+  }
+
+  /* =========================================================================
+     STAGE 1: LIVE 2D HMC PUCK SIMULATOR (60 fps)
+     ========================================================================= */
+  const puckCanvas = document.getElementById("m11-canvas-puck");
+  const sliderEps = document.getElementById("m11-slider-eps");
+  const sliderL = document.getElementById("m11-slider-L");
+  const valEps = document.getElementById("m11-val-eps");
+  const valL = document.getElementById("m11-val-L");
+  const btnFlick = document.getElementById("m11-btn-flick");
+  const btnStep = document.getElementById("m11-btn-step");
+  const btnAuto = document.getElementById("m11-btn-auto");
+  const btnReset = document.getElementById("m11-btn-reset");
+  const btnGeoValley = document.getElementById("m11-geo-valley");
+  const btnGeoRound = document.getElementById("m11-geo-round");
+
+  const elStatus = document.getElementById("m11-status-pill");
+  const elHStart = document.getElementById("m11-h-start");
+  const elHCurr = document.getElementById("m11-h-curr");
+  const elBarHStart = document.getElementById("m11-bar-hstart");
+  const elBarU = document.getElementById("m11-bar-u");
+  const elBarK = document.getElementById("m11-bar-k");
+  const elUVal = document.getElementById("m11-u-val");
+  const elKVal = document.getElementById("m11-k-val");
+  const elDhVal = document.getElementById("m11-dh-val");
+  const elAccProb = document.getElementById("m11-acc-prob");
+  const elCounts = document.getElementById("m11-counts");
+  const elWarnCounts = document.getElementById("m11-warn-counts");
+  const elMeterNote = document.getElementById("m11-meter-note");
+
+  let puckRng = createRng(2026);
+  let target = makeTarget(0.94);
+  let puckPos = [-1.35, -1.25];
+  let acceptedDraws = [[-1.35, -1.25]];
+  let divergentPts = [];
+  let activeTraj = null;
+  let animCursor = 0; // fractional index into activeTraj
+  let animMode = "idle"; // idle | playing | stepping
+  let autoRemaining = 0;
+  let totalLaunches = 0;
+  let totalAccepted = 0;
+  let totalDivergences = 0;
+  let totalUTurns = 0;
+  let rafId = null;
+
+  function updateMeter(state, H0) {
+    if (!state) {
+      const u0 = target.U(puckPos[0], puckPos[1]);
+      elHStart.textContent = u0.toFixed(3);
+      elHCurr.textContent = u0.toFixed(3);
+      elUVal.textContent = u0.toFixed(2);
+      elKVal.textContent = "0.00";
+      elDhVal.textContent = "0.0000";
+      elAccProb.textContent = "100.0%";
+      elBarHStart.style.width = Math.min(100, (u0 / 10) * 100) + "%";
+      elBarU.style.width = Math.min(100, (u0 / 10) * 100) + "%";
+      elBarK.style.width = "0%";
+      elStatus.className = "m11-status-pill";
+      elStatus.textContent = "READY";
+      return;
+    }
+    const scaleMax = Math.max(8, H0 * 1.65);
+    const hDisp = Number.isFinite(state.H) ? state.H : 99999;
+    const dHDisp = Number.isFinite(state.dH) ? state.dH : 99999;
+    elHStart.textContent = H0.toFixed(3);
+    elHCurr.textContent = hDisp > 999 ? "> 999" : hDisp.toFixed(3);
+    elUVal.textContent = state.U > 999 ? "> 999" : state.U.toFixed(2);
+    elKVal.textContent = state.K > 999 ? "> 999" : state.K.toFixed(2);
+    elDhVal.textContent = Math.abs(dHDisp) > 999 ? (dHDisp > 0 ? "+INF" : "-INF") : (dHDisp >= 0 ? "+" : "") + dHDisp.toFixed(4);
+
+    const accP = state.diverged ? 0 : Math.min(1, Math.exp(-state.dH));
+    elAccProb.textContent = (100 * accP).toFixed(1) + "%";
+    elBarHStart.style.width = Math.min(100, (H0 / scaleMax) * 100) + "%";
+    if (state.diverged) {
+      elBarU.style.width = "100%";
+      elBarU.style.backgroundColor = C.alert;
+      elBarK.style.width = "0%";
+      elStatus.className = "m11-status-pill m11-status-pill--div";
+      elStatus.textContent = "DIVERGENCE!";
+      elMeterNote.innerHTML = "<strong style='color:#D55E00;'>Numerical overshoot!</strong> Step size &epsilon; exceeded the valley wall curvature limit; total energy <em>H</em> exploded and the proposal was rejected.";
+    } else if (state.uturn) {
+      elBarU.style.backgroundColor = C.posterior;
+      elBarU.style.width = Math.min(100, (state.U / scaleMax) * 100) + "%";
+      elBarK.style.width = Math.min(100 - Math.min(100, (state.U / scaleMax) * 100), (state.K / scaleMax) * 100) + "%";
+      elStatus.className = "m11-status-pill m11-status-pill--warn";
+      elStatus.textContent = "U-TURN";
+      elMeterNote.innerHTML = "<strong style='color:#8A5A00;'>Trajectory U-turned!</strong> Too many leapfrog steps <em>L</em> caused the puck to curve back toward its start—exactly what <strong>NUTS</strong> prevents automatically.";
+    } else {
+      elBarU.style.backgroundColor = C.posterior;
+      elBarU.style.width = Math.min(100, (state.U / scaleMax) * 100) + "%";
+      elBarK.style.width = Math.min(100 - Math.min(100, (state.U / scaleMax) * 100), (state.K / scaleMax) * 100) + "%";
+      elStatus.className = "m11-status-pill";
+      elStatus.textContent = "CONSERVED";
+      elMeterNote.innerHTML = "Potential <em>U(q)</em> and kinetic <em>K(p)</em> trade smoothly while total <em>H</em> stays locked (&Delta;<em>H</em> &approx; 0).";
+    }
+    elCounts.textContent = `${totalAccepted} / ${totalLaunches}`;
+    elWarnCounts.textContent = `${totalDivergences} / ${totalUTurns}`;
+  }
+
+  function renderPuckCanvas() {
+    const { ctx, w, h } = setupCanvas(puckCanvas);
+    const lim = 3.2;
+    const { toX, toY } = drawContours(ctx, w, h, target.rho, lim);
+
+    /* Accepted draws */
+    for (let i = 0; i < acceptedDraws.length; i++) {
+      const [dx, dy] = acceptedDraws[i];
+      ctx.beginPath();
+      ctx.arc(toX(dx), toY(dy), i === acceptedDraws.length - 1 ? 4.5 : 3.2, 0, 2 * Math.PI);
+      ctx.fillStyle = "rgba(0, 158, 115, 0.72)";
+      ctx.fill();
+    }
+
+    /* Past divergent start markers */
+    for (const [dx, dy] of divergentPts) {
+      ctx.beginPath();
+      ctx.arc(toX(dx), toY(dy), 4.5, 0, 2 * Math.PI);
+      ctx.fillStyle = C.alert;
+      ctx.fill();
+    }
+
+    /* Active leapfrog trajectory */
+    if (activeTraj && activeTraj.length > 0) {
+      const maxIdx = Math.min(activeTraj.length - 1, Math.floor(animCursor));
+      const frac = Math.min(1, animCursor - maxIdx);
+      const isDiv = activeTraj[Math.min(activeTraj.length - 1, Math.ceil(animCursor))].diverged;
+
+      ctx.beginPath();
+      ctx.moveTo(toX(activeTraj[0].q1), toY(activeTraj[0].q2));
+      for (let i = 1; i <= maxIdx; i++) {
+        ctx.lineTo(toX(activeTraj[i].q1), toY(activeTraj[i].q2));
+      }
+      let curQ1 = activeTraj[maxIdx].q1;
+      let curQ2 = activeTraj[maxIdx].q2;
+      if (maxIdx < activeTraj.length - 1 && frac > 0) {
+        curQ1 += frac * (activeTraj[maxIdx + 1].q1 - activeTraj[maxIdx].q1);
+        curQ2 += frac * (activeTraj[maxIdx + 1].q2 - activeTraj[maxIdx].q2);
+        ctx.lineTo(toX(curQ1), toY(curQ2));
+      }
+      ctx.strokeStyle = isDiv ? C.alert : C.posterior;
+      ctx.lineWidth = isDiv ? 2.8 : 2.5;
+      ctx.stroke();
+
+      /* Leapfrog hop dots */
+      for (let i = 1; i <= maxIdx; i++) {
+        ctx.beginPath();
+        ctx.arc(toX(activeTraj[i].q1), toY(activeTraj[i].q2), 2.3, 0, 2 * Math.PI);
+        ctx.fillStyle = activeTraj[i].diverged ? C.alert : C.posterior;
+        ctx.fill();
+      }
+
+      /* Animated puck */
+      ctx.beginPath();
+      ctx.arc(toX(curQ1), toY(curQ2), 7.5, 0, 2 * Math.PI);
+      ctx.fillStyle = isDiv ? C.alert : C.posterior;
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+
+      if (isDiv) {
+        ctx.fillStyle = C.alert;
+        ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("DIVERGENCE (H \u2192 \u221E)", 44, 52);
+      }
+    } else {
+      /* Idle puck */
+      ctx.beginPath();
+      ctx.arc(toX(puckPos[0]), toY(puckPos[1]), 7.5, 0, 2 * Math.PI);
+      ctx.fillStyle = C.posterior;
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+    }
+  }
+
+  function finalizeTrajectory() {
+    if (!activeTraj) return;
+    const endState = activeTraj[activeTraj.length - 1];
+    totalLaunches += 1;
+    if (endState.uturn) totalUTurns += 1;
+    if (endState.diverged) {
+      totalDivergences += 1;
+      divergentPts.push([puckPos[0], puckPos[1]]);
+    } else {
+      const logAcc = -endState.dH;
+      if (Math.log(puckRng()) < logAcc) {
+        puckPos = [endState.q1, endState.q2];
+        acceptedDraws.push([puckPos[0], puckPos[1]]);
+        totalAccepted += 1;
+      }
+    }
+    updateMeter(endState, activeTraj[0].H);
+    renderPuckCanvas();
+    if (autoRemaining > 0) {
+      autoRemaining -= 1;
+      if (autoRemaining > 0) {
+        launchNewTrajectory(true);
+      } else {
+        animMode = "idle";
+      }
+    } else {
+      animMode = "idle";
+    }
+  }
+
+  function launchNewTrajectory(fastAuto) {
+    const eps = parseFloat(sliderEps.value);
+    const L = parseInt(sliderL.value, 10);
+    const p1 = randNormal(puckRng);
+    const p2 = randNormal(puckRng);
+    activeTraj = computeLeapfrog(target, puckPos[0], puckPos[1], p1, p2, eps, L);
+    animCursor = 0;
+    animMode = "playing";
+    const speed = fastAuto ? 0.95 : 0.42;
+
+    if (rafId) cancelAnimationFrame(rafId);
+    function tick() {
+      if (animMode !== "playing" || !activeTraj) return;
+      animCursor += speed;
+      const idx = Math.min(activeTraj.length - 1, Math.floor(animCursor));
+      updateMeter(activeTraj[idx], activeTraj[0].H);
+      renderPuckCanvas();
+      if (animCursor >= activeTraj.length - 1) {
+        animCursor = activeTraj.length - 1;
+        finalizeTrajectory();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  btnFlick.addEventListener("click", () => {
+    autoRemaining = 0;
+    launchNewTrajectory(false);
+  });
+
+  btnStep.addEventListener("click", () => {
+    autoRemaining = 0;
+    if (rafId) cancelAnimationFrame(rafId);
+    const eps = parseFloat(sliderEps.value);
+    const L = parseInt(sliderL.value, 10);
+    if (!activeTraj || animCursor >= activeTraj.length - 1) {
+      const p1 = randNormal(puckRng);
+      const p2 = randNormal(puckRng);
+      activeTraj = computeLeapfrog(target, puckPos[0], puckPos[1], p1, p2, eps, L);
+      animCursor = 0;
+    }
+    animMode = "stepping";
+    animCursor = Math.min(activeTraj.length - 1, Math.floor(animCursor) + 1);
+    updateMeter(activeTraj[animCursor], activeTraj[0].H);
+    renderPuckCanvas();
+    if (animCursor >= activeTraj.length - 1) {
+      finalizeTrajectory();
+    }
+  });
+
+  btnAuto.addEventListener("click", () => {
+    autoRemaining = 25;
+    launchNewTrajectory(true);
+  });
+
+  function resetPuck(newRho) {
+    if (rafId) cancelAnimationFrame(rafId);
+    autoRemaining = 0;
+    animMode = "idle";
+    if (typeof newRho === "number") target = makeTarget(newRho);
+    puckRng = createRng(2026);
+    puckPos = target.rho > 0.5 ? [-1.35, -1.25] : [-1.2, 0.8];
+    acceptedDraws = [[puckPos[0], puckPos[1]]];
+    divergentPts = [];
+    activeTraj = null;
+    animCursor = 0;
+    totalLaunches = 0;
+    totalAccepted = 0;
+    totalDivergences = 0;
+    totalUTurns = 0;
+    elCounts.textContent = "0 / 0";
+    elWarnCounts.textContent = "0 / 0";
+    updateMeter(null, 0);
+    renderPuckCanvas();
+  }
+
+  btnReset.addEventListener("click", () => resetPuck(target.rho));
+  btnGeoValley.addEventListener("click", () => {
+    btnGeoValley.setAttribute("aria-pressed", "true");
+    btnGeoRound.setAttribute("aria-pressed", "false");
+    resetPuck(0.94);
+  });
+  btnGeoRound.addEventListener("click", () => {
+    btnGeoRound.setAttribute("aria-pressed", "true");
+    btnGeoValley.setAttribute("aria-pressed", "false");
+    resetPuck(0.0);
+  });
+  sliderEps.addEventListener("input", () => { valEps.textContent = parseFloat(sliderEps.value).toFixed(2); });
+  sliderL.addEventListener("input", () => { valL.textContent = sliderL.value; });
+
+  /* =========================================================================
+     STAGE 2: METROPOLIS VS HMC HEAD-TO-HEAD RACE (100 Draws)
+     ========================================================================= */
+  const rwCanvas = document.getElementById("m11-canvas-rw");
+  const hmcCanvas = document.getElementById("m11-canvas-hmc");
+  const btnRaceStart = document.getElementById("m11-race-start");
+  const btnRaceStep = document.getElementById("m11-race-step");
+  const btnRaceReset = document.getElementById("m11-race-reset");
+  const elRaceProg = document.getElementById("m11-race-progress");
+  const elRwEss = document.getElementById("m11-race-rw-ess");
+  const elRwAcf = document.getElementById("m11-race-rw-acf");
+  const elHmcEss = document.getElementById("m11-race-hmc-ess");
+  const elHmcAcf = document.getElementById("m11-race-hmc-acf");
+
+  const raceTarget = makeTarget(0.94);
+  let raceRng = createRng(2026);
+  let rwChain = [[0, 0]];
+  let hmcChain = [[0, 0]];
+  let lastHmcArc = null;
+  let raceRunning = false;
+  let raceTimer = null;
+
+  function computeAcfEss(xs) {
+    const n = xs.length;
+    if (n < 6) return { acf1: NaN, ess: NaN };
+    let mean = 0;
+    for (let i = 0; i < n; i++) mean += xs[i];
+    mean /= n;
+    let var0 = 0;
+    for (let i = 0; i < n; i++) var0 += (xs[i] - mean) * (xs[i] - mean);
+    var0 /= n;
+    if (var0 < 1e-12) return { acf1: 1, ess: 1 };
+    const maxLag = Math.min(n - 2, 40);
+    const acfs = [];
+    for (let k = 1; k <= maxLag; k++) {
+      let s = 0;
+      for (let i = 0; i < n - k; i++) s += (xs[i] - mean) * (xs[i + k] - mean);
+      acfs.push(s / (n * var0));
+    }
+    let tau = 1;
+    if (acfs[0] < 0) {
+      tau = 1 + 2 * acfs[0];
+      for (let k = 1; k < Math.min(acfs.length, 6); k++) {
+        if (Math.abs(acfs[k]) < 0.06) break;
+        tau += 2 * acfs[k];
+      }
+    } else {
+      for (let k = 0; k < acfs.length - 1; k += 2) {
+        if (acfs[k] + acfs[k + 1] <= 0) break;
+        tau += 2 * (acfs[k] + acfs[k + 1]);
+      }
+    }
+    return { acf1: acfs[0], ess: n / Math.max(tau, 0.25) };
+  }
+
+  function stepRaceOnce() {
+    if (rwChain.length > 100) return;
+    /* RW-MH step (sd = 0.55) */
+    const [rx, ry] = rwChain[rwChain.length - 1];
+    const px = rx + 0.55 * randNormal(raceRng);
+    const py = ry + 0.55 * randNormal(raceRng);
+    if (Math.log(raceRng()) < -(raceTarget.U(px, py) - raceTarget.U(rx, ry))) {
+      rwChain.push([px, py]);
+    } else {
+      rwChain.push([rx, ry]);
+    }
+
+    /* HMC step (eps = 0.22, L = 12) */
+    const [hx, hy] = hmcChain[hmcChain.length - 1];
+    const p1 = randNormal(raceRng);
+    const p2 = randNormal(raceRng);
+    const traj = computeLeapfrog(raceTarget, hx, hy, p1, p2, 0.22, 12);
+    lastHmcArc = traj;
+    const end = traj[traj.length - 1];
+    if (!end.diverged && Math.log(raceRng()) < -end.dH) {
+      hmcChain.push([end.q1, end.q2]);
+    } else {
+      hmcChain.push([hx, hy]);
+    }
+  }
+
+  function renderRace() {
+    const lim = 3.2;
+    /* Left: RW-MH */
+    const rwC = setupCanvas(rwCanvas);
+    const rwMap = drawContours(rwC.ctx, rwC.w, rwC.h, 0.94, lim);
+    rwC.ctx.beginPath();
+    for (let i = 0; i < rwChain.length; i++) {
+      const x = rwMap.toX(rwChain[i][0]), y = rwMap.toY(rwChain[i][1]);
+      if (i === 0) rwC.ctx.moveTo(x, y); else rwC.ctx.lineTo(x, y);
+    }
+    rwC.ctx.strokeStyle = "rgba(230, 159, 0, 0.78)";
+    rwC.ctx.lineWidth = 1.6;
+    rwC.ctx.stroke();
+    for (let i = 1; i < rwChain.length; i++) {
+      rwC.ctx.beginPath();
+      rwC.ctx.arc(rwMap.toX(rwChain[i][0]), rwMap.toY(rwChain[i][1]), 2.6, 0, 2 * Math.PI);
+      rwC.ctx.fillStyle = C.likelihood;
+      rwC.ctx.fill();
+    }
+    const rwLast = rwChain[rwChain.length - 1];
+    rwC.ctx.beginPath();
+    rwC.ctx.arc(rwMap.toX(rwLast[0]), rwMap.toY(rwLast[1]), 6, 0, 2 * Math.PI);
+    rwC.ctx.fillStyle = C.alert;
+    rwC.ctx.fill();
+
+    /* Right: HMC */
+    const hC = setupCanvas(hmcCanvas);
+    const hMap = drawContours(hC.ctx, hC.w, hC.h, 0.94, lim);
+    if (lastHmcArc && lastHmcArc.length > 1) {
+      hC.ctx.beginPath();
+      hC.ctx.moveTo(hMap.toX(lastHmcArc[0].q1), hMap.toY(lastHmcArc[0].q2));
+      for (let i = 1; i < lastHmcArc.length; i++) {
+        hC.ctx.lineTo(hMap.toX(lastHmcArc[i].q1), hMap.toY(lastHmcArc[i].q2));
+      }
+      hC.ctx.strokeStyle = "rgba(0, 114, 178, 0.45)";
+      hC.ctx.lineWidth = 2.0;
+      hC.ctx.stroke();
+    }
+    for (let i = 1; i < hmcChain.length; i++) {
+      hC.ctx.beginPath();
+      hC.ctx.arc(hMap.toX(hmcChain[i][0]), hMap.toY(hmcChain[i][1]), 3.0, 0, 2 * Math.PI);
+      hC.ctx.fillStyle = "rgba(0, 158, 115, 0.78)";
+      hC.ctx.fill();
+    }
+    const hLast = hmcChain[hmcChain.length - 1];
+    hC.ctx.beginPath();
+    hC.ctx.arc(hMap.toX(hLast[0]), hMap.toY(hLast[1]), 6, 0, 2 * Math.PI);
+    hC.ctx.fillStyle = C.posterior;
+    hC.ctx.fill();
+
+    const n = rwChain.length - 1;
+    elRaceProg.textContent = `Draw ${n} / 100`;
+    if (n >= 6) {
+      const rwStats = computeAcfEss(rwChain.slice(1).map((p) => p[0]));
+      const hmcStats = computeAcfEss(hmcChain.slice(1).map((p) => p[0]));
+      elRwEss.textContent = rwStats.ess.toFixed(1);
+      elRwAcf.textContent = (rwStats.acf1 >= 0 ? "+" : "") + rwStats.acf1.toFixed(2);
+      elHmcEss.textContent = hmcStats.ess.toFixed(1);
+      elHmcAcf.textContent = (hmcStats.acf1 >= 0 ? "+" : "") + hmcStats.acf1.toFixed(2);
+    } else {
+      elRwEss.textContent = "\u2014";
+      elRwAcf.textContent = "\u2014";
+      elHmcEss.textContent = "\u2014";
+      elHmcAcf.textContent = "\u2014";
+    }
+  }
+
+  function stopRace() {
+    raceRunning = false;
+    if (raceTimer) { clearInterval(raceTimer); raceTimer = null; }
+    btnRaceStart.textContent = rwChain.length > 100 ? "Restart 100-Draw Race" : "Start 100-Draw Race";
+  }
+
+  function resetRace() {
+    stopRace();
+    raceRng = createRng(2026);
+    rwChain = [[0, 0]];
+    hmcChain = [[0, 0]];
+    lastHmcArc = null;
+    btnRaceStart.textContent = "Start 100-Draw Race";
+    renderRace();
+  }
+
+  btnRaceStart.addEventListener("click", () => {
+    if (raceRunning) {
+      stopRace();
+      return;
+    }
+    if (rwChain.length > 100) resetRace();
+    raceRunning = true;
+    btnRaceStart.textContent = "Pause Race";
+    raceTimer = setInterval(() => {
+      stepRaceOnce();
+      renderRace();
+      if (rwChain.length > 100) stopRace();
+    }, 65);
+  });
+
+  btnRaceStep.addEventListener("click", () => {
+    stopRace();
+    if (rwChain.length > 100) resetRace();
+    for (let i = 0; i < 10 && rwChain.length <= 100; i++) stepRaceOnce();
+    renderRace();
+  });
+
+  btnRaceReset.addEventListener("click", resetRace);
+
+  /* =========================================================================
+     STAGE 4B: LIVE BROWSER "BREAK IT" ENERGY EXPLOSION CHECK
+     ========================================================================= */
+  const btnBreakIt = document.getElementById("m11-btn-breakit");
+  const elBreakItOut = document.getElementById("m11-breakit-out");
+
+  btnBreakIt.addEventListener("click", () => {
+    const t = makeTarget(0.94);
+    const epsList = [0.05, 0.20, 0.40, 0.80];
+    const lines = ["Comparing 25 steps from q = (-1.6, -1.4), p = (0.7, 0.9) on rho = 0.94 valley:"];
+    lines.push("----------------------------------------------------------------------------");
+    for (const eps of epsList) {
+      /* Leapfrog */
+      let q1 = -1.6, q2 = -1.4, p1 = 0.7, p2 = 0.9;
+      const H0 = t.U(q1, q2) + K(p1, p2);
+      let maxLf = 0;
+      for (let i = 0; i < 25; i++) {
+        let [g1, g2] = t.gradU(q1, q2);
+        p1 -= 0.5 * eps * g1; p2 -= 0.5 * eps * g2;
+        q1 += eps * p1; q2 += eps * p2;
+        [g1, g2] = t.gradU(q1, q2);
+        p1 -= 0.5 * eps * g1; p2 -= 0.5 * eps * g2;
+        const dH = Math.abs(t.U(q1, q2) + K(p1, p2) - H0);
+        if (dH > maxLf) maxLf = dH;
+        if (!Number.isFinite(dH) || dH > 1e7) { maxLf = Infinity; break; }
+      }
+      /* Naive Euler */
+      q1 = -1.6; q2 = -1.4; p1 = 0.7; p2 = 0.9;
+      let maxEu = 0;
+      for (let i = 0; i < 25; i++) {
+        const [g1, g2] = t.gradU(q1, q2);
+        q1 += eps * p1; q2 += eps * p2;
+        p1 -= eps * g1; p2 -= eps * g2;
+        const dH = Math.abs(t.U(q1, q2) + K(p1, p2) - H0);
+        if (dH > maxEu) maxEu = dH;
+        if (!Number.isFinite(dH) || dH > 1e7) { maxEu = Infinity; break; }
+      }
+      const lfStr = Number.isFinite(maxLf) ? maxLf.toFixed(4).padStart(11) : "  DIVERGED!";
+      const euStr = Number.isFinite(maxEu) ? maxEu.toFixed(4).padStart(11) : "  DIVERGED!";
+      const tag = eps >= 0.50 ? "  <-- past 2*sqrt(1-rho)=0.49!" : (maxEu > 50 ? "  <-- Euler spirals out!" : "  (both stable)");
+      lines.push(`eps = ${eps.toFixed(2)} | Leapfrog max|dH| = ${lfStr} | Euler max|dH| = ${euStr}${tag}`);
+    }
+    elBreakItOut.textContent = lines.join("\n");
+  });
+
+  /* Initial Render & Resize Handling */
+  resetPuck(0.94);
+  resetRace();
+  window.addEventListener("resize", () => {
+    renderPuckCanvas();
+    renderRace();
+  });
+})();
+</script>
+```

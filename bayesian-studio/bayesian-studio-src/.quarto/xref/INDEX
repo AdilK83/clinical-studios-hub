@@ -13,5 +13,41 @@
   },
   "modules/02-tug-of-war-conjugate-grid/index.qmd": {
     "index.html": "f3c53ad0"
+  },
+  "modules/09-curse-dimensionality-typical-set/index.qmd": {
+    "index.html": "325ff60f"
+  },
+  "modules/05-prior-predictive-checks/index.qmd": {
+    "index.html": "a573aad2"
+  },
+  "modules/06-bayesian-linear-logistic/index.qmd": {
+    "index.html": "e75faf8d"
+  },
+  "modules/10-metropolis-hastings-random-walk/index.qmd": {
+    "index.html": "fa5e2374"
+  },
+  "modules/07-posterior-predictive-checks/index.qmd": {
+    "index.html": "bb9fac81"
+  },
+  "modules/11-hmc-and-nuts/index.qmd": {
+    "index.html": "91fda308"
+  },
+  "modules/12-diagnostics-neals-funnel/index.qmd": {
+    "index.html": "227b8d81"
+  },
+  "modules/08-interactions-nonlinearity-dags/index.qmd": {
+    "index.html": "3d9e09f9"
+  },
+  "modules/13-partial-pooling-shrinkage/index.qmd": {
+    "index.html": "09e9199c"
+  },
+  "modules/16-decision-theory-trial-monitoring/index.qmd": {
+    "index.html": "b2bd1347"
+  },
+  "modules/15-imperfect-data-latent-classes/index.qmd": {
+    "index.html": "9ced27ea"
+  },
+  "modules/14-overfitting-psis-loo-stacking/index.qmd": {
+    "index.html": "690c3729"
   }
 }

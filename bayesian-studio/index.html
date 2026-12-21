@@ -355,38 +355,40 @@ window.Quarto = {
     <span class="bs-entry-badge bs-entry--practitioner">Practitioner Entry</span>
   </div>
   <div class="bs-module-grid">
-    <article class="bs-module-card">
+    <a class="bs-module-card bs-module-card--link" href="modules/05-prior-predictive-checks/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M05</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Linear Models &amp; Prior Predictive Checks</div>
-      <p class="bs-module-desc">Writing models as data-generating stories and checking whether priors imply plausible physiology.</p>
-    </article>
+      <div class="bs-module-name">Prior Predictive Checks: Simulating Worlds Before Seeing Data</div>
+      <p class="bs-module-desc">Running models forward before touching real outcomes: line-cloud checks, log-odds pile-up, clinical prior archetypes, and structural bug screening.</p>
+    </a>
     <article class="bs-module-card">
       <div class="bs-module-top">
         <span class="bs-module-code">M06</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Posterior Predictive Checks &amp; Calibration</div>
-      <p class="bs-module-desc">Simulating replicated cohorts from the posterior to detect misfit, skew, and outliers.</p>
+      <div class="bs-module-name"><a href="modules/06-bayesian-linear-logistic/index.html">Bayesian Linear &amp; Logistic Regression</a></div>
+      <p class="bs-module-desc">Posterior line clouds, mean vs. prediction ribbons, log-odds prior shifts, individualized ARR curves, and solving separation.</p>
     </article>
-    <article class="bs-module-card">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M07</span>
-        <span class="bs-status bs-status--planned">Planned</span>
-      </div>
-      <div class="bs-module-name">GLMs: Logistic, Poisson &amp; Overdispersion</div>
-      <p class="bs-module-desc">Link functions, weakly informative log-odds priors, and Negative Binomial count models.</p>
-    </article>
-    <article class="bs-module-card">
+    <a class="bs-module-card-link" href="modules/07-posterior-predictive-checks/index.html">
+      <article class="bs-module-card">
+        <div class="bs-module-top">
+          <span class="bs-module-code">M07</span>
+          <span class="bs-status bs-status--live">Live</span>
+        </div>
+        <div class="bs-module-name">Posterior Predictive Checks: Auditing Where the Model Breaks Reality</div>
+        <p class="bs-module-desc">Overlaying simulated y<sub>rep</sub> cohorts against real clinical data to catch skewness, zero-inflation, heavy tails, and double-dipping traps.</p>
+      </article>
+    </a>
+    <a class="bs-module-card bs-module-card--link" href="modules/08-interactions-nonlinearity-dags/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M08</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Confounding, Colliders &amp; Conditioning</div>
-      <p class="bs-module-desc">Connecting causal DAGs to Bayesian regression adjustment and post-treatment bias.</p>
-    </article>
+      <div class="bs-module-name">Interactions, Nonlinearity &amp; Causal Clarity</div>
+      <p class="bs-module-desc">Interactive four-junction DAG switchboard, penalized cubic B-splines, regularized interactions, and Bayesian counterfactual G-computation.</p>
+    </a>
   </div>
 </section>
 
@@ -399,14 +401,14 @@ window.Quarto = {
     <span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
   </div>
   <div class="bs-module-grid">
-    <article class="bs-module-card">
+    <a class="bs-module-card bs-module-card--link" href="modules/09-curse-dimensionality-typical-set/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M09</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Metropolis–Hastings &amp; Gibbs Geometry</div>
-      <p class="bs-module-desc">Interactive random-walk proposals, acceptance rates, and why correlation stalls Gibbs samplers.</p>
-    </article>
+      <div class="bs-module-name">Why We Sample: Curse of Dimensionality &amp; The Typical Set</div>
+      <p class="bs-module-desc">Grid explosion (100^D), Density × Volume concentration into the Typical Set shell near √D, Log-Sum-Exp stability, and why MAP misleads in high dimensions.</p>
+    </a>
     <article class="bs-module-card">
       <div class="bs-module-top">
         <span class="bs-module-code">M10</span>
@@ -426,10 +428,10 @@ window.Quarto = {
     <article class="bs-module-card">
       <div class="bs-module-top">
         <span class="bs-module-code">M12</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Rank-Normalized R-hat, ESS &amp; SBC</div>
-      <p class="bs-module-desc">Modern convergence diagnostics, rank histograms, and Simulation-Based Calibration.</p>
+      <div class="bs-module-name"><a href="modules/12-diagnostics-neals-funnel/index.html">Diagnostics That Talk: Trace, Trank, R-hat, ESS &amp; Neal's Funnel</a></div>
+      <p class="bs-module-desc">Split rank-normalized R-hat, Bulk/Tail ESS, trank plots, divergent transitions, and the Centered vs. Non-Centered Neal's Funnel repair.</p>
     </article>
   </div>
 </section>
@@ -443,22 +445,22 @@ window.Quarto = {
     <span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
   </div>
   <div class="bs-module-grid">
-    <article class="bs-module-card">
+    <a class="bs-module-card bs-module-card--link" href="modules/13-partial-pooling-shrinkage/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M13</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Hierarchical Shrinkage &amp; Partial Pooling</div>
-      <p class="bs-module-desc">Borrowing strength across clinical centers while respecting small-sample uncertainty.</p>
-    </article>
-    <article class="bs-module-card">
+      <div class="bs-module-name">Partial Pooling &amp; Shrinkage</div>
+      <p class="bs-module-desc">The rubber-band model of multi-center data: borrowing strength across hospitals while respecting small-sample uncertainty.</p>
+    </a>
+    <a class="bs-module-card bs-module-card--link" href="modules/14-overfitting-psis-loo-stacking/index.html">
       <div class="bs-module-top">
         <span class="bs-module-code">M14</span>
-        <span class="bs-status bs-status--planned">Planned</span>
+        <span class="bs-status bs-status--live">Live</span>
       </div>
-      <div class="bs-module-name">Model Comparison: WAIC &amp; PSIS-LOO</div>
-      <p class="bs-module-desc">Out-of-sample predictive accuracy, importance-sampling Pareto-k warnings, and model stacking.</p>
-    </article>
+      <div class="bs-module-name">Overfitting, PSIS-LOO &amp; Stacking</div>
+      <p class="bs-module-desc">Out-of-sample predictive accuracy, importance-sampling Pareto-k warnings, and Bayesian model stacking.</p>
+    </a>
     <article class="bs-module-card">
       <div class="bs-module-top">
         <span class="bs-module-code">M15</span>

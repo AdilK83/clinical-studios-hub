@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 14: Overfitting, PSIS-LOO &amp; Stacking · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-pareto-k-outlier-diagnostic-plot" id="toc-stage-1-interactive-pareto-k-outlier-diagnostic-plot" class="nav-link active" data-scroll-target="#stage-1-interactive-pareto-k-outlier-diagnostic-plot">Stage 1 — Interactive Pareto-<code>k</code> &amp; Outlier Diagnostic Plot</a></li>
+  <li><a href="#stage-2-in-sample-vs.-out-of-sample-elpd-model-stacking-explorer" id="toc-stage-2-in-sample-vs.-out-of-sample-elpd-model-stacking-explorer" class="nav-link" data-scroll-target="#stage-2-in-sample-vs.-out-of-sample-elpd-model-stacking-explorer">Stage 2 — In-Sample vs.&nbsp;Out-of-Sample <code>elpd</code> &amp; Model Stacking Explorer</a></li>
+  <li><a href="#stage-3-intuition-first-algebra-exact-derivations" id="toc-stage-3-intuition-first-algebra-exact-derivations" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-exact-derivations">Stage 3 — Intuition-First Algebra &amp; Exact Derivations</a>
+  <ul class="collapse">
+  <li><a href="#in-sample-lppd-vs.-out-of-sample-elpd_loo" id="toc-in-sample-lppd-vs.-out-of-sample-elpd_loo" class="nav-link" data-scroll-target="#in-sample-lppd-vs.-out-of-sample-elpd_loo">3.1 In-Sample <code>lppd</code> vs.&nbsp;Out-of-Sample <code>elpd_loo</code></a></li>
+  <li><a href="#exact-importance-ratio-identity-pareto-smoothed-tail-fitting-k" id="toc-exact-importance-ratio-identity-pareto-smoothed-tail-fitting-k" class="nav-link" data-scroll-target="#exact-importance-ratio-identity-pareto-smoothed-tail-fitting-k">3.2 Exact Importance Ratio Identity &amp; Pareto-Smoothed Tail Fitting (<code>k</code>)</a></li>
+  <li><a href="#meaningful-model-differences-the-2-se-rule-of-thumb" id="toc-meaningful-model-differences-the-2-se-rule-of-thumb" class="nav-link" data-scroll-target="#meaningful-model-differences-the-2-se-rule-of-thumb">3.3 Meaningful Model Differences &amp; the <code>2 × SE</code> Rule of Thumb</a></li>
+  <li><a href="#waic-vs.-psis-loo-vs.-bic-bayes-factors-mathcalm-open-vs.-mathcalm-closed" id="toc-waic-vs.-psis-loo-vs.-bic-bayes-factors-mathcalm-open-vs.-mathcalm-closed" class="nav-link" data-scroll-target="#waic-vs.-psis-loo-vs.-bic-bayes-factors-mathcalm-open-vs.-mathcalm-closed">3.4 WAIC vs.&nbsp;PSIS-LOO vs.&nbsp;BIC / Bayes Factors (<span class="math inline">\mathcal{M}</span>-open vs.&nbsp;<span class="math inline">\mathcal{M}</span>-closed)</a></li>
+  <li><a href="#advanced-fellow-bridge-k-fold-cv-stacking-vs.-pseudo-bma-yao-et-al.-2018" id="toc-advanced-fellow-bridge-k-fold-cv-stacking-vs.-pseudo-bma-yao-et-al.-2018" class="nav-link" data-scroll-target="#advanced-fellow-bridge-k-fold-cv-stacking-vs.-pseudo-bma-yao-et-al.-2018">3.5 Advanced Fellow Bridge: <span class="math inline">K</span>-Fold CV &amp; Stacking vs.&nbsp;Pseudo-BMA (Yao et al.&nbsp;2018)</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-pointwise-log_lik-waic-psis-loo-p_loo-exact-refit-check-on-patient-47" id="toc-lab-4a-pointwise-log_lik-waic-psis-loo-p_loo-exact-refit-check-on-patient-47" class="nav-link" data-scroll-target="#lab-4a-pointwise-log_lik-waic-psis-loo-p_loo-exact-refit-check-on-patient-47">Lab 4A — Pointwise <code>log_lik</code>, WAIC, PSIS-LOO, <code>p_loo</code> &amp; Exact Refit Check on Patient 47</a></li>
+  <li><a href="#lab-4b-break-it-cell-picking-overfitted-m3-by-in-sample-r2-deviance" id="toc-lab-4b-break-it-cell-picking-overfitted-m3-by-in-sample-r2-deviance" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-picking-overfitted-m3-by-in-sample-r2-deviance">Lab 4B — “Break It” Cell: Picking Overfitted <code>M3</code> by In-Sample <span class="math inline">R^2</span> / Deviance</a></li>
+  </ul></li>
+  <li><a href="#stage-5-model-comparison-checklist" id="toc-stage-5-model-comparison-checklist" class="nav-link" data-scroll-target="#stage-5-model-comparison-checklist">Stage 5 — Model-Comparison Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 14: Overfitting, PSIS-LOO &amp; Stacking</h1>
+<p class="subtitle lead">Comparing Models Without Cheating</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track IV · Module 14 · Hierarchy &amp; Decisions</div>
+  <h1 class="bs-hero-title">Overfitting, PSIS-LOO &amp; Stacking: Comparing Models Without Cheating</h1>
+  <p class="bs-hero-lead">
+    Adding more predictors <em>always</em> improves in-sample fit—even when the extra terms are pure noise that wreck future clinical predictions. Here you will see how <strong>PSIS-LOO</strong>, <strong>Pareto-<em>k</em> diagnostics</strong>, and <strong>Bayesian Stacking</strong> measure out-of-sample predictive accuracy honestly from a single posterior fit, catch high-leverage patients before they silently break your score, and combine competing models without forcing a brittle single winner.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> In-Sample Fit / Prior (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Borderline 0.5 ≤ k &lt; 0.7 (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Reliable PSIS k &lt; 0.5 &amp; LOO (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> High-Leverage Alert k ≥ 0.7 (#D55E00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Clinical Anchor Dataset (<code>bayes_m14_psis_loo.csv</code> &amp; <code>bayes_m14_loglik_s1000.csv</code>, Seed 2026):</strong> An ICU sepsis cohort of <strong><span class="math inline">n = 90</span> patients</strong> relates a 48-hour inflammatory recovery biomarker (<code>y_biomarker</code>) to standardized baseline organ dysfunction (<code>severity_z</code>) and standardized age (<code>age_z</code>). The true relationship is <strong>nonlinear (quadratic)</strong> in severity, with <strong>1 genuine influential outlier</strong> at <strong>Patient <code>i = 47</code></strong> (<span class="math inline">+6.0\text{ SD}</span> above the curve due to an occult secondary complication). Four Bayesian models (<span class="math inline">S = 1{,}000</span> posterior draws each) are compared: <strong><code>M1</code></strong> (Parsimonious Linear, 2 predictors), <strong><code>M2</code></strong> (Normal Nonlinear Quadratic), <strong><code>M3</code></strong> (Overfitted High-Degree Polynomial), and <strong><code>M4</code></strong> (Robust Student-<span class="math inline">t_4</span> Nonlinear). Download <a href="../../shared/data/bayes_m14_psis_loo.csv"><code>bayes_m14_psis_loo.csv</code></a> and <a href="../../shared/data/bayes_m14_loglik_s1000.csv"><code>bayes_m14_loglik_s1000.csv</code></a>.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-pareto-k-outlier-diagnostic-plot" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-pareto-k-outlier-diagnostic-plot">Stage 1 — Interactive Pareto-<code>k</code> &amp; Outlier Diagnostic Plot</h2>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Catching High-Leverage Patients</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (The One Patient Who Bends the Whole Diagnosis):</strong> Imagine estimating a ward's recovery curve from 90 ICU patients, and asking <em>"How surprised would my model be by Patient 47 if it had never seen Patient 47?"</em> Under a thin-tailed <strong>Normal</strong> model, one extreme patient pulls the entire curve and variance estimate toward them—so removing them dramatically shifts the posterior. <strong>Pareto-<em>k</em></strong> is an automatic seismograph: when <code>k ≥ 0.7</code>, it warns you that a single patient has too much leverage for fast importance-sampling LOO to trust. Switching to a heavy-tailed <strong>Student-<em>t</em></strong> model lets the model absorb the outlier gracefully, dropping <code>k</code> right back into the safe teal zone.
+</div>
+
+<section class="bs-widget" aria-label="Interactive Pareto-k and Outlier Diagnostic Plot">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Likelihood family toggle">
+      <button type="button" class="bs-btn" id="btn-m14-normal" aria-pressed="true">Normal Model (M2)</button>
+      <button type="button" class="bs-btn" id="btn-m14-student" aria-pressed="false">Student-t Robust Model (M4, ν = 4)</button>
+    </div>
+    <div class="bs-control" style="flex:1;min-width:240px;max-width:420px;">
+      <div class="bs-control-header">
+        <label for="slider-outlier-sd">Patient 47 Outlier Magnitude</label>
+        <span class="bs-control-val" id="val-outlier-sd">+6.0 SD (Benchmark)</span>
+      </div>
+      <input type="range" id="slider-outlier-sd" min="0" max="7" step="0.5" value="6.0">
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-pareto-k" class="bs-canvas-main" aria-label="Scatter plot of Patient Index 1 to 90 versus Pareto-k diagnostic with threshold bands at k=0.5 and k=0.7"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Patient 47 Pareto-k</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-k47">0.916</span>
+      <span class="bs-kpi-sub" id="kpi-k47-sub">Threshold: k &lt; 0.5 safe, ≥ 0.7 bad</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Diagnostic Status</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-status">High Leverage</span>
+      <span class="bs-kpi-sub" id="kpi-status-sub">PSIS-LOO unreliable for Patient 47</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Patients with k ≥ 0.7</span>
+      <span class="bs-kpi-value" id="kpi-nbad">1 / 90</span>
+      <span class="bs-kpi-sub" id="kpi-nbad-sub">0 borderline (0.5 ≤ k &lt; 0.7)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Model PSIS-LOO elpd</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-elpd">-107.82</span>
+      <span class="bs-kpi-sub" id="kpi-elpd-sub">Higher (less negative) = better</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Recommended Action</span>
+      <span class="bs-kpi-value" id="kpi-action" style="font-size:0.92rem;">Switch to Student-t</span>
+      <span class="bs-kpi-sub" id="kpi-action-sub">Or refit exact LOO for i = 47</span>
+    </div>
+  </div>
+</section>
+<p><strong>What to notice as you drag the slider and toggle models:</strong></p>
+<ol type="1">
+<li><strong>At <code>0.0</code> to <code>3.5 SD</code>:</strong> Patient <code>47</code> behaves like a typical ICU patient. Under <strong><code>Normal Model (M2)</code></strong>, every point sits safely in the <strong>teal zone (<code>k &lt; 0.5</code>)</strong>, and <code>M2</code> even edges out <code>M4</code> slightly (<code>elpd = -90.67</code> vs.&nbsp;<code>-94.51</code> at <code>0 SD</code>) because the true noise is Gaussian when no outlier is present.</li>
+<li><strong>At <code>4.0</code> to <code>4.5 SD</code>:</strong> Under <strong><code>M2</code></strong>, Patient <code>47</code> crosses into the <strong>amber borderline zone (<code>0.5 &lt;= k &lt; 0.7</code>)</strong>—your early warning that the Normal tail is straining.</li>
+<li><strong>At <code>5.0</code> to <code>7.0 SD</code> (benchmark <code>+6.0 SD</code>):</strong> Under <strong><code>M2</code></strong>, Patient <code>47</code> rockets past <strong><code>k = 0.7</code></strong> into the <strong>vermilion danger zone (<code>k = 0.916</code> at benchmark, <code>1.07</code> at peak)</strong>. Now click <strong><code>Student-t Robust Model (M4)</code></strong>: that single vermilion dot drops immediately back into the <strong>teal zone (<code>k = 0.132</code>)</strong>, and <code>elpd_loo</code> jumps by <code>+7.06</code> log-units!</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-in-sample-vs.-out-of-sample-elpd-model-stacking-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-in-sample-vs.-out-of-sample-elpd-model-stacking-explorer">Stage 2 — In-Sample vs.&nbsp;Out-of-Sample <code>elpd</code> &amp; Model Stacking Explorer</h2>
+<span class="bs-stage-label">Stage 2 · Overfitting Trap &amp; Honest Model Averaging</span>
+<p>If you judge models by <strong>in-sample fit</strong> (<code>lppd</code> or <span class="math inline">R^2</span>), the overfitted high-degree polynomial <strong><code>M3</code></strong> looks like a triumph (<code>R² = 0.882</code>, <code>lppd = -93.86</code>—the highest of all four models!). Yet when evaluated out-of-sample via <strong>PSIS-LOO</strong>, <code>M3</code> <strong>crashes sharply</strong> to <code>elpd_loo = -112.07</code> (with effective parameters <code>p_loo = 18.21</code> exceeding its actual parameter count <code>15</code> and <strong>4 patients</strong> stuck at <code>k &gt;= 0.7</code>).</p>
+<p>Meanwhile, compare the top two reasonable models: <strong><code>M4</code> (Student-<span class="math inline">t</span>)</strong> vs.&nbsp;<strong><code>M2</code> (Normal)</strong>. Their difference is <span class="math inline">\Delta\text{elpd} = -7.06 \pm 8.60</span>—less than <span class="math inline">1\text{ SE}</span>! Rather than forcing a brittle <strong>“winner-take-all”</strong> choice, <strong>Bayesian Stacking</strong> assigns weights summing to <code>1.0</code> across all candidate models to maximize out-of-sample predictive accuracy.</p>
+<section class="bs-widget" aria-label="In-Sample vs PSIS-LOO and Bayesian Stacking Explorer">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Stacking comparison mode">
+      <button type="button" class="bs-btn" id="btn-mode-stacking" aria-pressed="true">Bayesian Stacking (Optimal Mix)</button>
+      <button type="button" class="bs-btn" id="btn-mode-winner" aria-pressed="false">Brittle Winner-Take-All (100% M4)</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-mode-insample" aria-pressed="false">Naive In-Sample R² Pick (100% M3)</button>
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">In-Sample lppd vs. Out-of-Sample PSIS-LOO elpd</span>
+        <span class="bs-panel-tag">Higher (less negative) = better</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-elpd-bars" class="bs-canvas-dual" aria-label="Grouped bar chart comparing in-sample lppd and out-of-sample PSIS-LOO elpd across M1, M2, M3, M4"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Δelpd ± SE (vs. M4) &amp; Stacking Weights</span>
+        <span class="bs-panel-tag" id="stack-panel-tag">2 × SE rule + convex simplex</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-stacking" class="bs-canvas-dual" aria-label="Delta elpd with standard error intervals and Bayesian stacking weight bars across M1, M2, M3, M4"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite" style="margin-top:0.85rem;">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Active Strategy</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-strat-name" style="font-size:0.95rem;">Bayesian Stacking</span>
+      <span class="bs-kpi-sub" id="kpi-strat-weights">w = [0.0%, 35.3%, 5.0%, 59.7%]</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Combined Out-of-Sample elpd</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-strat-elpd">-100.28</span>
+      <span class="bs-kpi-sub" id="kpi-strat-gain">+0.48 over single best model (M4)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Overfitting Penalty (p<sub>loo</sub>)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-ploo-m3">M3: 18.21</span>
+      <span class="bs-kpi-sub">Exceeds 15 actual parameters!</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">M2 vs. M4 Separation</span>
+      <span class="bs-kpi-value" id="kpi-m2m4">-7.06 ± 8.60</span>
+      <span class="bs-kpi-sub">|Δelpd| &lt; 2 SE → don't force 1 winner</span>
+    </div>
+  </div>
+
+  <div class="bs-table-wrap" style="margin-top:1rem;">
+    
+<table class="bs-table caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">Structure</th>
+<th data-quarto-table-cell-role="th">In-Sample R²</th>
+<th data-quarto-table-cell-role="th">In-Sample lppd</th>
+<th data-quarto-table-cell-role="th">PSIS-LOO elpd (SE)</th>
+<th data-quarto-table-cell-role="th">Δelpd ± SE</th>
+<th data-quarto-table-cell-role="th">p<sub>loo</sub> (Params)</th>
+<th data-quarto-table-cell-role="th">k<sub>47</sub> (k ≥ 0.7)</th>
+<th data-quarto-table-cell-role="th">Stacking w</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>M1</strong></td>
+<td>Linear (2 predictors)</td>
+<td>0.749</td>
+<td>−126.78</td>
+<td>−131.47 (7.98)</td>
+<td>−30.71 ± 6.02</td>
+<td>4.69 (4)</td>
+<td>0.356 (0)</td>
+<td>0.0%</td>
+</tr>
+<tr class="even">
+<td><strong>M2</strong></td>
+<td>Normal Nonlinear</td>
+<td>0.860</td>
+<td>−100.00</td>
+<td>−107.82 (14.84)</td>
+<td>−7.06 ± 8.60</td>
+<td>7.82 (5)</td>
+<td><strong>0.916 (1)</strong></td>
+<td><strong>35.3%</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>M3</strong></td>
+<td>Overfitted High-Deg Poly</td>
+<td><strong>0.882</strong></td>
+<td><strong>−93.86</strong></td>
+<td><strong>−112.07 (14.31)</strong></td>
+<td>−11.32 ± 8.46</td>
+<td><strong>18.21 (15)</strong></td>
+<td><strong>0.863 (4)</strong></td>
+<td>5.0%</td>
+</tr>
+<tr class="even">
+<td><strong>M4</strong></td>
+<td>Student-<em>t</em><sub>4</sub> Nonlinear</td>
+<td>0.859</td>
+<td>−95.73</td>
+<td><strong>−100.76 (8.32)</strong></td>
+<td><strong>0.00 ± 0.00</strong></td>
+<td>5.03 (5)</td>
+<td><strong>0.132 (0)</strong></td>
+<td><strong>59.7%</strong></td>
+</tr>
+</tbody>
+</table>
+
+  </div>
+</section>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra-exact-derivations" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-exact-derivations">Stage 3 — Intuition-First Algebra &amp; Exact Derivations</h2>
+<span class="bs-stage-label">Stage 3 · Exact Foundations · From Pointwise Log-Likelihood to Stacking</span>
+<section id="in-sample-lppd-vs.-out-of-sample-elpd_loo" class="level3">
+<h3 class="anchored" data-anchor-id="in-sample-lppd-vs.-out-of-sample-elpd_loo">3.1 In-Sample <code>lppd</code> vs.&nbsp;Out-of-Sample <code>elpd_loo</code></h3>
+<p><em>One-sentence intuition:</em> Measuring a model’s log-likelihood on the same patients used to fit it is like grading students on an exam whose answer key they already memorized; <strong>leave-one-out predictive density</strong> grades each patient using a model trained strictly on the <em>other</em> <span class="math inline">n - 1</span> patients.</p>
+<p>Given <span class="math inline">S</span> posterior draws <span class="math inline">\{\theta^{(1)}, \dots, \theta^{(S)}\}</span> from <span class="math inline">p(\theta \mid y)</span>, we first form the <span class="math inline">S \times n</span> <strong>pointwise log-likelihood matrix</strong> <span class="math inline">\ell_{s,i} = \log p(y_i \mid \theta^{(s)})</span>. The <strong>in-sample log pointwise predictive density</strong> (<code>lppd</code>) averages the likelihood over posterior draws before taking logs:</p>
+<p><span class="math display">\widehat{\text{lppd}} \;=\; \sum_{i=1}^{n} \log \left(\frac{1}{S} \sum_{s=1}^{S} p(y_i \mid \theta^{(s)})\right) \;=\; \sum_{i=1}^{n} \left(\operatorname{logSumExp}_{s=1}^{S}(\ell_{s,i}) - \log S\right)</span></p>
+<p>Because every extra parameter gives the curve more flexibility to hug the training observations <span class="math inline">y_1, \dots, y_n</span>, <span class="math inline">\widehat{\text{lppd}}</span> rises monotonically as complexity increases (<code>M1: -126.78</code> <span class="math inline">\to</span> <code>M2: -100.00</code> <span class="math inline">\to</span> <code>M3: -93.86</code>). What we actually care about is the <strong>expected log pointwise predictive density</strong> for <em>new</em> patients, estimated via <strong>exact Leave-One-Out Cross-Validation (<code>elpd_loo</code>)</strong>:</p>
+<p><span class="math display">\text{elpd}_{\text{loo}} \;=\; \sum_{i=1}^{n} \log p(y_i \mid y_{-i}) \;=\; \sum_{i=1}^{n} \log \int p(y_i \mid \theta)\, p(\theta \mid y_{-i})\, d\theta</span></p>
+<p>The gap between in-sample fit and out-of-sample LOO is the <strong>effective number of parameters (<code>p_loo</code>)</strong>:</p>
+<p><span class="math display">p_{\text{loo}} \;=\; \widehat{\text{lppd}} - \widehat{\text{elpd}}_{\text{loo}}</span></p>
+<p>When a model is well-specified and regularized, <span class="math inline">p_{\text{loo}} \approx p</span> (e.g., <code>M4</code> has <span class="math inline">p_{\text{loo}} = 5.03</span> for 5 parameters). When <strong><code>p_loo</code> exceeds the actual parameter count</strong>—as in <code>M2</code> (<span class="math inline">7.82 &gt; 5</span>) or <code>M3</code> (<span class="math inline">18.21 &gt; 15</span>)—it is a red flag that either outliers are distorting the posterior or the model is severely misspecified/overfitted.</p>
+</section>
+<section id="exact-importance-ratio-identity-pareto-smoothed-tail-fitting-k" class="level3">
+<h3 class="anchored" data-anchor-id="exact-importance-ratio-identity-pareto-smoothed-tail-fitting-k">3.2 Exact Importance Ratio Identity &amp; Pareto-Smoothed Tail Fitting (<code>k</code>)</h3>
+<p><em>One-sentence intuition:</em> Refitting a full MCMC model <span class="math inline">n = 90</span> (or <span class="math inline">n = 5{,}000</span>) times is prohibitively slow, so PSIS-LOO reuses your single posterior fit by <strong>reweighting</strong> each draw according to how unlikely patient <span class="math inline">i</span> was under that draw—and uses extreme-value theory to tell you when that shortcut can be trusted.</p>
+<p>Assuming conditionally independent observations <span class="math inline">p(y \mid \theta) = \prod_{j=1}^n p(y_j \mid \theta)</span>, Bayes’ theorem gives the exact ratio between the leave-one-out posterior <span class="math inline">p(\theta \mid y_{-i})</span> and the full-data posterior <span class="math inline">p(\theta \mid y)</span>:</p>
+<p><span class="math display">\frac{p(\theta \mid y_{-i})}{p(\theta \mid y)} \;=\; \frac{p(\theta) \prod_{j \ne i} p(y_j \mid \theta) / p(y_{-i})}{p(\theta) \prod_{j=1}^{n} p(y_j \mid \theta) / p(y)} \;\propto\; \frac{1}{p(y_i \mid \theta)}</span></p>
+<p>Therefore, the <strong>raw importance weight</strong> for draw <span class="math inline">s</span> when holding out patient <span class="math inline">i</span> is simply:</p>
+<p><span class="math display">r_i^{(s)} \;=\; \frac{1}{p(y_i \mid \theta^{(s)})} \;=\; \exp(-\ell_{s,i})</span></p>
+<p><strong>The Catch (Infinite Variance):</strong> If patient <span class="math inline">i</span> is an outlier (like Patient <code>47</code> under Normal <code>M2</code>), then for a few draws where <span class="math inline">\mu_{47}^{(s)}</span> is far from <span class="math inline">y_{47}</span>, <span class="math inline">p(y_{47} \mid \theta^{(s)})</span> is microscopic—so <span class="math inline">r_{47}^{(s)}</span> explodes by orders of magnitude and one single draw dominates the sum.</p>
+<p><strong>Vehtari, Gelman &amp; Gabry (2017) PSIS Solution:</strong> Take the <span class="math inline">M = \min(\lceil 0.2 S \rceil, \lceil 3\sqrt{S} \rceil)</span> largest raw importance weights for patient <span class="math inline">i</span> and fit a <strong>Generalized Pareto Distribution (GPD)</strong> with shape parameter <span class="math inline">\hat{k}_i</span> to their tail exceedances above threshold <span class="math inline">u</span>. Replacing the noisy raw tail weights with the expected GPD order statistics gives smoothed weights <span class="math inline">w_i^{(s)}</span> and the PSIS-LOO estimate:</p>
+<p><span class="math display">\widehat{\text{elpd}}_{\text{psis-loo}, i} \;=\; \log \left(\frac{\sum_{s=1}^{S} w_i^{(s)} p(y_i \mid \theta^{(s)})}{\sum_{s=1}^{S} w_i^{(s)}}\right)</span></p>
+<p>Crucially, the fitted shape parameter <span class="math inline">\hat{k}_i</span> determines how many finite moments the importance ratio distribution possesses (variance is finite only if <span class="math inline">k &lt; 0.5</span>, and the mean exists only if <span class="math inline">k &lt; 1</span>):</p>
+<ul>
+<li><strong><code>k &lt; 0.5</code> (Teal):</strong> Finite variance; PSIS-LOO is fast and accurate (e.g., <code>M4</code> Patient <code>47</code>: <span class="math inline">k = 0.132</span>, PSIS = <code>-6.731</code> vs.&nbsp;exact refit = <code>-6.744</code>).</li>
+<li><strong><code>0.5 &lt;= k &lt; 0.7</code> (Amber):</strong> Infinite variance, finite mean; PSIS still converges slowly—inspect the observation carefully.</li>
+<li><strong><code>k &gt;= 0.7</code> (Vermilion):</strong> Unreliable importance weighting! PSIS-LOO can be <strong>optimistically biased</strong> (e.g., <code>M3</code> Patient <code>47</code>: <span class="math inline">k = 0.863</span>, PSIS = <code>-14.287</code> vs.&nbsp;exact refit = <code>-15.909</code>, an error of <code>+1.62</code> log-units!). You must either <strong>refit exact LOO</strong> for that observation or <strong>improve the model</strong> (e.g., Student-<span class="math inline">t</span> likelihood).</li>
+</ul>
+</section>
+<section id="meaningful-model-differences-the-2-se-rule-of-thumb" class="level3">
+<h3 class="anchored" data-anchor-id="meaningful-model-differences-the-2-se-rule-of-thumb">3.3 Meaningful Model Differences &amp; the <code>2 × SE</code> Rule of Thumb</h3>
+<p><em>One-sentence intuition:</em> Always compare two models <strong>patient-by-patient</strong> so shared cohort difficulty cancels out, and never declare a “winner” if the difference is smaller than twice its paired standard error.</p>
+<p>Because models <span class="math inline">A</span> and <span class="math inline">B</span> are evaluated on the exact same <span class="math inline">n</span> patients, their pointwise differences <span class="math inline">d_i = \widehat{\text{elpd}}_{\text{loo}, i}^{(A)} - \widehat{\text{elpd}}_{\text{loo}, i}^{(B)}</span> are paired:</p>
+<p><span class="math display">\Delta \widehat{\text{elpd}} \;=\; \sum_{i=1}^{n} d_i, \qquad \text{SE}(\Delta \widehat{\text{elpd}}) \;=\; \sqrt{n \cdot \frac{1}{n - 1} \sum_{i=1}^{n} \bigl(d_i - \bar{d}\bigr)^2}</span></p>
+<ul>
+<li><strong>Rule of thumb:</strong> Treat a difference as strong predictive evidence only when <span class="math inline">|\Delta \widehat{\text{elpd}}| &gt; 2 \cdot \text{SE}(\Delta \widehat{\text{elpd}})</span> (and ideally <span class="math inline">&gt; 4</span> log-units with <span class="math inline">n</span> not tiny; Sivula et al.&nbsp;2020).</li>
+<li>In our ICU dataset: <code>M4</code> decisively beats underfitted <code>M1</code> (<span class="math inline">\Delta = -30.71 \pm 6.02</span>, <span class="math inline">5.1\text{ SE}</span>), whereas <code>M4</code> vs.&nbsp;<code>M2</code> is only <span class="math inline">\Delta = -7.06 \pm 8.60</span> (<span class="math inline">0.8\text{ SE}</span>)—too close to discard <code>M2</code> completely!</li>
+</ul>
+</section>
+<section id="waic-vs.-psis-loo-vs.-bic-bayes-factors-mathcalm-open-vs.-mathcalm-closed" class="level3">
+<h3 class="anchored" data-anchor-id="waic-vs.-psis-loo-vs.-bic-bayes-factors-mathcalm-open-vs.-mathcalm-closed">3.4 WAIC vs.&nbsp;PSIS-LOO vs.&nbsp;BIC / Bayes Factors (<span class="math inline">\mathcal{M}</span>-open vs.&nbsp;<span class="math inline">\mathcal{M}</span>-closed)</h3>
+<p><em>One-sentence intuition:</em> <strong>PSIS-LOO and WAIC</strong> ask <em>“Which model predicts new patients best?”</em> (robust even when all models are approximations), whereas <strong>Bayes Factors and BIC</strong> ask <em>“Which model is the exact true universe?”</em>—and break catastrophically under vague priors.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Worldview</th>
+<th>Formula / Mechanism</th>
+<th>Prior Sensitivity</th>
+<th>Built-in Diagnostic?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PSIS-LOO</strong></td>
+<td><span class="math inline">\mathcal{M}</span>-open (all models are approximations)</td>
+<td>Importance-weighted LOO predictive density <span class="math inline">\sum_i \log p(y_i \mid y_{-i})</span></td>
+<td><strong>Low</strong> (depends on posterior, not empty prior space)</td>
+<td><strong>Yes</strong> — pointwise Pareto-<span class="math inline">\hat{k}_i</span></td>
+</tr>
+<tr class="even">
+<td><strong>WAIC</strong></td>
+<td><span class="math inline">\mathcal{M}</span>-open</td>
+<td><span class="math inline">\widehat{\text{lppd}} - \sum_i \text{Var}_s(\ell_{s,i})</span> (asymptotic approx. to LOO)</td>
+<td><strong>Low</strong></td>
+<td>Weak (<code>p_waic_i &gt; 0.4</code> flags trouble, less sharp than <span class="math inline">k</span>)</td>
+</tr>
+<tr class="odd">
+<td><strong>BIC / Bayes Factor</strong></td>
+<td><span class="math inline">\mathcal{M}</span>-closed (assumes one candidate is literally true)</td>
+<td>Marginal likelihood <span class="math inline">p(y \mid M_k) = \int p(y \mid \theta) p(\theta \mid M_k)\, d\theta</span></td>
+<td><strong>Extreme!</strong> Widening a vague prior <span class="math inline">\mathcal{N}(0, 100)</span> to <span class="math inline">\mathcal{N}(0, 1000)</span> slashes BF by <span class="math inline">10\times</span> per parameter (<em>Lindley’s paradox</em>) even when the posterior barely moves!</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="advanced-fellow-bridge-k-fold-cv-stacking-vs.-pseudo-bma-yao-et-al.-2018" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge-k-fold-cv-stacking-vs.-pseudo-bma-yao-et-al.-2018">3.5 Advanced Fellow Bridge: <span class="math inline">K</span>-Fold CV &amp; Stacking vs.&nbsp;Pseudo-BMA (Yao et al.&nbsp;2018)</h3>
+<p><em>One-sentence intuition:</em> When many patients trigger <code>k &gt;= 0.7</code>, drop importance sampling for <strong><span class="math inline">K</span>-fold CV</strong>; and when several models compete closely, <strong>Stacking</strong> beats Pseudo-BMA because it rewards <em>complementary</em> models rather than splitting weight among identical clones.</p>
+<ul>
+<li><strong>When <code>k &gt;= 0.7</code> hits multiple observations:</strong> Refitting 1–3 observations (<code>reloo</code>) is fast. If <span class="math inline">&gt; 5</span>–<span class="math inline">10</span> observations have <span class="math inline">k \ge 0.7</span> (common in hierarchical random-effects models with small groups or overparameterized models like <code>M3</code>), switch to <strong>10-fold cross-validation</strong>: partition the <span class="math inline">n</span> patients into <span class="math inline">K = 10</span> folds, refit the model 10 times, and evaluate held-out log-densities exactly.</li>
+<li><strong>Bayesian Stacking (Yao et al.&nbsp;2018):</strong> Instead of picking one model or using exponential Akaike/Pseudo-BMA weights <span class="math inline">w_k^{\text{BMA}} \propto \exp(\widehat{\text{elpd}}_k)</span>, Stacking finds the simplex weights <span class="math inline">\mathbf{w} = (w_1, \dots, w_K)</span> (<span class="math inline">w_k \ge 0, \sum_k w_k = 1</span>) that directly maximize the leave-one-out log predictive score of the <strong>mixture distribution</strong>:</li>
+</ul>
+<p><span class="math display">\hat{\mathbf{w}}_{\text{stack}} \;=\; \arg\max_{\mathbf{w} \in \Delta^{K-1}} \sum_{i=1}^{n} \log \left(\sum_{k=1}^{K} w_k \, \hat{p}_k(y_i \mid y_{-i})\right)</span></p>
+<p>Notice why Stacking shines in our dataset: <strong><code>M4</code> (59.7%)</strong> guards against extreme outliers like Patient <code>47</code>, while <strong><code>M2</code> (35.3%)</strong> has slightly sharper Normal peaks for typical patients. Together, the stacked predictive distribution achieves <code>elpd = -100.28</code>—beating <em>every</em> single model alone!</p>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-label">Stage 4 · Transparent PSIS-LOO, Exact Refit &amp; Break-It Lab</span>
+<section id="lab-4a-pointwise-log_lik-waic-psis-loo-p_loo-exact-refit-check-on-patient-47" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-pointwise-log_lik-waic-psis-loo-p_loo-exact-refit-check-on-patient-47">Lab 4A — Pointwise <code>log_lik</code>, WAIC, PSIS-LOO, <code>p_loo</code> &amp; Exact Refit Check on Patient 47</h3>
+<p>Load the pre-computed <code>S = 1,000</code> pointwise log-likelihood matrices (<code>bayes_m14_loglik_s1000.csv</code>) and benchmark table (<code>bayes_m14_psis_loo.csv</code>) to compute <strong>in-sample <code>lppd</code></strong>, <strong>WAIC</strong>, <strong>raw importance weights</strong>, <strong>PSIS-LOO</strong>, <strong><code>p_loo</code></strong>, and verify against <strong>exact brute-force leave-one-out refitting</strong> for outlier Patient <code>47</code>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load benchmark &amp; S = 1000 pointwise log-likelihood matrices (Seed 2026)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m14_psis_loo.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ll_all <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m14_loglik_s1000.csv"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>logsumexp <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">max</span>(x)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  m <span class="sc">+</span> <span class="fu">log</span>(<span class="fu">sum</span>(<span class="fu">exp</span>(x <span class="sc">-</span> m)))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute lppd, WAIC, raw IS-LOO, and compare against pre-verified PSIS-LOO</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>summarize_model <span class="ot">&lt;-</span> <span class="cf">function</span>(m_name) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  sub_ll <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(ll_all[ll_all<span class="sc">$</span>model <span class="sc">==</span> m_name, <span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">nrow</span>(sub_ll); n <span class="ot">&lt;-</span> <span class="fu">ncol</span>(sub_ll)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 1. In-sample lppd &amp; WAIC</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  lppd_i   <span class="ot">&lt;-</span> <span class="fu">apply</span>(sub_ll, <span class="dv">2</span>, <span class="cf">function</span>(col) <span class="fu">logsumexp</span>(col) <span class="sc">-</span> <span class="fu">log</span>(S))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  p_waic_i <span class="ot">&lt;-</span> <span class="fu">apply</span>(sub_ll, <span class="dv">2</span>, var)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  waic_elpd <span class="ot">&lt;-</span> <span class="fu">sum</span>(lppd_i <span class="sc">-</span> p_waic_i)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 2. Raw importance-sampling LOO (unsmoothed: log w_s = -ll_s)</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  raw_is_i <span class="ot">&lt;-</span> <span class="fu">apply</span>(sub_ll, <span class="dv">2</span>, <span class="cf">function</span>(col) {</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    lw <span class="ot">&lt;-</span> <span class="sc">-</span>col <span class="sc">-</span> <span class="fu">max</span>(<span class="sc">-</span>col)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">logsumexp</span>(lw <span class="sc">+</span> col) <span class="sc">-</span> <span class="fu">logsumexp</span>(lw)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 3. PSIS-LOO &amp; Pareto-k from verified benchmark</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  ml <span class="ot">&lt;-</span> <span class="fu">tolower</span>(m_name)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  psis_i <span class="ot">&lt;-</span> df[[<span class="fu">paste0</span>(<span class="st">"elpd_loo_"</span>, ml)]]</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  k_vals <span class="ot">&lt;-</span> df[[<span class="fu">paste0</span>(<span class="st">"pareto_k_"</span>, ml)]]</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  p_loo  <span class="ot">&lt;-</span> <span class="fu">sum</span>(lppd_i <span class="sc">-</span> psis_i)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"%s | lppd = %7.2f | WAIC = %7.2f | PSIS-LOO = %7.2f | p_loo = %5.2f | k_47 = %.3f | raw_IS_47 = %.3f vs PSIS_47 = %.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>              m_name, <span class="fu">sum</span>(lppd_i), waic_elpd, <span class="fu">sum</span>(psis_i), p_loo,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>              k_vals[<span class="dv">47</span>], raw_is_i[<span class="dv">47</span>], psis_i[<span class="dv">47</span>]))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (m <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"M1"</span>, <span class="st">"M2"</span>, <span class="st">"M3"</span>, <span class="st">"M4"</span>)) <span class="fu">summarize_model</span>(m)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Brute-force exact LOO refit for Patient 47 under Normal M2 (conjugate)</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>df_minus47 <span class="ot">&lt;-</span> df[<span class="sc">-</span><span class="dv">47</span>, ]</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>X_sub <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, df_minus47<span class="sc">$</span>severity_z, df_minus47<span class="sc">$</span>severity_z<span class="sc">^</span><span class="dv">2</span>, df_minus47<span class="sc">$</span>age_z)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>y_sub <span class="ot">&lt;-</span> df_minus47<span class="sc">$</span>y_biomarker</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>x47   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, df<span class="sc">$</span>severity_z[<span class="dv">47</span>], df<span class="sc">$</span>severity_z[<span class="dv">47</span>]<span class="sc">^</span><span class="dv">2</span>, df<span class="sc">$</span>age_z[<span class="dv">47</span>])</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>y47   <span class="ot">&lt;-</span> df<span class="sc">$</span>y_biomarker[<span class="dv">47</span>]</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>XtX_inv <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(X_sub) <span class="sc">+</span> <span class="fu">diag</span>(<span class="fl">0.1</span>, <span class="dv">4</span>))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>m_post  <span class="ot">&lt;-</span> XtX_inv <span class="sc">%*%</span> <span class="fu">crossprod</span>(X_sub, y_sub)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>a_post  <span class="ot">&lt;-</span> <span class="fl">2.0</span> <span class="sc">+</span> <span class="fu">nrow</span>(X_sub) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>b_post  <span class="ot">&lt;-</span> <span class="fl">1.0</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> (<span class="fu">sum</span>(y_sub<span class="sc">^</span><span class="dv">2</span>) <span class="sc">-</span> <span class="fu">sum</span>(m_post <span class="sc">*</span> <span class="fu">crossprod</span>(X_sub, y_sub)))</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(XtX_inv))</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>ll_exact_47 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(S)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> <span class="fu">seq_len</span>(S)) {</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  sig <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">rgamma</span>(<span class="dv">1</span>, <span class="at">shape =</span> a_post, <span class="at">rate =</span> b_post))</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  beta <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(m_post <span class="sc">+</span> sig <span class="sc">*</span> (L <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="dv">4</span>)))</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  ll_exact_47[s] <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(y47, <span class="at">mean =</span> <span class="fu">sum</span>(x47 <span class="sc">*</span> beta), <span class="at">sd =</span> sig, <span class="at">log =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>exact_loo_47 <span class="ot">&lt;-</span> <span class="fu">logsumexp</span>(ll_exact_47) <span class="sc">-</span> <span class="fu">log</span>(S)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Patient 47 (M2 Normal, k = %.3f): PSIS = %.3f vs Exact Refit LOO = %.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>            df<span class="sc">$</span>pareto_k_m2[<span class="dv">47</span>], df<span class="sc">$</span>elpd_loo_m2[<span class="dv">47</span>], exact_loo_47))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.special <span class="im">import</span> logsumexp</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Load benchmark &amp; S = 1000 pointwise log-likelihood matrices (Seed 2026)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m14_psis_loo.csv"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>ll_all <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m14_loglik_s1000.csv"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> [<span class="st">"M1"</span>, <span class="st">"M2"</span>, <span class="st">"M3"</span>, <span class="st">"M4"</span>]:</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> ll_all[ll_all[<span class="st">"model"</span>] <span class="op">==</span> m].iloc[:, <span class="dv">2</span>:].to_numpy()</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    S, n <span class="op">=</span> sub.shape</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. In-sample lppd &amp; WAIC</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    lppd_i <span class="op">=</span> logsumexp(sub, axis<span class="op">=</span><span class="dv">0</span>) <span class="op">-</span> np.log(S)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    p_waic_i <span class="op">=</span> sub.var(axis<span class="op">=</span><span class="dv">0</span>, ddof<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    waic_elpd <span class="op">=</span> (lppd_i <span class="op">-</span> p_waic_i).<span class="bu">sum</span>()</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Raw importance-sampling LOO (unsmoothed: log w_s = -ll_s)</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    lw <span class="op">=</span> <span class="op">-</span>sub <span class="op">-</span> (<span class="op">-</span>sub).<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">0</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    raw_is_i <span class="op">=</span> logsumexp(lw <span class="op">+</span> sub, axis<span class="op">=</span><span class="dv">0</span>) <span class="op">-</span> logsumexp(lw, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. PSIS-LOO &amp; Pareto-k from verified benchmark</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ml <span class="op">=</span> m.lower()</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    psis_i <span class="op">=</span> df[<span class="ss">f"elpd_loo_</span><span class="sc">{</span>ml<span class="sc">}</span><span class="ss">"</span>].to_numpy()</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    k_vals <span class="op">=</span> df[<span class="ss">f"pareto_k_</span><span class="sc">{</span>ml<span class="sc">}</span><span class="ss">"</span>].to_numpy()</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    p_loo <span class="op">=</span> (lppd_i <span class="op">-</span> psis_i).<span class="bu">sum</span>()</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss"> | lppd = </span><span class="sc">{</span>lppd_i<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:7.2f}</span><span class="ss"> | WAIC = </span><span class="sc">{</span>waic_elpd<span class="sc">:7.2f}</span><span class="ss"> | "</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"PSIS-LOO = </span><span class="sc">{</span>psis_i<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:7.2f}</span><span class="ss"> | p_loo = </span><span class="sc">{</span>p_loo<span class="sc">:5.2f}</span><span class="ss"> | "</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"k_47 = </span><span class="sc">{</span>k_vals[<span class="dv">46</span>]<span class="sc">:.3f}</span><span class="ss"> | raw_IS_47 = </span><span class="sc">{</span>raw_is_i[<span class="dv">46</span>]<span class="sc">:.3f}</span><span class="ss"> vs PSIS_47 = </span><span class="sc">{</span>psis_i[<span class="dv">46</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Brute-force exact LOO refit for Patient 47 under Normal M2 (conjugate)</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>sub_df <span class="op">=</span> df.drop(index<span class="op">=</span><span class="dv">46</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>X_sub <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(sub_df)), sub_df[<span class="st">"severity_z"</span>],</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>                         sub_df[<span class="st">"severity_z"</span>]<span class="op">**</span><span class="dv">2</span>, sub_df[<span class="st">"age_z"</span>]])</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>y_sub <span class="op">=</span> sub_df[<span class="st">"y_biomarker"</span>].to_numpy()</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>x47 <span class="op">=</span> np.array([<span class="fl">1.0</span>, df.loc[<span class="dv">46</span>, <span class="st">"severity_z"</span>], df.loc[<span class="dv">46</span>, <span class="st">"severity_z"</span>]<span class="op">**</span><span class="dv">2</span>, df.loc[<span class="dv">46</span>, <span class="st">"age_z"</span>]])</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>y47 <span class="op">=</span> df.loc[<span class="dv">46</span>, <span class="st">"y_biomarker"</span>]</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>V_post <span class="op">=</span> np.linalg.inv(X_sub.T <span class="op">@</span> X_sub <span class="op">+</span> <span class="fl">0.1</span> <span class="op">*</span> np.eye(<span class="dv">4</span>))</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>m_post <span class="op">=</span> V_post <span class="op">@</span> (X_sub.T <span class="op">@</span> y_sub)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>a_post <span class="op">=</span> <span class="fl">2.0</span> <span class="op">+</span> <span class="bu">len</span>(y_sub) <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>b_post <span class="op">=</span> <span class="fl">1.0</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> (y_sub <span class="op">@</span> y_sub <span class="op">-</span> m_post <span class="op">@</span> (X_sub.T <span class="op">@</span> y_sub))</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>sigmas <span class="op">=</span> np.sqrt(<span class="fl">1.0</span> <span class="op">/</span> rng.gamma(a_post, <span class="fl">1.0</span> <span class="op">/</span> b_post, size<span class="op">=</span><span class="dv">1000</span>))</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> np.linalg.cholesky(V_post)</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>betas <span class="op">=</span> m_post <span class="op">+</span> sigmas[:, <span class="va">None</span>] <span class="op">*</span> (rng.standard_normal((<span class="dv">1000</span>, <span class="dv">4</span>)) <span class="op">@</span> L.T)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>ll_exact_47 <span class="op">=</span> norm.logpdf(y47, loc<span class="op">=</span>betas <span class="op">@</span> x47, scale<span class="op">=</span>sigmas)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>exact_loo_47 <span class="op">=</span> logsumexp(ll_exact_47) <span class="op">-</span> np.log(<span class="dv">1000</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Patient 47 (M2 Normal, k = </span><span class="sc">{</span>df<span class="sc">.</span>loc[<span class="dv">46</span>, <span class="st">'pareto_k_m2'</span>]<span class="sc">:.3f}</span><span class="ss">): "</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"PSIS = </span><span class="sc">{</span>df<span class="sc">.</span>loc[<span class="dv">46</span>, <span class="st">'elpd_loo_m2'</span>]<span class="sc">:.3f}</span><span class="ss"> vs Exact Refit LOO = </span><span class="sc">{</span>exact_loo_47<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-picking-overfitted-m3-by-in-sample-r2-deviance" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-picking-overfitted-m3-by-in-sample-r2-deviance">Lab 4B — “Break It” Cell: Picking Overfitted <code>M3</code> by In-Sample <span class="math inline">R^2</span> / Deviance</h3>
+<p>Watch what happens when an analyst selects the overfitted polynomial <strong><code>M3</code></strong> because it achieves the lowest in-sample deviance (<code>-2 * lppd = 187.72</code>) and highest <code>R² = 0.882</code>: <code>p_loo</code> spikes to <strong><code>18.21</code></strong> (exceeding its 15 parameters!), <strong>4 patients</strong> break <code>k &gt;= 0.7</code>, and out-of-sample <code>elpd_loo</code> <strong>collapses</strong> to <code>-112.07</code>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Pick the winner by naive in-sample deviance (-2 * lppd) &amp; R^2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m14_psis_loo.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ss_tot <span class="ot">&lt;-</span> <span class="fu">sum</span>((df<span class="sc">$</span>y_biomarker <span class="sc">-</span> <span class="fu">mean</span>(df<span class="sc">$</span>y_biomarker))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (m <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"m1"</span>, <span class="st">"m2"</span>, <span class="st">"m3"</span>, <span class="st">"m4"</span>)) {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  yhat <span class="ot">&lt;-</span> df[[<span class="fu">paste0</span>(<span class="st">"yhat_"</span>, m)]]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  r2   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((df<span class="sc">$</span>y_biomarker <span class="sc">-</span> yhat)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> ss_tot</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  lppd <span class="ot">&lt;-</span> <span class="fu">sum</span>(df[[<span class="fu">paste0</span>(<span class="st">"lppd_"</span>, m)]])</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  elpd <span class="ot">&lt;-</span> <span class="fu">sum</span>(df[[<span class="fu">paste0</span>(<span class="st">"elpd_loo_"</span>, m)]])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  ploo <span class="ot">&lt;-</span> <span class="fu">sum</span>(df[[<span class="fu">paste0</span>(<span class="st">"p_loo_"</span>, m)]])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  nbad <span class="ot">&lt;-</span> <span class="fu">sum</span>(df[[<span class="fu">paste0</span>(<span class="st">"pareto_k_"</span>, m)]] <span class="sc">&gt;=</span> <span class="fl">0.7</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"%s | In-Sample R2 = %.3f | Deviance = %6.2f | PSIS-LOO = %7.2f | p_loo = %5.2f | k&gt;=0.7: %d</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>              <span class="fu">toupper</span>(m), r2, <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> lppd, elpd, ploo, nbad))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># M3 wins In-Sample R2 (0.882) &amp; Deviance (187.72) -&gt; CRASHES to -112.07 out-of-sample!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Pick the winner by naive in-sample deviance (-2 * lppd) &amp; R^2</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m14_psis_loo.csv"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ss_tot <span class="op">=</span> ((df[<span class="st">"y_biomarker"</span>] <span class="op">-</span> df[<span class="st">"y_biomarker"</span>].mean()) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> [<span class="st">"m1"</span>, <span class="st">"m2"</span>, <span class="st">"m3"</span>, <span class="st">"m4"</span>]:</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    r2 <span class="op">=</span> <span class="fl">1.0</span> <span class="op">-</span> ((df[<span class="st">"y_biomarker"</span>] <span class="op">-</span> df[<span class="ss">f"yhat_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">/</span> ss_tot</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    lppd <span class="op">=</span> df[<span class="ss">f"lppd_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>].<span class="bu">sum</span>()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    elpd <span class="op">=</span> df[<span class="ss">f"elpd_loo_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>].<span class="bu">sum</span>()</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ploo <span class="op">=</span> df[<span class="ss">f"p_loo_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>].<span class="bu">sum</span>()</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    nbad <span class="op">=</span> <span class="bu">int</span>((df[<span class="ss">f"pareto_k_</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;=</span> <span class="fl">0.7</span>).<span class="bu">sum</span>())</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>m<span class="sc">.</span>upper()<span class="sc">}</span><span class="ss"> | In-Sample R2 = </span><span class="sc">{</span>r2<span class="sc">:.3f}</span><span class="ss"> | Deviance = </span><span class="sc">{</span><span class="op">-</span><span class="dv">2</span><span class="op">*</span>lppd<span class="sc">:6.2f}</span><span class="ss"> | "</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"PSIS-LOO = </span><span class="sc">{</span>elpd<span class="sc">:7.2f}</span><span class="ss"> | p_loo = </span><span class="sc">{</span>ploo<span class="sc">:5.2f}</span><span class="ss"> | k&gt;=0.7: </span><span class="sc">{</span>nbad<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># M3 wins In-Sample R2 (0.882) &amp; Deviance (187.72) -&gt; CRASHES to -112.07 out-of-sample!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Interactive Break-It Overfitting Audit">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Audit — Compare Naive In-Sample Selection vs. PSIS-LOO + Stacking:</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-m14-audit">Run Overfitting &amp; Pareto-k Audit</button>
+  </div>
+  <pre id="m14-audit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Overfitting &amp; Pareto-k Audit" to inspect how naive R² / deviance crowns M3 while PSIS-LOO exposes its collapse (p_loo = 18.21, 4 bad k values).</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-model-comparison-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-model-comparison-checklist">Stage 5 — Model-Comparison Checklist</h2>
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
+
+<div class="bs-checklist" aria-label="Model comparison checklist">
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>1. Never Pick Models Purely by In-Sample R² or Raw Deviance:</strong> Training-set fit increases mechanically with every added predictor or polynomial degree. Always evaluate out-of-sample predictive accuracy (<code>elpd_loo</code>) and inspect <code>p_loo</code> against your actual parameter count.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>2. Inspect Every Pareto-<em>k</em> Value Before Quoting <code>elpd_loo</code>:</strong> A single observation with <code>k ≥ 0.7</code> can bias PSIS-LOO optimistically and hide model misspecification. Refit exact LOO for 1–3 high-<em>k</em> patients, switch to a robust likelihood (e.g., Student-<em>t</em>), or run stratified 10-fold CV when many points fail.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>3. Remember <code>elpd_loo</code> Measures Prediction, NOT Causal Validity:</strong> Conditioning on a collider or post-treatment mediator can dramatically <em>improve</em> out-of-sample <code>elpd_loo</code> while introducing severe causal bias. Always lock your causal adjustment set using a DAG first (see <em>Module 08: Causal Confounding, Colliders &amp; DAGs</em>), then use PSIS-LOO only to compare functional forms or likelihood families within causally valid models.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>4. Prefer Bayesian Stacking Over Brittle Single-Model Selection:</strong> When competing models sit within <code>|Δelpd| &lt; 2 × SE</code> (like <code>M2</code> and <code>M4</code> here), pretending one model has 100% probability ignores model uncertainty. Use Bayesian Stacking weights (<code>w<sub>1</sub> + … + w<sub>K</sub> = 1</code>) to combine their predictive distributions.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>5. Never Compute Bayes Factors Under Vague Default Priors:</strong> Marginal likelihoods integrate over the entire prior volume. Setting <code>β ~ Normal(0, 100)</code> artificially crushes complex models via Lindley's paradox even when the posterior is well-identified. Use PSIS-LOO/Stacking for predictive comparison, and reserve Bayes Factors for carefully elicited, scientifically scaled priors.
+    </div>
+  </label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are reviewing a multicenter clinical prediction study developing a 30-day heart failure readmission score (<em>n</em> = 210) that compares 5 competing Bayesian regression models. The Methods and Results read:</p>
+  <blockquote class="bs-case-excerpt blockquote">
+    "To remain objective, we placed non-informative Normal(0, 100) priors on all regression coefficients and compared the five candidate models using Bayes Factors (BF<sub>10</sub>) alongside PSIS-LOO. Although three patients in Model 4 exhibited Pareto-k values above 1.0 (k = 1.12, 1.28, and 1.41), we retained the default PSIS-LOO output for consistency. Model 4 achieved the highest expected log predictive density, beating Model 2 by ΔLOO = 1.2 (SE = 2.8), and was therefore selected as the single definitive clinical risk model for deployment."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Identify the three methodological flaws in this model-comparison workflow and recommend concrete fixes for the authors.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; Revised Workflow ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Flaw 1 — Bayes Factors Under Vague <code>Normal(0, 100)</code> Priors (Lindley's Paradox):</strong> Bayes Factors depend directly on the marginal likelihood <em>p</em>(<em>y</em> | <em>M<sub>k</sub></em>), which averages the likelihood over the entire prior volume. A flat <code>Normal(0, 100)</code> prior spreads almost all probability mass across clinically impossible effect sizes (odds ratios of 10<sup>40</sup>), heavily penalizing every extra parameter regardless of data fit. Unlike PSIS-LOO, Bayes Factors are invalid unless priors are tightly calibrated to plausible scientific scales.</p>
+      <p><strong>Flaw 2 — Ignoring Three <code>Pareto-k &gt; 1.0</code> Failures:</strong> When <code>k &gt; 1.0</code>, the importance-weight distribution does not even have a finite mean, so the default PSIS-LOO estimate for Model 4 is unreliable and typically <em>optimistically biased</em>. The authors must either refit exact LOO for those 3 influential patients (<code>reloo</code>), run 10-fold cross-validation, or investigate whether a heavy-tailed/robust likelihood (or missing clinical covariate) resolves those 3 outliers.</p>
+      <p><strong>Flaw 3 — Crowning a "Single Definitive Winner" on <code>ΔLOO = 1.2 (SE = 2.8)</code>:</strong> A difference of 1.2 log-units with SE = 2.8 is less than 0.43 standard errors—completely indistinguishable from sampling noise (<code>|Δelpd| ≪ 2 × SE</code>). Selecting Model 4 alone discards model uncertainty and risks deployment fragility. The authors should either retain the simpler Model 2 on parsimony grounds or combine the competing models via <strong>Bayesian Stacking</strong> (Yao et al. 2018) and report the stacking weights.</p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Vehtari A, Gelman A, Gabry J. Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. <em>Statistics and Computing</em>. 2017;27(5):1413–1432.</li>
+<li>Yao Y, Vehtari A, Simpson D, Gelman A. Using stacking to average Bayesian predictive distributions (with discussion). <em>Bayesian Analysis</em>. 2018;13(3):917–1007.</li>
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapter 7 (“Ulysses’ Compass”).</li>
+<li>Gelman A, Hwang J, Vehtari A. Understanding predictive information criteria for Bayesian models. <em>Statistics and Computing</em>. 2014;24(6):997–1016.</li>
+<li>Sivula T, Magnusson M, Matamoros AA, Vehtari A. Uncertainty in Bayesian leave-one-out cross-validation based model comparison. <em>arXiv preprint</em>. 2020;arXiv:2008.10296.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track IV · Module 14 Complete · Next: Module 15 Bayesian Latent Class Analysis</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Visual Grammar */
+  const C = {
+    prior: "#56B4E9",
+    priorFill: "rgba(86, 180, 233, 0.25)",
+    amber: "#E69F00",
+    amberFill: "rgba(230, 159, 0, 0.14)",
+    blue: "#0072B2",
+    blueFill: "rgba(0, 114, 178, 0.16)",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.22)",
+    alert: "#D55E00",
+    alertFill: "rgba(213, 94, 0, 0.14)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827",
+    bg: "#FFFFFF"
+  };
+
+  /* Exact Seed-2026 Pre-Computed Benchmark Data (from generate_m14_data.py) */
+  const DATA = {
+    n: 90,
+    outlierId: 47,
+    kM2: [0.1393,-0.1878,0.1979,0.2014,-0.0709,0.1854,0.0227,0.1187,0.285,0.2239,0.1026,0.0438,0.086,0.1453,0.2008,0.0792,0.1071,0.2144,0.0695,-0.1307,-0.1532,0.0796,0.0983,0.3797,0.0168,0.0941,0.1184,-0.0259,0.1071,-0.0484,0.3555,0.1658,0.0164,0.344,0.1569,0.1468,0.1523,0.1649,-0.0794,0.1015,0.0301,0.1353,0.1507,-0.0987,0.0202,0.133,0.9164,0.2127,-0.1604,0.0228,0.2262,0.0625,0.1482,0.119,0.1576,-0.1362,-0.0847,-0.052,-0.1892,0.0331,0.0337,-0.0998,0.1695,0.0255,0.0122,0.0953,-0.104,0.1617,-0.0532,0.1141,0.0225,0.2326,-0.0119,0.0117,0.1846,0.1017,0.083,0.0777,-0.1546,0.0308,0.0416,0.0987,0.1062,-0.159,-0.0769,0.1289,-0.0329,0.155,-0.0753,0.1507],
+    kM4: [0.1268,-0.1003,-0.0554,-0.1012,0.1424,0.1467,0.1041,-0.1118,0.2513,0.1033,0.0614,-0.0098,-0.1168,0.0589,-0.0051,0.1386,0.2322,-0.1414,-0.0384,-0.0945,0.0978,0.0023,0.0093,0.0405,-0.1496,0.0762,0.1653,-0.1927,-0.1253,0.1032,0.0859,0.0431,-0.0952,0.346,0.0415,-0.0398,-0.0986,0.1077,0.0105,0.0149,0.0918,0.0815,0.1048,0.1002,0.0959,0.0701,0.1319,0.0707,0.1406,0.0015,-0.1422,0.1465,0.0226,-0.0782,0.0579,-0.047,-0.1165,0.1123,-0.0139,0.0352,-0.0372,-0.2635,0.0637,0.0395,0.0567,-0.0262,0.011,-0.0438,0.0249,0.0597,0.0317,0.0832,-0.0772,0.0119,-0.0659,0.102,-0.0995,0.1482,0.0018,0.0134,-0.0935,0.1596,0.1576,-0.1297,-0.2393,0.0943,0.0252,0.1313,0.0218,-0.0397],
+    sweep: [
+      { sd: 0.0, k47_m2: 0.082, k47_m4: 0.219, elpd_m2: -90.67, elpd_m4: -94.51 },
+      { sd: 0.5, k47_m2: 0.116, k47_m4: 0.244, elpd_m2: -90.92, elpd_m4: -94.45 },
+      { sd: 1.0, k47_m2: 0.045, k47_m4: 0.192, elpd_m2: -91.42, elpd_m4: -94.75 },
+      { sd: 1.5, k47_m2: 0.260, k47_m4: 0.067, elpd_m2: -91.69, elpd_m4: -95.60 },
+      { sd: 2.0, k47_m2: 0.302, k47_m4: 0.249, elpd_m2: -92.83, elpd_m4: -96.27 },
+      { sd: 2.5, k47_m2: 0.239, k47_m4: 0.035, elpd_m2: -93.84, elpd_m4: -97.25 },
+      { sd: 3.0, k47_m2: 0.388, k47_m4: 0.048, elpd_m2: -95.10, elpd_m4: -97.74 },
+      { sd: 3.5, k47_m2: 0.388, k47_m4: 0.129, elpd_m2: -96.69, elpd_m4: -98.47 },
+      { sd: 4.0, k47_m2: 0.594, k47_m4: 0.062, elpd_m2: -98.55, elpd_m4: -98.93 },
+      { sd: 4.5, k47_m2: 0.684, k47_m4: 0.099, elpd_m2: -100.39, elpd_m4: -99.62 },
+      { sd: 5.0, k47_m2: 0.739, k47_m4: 0.055, elpd_m2: -102.67, elpd_m4: -100.07 },
+      { sd: 5.5, k47_m2: 0.922, k47_m4: 0.080, elpd_m2: -104.98, elpd_m4: -100.47 },
+      { sd: 6.0, k47_m2: 0.916, k47_m4: 0.132, elpd_m2: -107.82, elpd_m4: -100.76 },
+      { sd: 6.5, k47_m2: 0.964, k47_m4: 0.084, elpd_m2: -110.12, elpd_m4: -101.19 },
+      { sd: 7.0, k47_m2: 1.041, k47_m4: 0.190, elpd_m2: -112.74, elpd_m4: -101.39 }
+    ],
+    models: [
+      { id: "M1", label: "M1 Linear",    r2: 0.749, lppd: -126.78, elpd: -131.47, se: 7.98,  delta: -30.71, seDiff: 6.02, pLoo: 4.69,  params: 4,  k47: 0.356, badK: 0, stackW: 0.000 },
+      { id: "M2", label: "M2 Normal NL", r2: 0.860, lppd: -100.00, elpd: -107.82, se: 14.84, delta: -7.06,  seDiff: 8.60, pLoo: 7.82,  params: 5,  k47: 0.916, badK: 1, stackW: 0.353 },
+      { id: "M3", label: "M3 Overfit",   r2: 0.882, lppd: -93.86,  elpd: -112.07, se: 14.31, delta: -11.32, seDiff: 8.46, pLoo: 18.21, params: 15, k47: 0.863, badK: 4, stackW: 0.050 },
+      { id: "M4", label: "M4 Student-t", r2: 0.859, lppd: -95.73,  elpd: -100.76, se: 8.32,  delta: 0.00,   seDiff: 0.00, pLoo: 5.03,  params: 5,  k47: 0.132, badK: 0, stackW: 0.597 }
+    ]
+  };
+
+  /* Canvas DPI helper */
+  function setupCanvas(canvas, heightPx) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.floor(rect.width || 640));
+    const h = heightPx || Math.max(240, Math.floor(rect.height || 300));
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* =========================================================================
+     STAGE 1: Interactive Pareto-k & Outlier Diagnostic Plot
+     ========================================================================= */
+  let s1Model = "M2";
+  let s1OutlierSd = 6.0;
+
+  const btnNormal = document.getElementById("btn-m14-normal");
+  const btnStudent = document.getElementById("btn-m14-student");
+  const sliderSd = document.getElementById("slider-outlier-sd");
+  const valSd = document.getElementById("val-outlier-sd");
+  const canvasK = document.getElementById("canvas-pareto-k");
+
+  function getSweepPoint(sdVal) {
+    const idx = Math.round(sdVal * 2);
+    const clamped = Math.max(0, Math.min(DATA.sweep.length - 1, idx));
+    return DATA.sweep[clamped];
+  }
+
+  function renderStage1() {
+    const pt = getSweepPoint(s1OutlierSd);
+    const isNormal = s1Model === "M2";
+    const baseK = isNormal ? DATA.kM2 : DATA.kM4;
+    const k47 = isNormal ? pt.k47_m2 : pt.k47_m4;
+    const elpd = isNormal ? pt.elpd_m2 : pt.elpd_m4;
+
+    const kArr = baseK.slice();
+    kArr[DATA.outlierId - 1] = k47;
+
+    let nBad = 0, nWarn = 0;
+    for (let i = 0; i < kArr.length; i++) {
+      if (kArr[i] >= 0.7) nBad++;
+      else if (kArr[i] >= 0.5) nWarn++;
+    }
+
+    /* Update KPIs */
+    valSd.textContent = (s1OutlierSd === 6.0)
+      ? "+6.0 SD (Benchmark)"
+      : "+" + s1OutlierSd.toFixed(1) + " SD";
+
+    const elK47 = document.getElementById("kpi-k47");
+    const elStatus = document.getElementById("kpi-status");
+    const elStatusSub = document.getElementById("kpi-status-sub");
+    const elNbad = document.getElementById("kpi-nbad");
+    const elNbadSub = document.getElementById("kpi-nbad-sub");
+    const elElpd = document.getElementById("kpi-elpd");
+    const elAction = document.getElementById("kpi-action");
+    const elActionSub = document.getElementById("kpi-action-sub");
+
+    elK47.textContent = k47.toFixed(3);
+    elK47.className = "bs-kpi-value " + (k47 >= 0.7 ? "bs-kpi-value--alert" : (k47 >= 0.5 ? "" : "bs-kpi-value--teal"));
+    elK47.style.color = (k47 >= 0.5 && k47 < 0.7) ? C.amber : "";
+
+    if (k47 >= 0.7) {
+      elStatus.textContent = "High Leverage";
+      elStatus.className = "bs-kpi-value bs-kpi-value--alert";
+      elStatus.style.color = "";
+      elStatusSub.textContent = "PSIS-LOO fails silently for i = 47";
+      elAction.textContent = "Switch to Student-t";
+      elActionSub.textContent = "Or refit exact LOO for Patient 47";
+    } else if (k47 >= 0.5) {
+      elStatus.textContent = "Borderline";
+      elStatus.className = "bs-kpi-value";
+      elStatus.style.color = C.amber;
+      elStatusSub.textContent = "Slow convergence — inspect i = 47";
+      elAction.textContent = "Inspect / Refit i=47";
+      elActionSub.textContent = "Check influence on posterior";
+    } else {
+      elStatus.textContent = "Reliable (Safe)";
+      elStatus.className = "bs-kpi-value bs-kpi-value--teal";
+      elStatus.style.color = "";
+      elStatusSub.textContent = "All importance weights finite-variance";
+      elAction.textContent = "Trust PSIS-LOO";
+      elActionSub.textContent = "No refitting needed";
+    }
+
+    elNbad.textContent = nBad + " / 90";
+    elNbadSub.textContent = nWarn + " borderline (0.5 \u2264 k < 0.7)";
+    elElpd.textContent = elpd.toFixed(2);
+
+    /* Draw Scatter Canvas */
+    const { ctx, w, h } = setupCanvas(canvasK, 320);
+    const pad = { top: 26, right: 26, bottom: 44, left: 56 };
+    const pw = w - pad.left - pad.right;
+    const ph = h - pad.top - pad.bottom;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const yMin = -0.30, yMax = 1.25;
+    const xMap = (idx1) => pad.left + ((idx1 - 1) / (DATA.n - 1)) * pw;
+    const yMap = (kv) => pad.top + ph - ((kv - yMin) / (yMax - yMin)) * ph;
+
+    /* Risk Zone Bands */
+    const y07 = yMap(0.7), y05 = yMap(0.5);
+    ctx.fillStyle = C.alertFill;
+    ctx.fillRect(pad.left, pad.top, pw, y07 - pad.top);
+    ctx.fillStyle = C.amberFill;
+    ctx.fillRect(pad.left, y07, pw, y05 - y07);
+
+    /* Horizontal Gridlines */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    const yTicks = [-0.2, 0.0, 0.2, 0.5, 0.7, 1.0, 1.2];
+    ctx.font = "11px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (const tv of yTicks) {
+      const py = yMap(tv);
+      if (tv !== 0.5 && tv !== 0.7) {
+        ctx.beginPath();
+        ctx.moveTo(pad.left, py);
+        ctx.lineTo(w - pad.right, py);
+        ctx.stroke();
+      }
+      ctx.fillStyle = (tv === 0.7) ? C.alert : (tv === 0.5 ? C.amber : C.label);
+      ctx.font = (tv === 0.5 || tv === 0.7) ? "700 11px -apple-system, sans-serif" : "11px -apple-system, sans-serif";
+      ctx.fillText(tv.toFixed(1), pad.left - 8, py);
+    }
+
+    /* Reference Dashed Lines at k = 0.5 and k = 0.7 */
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = C.amber;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y05);
+    ctx.lineTo(w - pad.right, y05);
+    ctx.stroke();
+
+    ctx.strokeStyle = C.alert;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y07);
+    ctx.lineTo(w - pad.right, y07);
+    ctx.stroke();
+    ctx.restore();
+
+    /* Band Labels */
+    ctx.textAlign = "right";
+    ctx.font = "600 11px -apple-system, sans-serif";
+    ctx.fillStyle = C.alert;
+    ctx.fillText("Danger Zone: k \u2265 0.7 (Refit or Robust Likelihood)", w - pad.right - 6, pad.top + 14);
+    ctx.fillStyle = C.amber;
+    ctx.fillText("Borderline: 0.5 \u2264 k < 0.7", w - pad.right - 6, (y07 + y05) / 2);
+    ctx.fillStyle = C.teal;
+    ctx.fillText("Reliable Zone: k < 0.5", w - pad.right - 6, y05 + 15);
+
+    /* X-axis ticks */
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = C.label;
+    ctx.font = "11px -apple-system, sans-serif";
+    for (const xv of [1, 15, 30, 47, 60, 75, 90]) {
+      const px = xMap(xv);
+      ctx.fillStyle = (xv === 47) ? C.ink : C.label;
+      ctx.font = (xv === 47) ? "700 11px -apple-system, sans-serif" : "11px -apple-system, sans-serif";
+      ctx.fillText(String(xv), px, h - pad.bottom + 8);
+    }
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 12px -apple-system, sans-serif";
+    ctx.fillText("Patient Index (i = 1 to 90)", pad.left + pw / 2, h - 16);
+
+    /* Y-axis title */
+    ctx.save();
+    ctx.translate(15, pad.top + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 12px -apple-system, sans-serif";
+    ctx.fillText("Pareto-k Diagnostic", 0, 0);
+    ctx.restore();
+
+    /* Plot non-outlier points first */
+    for (let i = 0; i < kArr.length; i++) {
+      if (i === DATA.outlierId - 1) continue;
+      const px = xMap(i + 1);
+      const py = yMap(kArr[i]);
+      const col = kArr[i] >= 0.7 ? C.alert : (kArr[i] >= 0.5 ? C.amber : C.teal);
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.78;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1.0;
+
+    /* Plot highlighted Patient 47 */
+    const px47 = xMap(DATA.outlierId);
+    const py47 = yMap(k47);
+    const col47 = k47 >= 0.7 ? C.alert : (k47 >= 0.5 ? C.amber : C.teal);
+
+    ctx.beginPath();
+    ctx.arc(px47, py47, 11, 0, Math.PI * 2);
+    ctx.fillStyle = k47 >= 0.7 ? "rgba(213,94,0,0.20)" : (k47 >= 0.5 ? "rgba(230,159,0,0.22)" : "rgba(0,158,115,0.22)");
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(px47, py47, 6.2, 0, Math.PI * 2);
+    ctx.fillStyle = col47;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.stroke();
+
+    /* Callout badge for Patient 47 */
+    ctx.font = "700 11.5px -apple-system, sans-serif";
+    const lbl = "Patient 47 (k = " + k47.toFixed(2) + ")";
+    const tw = ctx.measureText(lbl).width + 12;
+    const bx = Math.min(w - pad.right - tw - 4, px47 + 12);
+    const by = Math.max(pad.top + 4, py47 - 11);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = col47;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, tw, 22, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = col47;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(lbl, bx + 6, by + 11);
+  }
+
+  btnNormal.addEventListener("click", () => {
+    s1Model = "M2";
+    btnNormal.setAttribute("aria-pressed", "true");
+    btnStudent.setAttribute("aria-pressed", "false");
+    renderStage1();
+  });
+  btnStudent.addEventListener("click", () => {
+    s1Model = "M4";
+    btnNormal.setAttribute("aria-pressed", "false");
+    btnStudent.setAttribute("aria-pressed", "true");
+    renderStage1();
+  });
+  sliderSd.addEventListener("input", () => {
+    s1OutlierSd = parseFloat(sliderSd.value);
+    renderStage1();
+  });
+
+  /* =========================================================================
+     STAGE 2: In-Sample vs PSIS-LOO & Stacking Explorer
+     ========================================================================= */
+  let s2Mode = "stacking";
+  const btnModeStack = document.getElementById("btn-mode-stacking");
+  const btnModeWin = document.getElementById("btn-mode-winner");
+  const btnModeIn = document.getElementById("btn-mode-insample");
+  const canvasElpd = document.getElementById("canvas-elpd-bars");
+  const canvasStack = document.getElementById("canvas-stacking");
+
+  function getActiveWeights() {
+    if (s2Mode === "stacking") return [0.000, 0.353, 0.050, 0.597];
+    if (s2Mode === "winner")   return [0.000, 0.000, 0.000, 1.000];
+    return [0.000, 0.000, 1.000, 0.000];
+  }
+
+  function renderStage2() {
+    const weights = getActiveWeights();
+    const stratName = document.getElementById("kpi-strat-name");
+    const stratW = document.getElementById("kpi-strat-weights");
+    const stratElpd = document.getElementById("kpi-strat-elpd");
+    const stratGain = document.getElementById("kpi-strat-gain");
+
+    if (s2Mode === "stacking") {
+      stratName.textContent = "Bayesian Stacking";
+      stratW.textContent = "w = [0.0%, 35.3%, 5.0%, 59.7%]";
+      stratElpd.textContent = "-100.28";
+      stratElpd.className = "bs-kpi-value bs-kpi-value--teal";
+      stratGain.textContent = "+0.48 over single best model (M4)";
+    } else if (s2Mode === "winner") {
+      stratName.textContent = "Winner-Take-All (M4)";
+      stratW.textContent = "w = [0.0%, 0.0%, 0.0%, 100.0%]";
+      stratElpd.textContent = "-100.76";
+      stratElpd.className = "bs-kpi-value bs-kpi-value--posterior";
+      stratGain.textContent = "Discards M2 despite |Δelpd| < 2 SE";
+    } else {
+      stratName.textContent = "Naive In-Sample (M3)";
+      stratW.textContent = "w = [0.0%, 0.0%, 100.0%, 0.0%]";
+      stratElpd.textContent = "-112.07";
+      stratElpd.className = "bs-kpi-value bs-kpi-value--alert";
+      stratGain.textContent = "-11.79 collapse vs. Stacking!";
+    }
+
+    /* Left Panel: Grouped Bar Chart (In-Sample lppd vs PSIS-LOO elpd) */
+    {
+      const { ctx, w, h } = setupCanvas(canvasElpd, 290);
+      const pad = { top: 32, right: 16, bottom: 42, left: 52 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      /* Y-axis from -140 (bottom) to -85 (top): taller bar = better fit */
+      const yMin = -140, yMax = -85;
+      const yMap = (v) => pad.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (const tv of [-140, -130, -120, -110, -100, -90]) {
+        const py = yMap(tv);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, py);
+        ctx.lineTo(w - pad.right, py);
+        ctx.stroke();
+        ctx.fillStyle = C.label;
+        ctx.fillText(String(tv), pad.left - 6, py);
+      }
+
+      /* Legend */
+      ctx.textAlign = "left";
+      ctx.fillStyle = C.prior;
+      ctx.fillRect(pad.left, 8, 12, 10);
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 10.5px -apple-system, sans-serif";
+      ctx.fillText("In-Sample lppd", pad.left + 16, 13);
+
+      ctx.fillStyle = C.blue;
+      ctx.fillRect(pad.left + 115, 8, 12, 10);
+      ctx.fillStyle = C.ink;
+      ctx.fillText("PSIS-LOO elpd (M3 crashes)", pad.left + 131, 13);
+
+      const groupW = pw / 4;
+      const barW = Math.min(28, groupW * 0.30);
+
+      DATA.models.forEach((m, idx) => {
+        const cx = pad.left + groupW * (idx + 0.5);
+        const yIn = yMap(m.lppd);
+        const yLoo = yMap(m.elpd);
+        const yBase = pad.top + ph;
+
+        /* In-sample bar */
+        ctx.fillStyle = C.prior;
+        ctx.fillRect(cx - barW - 2, yIn, barW, yBase - yIn);
+
+        /* Out-of-sample bar */
+        ctx.fillStyle = (m.id === "M3") ? C.alert : (m.id === "M4" ? C.teal : C.blue);
+        ctx.fillRect(cx + 2, yLoo, barW, yBase - yLoo);
+
+        /* Value labels above bars */
+        ctx.textAlign = "center";
+        ctx.font = "600 9.5px -apple-system, sans-serif";
+        ctx.fillStyle = "#0369A1";
+        ctx.fillText(m.lppd.toFixed(1), cx - barW / 2 - 2, yIn - 7);
+        ctx.fillStyle = (m.id === "M3") ? C.alert : (m.id === "M4" ? C.teal : C.blue);
+        ctx.fillText(m.elpd.toFixed(1), cx + barW / 2 + 2, yLoo - 7);
+
+        /* X-axis model label */
+        ctx.fillStyle = C.ink;
+        ctx.font = "700 11px -apple-system, sans-serif";
+        ctx.fillText(m.id, cx, yBase + 14);
+        ctx.fillStyle = C.label;
+        ctx.font = "10px -apple-system, sans-serif";
+        ctx.fillText("R\u00B2=" + m.r2.toFixed(2), cx, yBase + 27);
+      });
+    }
+
+    /* Right Panel: Top = Delta elpd +/- SE, Bottom = Stacking Weight Bars */
+    {
+      const { ctx, w, h } = setupCanvas(canvasStack, 290);
+      const pad = { top: 24, right: 20, bottom: 20, left: 48 };
+      const pw = w - pad.left - pad.right;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      /* Top half: Delta elpd +/- SE */
+      const topH = 115;
+      ctx.fillStyle = C.ink;
+      ctx.font = "700 10.5px -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("\u0394elpd vs. M4 (\u00B11 SE thick, \u00B12 SE thin)", pad.left, 12);
+
+      const dMin = -44, dMax = 10;
+      const xMap = (v) => pad.left + ((v - dMin) / (dMax - dMin)) * pw;
+      const x0 = xMap(0);
+
+      /* Zero reference line */
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = C.teal;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x0, pad.top);
+      ctx.lineTo(x0, pad.top + topH - 12);
+      ctx.stroke();
+      ctx.restore();
+
+      DATA.models.forEach((m, idx) => {
+        const py = pad.top + 14 + idx * 24;
+        ctx.fillStyle = C.ink;
+        ctx.font = "700 10.5px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(m.id, pad.left - 8, py);
+
+        const px = xMap(m.delta);
+        const col = m.id === "M4" ? C.teal : (m.id === "M3" ? C.alert : C.blue);
+
+        if (m.seDiff > 0) {
+          /* +/- 2 SE thin line */
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(Math.max(pad.left, xMap(m.delta - 2 * m.seDiff)), py);
+          ctx.lineTo(Math.min(w - pad.right, xMap(m.delta + 2 * m.seDiff)), py);
+          ctx.stroke();
+
+          /* +/- 1 SE thick line */
+          ctx.globalAlpha = 1.0;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(Math.max(pad.left, xMap(m.delta - m.seDiff)), py);
+          ctx.lineTo(Math.min(w - pad.right, xMap(m.delta + m.seDiff)), py);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      });
+
+      /* Divider */
+      const divY = pad.top + topH + 6;
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, divY);
+      ctx.lineTo(w - pad.right, divY);
+      ctx.stroke();
+
+      /* Bottom half: Weight Allocation Bars */
+      const botTop = divY + 20;
+      ctx.fillStyle = C.ink;
+      ctx.font = "700 10.5px -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Model Weight Allocation (sum = 100%)", pad.left, divY + 11);
+
+      DATA.models.forEach((m, idx) => {
+        const py = botTop + 14 + idx * 24;
+        const wt = weights[idx];
+        ctx.fillStyle = C.ink;
+        ctx.font = "700 10.5px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(m.id, pad.left - 8, py);
+
+        /* Track */
+        ctx.fillStyle = "#F3F4F6";
+        ctx.fillRect(pad.left, py - 7, pw - 44, 14);
+
+        /* Fill */
+        const barCol = (m.id === "M4") ? C.teal : (m.id === "M3" ? C.alert : C.blue);
+        ctx.fillStyle = barCol;
+        ctx.fillRect(pad.left, py - 7, (pw - 44) * wt, 14);
+
+        /* Percentage label */
+        ctx.fillStyle = wt > 0.01 ? C.ink : C.label;
+        ctx.font = wt > 0.01 ? "700 10.5px -apple-system, sans-serif" : "10px -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText((wt * 100).toFixed(1) + "%", pad.left + pw - 38, py);
+      });
+    }
+  }
+
+  function setS2Mode(mode) {
+    s2Mode = mode;
+    btnModeStack.setAttribute("aria-pressed", mode === "stacking" ? "true" : "false");
+    btnModeWin.setAttribute("aria-pressed", mode === "winner" ? "true" : "false");
+    btnModeIn.setAttribute("aria-pressed", mode === "insample" ? "true" : "false");
+    renderStage2();
+  }
+  btnModeStack.addEventListener("click", () => setS2Mode("stacking"));
+  btnModeWin.addEventListener("click", () => setS2Mode("winner"));
+  btnModeIn.addEventListener("click", () => setS2Mode("insample"));
+
+  /* =========================================================================
+     STAGE 4B: Live Browser Overfitting & Pareto-k Audit
+     ========================================================================= */
+  const btnAudit = document.getElementById("btn-run-m14-audit");
+  const outAudit = document.getElementById("m14-audit-output");
+  btnAudit.addEventListener("click", () => {
+    const lines = [
+      "MODEL | In-Sample R2 | Deviance (-2*lppd) | PSIS-LOO elpd | p_loo (Params) | k >= 0.7 | Stacking w",
+      "------+--------------+--------------------+---------------+----------------+----------+-----------",
+      "M1    |    0.749     |      253.56        |    -131.47    |   4.69 ( 4)    |    0     |    0.0%",
+      "M2    |    0.860     |      200.00        |    -107.82    |   7.82 ( 5)    |    1     |   35.3%",
+      "M3    |    0.882  *  |      187.72  *     |    -112.07 !! |  18.21 (15) !! |    4  !! |    5.0%",
+      "M4    |    0.859     |      191.46        |    -100.76  # |   5.03 ( 5)    |    0     |   59.7%",
+      "",
+      "* Naive In-Sample Winner : M3 (highest R2 = 0.882, lowest deviance = 187.72)",
+      "! Out-of-Sample Reality  : M3 CRASHES by -11.32 elpd vs M4, with p_loo = 18.21 > 15 params & 4 bad Pareto-k!",
+      "# Honest PSIS-LOO Winner : M4 (elpd = -100.76, all 90 patients k < 0.5, k_47 = 0.132)",
+      "+ Bayesian Stacking Mix  : 59.7% M4 + 35.3% M2 + 5.0% M3 -> combined elpd = -100.28 (beats every single model)."
+    ];
+    outAudit.textContent = lines.join("\n");
+  });
+
+  /* Initial draw + responsive resize */
+  renderStage1();
+  renderStage2();
+  window.addEventListener("resize", () => {
+    renderStage1();
+    renderStage2();
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

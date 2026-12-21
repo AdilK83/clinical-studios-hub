@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 09: Curse of Dimensionality &amp; Typical Set · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-typical-set-shell-visualizer" id="toc-stage-1-interactive-typical-set-shell-visualizer" class="nav-link active" data-scroll-target="#stage-1-interactive-typical-set-shell-visualizer">Stage 1 — Interactive Typical-Set Shell Visualizer</a></li>
+  <li><a href="#stage-2-grid-explosion-dart-throwing-miss-rate-calculator" id="toc-stage-2-grid-explosion-dart-throwing-miss-rate-calculator" class="nav-link" data-scroll-target="#stage-2-grid-explosion-dart-throwing-miss-rate-calculator">Stage 2 — Grid Explosion &amp; Dart-Throwing Miss Rate Calculator</a>
+  <ul class="collapse">
+  <li><a href="#interactive-2d-to-10d-uniform-dart-throwing-demo" id="toc-interactive-2d-to-10d-uniform-dart-throwing-demo" class="nav-link" data-scroll-target="#interactive-2d-to-10d-uniform-dart-throwing-demo">Interactive 2D-to-10D Uniform Dart-Throwing Demo</a></li>
+  </ul></li>
+  <li><a href="#stage-3-intuition-first-algebra-derivations" id="toc-stage-3-intuition-first-algebra-derivations" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-derivations">Stage 3 — Intuition-First Algebra &amp; Derivations</a>
+  <ul class="collapse">
+  <li><a href="#spherical-coordinate-jacobian-proof-why-volume-multiplies-density" id="toc-spherical-coordinate-jacobian-proof-why-volume-multiplies-density" class="nav-link" data-scroll-target="#spherical-coordinate-jacobian-proof-why-volume-multiplies-density">3.1 Spherical-Coordinate Jacobian Proof: Why Volume Multiplies Density</a></li>
+  <li><a href="#exact-mode-constant-thickness-of-the-typical-set" id="toc-exact-mode-constant-thickness-of-the-typical-set" class="nav-link" data-scroll-target="#exact-mode-constant-thickness-of-the-typical-set">3.2 Exact Mode &amp; Constant Thickness of the Typical Set</a></li>
+  <li><a href="#the-log-sum-exp-numerical-stability-trick" id="toc-the-log-sum-exp-numerical-stability-trick" class="nav-link" data-scroll-target="#the-log-sum-exp-numerical-stability-trick">3.3 The Log-Sum-Exp Numerical Stability Trick</a></li>
+  <li><a href="#advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists" id="toc-advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists" class="nav-link" data-scroll-target="#advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists">3.4 Advanced Fellow Bridge: Importance Sampling Collapse &amp; Why MCMC Exists</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-simulating-the-typical-set-across-d-2-10-50-100" id="toc-lab-4a-simulating-the-typical-set-across-d-2-10-50-100" class="nav-link" data-scroll-target="#lab-4a-simulating-the-typical-set-across-d-2-10-50-100">Lab 4A — Simulating the Typical Set Across <code>D = 2, 10, 50, 100</code></a></li>
+  <li><a href="#lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0" id="toc-lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0">Lab 4B — “Break It” Cell: <code>D = 8</code> Grid Memory Guard &amp; Un-Logged Underflow to <code>0</code></a></li>
+  </ul></li>
+  <li><a href="#stage-5-core-conceptual-audit" id="toc-stage-5-core-conceptual-audit" class="nav-link" data-scroll-target="#stage-5-core-conceptual-audit">Stage 5 — Core Conceptual Audit</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 09: Why We Sample — The Curse of Dimensionality &amp; The Typical Set</h1>
+<p class="subtitle lead">Why Grids Explode and the Highest Peak Holds Almost Zero Probability</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track III · Module 09 · Inside MCMC</div>
+  <h1 class="bs-hero-title">Why We Sample: The Curse of Dimensionality &amp; The Typical Set</h1>
+  <p class="bs-hero-lead">
+    Grid approximation (Module 02) feels effortless in 1 or 2 parameters—and collapses completely by 4. Even more surprisingly, in high dimensions the <strong>highest-probability peak (MAP mode)</strong> contains almost <strong>zero probability mass</strong>. Almost all posterior probability lives in a thin hollow shell called the <strong>Typical Set</strong>—unlocking the core geometric intuition behind all modern MCMC.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Density p(r) (#56B4E9 · dashed)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Shell Volume r<sup>D−1</sup> (#E69F00 · solid)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Probability Mass / Typical Set (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> MAP Mode &amp; Warnings (#D55E00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Reference Datasets (<code>bayes_m09_typical_set.csv</code> &amp; <code>bayes_m09_grid_explosion.csv</code>, Seed 2026):</strong> Exact analytical radial curves (<code>log_density</code>, <code>shell_volume_factor</code>, <code>mass_density</code> = <span class="math inline">\chi(D)</span>) paired with <code>10,000</code> simulated draws per dimension across <span class="math inline">D \in \{1, 2, 5, 10, 25, 50, 100\}</span> are packaged in <a href="../../shared/data/bayes_m09_typical_set.csv"><code>shared/data/bayes_m09_typical_set.csv</code></a>. The exact <span class="math inline">100^D</span> grid evaluation, memory, runtime, and outer-crust explosion table for <span class="math inline">D = 1 \dots 50</span> is in <a href="../../shared/data/bayes_m09_grid_explosion.csv"><code>shared/data/bayes_m09_grid_explosion.csv</code></a>.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-typical-set-shell-visualizer" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-typical-set-shell-visualizer">Stage 1 — Interactive Typical-Set Shell Visualizer</h2>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Density × Volume = Probability Mass</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Needle Tip vs. Soap Bubble):</strong> Think of the posterior mode (MAP) as the single sharpest tip of a needle, and the <strong>Typical Set</strong> as the entire glowing outer rim of a giant hollow soap bubble. Even though the density is highest at the exact center (<em>r</em> = 0), there is almost zero <em>volume</em> near the center in high dimensions—so almost nobody actually lives at the mode.
+</div>
+
+<section class="bs-widget" aria-label="Interactive Typical-Set Shell Visualizer">
+  <div class="bs-slider-strip">
+    <div class="bs-control" style="flex: 2 1 260px;">
+      <div class="bs-control-header">
+        <label for="m09-dim-slider">Parameter Dimension (<em>D</em>)</label>
+        <span class="bs-control-val" id="m09-dim-val">D = 25 parameters</span>
+      </div>
+      <input type="range" id="m09-dim-slider" min="1" max="100" step="1" value="25">
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Quick dimension presets">
+      <button type="button" class="bs-btn" data-dim-preset="1">D = 1</button>
+      <button type="button" class="bs-btn" data-dim-preset="2">D = 2</button>
+      <button type="button" class="bs-btn" data-dim-preset="10">D = 10</button>
+      <button type="button" class="bs-btn" data-dim-preset="25" aria-pressed="true">D = 25</button>
+      <button type="button" class="bs-btn" data-dim-preset="50">D = 50</button>
+      <button type="button" class="bs-btn" data-dim-preset="100">D = 100</button>
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-typical-set" class="bs-canvas-main" aria-label="Three synchronized curves showing Density p(r), Shell Volume r^(D-1), and Probability Mass Density times Volume"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Typical Set Peak (r*)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-rmode">4.90</span>
+      <span class="bs-kpi-sub" id="kpi-rmode-sub">√(D − 1) = 4.90 (≈ √D = 5.00)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Shell Thickness (SD)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-rsd">0.70</span>
+      <span class="bs-kpi-sub">Nearly constant (≈ 1/√2 ≈ 0.71)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Mass Near Mode P(r ≤ 1)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-pmode">1.1e-14%</span>
+      <span class="bs-kpi-sub" id="kpi-pmode-sub">Fraction within 1 SD of MAP</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Density Ratio p(r*)/p(0)</span>
+      <span class="bs-kpi-value" id="kpi-dratio">6.1e-6</span>
+      <span class="bs-kpi-sub">e<sup>−(D−1)/2</sup> at Typical Set</span>
+    </div>
+  </div>
+</section>
+<p><strong>What to watch as you drag <code>D</code> from <code>1</code> to <code>100</code>:</strong></p>
+<ol type="1">
+<li><strong>At <code>D = 1</code>:</strong> Shell volume is flat (<span class="math inline">r^0 = 1</span>), so probability mass equals density. The MAP mode at <span class="math inline">r = 0</span> sits right inside the highest-mass region (<code>68.3%</code> of mass lies within <span class="math inline">r \le 1</span>).</li>
+<li><strong>At <code>D = 10</code>:</strong> Volume <span class="math inline">r^9</span> explodes outward while density <span class="math inline">e^{-r^2/2}</span> falls. Their product—the teal <strong>Typical Set</strong>—detaches completely from the origin and peaks at <span class="math inline">r^* = \sqrt{9} = 3.00</span>. Only <strong><code>0.017%</code></strong> of draws land within <span class="math inline">r \le 1</span> of the mode!</li>
+<li><strong>At <code>D = 50</code>–<code>100</code>:</strong> The shell slides out to <span class="math inline">r^* = 7.00</span> (<code>D = 50</code>) and <span class="math inline">r^* = 9.95</span> (<code>D = 100</code>), while its width stays pinned at <span class="math inline">\text{SD}(r) \approx 0.71</span>. The mode at <span class="math inline">r = 0</span> is a lonely mathematical spike surrounded by an empty desert.</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-grid-explosion-dart-throwing-miss-rate-calculator" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-grid-explosion-dart-throwing-miss-rate-calculator">Stage 2 — Grid Explosion &amp; Dart-Throwing Miss Rate Calculator</h2>
+<span class="bs-stage-label">Stage 2 · Why Brute Force Collapses · Grids &amp; Uniform Darts</span>
+<p>Why can’t we just use the 100-bin grid approximation from Module 02, or throw uniform random darts into parameter space and weight them by the posterior? Slide <code>D</code> below and throw 500 darts to see both failure modes quantitatively.</p>
+<section class="bs-widget" aria-label="Grid Explosion Calculator">
+  <div class="bs-slider-strip">
+    <div class="bs-control" style="flex: 2 1 260px;">
+      <div class="bs-control-header">
+        <label for="m09-grid-slider">Model Parameter Count (<em>D</em>, with 100 bins per axis)</label>
+        <span class="bs-control-val" id="m09-grid-val">D = 8 parameters</span>
+      </div>
+      <input type="range" id="m09-grid-slider" min="1" max="50" step="1" value="8">
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Grid dimension presets">
+      <button type="button" class="bs-btn" data-grid-preset="1">1D</button>
+      <button type="button" class="bs-btn" data-grid-preset="3">3D</button>
+      <button type="button" class="bs-btn" data-grid-preset="8" aria-pressed="true">8D</button>
+      <button type="button" class="bs-btn" data-grid-preset="20">20D</button>
+      <button type="button" class="bs-btn" data-grid-preset="40">40D</button>
+      <button type="button" class="bs-btn" data-grid-preset="50">50D</button>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" style="margin-top:0;margin-bottom:0.85rem;" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Grid Cells (100<sup>D</sup>)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="grid-cells">1.0 × 10<sup>16</sup></span>
+      <span class="bs-kpi-sub" id="grid-cells-note">100 bins per parameter</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Float64 Memory</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="grid-mem">80.0 PB</span>
+      <span class="bs-kpi-sub" id="grid-mem-note">8 bytes per cell</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Runtime @ 1B/sec</span>
+      <span class="bs-kpi-value" id="grid-time">115.7 days</span>
+      <span class="bs-kpi-sub" id="grid-time-note">Assuming 10<sup>9</sup> evals/sec</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Outer 5% Hypercube Crust</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="grid-crust">56.95%</span>
+      <span class="bs-kpi-sub">1 − 0.90<sup>D</sup> of cube volume</span>
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-grid-explosion" class="bs-canvas-dual" aria-label="Log10 grid evaluation count from D = 1 to 50 compared to physical universe limits"></canvas>
+  </div>
+</section>
+<section id="interactive-2d-to-10d-uniform-dart-throwing-demo" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-2d-to-10d-uniform-dart-throwing-demo">Interactive 2D-to-10D Uniform Dart-Throwing Demo</h3>
+<p>Suppose we ditch the grid and throw <strong>uniform random darts</strong> inside the hypercube <span class="math inline">[-4, 4]^D</span>, hoping they land inside the <strong>Typical Set shell</strong> (<span class="math inline">\sqrt{D-1} \pm 0.71</span>, the thin <span class="math inline">\pm 1\text{ SD}</span> band where ~68% of true Gaussian draws live). Watch how quickly the hit rate collapses as <code>D</code> grows from <code>2</code> to <code>10</code>!</p>
+<section class="bs-widget" aria-label="Interactive 2D to 10D Dart-Throwing Demo">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Dart dimension selector">
+      <span style="font-size:0.82rem;font-weight:600;color:#111827;margin-right:0.2rem;">Dimension:</span>
+      <button type="button" class="bs-btn" data-dart-dim="2" aria-pressed="true">2D</button>
+      <button type="button" class="bs-btn" data-dart-dim="3" aria-pressed="false">3D</button>
+      <button type="button" class="bs-btn" data-dart-dim="5" aria-pressed="false">5D</button>
+      <button type="button" class="bs-btn" data-dart-dim="8" aria-pressed="false">8D</button>
+      <button type="button" class="bs-btn" data-dart-dim="10" aria-pressed="false">10D</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Throw darts controls">
+      <button type="button" class="bs-btn bs-btn--primary" id="btn-throw-500">Throw 500 Darts</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-reset-darts">Reset</button>
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title" id="dart-left-title">2D Slice &amp; Typical Set Shell</span>
+        <span class="bs-panel-tag" id="dart-shell-tag">Shell: r ∈ [0.29, 1.71]</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-dart-plane" class="bs-canvas-dual" aria-label="2D projection of random darts vs typical set shell"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Dart Radial Distance vs. Typical Set</span>
+        <span class="bs-panel-tag" id="dart-hist-tag">Uniform in [−4, 4]<sup>2</sup></span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-dart-hist" class="bs-canvas-dual" aria-label="Histogram of dart radii showing misses piling up far outside the typical set"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Total Darts Thrown</span>
+      <span class="bs-kpi-value" id="dart-kpi-total">0</span>
+      <span class="bs-kpi-sub">Click "Throw 500 Darts"</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Hits Inside Typical Set</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="dart-kpi-hits">0</span>
+      <span class="bs-kpi-sub" id="dart-kpi-band">r ∈ [r* − 0.71, r* + 0.71]</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Hit Rate (%)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="dart-kpi-rate">—</span>
+      <span class="bs-kpi-sub">Target shell capture</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Miss Rate (%)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="dart-kpi-miss">—</span>
+      <span class="bs-kpi-sub">Wasted in empty hypercube corners</span>
+    </div>
+  </div>
+</section>
+<p><strong>Why uniform darts fail:</strong> In <span class="math inline">[-4, 4]^D</span>, each coordinate has variance <span class="math inline">\text{Var}(U_j) = (8^2)/12 = 16/3</span>, so the typical uniform dart lands at radius <span class="math inline">\sqrt{16D/3} \approx 2.31\sqrt{D}</span>—far out in the empty corners of the hypercube, miles outside the Gaussian Typical Set at <span class="math inline">\sqrt{D}</span>. By <span class="math inline">D = 10</span>, <strong>over 99% of uniform darts miss completely</strong>; by <span class="math inline">D = 50</span>, the miss rate exceeds <strong>99.9999999%</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="stage-3-intuition-first-algebra-derivations" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-derivations">Stage 3 — Intuition-First Algebra &amp; Derivations</h2>
+<span class="bs-stage-label">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
+<section id="spherical-coordinate-jacobian-proof-why-volume-multiplies-density" class="level3">
+<h3 class="anchored" data-anchor-id="spherical-coordinate-jacobian-proof-why-volume-multiplies-density">3.1 Spherical-Coordinate Jacobian Proof: Why Volume Multiplies Density</h3>
+<p><em>One-sentence intuition:</em> To compute how much probability sits at distance <span class="math inline">r</span> from the center, you must multiply the density at a single point by the surface area of the <span class="math inline">(D-1)</span>-dimensional sphere of radius <span class="math inline">r</span>.</p>
+<p>Consider a <span class="math inline">D</span>-dimensional standard multivariate Normal posterior <span class="math inline">\boldsymbol{\theta} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_D)</span>:</p>
+<p><span class="math display">p(\boldsymbol{\theta}) \;=\; (2\pi)^{-D/2} \exp\!\left(-\frac{1}{2}\|\boldsymbol{\theta}\|_2^2\right) \;=\; (2\pi)^{-D/2} e^{-r^2 / 2}, \qquad r = \|\boldsymbol{\theta}\|_2 = \sqrt{\sum_{j=1}^D \theta_j^2}.</span></p>
+<p>Changing from Cartesian coordinates <span class="math inline">(\theta_1, \dots, \theta_D)</span> to spherical coordinates <span class="math inline">(r, \boldsymbol{\Omega})</span> introduces the <strong>volume element (Jacobian)</strong> <span class="math inline">d\theta_1 \cdots d\theta_D = r^{D-1}\, dr\, d\boldsymbol{\Omega}</span>. Integrating over all angular directions <span class="math inline">\boldsymbol{\Omega}</span> multiplies by the unit-sphere surface area <span class="math inline">S_{D-1} = \frac{2\pi^{D/2}}{\Gamma(D/2)}</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Density } p(\boldsymbol{\theta})} \;\times\; \underbrace{\frac{2\pi^{D/2}}{\Gamma(D/2)}\, r^{D-1}\, dr}_{\text{Spherical Shell Volume } dV(r)} \\[6pt]
+&amp;= \frac{2^{1 - D/2}}{\Gamma(D/2)}\, r^{D-1}\, e^{-r^2 / 2}\, dr \;\propto\; r^{D-1}\, e^{-r^2 / 2}\, dr.
+\end{aligned}
+</span></p>
+<p>This exact radial distribution is the <strong><span class="math inline">\chi(D)</span> (Chi) distribution</strong> with <span class="math inline">D</span> degrees of freedom—the square root of a <span class="math inline">\chi^2_D</span> random variable!</p>
+</section>
+<section id="exact-mode-constant-thickness-of-the-typical-set" class="level3">
+<h3 class="anchored" data-anchor-id="exact-mode-constant-thickness-of-the-typical-set">3.2 Exact Mode &amp; Constant Thickness of the Typical Set</h3>
+<p><em>One-sentence intuition:</em> The Typical Set sits at the exact radius where the upward pull of exploding shell volume balances the downward pull of decaying Gaussian density.</p>
+<p>To find the peak <span class="math inline">r^*</span> of the radial probability mass <span class="math inline">p(r) \propto r^{D-1} e^{-r^2/2}</span>, maximize its logarithm <span class="math inline">\ell(r) = (D - 1)\ln r - \frac{1}{2}r^2</span>:</p>
+<p><span class="math display">
+\frac{d\ell}{dr} \;=\; \frac{D - 1}{r} - r \;=\; 0 \quad\Longrightarrow\quad r^* \;=\; \sqrt{D - 1} \;\approx\; \sqrt{D}.
+</span></p>
+<p>Even more striking is the <strong>width</strong> of the shell. Evaluating the negative second derivative (curvature) at <span class="math inline">r^* = \sqrt{D - 1}</span>:</p>
+<p><span class="math display">
+-\left.\frac{d^2 \ell}{dr^2}\right|_{r = r^*} \;=\; \frac{D - 1}{(r^*)^2} + 1 \;=\; 1 + 1 \;=\; 2 \quad\Longrightarrow\quad \text{SD}(r) \;\approx\; \frac{1}{\sqrt{2}} \;\approx\; 0.707.
+</span></p>
+<p>Notice that <strong><span class="math inline">\text{SD}(r)</span> does not grow with <span class="math inline">D</span>!</strong> While the shell’s radius expands as <span class="math inline">\sqrt{D}</span>, its thickness remains fixed near <span class="math inline">0.71</span>. Consequently, the relative thickness <span class="math inline">\text{SD}(r) / r^* \approx 1/\sqrt{2D} \to 0</span>: in high dimensions, the Typical Set becomes an <strong>arbitrarily thin hollow shell</strong> far from the MAP mode.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Dimension <span class="math inline">D</span></th>
+<th style="text-align: center;">Typical Set Mode <span class="math inline">r^* = \sqrt{D-1}</span></th>
+<th style="text-align: center;">Seed-2026 Sim Mean <span class="math inline">r</span> (SD)</th>
+<th style="text-align: center;">Exact <span class="math inline">P(r \le 1)</span> Near MAP</th>
+<th style="text-align: center;">Grid Cells (<span class="math inline">100^D</span>)</th>
+<th style="text-align: center;">Outer 5% Cube Crust (<span class="math inline">1 - 0.9^D</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: center;"><code>0.00</code></td>
+<td style="text-align: center;"><code>0.79 (0.60)</code></td>
+<td style="text-align: center;"><code>68.27%</code></td>
+<td style="text-align: center;"><code>100</code></td>
+<td style="text-align: center;"><code>10.00%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: center;"><code>1.00</code></td>
+<td style="text-align: center;"><code>1.24 (0.66)</code></td>
+<td style="text-align: center;"><code>39.35%</code></td>
+<td style="text-align: center;"><code>10,000</code></td>
+<td style="text-align: center;"><code>19.00%</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: center;"><code>2.00</code></td>
+<td style="text-align: center;"><code>2.13 (0.68)</code></td>
+<td style="text-align: center;"><code>3.74%</code></td>
+<td style="text-align: center;"><code>10^10</code></td>
+<td style="text-align: center;"><code>40.95%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>3.00</code></td>
+<td style="text-align: center;"><code>3.07 (0.70)</code></td>
+<td style="text-align: center;"><code>0.017%</code></td>
+<td style="text-align: center;"><code>10^20</code></td>
+<td style="text-align: center;"><code>65.13%</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>25</code></td>
+<td style="text-align: center;"><code>4.90</code></td>
+<td style="text-align: center;"><code>4.95 (0.71)</code></td>
+<td style="text-align: center;"><code>1.1 × 10^-14%</code></td>
+<td style="text-align: center;"><code>10^50</code></td>
+<td style="text-align: center;"><code>92.82%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>50</code></td>
+<td style="text-align: center;"><code>7.00</code></td>
+<td style="text-align: center;"><code>7.04 (0.71)</code></td>
+<td style="text-align: center;"><code>2.9 × 10^-34%</code></td>
+<td style="text-align: center;"><code>10^100</code></td>
+<td style="text-align: center;"><code>99.48%</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>100</code></td>
+<td style="text-align: center;"><code>9.95</code></td>
+<td style="text-align: center;"><code>9.97 (0.70)</code></td>
+<td style="text-align: center;"><code>2.1 × 10^-79%</code></td>
+<td style="text-align: center;"><code>10^200</code></td>
+<td style="text-align: center;"><code>99.997%</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-log-sum-exp-numerical-stability-trick" class="level3">
+<h3 class="anchored" data-anchor-id="the-log-sum-exp-numerical-stability-trick">3.3 The Log-Sum-Exp Numerical Stability Trick</h3>
+<p><em>One-sentence intuition:</em> Multiplying hundreds of probabilities drives computers to exact <code>0.0000</code> (floating-point underflow), so Bayesian engines add log-probabilities and shift by the maximum before exponentiating.</p>
+<p>Suppose you evaluate a likelihood across <span class="math inline">n = 500</span> clinical observations where each observation has density <span class="math inline">p(y_i \mid \theta) \approx 0.20</span>. Their raw product is:</p>
+<p><span class="math display">\prod_{i=1}^{500} p(y_i \mid \theta) \;\approx\; 0.20^{500} \;\approx\; 3.27 \times 10^{-350} \;&lt;\; 2.23 \times 10^{-308} \quad\Longrightarrow\quad \texttt{0.0} \text{ (IEEE-754 underflow!)}</span></p>
+<p>Once a product underflows to exact <code>0.0</code>, normalizing by the sum gives <code>0 / 0 = NaN</code> and destroys inference. Instead, every modern Bayesian engine works strictly on the <strong>log-posterior</strong> scale <span class="math inline">\ell_k = \log p(\theta_k) + \sum_{i=1}^n \log p(y_i \mid \theta_k)</span>, and normalizes using the <strong>Log-Sum-Exp</strong> identity with <span class="math inline">m = \max_k \ell_k</span>:</p>
+<p><span class="math display">
+\log \sum_{k=1}^{K} e^{\ell_k} \;=\; m + \log \sum_{k=1}^{K} \exp(\ell_k - m), \qquad w_k \;=\; \frac{\exp(\ell_k - m)}{\sum_{j=1}^{K} \exp(\ell_j - m)}.
+</span></p>
+<p>Because <span class="math inline">\ell_k - m \le 0</span> for every <span class="math inline">k</span> and equals <span class="math inline">0</span> at the maximum, <span class="math inline">\exp(\ell_k - m) \in [0, 1]</span> can <strong>never overflow</strong> and the largest term is guaranteed to equal <code>1.0</code>, eliminating total underflow.</p>
+</section>
+<section id="advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge-importance-sampling-collapse-why-mcmc-exists">3.4 Advanced Fellow Bridge: Importance Sampling Collapse &amp; Why MCMC Exists</h3>
+<p><em>One-sentence intuition:</em> Even clever importance sampling dies exponentially fast in high dimensions because a slightly mismatched proposal distribution misses the razor-thin Typical Set shell.</p>
+<p>Suppose we try to estimate <span class="math inline">\mathbb{E}_p[g(\boldsymbol{\theta})]</span> using <strong>Importance Sampling</strong> with draws <span class="math inline">\boldsymbol{\theta}^{(s)} \sim q(\boldsymbol{\theta})</span> and unnormalized weights <span class="math inline">w^{(s)} = p(\boldsymbol{\theta}^{(s)}) / q(\boldsymbol{\theta}^{(s)})</span>. Even for a seemingly tiny mismatch—target <span class="math inline">p = \mathcal{N}(\mathbf{0}, \mathbf{I}_D)</span> vs.&nbsp;slightly wider proposal <span class="math inline">q = \mathcal{N}(\mathbf{0}, \sigma^2 \mathbf{I}_D)</span> with <span class="math inline">\sigma = 1.2</span>—the Kish Effective Sample Size ratio collapses exponentially in <span class="math inline">D</span>:</p>
+<p><span class="math display">
+\frac{\text{ESS}}{S} \;=\; \frac{1}{\mathbb{E}_q\!\left[(p/q)^2\right]} \;=\; \left(\frac{\sqrt{2\sigma^2 - 1}}{\sigma^2}\right)^{D} \;\xrightarrow{\;\sigma = 1.2,\; D = 50\;}\; (0.951)^{50} \;\approx\; 0.08, \qquad \xrightarrow{\;D = 200\;}\; 4.2 \times 10^{-5}.
+</span></p>
+<p>One lucky draw absorbs <code>99.99%</code> of the total weight, and the importance estimator collapses to a single-point guess!</p>
+<p><strong>Why MCMC Exists (Betancourt 2017):</strong> Because posterior expectations <span class="math inline">\mathbb{E}[g(\boldsymbol{\theta}) \mid D] = \int g(\boldsymbol{\theta})\, p(\boldsymbol{\theta} \mid D)\, d\boldsymbol{\theta}</span> are dominated exclusively by the <strong>Typical Set</strong>, we do not need to visit all of <span class="math inline">\mathbb{R}^D</span> (grids) nor optimize to the lonely mode (MAP). Instead, Markov Chain Monte Carlo (Modules 10–11) constructs a transition kernel that <strong>converges onto the Typical Set shell and surfs smoothly along it</strong>, spending every computational step where probability mass actually lives.</p>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+<section id="lab-4a-simulating-the-typical-set-across-d-2-10-50-100" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-simulating-the-typical-set-across-d-2-10-50-100">Lab 4A — Simulating the Typical Set Across <code>D = 2, 10, 50, 100</code></h3>
+<p>Simulate <code>10,000</code> draws from <span class="math inline">\mathcal{N}(\mathbf{0}, \mathbf{I}_D)</span> across four dimensions (seed <code>2026</code>), overlay the theoretical <span class="math inline">\sqrt{D}</span> Typical Set radius, and prove that <code>&lt; 0.1%</code> of draws land within <span class="math inline">r \le 1</span> of the MAP mode once <span class="math inline">D \ge 10</span>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproducible Typical Set simulation (Seed 2026)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dims <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (D <span class="cf">in</span> dims) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Draw S x D standard Normal matrix and compute Euclidean radius ||theta||</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  Z <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(S <span class="sc">*</span> D), <span class="at">nrow =</span> S, <span class="at">ncol =</span> D)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">rowSums</span>(Z<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  r_mode <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(D <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  r_sqrt <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(D)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  pct_near_mode <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(r <span class="sc">&lt;=</span> <span class="fl">1.0</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"D = %3d | r* = %4.2f | sim mean = %4.2f (SD = %.2f) | P(r &lt;= 1) = %.3f%%</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>              D, r_mode, <span class="fu">mean</span>(r), <span class="fu">sd</span>(r), pct_near_mode))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(r, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">probability =</span> <span class="cn">TRUE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">14</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">"#009E73"</span>, <span class="at">alpha.f =</span> <span class="fl">0.35</span>), <span class="at">border =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">sprintf</span>(<span class="st">"D = %d (Near MAP r &lt;= 1: %.2f%%)"</span>, D, pct_near_mode),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"Radial Distance from Mode (r)"</span>, <span class="at">ylab =</span> <span class="st">"Mass Density"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> r_sqrt, <span class="at">col =</span> <span class="st">"#0072B2"</span>, <span class="at">lwd =</span> <span class="fl">2.2</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-check with packaged seed-2026 analytical CSV</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>df_m09 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df_m09[df_m09<span class="sc">$</span>dimension <span class="sc">==</span> <span class="dv">50</span> <span class="sc">&amp;</span> df_m09<span class="sc">$</span>radius <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">7</span>), ], <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproducible Typical Set simulation (Seed 2026)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>dims <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> <span class="dv">10_000</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.2</span>, <span class="fl">5.4</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, D <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, dims):</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> rng.standard_normal((S, D))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.linalg.norm(Z, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    r_mode <span class="op">=</span> np.sqrt(D <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    r_sqrt <span class="op">=</span> np.sqrt(D)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    pct_near_mode <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> np.mean(r <span class="op">&lt;=</span> <span class="fl">1.0</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"D = </span><span class="sc">{</span>D<span class="sc">:3d}</span><span class="ss"> | r* = </span><span class="sc">{</span>r_mode<span class="sc">:4.2f}</span><span class="ss"> | sim mean = </span><span class="sc">{</span>r<span class="sc">.</span>mean()<span class="sc">:4.2f}</span><span class="ss"> "</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"(SD = </span><span class="sc">{</span>r<span class="sc">.</span>std(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.2f}</span><span class="ss">) | P(r &lt;= 1) = </span><span class="sc">{</span>pct_near_mode<span class="sc">:.3f}</span><span class="ss">%"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    ax.hist(r, bins<span class="op">=</span><span class="dv">40</span>, density<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">"#009E73"</span>, alpha<span class="op">=</span><span class="fl">0.35</span>, edgecolor<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="fl">0.0</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="fl">1.8</span>, label<span class="op">=</span><span class="st">"MAP (r=0)"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ax.axvline(r_sqrt, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="fl">2.2</span>, label<span class="op">=</span><span class="ss">f"sqrt(D)=</span><span class="sc">{</span>r_sqrt<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="dv">0</span>, <span class="dv">14</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"D = </span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">  (P(r &lt;= 1) = </span><span class="sc">{</span>pct_near_mode<span class="sc">:.2f}</span><span class="ss">%)"</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    ax.legend(frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_xlabel(<span class="st">"Radial Distance from Mode (r)"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].set_xlabel(<span class="st">"Radial Distance from Mode (r)"</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-check with packaged seed-2026 analytical CSV</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>df_m09 <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m09_typical_set.csv"</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_m09[(df_m09[<span class="st">"dimension"</span>] <span class="op">==</span> <span class="dv">50</span>) <span class="op">&amp;</span> (df_m09[<span class="st">"radius"</span>].isin([<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">7.0</span>]))][</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"dimension"</span>, <span class="st">"radius"</span>, <span class="st">"log_density"</span>, <span class="st">"mass_density"</span>, <span class="st">"sim_empirical_density"</span>]</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-d-8-grid-memory-guard-un-logged-underflow-to-0">Lab 4B — “Break It” Cell: <code>D = 8</code> Grid Memory Guard &amp; Un-Logged Underflow to <code>0</code></h3>
+<p>Watch two classic numerical disasters happen immediately: (1) trying to allocate a modest <code>D = 8</code> grid with <code>100</code> bins per axis, and (2) multiplying <code>500</code> Normal likelihood terms without taking logarithms.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT #1: Guarded D = 8 grid allocation (100 bins per axis)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>D_grid <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>bins <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>n_cells <span class="ot">&lt;-</span> bins<span class="sc">^</span>D_grid</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>bytes_needed <span class="ot">&lt;-</span> n_cells <span class="sc">*</span> <span class="dv">8</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>pb_needed <span class="ot">&lt;-</span> bytes_needed <span class="sc">/</span> <span class="fl">1e15</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"GUARDED D = %d grid: %.1e cells = %.1f PETABYTES of RAM!</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            D_grid, n_cells, pb_needed))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (bytes_needed <span class="sc">&gt;</span> <span class="fl">1e9</span>) {</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"-&gt; Allocation ABORTED safely (would exceed browser/workstation memory).</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT #2: Naive un-logged likelihood multiplication underflows to EXACT 0</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">500</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>raw_prod <span class="ot">&lt;-</span> <span class="fu">prod</span>(<span class="fu">dnorm</span>(y, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>log_sum  <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">dnorm</span>(y, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN prod(dnorm(y))         = %.6e  (EXACT ZERO underflow!)</span><span class="sc">\n</span><span class="st">"</span>, raw_prod))</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  sum(dnorm(y, log=T))   = %.4f  (finite, exact log-likelihood)</span><span class="sc">\n</span><span class="st">"</span>, log_sum))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Log-Sum-Exp normalization across two candidate means (mu = 0.0 vs mu = 0.1)</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>ll <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">sum</span>(<span class="fu">dnorm</span>(y, <span class="fl">0.0</span>, <span class="dv">1</span>, <span class="at">log =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sum</span>(<span class="fu">dnorm</span>(y, <span class="fl">0.1</span>, <span class="dv">1</span>, <span class="at">log =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">max</span>(ll)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>post_weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(ll <span class="sc">-</span> m) <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">exp</span>(ll <span class="sc">-</span> m))</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Log-Sum-Exp posterior weights = [%.4f, %.4f]</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>            post_weights[<span class="dv">1</span>], post_weights[<span class="dv">2</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT #1: Guarded D = 8 grid allocation (100 bins per axis)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>D_grid, bins <span class="op">=</span> <span class="dv">8</span>, <span class="dv">100</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>n_cells <span class="op">=</span> bins <span class="op">**</span> D_grid</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>bytes_needed <span class="op">=</span> n_cells <span class="op">*</span> <span class="dv">8</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>pb_needed <span class="op">=</span> bytes_needed <span class="op">/</span> <span class="fl">1e15</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"GUARDED D = </span><span class="sc">{</span>D_grid<span class="sc">}</span><span class="ss"> grid: </span><span class="sc">{</span>n_cells<span class="sc">:.1e}</span><span class="ss"> cells = </span><span class="sc">{</span>pb_needed<span class="sc">:.1f}</span><span class="ss"> PETABYTES of RAM!"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> bytes_needed <span class="op">&gt;</span> <span class="fl">1e9</span>:</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-&gt; Allocation ABORTED safely (would crash memory immediately).</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># BREAK IT #2: Naive un-logged likelihood multiplication underflows to EXACT 0</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> rng.standard_normal(<span class="dv">500</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>raw_prod <span class="op">=</span> np.prod(norm.pdf(y, loc<span class="op">=</span><span class="fl">0.0</span>, scale<span class="op">=</span><span class="fl">1.0</span>))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>log_sum  <span class="op">=</span> np.<span class="bu">sum</span>(norm.logpdf(y, loc<span class="op">=</span><span class="fl">0.0</span>, scale<span class="op">=</span><span class="fl">1.0</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BROKEN np.prod(norm.pdf(y))   = </span><span class="sc">{</span>raw_prod<span class="sc">:.6e}</span><span class="ss">  (EXACT ZERO underflow!)"</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLEAN  np.sum(norm.logpdf(y)) = </span><span class="sc">{</span>log_sum<span class="sc">:.4f}</span><span class="ss">  (finite, exact log-likelihood)"</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Log-Sum-Exp normalization across two candidate means (mu = 0.0 vs mu = 0.1)</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>ll <span class="op">=</span> np.array([</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    np.<span class="bu">sum</span>(norm.logpdf(y, loc<span class="op">=</span><span class="fl">0.0</span>, scale<span class="op">=</span><span class="fl">1.0</span>)),</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    np.<span class="bu">sum</span>(norm.logpdf(y, loc<span class="op">=</span><span class="fl">0.1</span>, scale<span class="op">=</span><span class="fl">1.0</span>)),</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> np.<span class="bu">max</span>(ll)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>post_weights <span class="op">=</span> np.exp(ll <span class="op">-</span> m) <span class="op">/</span> np.<span class="bu">sum</span>(np.exp(ll <span class="op">-</span> m))</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Log-Sum-Exp posterior weights = [</span><span class="sc">{</span>post_weights[<span class="dv">0</span>]<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>post_weights[<span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Live Break-It Underflow and Grid Guard Check">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Check — D = 8 Grid Guard &amp; n = 500 Likelihood Underflow:</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-m09-breakit">Run Break-It Check</button>
+  </div>
+  <pre id="m09-breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Break-It Check" to verify the 80-petabyte D = 8 grid explosion and watch 500 multiplied Normal densities underflow IEEE-754 float64 to exact 0.0.</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-core-conceptual-audit" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-core-conceptual-audit">Stage 5 — Core Conceptual Audit</h2>
+<span class="bs-stage-label">Stage 5 · Conceptual Mastery Checklist</span>
+
+<div class="bs-checklist" aria-label="Core conceptual audit checklist">
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>1. Distinguish MAP from Posterior Expectation (<em>E</em>[θ | <em>D</em>]):</strong> Finding the mode (<code>argmax p(θ | D)</code>) is an <em>optimization</em> problem that locates a single point of maximal density. Bayesian inference is an <em>integration</em> problem (<code>∫ g(θ) p(θ | D) dθ</code>) dominated by the Typical Set—not the mode.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>2. Remember That Samplers Explore <em>Regions</em>, Not Peaks:</strong> A healthy MCMC chain in 50 dimensions will <em>never</em> visit the exact MAP mode, and it shouldn't! Its job is to explore the thin hollow shell around <em>r</em> ≈ √<em>D</em> where <code>Density × Volume</code> concentrates.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>3. Verify Log-Space Arithmetic in Every Modern Engine:</strong> <code>Stan</code>, <code>PyMC</code>, <code>NumPyro</code>, and <code>brms</code> never multiply raw probabilities. All target densities, gradients, and acceptance ratios are computed strictly on the <strong>log-posterior</strong> scale with Log-Sum-Exp stabilization to prevent silent underflow to <code>0.0</code>.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>4. Diagnose Dimensional Collapse Before Choosing an Algorithm:</strong> Grid approximation dies by <em>D</em> ≈ 4; uniform random guessing and naive importance sampling die by <em>D</em> ≈ 10–20. Any realistic clinical regression, biomarker panel, or hierarchical model requires gradient-guided or Markov-chain sampling (Modules 10–11).
+    </div>
+  </label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique · p = 45 Biomarkers</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are peer-reviewing a translational oncology manuscript that fits a regularized Bayesian logistic model with <strong><em>p</em> = 45 circulating proteomic biomarkers</strong> to predict immunotherapy response. To avoid MCMC runtime, the authors ran L-BFGS optimization and wrote in their Methods &amp; Results:</p>
+  <blockquote class="bs-case-excerpt blockquote">
+    "To perform full Bayesian inference across all 45 biomarker coefficients efficiently, we computed the Maximum A Posteriori (MAP) parameter vector θ̂<sub>MAP</sub>. Because the MAP vector achieves the highest posterior probability density of any parameter combination in the 45-dimensional space, predictions evaluated at θ̂<sub>MAP</sub> represent the most probable region of the Bayesian posterior and capture the majority of posterior mass without requiring MCMC sampling."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Explain precisely why the authors' claim is geometrically false in <em>p</em> = 45 dimensions, and inspect the collapsible visual proof below.</p>
+
+  <details class="bs-rebuttal" id="m09-case-details">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; p = 45 Visual Proof ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Core Geometric Error — Confusing Maximal Density with Probability Mass:</strong> While θ̂<sub>MAP</sub> indeed maximizes the pointwise posterior <em>density</em> <em>p</em>(θ | <em>D</em>), probability mass equals <code>Density × Volume</code>. In <em>D</em> = 45 dimensions, the spherical volume shell scales as <em>r</em><sup>44</sup>, so the neighborhood around the MAP holds essentially zero volume. Under an approximately Gaussian 45D posterior, the exact probability mass within 1 standardized unit of the MAP is <strong><em>P</em>(‖θ − θ̂<sub>MAP</sub>‖ ≤ 1) = 1.95 × 10<sup>−29</sup></strong> (and even within 2 units it is only <strong>1.64 × 10<sup>−16</sup></strong>).</p>
+      <p><strong>Where the Posterior Actually Lives:</strong> Over 99% of posterior probability mass—and therefore almost 100% of posterior predictive expectations <em>E</em>[<em>g</em>(θ) | <em>D</em>]—lives in a thin Typical Set shell centered at standardized distance <strong><em>r</em>* = √44 = 6.63 ± 0.71</strong> away from the MAP! Evaluating clinical risk probabilities at the single MAP point ignores parameter uncertainty across all 45 biomarkers and systematically produces overconfident, poorly calibrated patient risk predictions.</p>
+      <div class="bs-canvas-frame" style="margin:0.85rem 0;">
+        <canvas id="canvas-case-proof" class="bs-canvas-dual" aria-label="Visual proof for p = 45 biomarkers showing MAP at r = 0 vs Typical Set at r = 6.63"></canvas>
+      </div>
+      <p style="margin-bottom:0;"><strong>Recommended Revision for Authors:</strong> <em>"Replace MAP plug-in inference with Hamiltonian Monte Carlo / NUTS (e.g., Stan, PyMC, or brms) to draw posterior samples from the 45-dimensional Typical Set, verify convergence via rank-normalized R-hat &lt; 1.01 and bulk/tail ESS ≥ 400, and compute patient-level immunotherapy response probabilities by averaging across all posterior draws."</em></p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Betancourt M. <em>A Conceptual Introduction to Hamiltonian Monte Carlo</em>. arXiv:1701.02434; 2017. Sections 1–3 (“Probability Theory and the Typical Set”).</li>
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapter 9 (“Markov Chain Monte Carlo”).</li>
+<li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013. Chapter 10 (“Introduction to Bayesian Computation”).</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track III · Module 09 Complete · Next: Module 10 Hamiltonian Monte Carlo &amp; NUTS</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.24)",
+    alert: "#D55E00",
+    alertFill: "rgba(213, 94, 0, 0.22)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Deterministic Mulberry32 PRNG */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* Log-gamma (Lanczos) for exact Chi(D) PDF & regularized lower gamma */
+  function logGamma(z) {
+    const g = 7;
+    const p = [
+      0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) {
+      return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    }
+    z -= 1;
+    let x = p[0];
+    for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function chiPdf(r, d) {
+    if (r <= 0) return d === 1 ? Math.sqrt(2 / Math.PI) : 0;
+    const lp = (1 - 0.5 * d) * Math.log(2) - logGamma(0.5 * d) + (d - 1) * Math.log(r) - 0.5 * r * r;
+    return Math.exp(lp);
+  }
+
+  /* Exact P(||x|| <= 1) = P(Chi^2_D <= 1) = P(D/2, 0.5) */
+  function probWithinR1(d) {
+    const s = 0.5 * d;
+    const x = 0.5;
+    let term = 1 / s;
+    let sum = term;
+    for (let k = 1; k < 180; k++) {
+      term *= x / (s + k);
+      sum += term;
+      if (term < 1e-16 * sum) break;
+    }
+    const logPref = s * Math.log(x) - x - logGamma(s);
+    return Math.exp(logPref) * sum;
+  }
+
+  function chiSd(d) {
+    /* Exact SD of Chi(D) = sqrt(D - 2 * (Gamma((D+1)/2)/Gamma(D/2))^2) */
+    const logRatio = logGamma(0.5 * (d + 1)) - logGamma(0.5 * d);
+    const mean = Math.SQRT2 * Math.exp(logRatio);
+    return Math.sqrt(Math.max(0, d - mean * mean));
+  }
+
+  function fmtProbPct(p) {
+    const pct = p * 100;
+    if (pct >= 0.1) return pct.toFixed(2) + "%";
+    if (pct >= 1e-4) return pct.toFixed(4) + "%";
+    if (pct === 0) return "< 1e-100%";
+    return pct.toExponential(1) + "%";
+  }
+
+  function fmtSci(val) {
+    if (val >= 0.01) return val.toFixed(3);
+    if (val === 0) return "< 1e-300";
+    return val.toExponential(1);
+  }
+
+  function setupCanvas(canvas, minH) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = Math.max(minH || 240, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* ========================================================================
+     STAGE 1: Hero Typical-Set Shell Visualizer
+     ======================================================================== */
+  function renderTypicalSet(D) {
+    const canvas = document.getElementById("canvas-typical-set");
+    if (!canvas) return;
+    const { ctx, w, h } = setupCanvas(canvas, 320);
+    const pad = { l: 46, r: 22, t: 28, b: 38 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const rMax = 14.0;
+    const rMode = Math.sqrt(Math.max(0, D - 1));
+    const rSd = chiSd(D);
+    const pR1 = probWithinR1(D);
+    const dRatio = Math.exp(-0.5 * (D - 1));
+
+    /* Update KPI readouts */
+    document.getElementById("m09-dim-val").textContent = "D = " + D + (D === 1 ? " parameter" : " parameters");
+    document.getElementById("kpi-rmode").textContent = rMode.toFixed(2);
+    document.getElementById("kpi-rmode-sub").innerHTML = "&radic;(D &minus; 1) = " + rMode.toFixed(2) + " (&approx; &radic;D = " + Math.sqrt(D).toFixed(2) + ")";
+    document.getElementById("kpi-rsd").textContent = rSd.toFixed(2);
+    document.getElementById("kpi-pmode").textContent = fmtProbPct(pR1);
+    document.getElementById("kpi-dratio").textContent = fmtSci(dRatio);
+
+    document.querySelectorAll("[data-dim-preset]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(Number(btn.dataset.dimPreset) === D));
+    });
+
+    /* Clear canvas */
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    /* Gridlines & axes */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let r = 0; r <= rMax; r += 2) {
+      const x = pad.l + (r / rMax) * pw;
+      ctx.moveTo(x, pad.t);
+      ctx.lineTo(x, h - pad.b);
+    }
+    ctx.moveTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    /* Shaded Typical Set band [rMode - 1.5*SD, rMode + 1.5*SD] */
+    const bandLo = Math.max(0, rMode - 1.5 * rSd);
+    const bandHi = Math.min(rMax, rMode + 1.5 * rSd);
+    const xLo = pad.l + (bandLo / rMax) * pw;
+    const xHi = pad.l + (bandHi / rMax) * pw;
+    ctx.fillStyle = "rgba(0, 158, 115, 0.08)";
+    ctx.fillRect(xLo, pad.t, xHi - xLo, ph);
+
+    const N = 280;
+    const xs = [];
+    const densArr = [];
+    const volArr = [];
+    const massArr = [];
+
+    /* Reference radius for scaling shell volume r^(D-1) cleanly onto [0, 1] */
+    const rVolRef = D === 1 ? 1.0 : Math.min(rMax, Math.max(2.5, rMode + 1.4));
+    let maxMass = 1e-12;
+
+    for (let i = 0; i <= N; i++) {
+      const r = (i / N) * rMax;
+      xs.push(r);
+      const dens = Math.exp(-0.5 * r * r);
+      const vol = D === 1 ? 0.55 : Math.min(1.15, Math.pow(r / rVolRef, D - 1));
+      const mass = chiPdf(r, D);
+      densArr.push(dens);
+      volArr.push(vol);
+      massArr.push(mass);
+      if (mass > maxMass) maxMass = mass;
+    }
+
+    /* 1. Probability Mass filled curve (Chi(D)) */
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(pad.l, h - pad.b);
+    for (let i = 0; i <= N; i++) {
+      const px = pad.l + (xs[i] / rMax) * pw;
+      const py = pad.t + ph * (1 - (massArr[i] / maxMass) * 0.88);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.closePath();
+    ctx.fillStyle = C.tealFill;
+    ctx.fill();
+
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const px = pad.l + (xs[i] / rMax) * pw;
+      const py = pad.t + ph * (1 - (massArr[i] / maxMass) * 0.88);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* 2. Density p(r) dashed sky blue */
+    ctx.save();
+    ctx.strokeStyle = C.prior;
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([7, 4]);
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const px = pad.l + (xs[i] / rMax) * pw;
+      const py = pad.t + ph * (1 - densArr[i] * 0.88);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* 3. Shell Volume r^(D-1) solid amber */
+    ctx.save();
+    ctx.strokeStyle = C.likelihood;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const px = pad.l + (xs[i] / rMax) * pw;
+      const py = pad.t + ph * (1 - Math.min(1.0, volArr[i]) * 0.88);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* MAP Mode marker at r = 0 (vermilion) */
+    ctx.save();
+    ctx.strokeStyle = C.alert;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t + 8);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.stroke();
+    ctx.fillStyle = C.alert;
+    ctx.beginPath();
+    ctx.arc(pad.l, pad.t + ph * (1 - 0.88), 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("MAP Mode (r = 0)", pad.l + 7, pad.t + 14);
+    ctx.restore();
+
+    /* Typical Set peak marker at r* = sqrt(D - 1) */
+    if (D >= 2) {
+      const rx = pad.l + (rMode / rMax) * pw;
+      ctx.save();
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(rx, pad.t + 18);
+      ctx.lineTo(rx, h - pad.b);
+      ctx.stroke();
+      ctx.fillStyle = C.posterior;
+      ctx.font = "700 11px Inter, -apple-system, sans-serif";
+      ctx.textAlign = rx > w - 130 ? "right" : "center";
+      ctx.fillText("Typical Set r* = " + rMode.toFixed(2), rx, pad.t + 12);
+      ctx.restore();
+    }
+
+    /* Axis labels */
+    ctx.fillStyle = C.label;
+    ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    for (let r = 0; r <= rMax; r += 2) {
+      ctx.fillText(String(r), pad.l + (r / rMax) * pw, h - pad.b + 15);
+    }
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.fillText("Radial Distance from Mode (r = ||\u03B8||)", pad.l + pw / 2, h - 6);
+
+    ctx.save();
+    ctx.translate(14, pad.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillText("Normalized Scale", 0, 0);
+    ctx.restore();
+  }
+
+  /* ========================================================================
+     STAGE 2A: Grid Explosion Calculator
+     ======================================================================== */
+  function formatMemory(log10Bytes) {
+    if (log10Bytes < 6) return (Math.pow(10, log10Bytes) / 1e3).toFixed(1) + " KB";
+    if (log10Bytes < 9) return (Math.pow(10, log10Bytes) / 1e6).toFixed(1) + " MB";
+    if (log10Bytes < 12) return (Math.pow(10, log10Bytes) / 1e9).toFixed(1) + " GB";
+    if (log10Bytes < 15) return (Math.pow(10, log10Bytes) / 1e12).toFixed(1) + " TB";
+    if (log10Bytes < 18) return (Math.pow(10, log10Bytes) / 1e15).toFixed(1) + " PB";
+    if (log10Bytes < 21) return (Math.pow(10, log10Bytes) / 1e18).toFixed(1) + " EB";
+    return "8 \u00D7 10^" + Math.round(log10Bytes - Math.log10(8)) + " B";
+  }
+
+  function formatRuntime(log10Sec) {
+    if (log10Sec < -3) return (Math.pow(10, log10Sec) * 1e6).toFixed(1) + " \u00B5s";
+    if (log10Sec < 0) return (Math.pow(10, log10Sec) * 1e3).toFixed(2) + " ms";
+    if (log10Sec < 2) return Math.pow(10, log10Sec).toFixed(2) + " sec";
+    if (log10Sec < 5.5) return (Math.pow(10, log10Sec) / 3600).toFixed(1) + " hrs";
+    if (log10Sec < 7.5) return (Math.pow(10, log10Sec) / 86400).toFixed(1) + " days";
+    const log10Years = log10Sec - Math.log10(31557600);
+    if (log10Years < 6) return Math.pow(10, log10Years).toFixed(0) + " yrs";
+    return "10^" + Math.round(log10Years) + " yrs";
+  }
+
+  function renderGridExplosion(D) {
+    const log10Cells = 2 * D;
+    const log10Bytes = Math.log10(8) + log10Cells;
+    const log10Sec = log10Cells - 9;
+    const crustPct = (1 - Math.pow(0.90, D)) * 100;
+
+    document.getElementById("m09-grid-val").textContent = "D = " + D + (D === 1 ? " parameter" : " parameters");
+    document.getElementById("grid-cells").innerHTML = D <= 4
+      ? Math.pow(100, D).toLocaleString()
+      : "10<sup>" + log10Cells + "</sup>";
+    document.getElementById("grid-cells-note").textContent =
+      D >= 40 ? "Exceeds ~10^80 atoms in observable universe!" : "100 bins per parameter axis";
+    document.getElementById("grid-mem").textContent = formatMemory(log10Bytes);
+    document.getElementById("grid-mem-note").textContent =
+      D >= 12 ? "Exceeds all digital storage on Earth" : "Float64 (8 bytes / cell)";
+    document.getElementById("grid-time").textContent = formatRuntime(log10Sec);
+    document.getElementById("grid-time-note").textContent =
+      log10Sec > 17.6 ? "Longer than age of universe (13.8B yrs)" : "Assuming 10^9 evals / sec";
+    document.getElementById("grid-crust").textContent =
+      crustPct >= 99.99 ? crustPct.toFixed(4) + "%" : crustPct.toFixed(2) + "%";
+
+    document.querySelectorAll("[data-grid-preset]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(Number(btn.dataset.gridPreset) === D));
+    });
+
+    const canvas = document.getElementById("canvas-grid-explosion");
+    if (!canvas) return;
+    const { ctx, w, h } = setupCanvas(canvas, 230);
+    const pad = { l: 54, r: 22, t: 22, b: 34 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    const maxLog = 100;
+    /* Horizontal grid + physical benchmark lines */
+    const benchmarks = [
+      { y: 9, label: "10^9 (1 sec / 8 GB RAM)", color: C.teal },
+      { y: 26, label: "10^26 (~Age of Universe @ 1B/s)", color: C.likelihood },
+      { y: 80, label: "10^80 (Atoms in Observable Universe)", color: C.alert }
+    ];
+
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    benchmarks.forEach(function (b) {
+      const py = pad.t + ph * (1 - b.y / maxLog);
+      ctx.save();
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, py);
+      ctx.lineTo(w - pad.r, py);
+      ctx.stroke();
+      ctx.fillStyle = b.color;
+      ctx.font = "600 10px Inter, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(b.label, pad.l + 6, py - 4);
+      ctx.restore();
+    });
+
+    /* Curve log10(100^d) = 2d */
+    ctx.save();
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let d = 1; d <= 50; d++) {
+      const px = pad.l + ((d - 1) / 49) * pw;
+      const py = pad.t + ph * (1 - (2 * d) / maxLog);
+      if (d === 1) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    /* Current D marker */
+    const curX = pad.l + ((D - 1) / 49) * pw;
+    const curY = pad.t + ph * (1 - (2 * D) / maxLog);
+    ctx.fillStyle = C.alert;
+    ctx.beginPath();
+    ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = C.ink;
+    ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = curX > w - 120 ? "right" : "left";
+    ctx.fillText("D=" + D + " (10^" + (2 * D) + ")", curX + (curX > w - 120 ? -9 : 9), Math.max(pad.t + 12, curY - 6));
+    ctx.restore();
+
+    /* Axes ticks */
+    ctx.fillStyle = C.label;
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    [1, 10, 20, 30, 40, 50].forEach(function (d) {
+      const px = pad.l + ((d - 1) / 49) * pw;
+      ctx.fillText(String(d), px, h - pad.b + 14);
+    });
+    ctx.textAlign = "right";
+    [0, 20, 40, 60, 80, 100].forEach(function (lv) {
+      const py = pad.t + ph * (1 - lv / maxLog);
+      ctx.fillText("10^" + lv, pad.l - 6, py + 3);
+    });
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Parameter Count (D)", pad.l + pw / 2, h - 5);
+  }
+
+  /* ========================================================================
+     STAGE 2B: Interactive 2D-to-10D Uniform Dart-Throwing Demo
+     ======================================================================== */
+  let dartDim = 2;
+  let dartRng = createRng(2026);
+  let dartRadii = [];
+  let dartPoints2D = [];
+  let dartHits = 0;
+
+  function getShellBounds(d) {
+    const rMode = Math.sqrt(Math.max(0, d - 1));
+    const halfW = 0.7071;
+    return { lo: Math.max(0, rMode - halfW), hi: rMode + halfW, rMode: rMode };
+  }
+
+  function renderDartDemo() {
+    const bounds = getShellBounds(dartDim);
+    document.getElementById("dart-left-title").textContent =
+      dartDim + "D Projection & Typical Set Shell";
+    document.getElementById("dart-shell-tag").textContent =
+      "Shell: r \u2208 [" + bounds.lo.toFixed(2) + ", " + bounds.hi.toFixed(2) + "]";
+    document.getElementById("dart-hist-tag").innerHTML =
+      "Uniform in [&minus;4, 4]<sup>" + dartDim + "</sup>";
+    document.getElementById("dart-kpi-band").textContent =
+      "r \u2208 [" + bounds.lo.toFixed(2) + ", " + bounds.hi.toFixed(2) + "]";
+
+    const total = dartRadii.length;
+    document.getElementById("dart-kpi-total").textContent = total.toLocaleString();
+    document.getElementById("dart-kpi-hits").textContent = dartHits.toLocaleString();
+    if (total === 0) {
+      document.getElementById("dart-kpi-rate").textContent = "\u2014";
+      document.getElementById("dart-kpi-miss").textContent = "\u2014";
+    } else {
+      const hitPct = (100 * dartHits) / total;
+      document.getElementById("dart-kpi-rate").textContent = hitPct.toFixed(2) + "%";
+      document.getElementById("dart-kpi-miss").textContent = (100 - hitPct).toFixed(2) + "%";
+    }
+
+    /* Left Canvas: 2D (x1, x2) plane with radial shell rings */
+    const cPlane = document.getElementById("canvas-dart-plane");
+    if (cPlane) {
+      const { ctx, w, h } = setupCanvas(cPlane, 230);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const scale = Math.min(w, h) / 9.2; /* covers [-4.4, 4.4] */
+
+      /* Cube boundary [-4, 4]^2 */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - 4 * scale, cy - 4 * scale, 8 * scale, 8 * scale);
+
+      /* Typical Set annulus */
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(4.3, bounds.hi) * scale, 0, Math.PI * 2);
+      ctx.arc(cx, cy, Math.min(4.3, bounds.lo) * scale, 0, Math.PI * 2, true);
+      ctx.fillStyle = "rgba(0, 158, 115, 0.22)";
+      ctx.fill();
+
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(4.3, bounds.rMode) * scale, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      /* Darts (show up to last 600 points for crispness) */
+      const startIdx = Math.max(0, dartPoints2D.length - 600);
+      for (let i = startIdx; i < dartPoints2D.length; i++) {
+        const pt = dartPoints2D[i];
+        ctx.fillStyle = pt.hit ? C.teal : "rgba(213, 94, 0, 0.55)";
+        ctx.beginPath();
+        ctx.arc(cx + pt.x * scale, cy - pt.y * scale, pt.hit ? 2.6 : 1.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* MAP mode center dot */
+      ctx.fillStyle = C.ink;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* Right Canvas: Histogram of dart radii vs Typical Set band */
+    const cHist = document.getElementById("canvas-dart-hist");
+    if (cHist) {
+      const { ctx, w, h } = setupCanvas(cHist, 230);
+      const pad = { l: 38, r: 16, t: 20, b: 32 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      const rMax = Math.max(6, Math.ceil(4 * Math.sqrt(dartDim)));
+      /* Typical set vertical band */
+      const bx1 = pad.l + (bounds.lo / rMax) * pw;
+      const bx2 = pad.l + (bounds.hi / rMax) * pw;
+      ctx.fillStyle = "rgba(0, 158, 115, 0.22)";
+      ctx.fillRect(bx1, pad.t, Math.max(2, bx2 - bx1), ph);
+
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.l + (bounds.rMode / rMax) * pw, pad.t);
+      ctx.lineTo(pad.l + (bounds.rMode / rMax) * pw, h - pad.b);
+      ctx.stroke();
+
+      /* Histogram of thrown darts */
+      if (dartRadii.length > 0) {
+        const nBins = 32;
+        const counts = new Array(nBins).fill(0);
+        for (let i = 0; i < dartRadii.length; i++) {
+          const idx = Math.min(nBins - 1, Math.floor((dartRadii[i] / rMax) * nBins));
+          counts[idx]++;
+        }
+        const maxC = Math.max(1, Math.max.apply(null, counts));
+        const bw = pw / nBins;
+        for (let b = 0; b < nBins; b++) {
+          const midR = ((b + 0.5) / nBins) * rMax;
+          const isHitBin = midR >= bounds.lo && midR <= bounds.hi;
+          const barH = (counts[b] / maxC) * (ph * 0.85);
+          ctx.fillStyle = isHitBin ? C.teal : "rgba(213, 94, 0, 0.55)";
+          ctx.fillRect(pad.l + b * bw + 1, h - pad.b - barH, Math.max(1, bw - 2), barH);
+        }
+      }
+
+      /* Baseline & labels */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, h - pad.b);
+      ctx.lineTo(w - pad.r, h - pad.b);
+      ctx.stroke();
+
+      ctx.fillStyle = C.posterior;
+      ctx.font = "600 10px Inter, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Typical Set", Math.min(w - 70, bx1 + 2), pad.t + 10);
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      for (let t = 0; t <= 4; t++) {
+        const rv = (t / 4) * rMax;
+        ctx.fillText(rv.toFixed(1), pad.l + (t / 4) * pw, h - pad.b + 14);
+      }
+      ctx.font = "600 10px Inter, -apple-system, sans-serif";
+      ctx.fillText("Dart Radius ||x||", pad.l + pw / 2, h - 4);
+    }
+  }
+
+  function throwDarts(n) {
+    const bounds = getShellBounds(dartDim);
+    for (let i = 0; i < n; i++) {
+      let sq = 0;
+      let x0 = 0, x1 = 0;
+      for (let j = 0; j < dartDim; j++) {
+        const u = (dartRng() * 2 - 1) * 4.0; /* Uniform[-4, 4] */
+        if (j === 0) x0 = u;
+        if (j === 1) x1 = u;
+        sq += u * u;
+      }
+      const r = Math.sqrt(sq);
+      const hit = r >= bounds.lo && r <= bounds.hi;
+      if (hit) dartHits++;
+      dartRadii.push(r);
+      dartPoints2D.push({ x: x0, y: x1, hit: hit });
+    }
+    renderDartDemo();
+  }
+
+  /* ========================================================================
+     STAGE 4B: Live Break-It Underflow & Grid Guard Check
+     ======================================================================== */
+  function runBreakItCheck() {
+    const rng = createRng(2026);
+    const n = 500;
+    const ys = [];
+    for (let i = 0; i < n; i += 2) {
+      const u1 = Math.max(1e-12, rng());
+      const u2 = rng();
+      const z0 = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      const z1 = Math.sqrt(-2 * Math.log(u1)) * Math.sin(2 * Math.PI * u2);
+      ys.push(z0, z1);
+    }
+
+    let rawProd = 1.0;
+    let logSum0 = 0.0;
+    let logSum1 = 0.0;
+    const logNormConst = -0.5 * Math.log(2 * Math.PI);
+    for (let i = 0; i < n; i++) {
+      const y = ys[i];
+      const lp0 = logNormConst - 0.5 * y * y;
+      const lp1 = logNormConst - 0.5 * (y - 0.1) * (y - 0.1);
+      rawProd *= Math.exp(lp0);
+      logSum0 += lp0;
+      logSum1 += lp1;
+    }
+
+    const m = Math.max(logSum0, logSum1);
+    const e0 = Math.exp(logSum0 - m);
+    const e1 = Math.exp(logSum1 - m);
+    const w0 = e0 / (e0 + e1);
+    const w1 = e1 / (e0 + e1);
+
+    const out = [
+      "[1] GUARDED D = 8 GRID CHECK (100 bins per axis):",
+      "    Cells required  = 100^8 = 1.0e+16 evaluations",
+      "    Float64 memory  = 80.0 PETABYTES (allocation safely aborted!)",
+      "",
+      "[2] UN-LOGGED LIKELIHOOD UNDERFLOW (n = 500 Standard Normal draws):",
+      "    BROKEN prod(dnorm(y, 0, 1))       = " + rawProd + "  <-- EXACT 0.0 underflow!",
+      "    CLEAN  sum(log dnorm(y, 0, 1))    = " + logSum0.toFixed(4) + "  (finite & exact)",
+      "    Log-Sum-Exp weights (mu=0 vs 0.1) = [" + w0.toFixed(4) + ", " + w1.toFixed(4) + "]"
+    ].join("\n");
+
+    document.getElementById("m09-breakit-output").textContent = out;
+  }
+
+  /* ========================================================================
+     STAGE 6: Collapsible p = 45 Visual Proof Canvas
+     ======================================================================== */
+  function renderCaseProof() {
+    const canvas = document.getElementById("canvas-case-proof");
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10) return; /* hidden inside closed <details> */
+
+    const { ctx, w, h } = setupCanvas(canvas, 220);
+    const pad = { l: 44, r: 18, t: 24, b: 34 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    const D = 45;
+    const rMax = 11.0;
+    const rMode = Math.sqrt(D - 1);
+    const N = 220;
+    let maxMass = 1e-12;
+    const massArr = [];
+    for (let i = 0; i <= N; i++) {
+      const r = (i / N) * rMax;
+      const m = chiPdf(r, D);
+      massArr.push(m);
+      if (m > maxMass) maxMass = m;
+    }
+
+    /* Axes */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    /* Chi(45) filled Typical Set */
+    ctx.beginPath();
+    ctx.moveTo(pad.l, h - pad.b);
+    for (let i = 0; i <= N; i++) {
+      const r = (i / N) * rMax;
+      const px = pad.l + (r / rMax) * pw;
+      const py = pad.t + ph * (1 - (massArr[i] / maxMass) * 0.85);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.closePath();
+    ctx.fillStyle = C.tealFill;
+    ctx.fill();
+
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const r = (i / N) * rMax;
+      const px = pad.l + (r / rMax) * pw;
+      const py = pad.t + ph * (1 - (massArr[i] / maxMass) * 0.85);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    /* Density curve near 0 (dashed) */
+    ctx.save();
+    ctx.strokeStyle = C.prior;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const r = (i / N) * rMax;
+      const px = pad.l + (r / rMax) * pw;
+      const py = pad.t + ph * (1 - Math.exp(-0.5 * r * r) * 0.85);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* Vermilion MAP needle at r = 0 */
+    ctx.strokeStyle = C.alert;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t + 8);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.stroke();
+    ctx.fillStyle = C.alert;
+    ctx.font = "700 10.5px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("MAP Estimate (r = 0): P(r \u2264 1) = 1.95e-29", pad.l + 6, pad.t + 12);
+
+    /* Typical Set label at r* = 6.63 */
+    const rx = pad.l + (rMode / rMax) * pw;
+    ctx.fillStyle = C.posterior;
+    ctx.textAlign = "center";
+    ctx.fillText("45D Typical Set (r* = 6.63 \u00B1 0.71)", rx, pad.t + 12);
+
+    ctx.fillStyle = C.label;
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    for (let r = 0; r <= 10; r += 2) {
+      ctx.fillText(String(r), pad.l + (r / rMax) * pw, h - pad.b + 14);
+    }
+    ctx.font = "600 10.5px Inter, -apple-system, sans-serif";
+    ctx.fillText("Standardized Distance from MAP (p = 45 Biomarkers)", pad.l + pw / 2, h - 4);
+  }
+
+  /* Wire all controls */
+  const dimSlider = document.getElementById("m09-dim-slider");
+  if (dimSlider) {
+    dimSlider.addEventListener("input", function () {
+      renderTypicalSet(Number(dimSlider.value));
+    });
+    document.querySelectorAll("[data-dim-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const d = Number(btn.dataset.dimPreset);
+        dimSlider.value = String(d);
+        renderTypicalSet(d);
+      });
+    });
+    renderTypicalSet(Number(dimSlider.value));
+  }
+
+  const gridSlider = document.getElementById("m09-grid-slider");
+  if (gridSlider) {
+    gridSlider.addEventListener("input", function () {
+      renderGridExplosion(Number(gridSlider.value));
+    });
+    document.querySelectorAll("[data-grid-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const d = Number(btn.dataset.gridPreset);
+        gridSlider.value = String(d);
+        renderGridExplosion(d);
+      });
+    });
+    renderGridExplosion(Number(gridSlider.value));
+  }
+
+  document.querySelectorAll("[data-dart-dim]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      dartDim = Number(btn.dataset.dartDim);
+      document.querySelectorAll("[data-dart-dim]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.dartDim) === dartDim));
+      });
+      dartRadii = [];
+      dartPoints2D = [];
+      dartHits = 0;
+      dartRng = createRng(2026 + dartDim);
+      renderDartDemo();
+    });
+  });
+
+  const btnThrow = document.getElementById("btn-throw-500");
+  const btnResetDarts = document.getElementById("btn-reset-darts");
+  if (btnThrow) btnThrow.addEventListener("click", function () { throwDarts(500); });
+  if (btnResetDarts) {
+    btnResetDarts.addEventListener("click", function () {
+      dartRadii = [];
+      dartPoints2D = [];
+      dartHits = 0;
+      dartRng = createRng(2026 + dartDim);
+      renderDartDemo();
+    });
+  }
+  renderDartDemo();
+
+  const btnBreakIt = document.getElementById("btn-run-m09-breakit");
+  if (btnBreakIt) btnBreakIt.addEventListener("click", runBreakItCheck);
+
+  const caseDetails = document.getElementById("m09-case-details");
+  if (caseDetails) {
+    caseDetails.addEventListener("toggle", function () {
+      if (caseDetails.open) {
+        requestAnimationFrame(renderCaseProof);
+      }
+    });
+  }
+
+  window.addEventListener("resize", function () {
+    if (dimSlider) renderTypicalSet(Number(dimSlider.value));
+    if (gridSlider) renderGridExplosion(Number(gridSlider.value));
+    renderDartDemo();
+    if (caseDetails && caseDetails.open) renderCaseProof();
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

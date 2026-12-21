@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 07: Posterior Predictive Checks · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-ppc-overlay-gallery-hero-graphic" id="toc-stage-1-interactive-ppc-overlay-gallery-hero-graphic" class="nav-link active" data-scroll-target="#stage-1-interactive-ppc-overlay-gallery-hero-graphic">Stage 1 — Interactive PPC Overlay Gallery (Hero Graphic)</a></li>
+  <li><a href="#stage-2-test-quantity-ty-detective-lab" id="toc-stage-2-test-quantity-ty-detective-lab" class="nav-link" data-scroll-target="#stage-2-test-quantity-ty-detective-lab">Stage 2 — Test-Quantity (<code>T(y)</code>) Detective Lab</a></li>
+  <li><a href="#stage-3-intuition-first-algebra-ppc-foundations" id="toc-stage-3-intuition-first-algebra-ppc-foundations" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-ppc-foundations">Stage 3 — Intuition-First Algebra &amp; PPC Foundations</a>
+  <ul class="collapse">
+  <li><a href="#the-posterior-predictive-distribution-two-step-recipe" id="toc-the-posterior-predictive-distribution-two-step-recipe" class="nav-link" data-scroll-target="#the-posterior-predictive-distribution-two-step-recipe">3.1 The Posterior Predictive Distribution &amp; Two-Step Recipe</a></li>
+  <li><a href="#test-quantities-the-bayesian-predictive-p-value-p_b" id="toc-test-quantities-the-bayesian-predictive-p-value-p_b" class="nav-link" data-scroll-target="#test-quantities-the-bayesian-predictive-p-value-p_b">3.2 Test Quantities &amp; the Bayesian Predictive <span class="math inline">p</span>-Value (<span class="math inline">p_B</span>)</a></li>
+  <li><a href="#advanced-fellow-bridge-why-double-use-of-data-makes-p_b-conservative-previewing-loo-pit" id="toc-advanced-fellow-bridge-why-double-use-of-data-makes-p_b-conservative-previewing-loo-pit" class="nav-link" data-scroll-target="#advanced-fellow-bridge-why-double-use-of-data-makes-p_b-conservative-previewing-loo-pit">3.3 Advanced Fellow Bridge: Why Double Use of Data Makes <span class="math inline">p_B</span> Conservative (Previewing LOO-PIT)</a></li>
+  <li><a href="#iterative-model-expansion-turning-visual-defects-into-better-likelihoods" id="toc-iterative-model-expansion-turning-visual-defects-into-better-likelihoods" class="nav-link" data-scroll-target="#iterative-model-expansion-turning-visual-defects-into-better-likelihoods">3.4 Iterative Model Expansion: Turning Visual Defects into Better Likelihoods</a></li>
+  <li><a href="#complete-seed-2026-audit-summary-bayes_m07_ppc.csv" id="toc-complete-seed-2026-audit-summary-bayes_m07_ppc.csv" class="nav-link" data-scroll-target="#complete-seed-2026-audit-summary-bayes_m07_ppc.csv">3.5 Complete Seed-2026 Audit Summary (<code>bayes_m07_ppc.csv</code>)</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" id="toc-lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" class="nav-link" data-scroll-target="#lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify">Lab 4A — Complete PPC Workflow: Fit Naive <span class="math inline">\to</span> Simulate <code>200</code> <code>y_rep</code> Matrices <span class="math inline">\to</span> Upgrade &amp; Verify</a></li>
+  <li><a href="#lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los" id="toc-lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los">Lab 4B — “Break It” Cell: Checking Only <code>T(y) = mean(y)</code> on Skewed Hospital LOS</a></li>
+  </ul></li>
+  <li><a href="#stage-5-visual-model-checking-checklist" id="toc-stage-5-visual-model-checking-checklist" class="nav-link" data-scroll-target="#stage-5-visual-model-checking-checklist">Stage 5 — Visual Model-Checking Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 07: Posterior Predictive Checks</h1>
+<p class="subtitle lead">Auditing Where the Model Breaks Reality</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track II · Module 07 · Generative Regression &amp; Model Checking</div>
+  <h1 class="bs-hero-title">Posterior Predictive Checks: Auditing Where the Model Breaks Reality</h1>
+  <p class="bs-hero-lead">
+    Every fitted Bayesian model makes a bold claim: <em>"I know how reality generated these patients."</em> A <strong>Posterior Predictive Check (PPC)</strong> puts that claim on trial—asking the model to simulate 50 fake clinical cohorts of the exact same size <em>n</em> and laying them directly on top of the real data to expose skewness, zero-inflation, heavy tails, and impossible predictions visually.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Simulated Replicates y<sub>rep</sub> (#56B4E9 / #0072B2)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Real Observed Data y (#D55E00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Expanded Model Harmony (#009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Borderline / Tail Signal (#E69F00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Clinical Anchor Dataset (<code>bayes_m07_ppc.csv</code>, Seed 2026):</strong> Three clinical cohorts (<code>n = 150</code> patients each) engineered with unmistakable structural signatures—<strong>(1) Skewed Hospital Length of Stay</strong> (<code>min = 1.21</code> days, <code>max = 43.16</code> days, strictly <span class="math inline">\ge 1</span> day), <strong>(2) Zero-Inflated Annual Exacerbation Counts</strong> (<code>48.7%</code> observed zeros from <code>38%</code> structural zeros + Negative Binomial counts, variance-to-mean ratio <code>4.32</code>), and <strong>(3) Heavy-Tailed Serum Biomarker</strong> (<code>96%</code> Normal core + <code>4%</code> extreme clinical outliers <code>5–7 SD</code> out)—each paired with <code>50</code> pre-computed posterior predictive replicates (<span class="math inline">y_{\text{rep}}</span>) from both a <strong>Naive</strong> and an <strong>Expanded (Fixed)</strong> Bayesian model in <a href="../../shared/data/bayes_m07_ppc.csv"><code>shared/data/bayes_m07_ppc.csv</code></a>.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-ppc-overlay-gallery-hero-graphic" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-ppc-overlay-gallery-hero-graphic">Stage 1 — Interactive PPC Overlay Gallery (Hero Graphic)</h2>
+<span class="bs-stage-tag">Stage 1 · Hero Experiment · Putting the Fitted Model on Trial</span>
+
+<div class="bs-analogy-box">
+  <strong>Plain-English Analogy (The Police Sketch Artist):</strong> If a witness truly remembers a suspect, a sketch drawn from their memory should look like the person standing in front of you. In a Posterior Predictive Check, your fitted model is the witness, the 50 translucent blue curves (<em>y</em><sub>rep</sub>) are its sketches of what the cohort <em>should</em> look like, and the bold vermilion curve (<em>y</em>) is the real clinical cohort. If the sketches look nothing like the real patients, the model's likelihood story is broken.
+</div>
+
+<section class="bs-widget" aria-label="Interactive Posterior Predictive Check Overlay Gallery">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Clinical scenario switcher">
+      <button type="button" class="bs-pill-btn" data-ppc-scenario="skewed_los" aria-pressed="true">Skewed LOS (Normal vs. Log-Normal)</button>
+      <button type="button" class="bs-pill-btn" data-ppc-scenario="zero_inflated_counts" aria-pressed="false">Zero-Inflated Counts (Poisson vs. Hurdle/NB)</button>
+      <button type="button" class="bs-pill-btn" data-ppc-scenario="heavy_tail_biomarker" aria-pressed="false">Outlier Biomarker (Normal vs. Student-t)</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Model toggle">
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-ppc-naive" aria-pressed="true">Naive Model</button>
+      <button type="button" class="bs-btn" id="btn-ppc-fixed" aria-pressed="false">Fixed Model</button>
+    </div>
+  </div>
+
+  <div class="bs-plot-frame">
+    <canvas id="canvas-ppc-hero" class="bs-plot-canvas bs-plot-canvas--tall" aria-label="Posterior predictive overlay of 50 simulated y_rep datasets against bold vermilion observed clinical data y"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Active Model</div>
+      <div class="bs-kpi-val" id="ppc-kpi-model">Naive Normal</div>
+      <div class="bs-kpi-sub" id="ppc-kpi-model-sub">y ~ Normal(μ, σ)</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Mean (Obs vs. Rep)</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="ppc-kpi-mean">5.86 vs 5.96</div>
+      <div class="bs-kpi-sub" id="ppc-kpi-mean-sub">Global mean looks fine!</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label" id="ppc-kpi-defect-label">Impossible Stays (&lt; 0 d)</div>
+      <div class="bs-kpi-val bs-kpi-val--alert" id="ppc-kpi-defect">17.0%</div>
+      <div class="bs-kpi-sub" id="ppc-kpi-defect-sub">Observed: 0.0% (min 1.21 d)</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Max Value (Obs vs. Rep)</div>
+      <div class="bs-kpi-val" id="ppc-kpi-max">43.16 vs 22.85</div>
+      <div class="bs-kpi-sub" id="ppc-kpi-max-sub">Right tail severely clipped</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">PPC Audit Verdict</div>
+      <div class="bs-kpi-val bs-kpi-val--alert" id="ppc-kpi-verdict">MISFIT</div>
+      <div class="bs-kpi-sub" id="ppc-kpi-verdict-sub">Expand likelihood</div>
+    </div>
+  </div>
+
+  <div class="bs-conflict-banner is-conflict" id="ppc-hero-banner" role="status" aria-live="polite">
+    <strong>Visual Defect Detected (Skewed LOS — Naive Normal):</strong> The symmetric Normal bell curve matches the average stay (5.86 days), but spills heavily below zero—predicting <strong>17.0% negative hospital stays</strong> (down to −10.6 days)—while completely missing long-stay ICU outliers (observed max 43.2 days vs. simulated mean max 22.9 days). Click <strong>Fixed Model</strong> to switch to a shifted Log-Normal likelihood.
+  </div>
+</section>
+<p><strong>What to notice as you flip between <code>Naive Model</code> and <code>Fixed Model</code>:</strong></p>
+<ol type="1">
+<li><strong>Skewed Hospital LOS:</strong> The Naive Normal overlay matches the center of mass, yet spills brazenly into the shaded <strong><code>&lt; 0 days</code> impossible zone</strong> (<code>17.0%</code> of simulated patients are discharged before admission!) and collapses before reaching the real 43-day tail. Switching to the <strong>Log-Normal</strong> model snaps all 50 blue replicates tightly around the vermilion density with <code>0.0%</code> negative stays.</li>
+<li><strong>Zero-Inflated Exacerbation Counts:</strong> The Naive Poisson model forces <span class="math inline">\text{Var}(Y) = \mathbb{E}[Y] = 2.12</span>, predicting only <strong><code>11.9%</code> zeros</strong> when <strong><code>48.7%</code></strong> of real patients had zero exacerbations—and capping simulated cohorts around <code>7</code> events instead of the real maximum of <code>13</code>. Switching to the <strong>Hurdle–Negative Binomial</strong> model restores both the zero spike and the overdispersed right tail simultaneously.</li>
+<li><strong>Heavy-Tailed Biomarker:</strong> Six extreme clinical outliers (<code>4%</code> of patients, <code>5–7 SD</code> out) force the Naive Normal model to inflate <span class="math inline">\sigma</span> from <code>~6.0</code> to <strong><code>9.35</code></strong>, flattening its central peak (<code>IQR = 12.3</code> vs.&nbsp;observed <code>7.9</code>) while <em>still</em> failing to reach the observed extremes (<code>14.6</code> and <code>90.8</code>). Switching to a <strong>Student-<span class="math inline">t</span></strong> likelihood (<span class="math inline">\hat{\nu} \approx 3.05</span>) lets the heavy tails absorb the 6 outliers so the core scale snaps back to <code>5.3</code>.</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-test-quantity-ty-detective-lab" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-test-quantity-ty-detective-lab">Stage 2 — Test-Quantity (<code>T(y)</code>) Detective Lab</h2>
+<span class="bs-stage-tag">Stage 2 · Quantitative Audit · Why Global Means Hide Model Failure</span>
+<p>Visual overlays catch broad shape mismatches immediately, while <strong>targeted test quantities</strong> <span class="math inline">T(y)</span> let us audit specific clinical features—tail extremes, dispersion, or zero spikes—by comparing the single observed statistic <span class="math inline">T(y)</span> against the distribution of <span class="math inline">T(y_{\text{rep}}^{(s)})</span> across simulated cohorts.</p>
+<p>Select any scenario, model, and test quantity below. Watch how <strong><code>Sample Mean (blind to skew!)</code></strong> hands out a fake-reassuring <strong><code>p_B ≈ 0.50</code></strong> even on catastrophically mis-specified models—while switching to <strong><code>Max Observed Value</code></strong>, <strong><code>Proportion of Zeros</code></strong>, or <strong><code>Min Observed Value</code></strong> immediately triggers a vermilion <strong><code>p_B = 0.000</code></strong> alarm.</p>
+<section class="bs-widget" aria-label="Test-Quantity T(y) Detective Lab">
+  <div class="bs-widget-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Detective scenario selector">
+      <button type="button" class="bs-pill-btn" data-det-scenario="skewed_los" aria-pressed="true">Skewed LOS</button>
+      <button type="button" class="bs-pill-btn" data-det-scenario="zero_inflated_counts" aria-pressed="false">Zero-Inflated Counts</button>
+      <button type="button" class="bs-pill-btn" data-det-scenario="heavy_tail_biomarker" aria-pressed="false">Outlier Biomarker</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Detective model toggle">
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-det-naive" aria-pressed="true">Naive Model</button>
+      <button type="button" class="bs-btn" id="btn-det-fixed" aria-pressed="false">Fixed Model</button>
+    </div>
+    <div style="display:inline-flex;align-items:center;gap:0.45rem;">
+      <label for="sel-test-stat" style="font-size:0.82rem;font-weight:700;color:#111827;margin:0;">Test Quantity T(y):</label>
+      <select id="sel-test-stat" style="padding:0.36rem 0.65rem;border:1px solid #D1D5DB;border-radius:4px;font-size:0.82rem;font-weight:600;color:#111827;background:#FFFFFF;cursor:pointer;">
+        <option value="mean">Sample Mean (blind to skew!)</option>
+        <option value="sd">Sample SD</option>
+        <option value="max" selected="">Max Observed Value</option>
+        <option value="prop_zero">Proportion of Zeros</option>
+        <option value="min">Min Observed Value (domain check)</option>
+        <option value="iqr">Interquartile Range (IQR)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bs-plot-frame">
+    <canvas id="canvas-detective" class="bs-plot-canvas" aria-label="Histogram of simulated test quantities T(y_rep) with vermilion vertical line for observed T(y) and Bayesian predictive p-value"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Observed T(y)</div>
+      <div class="bs-kpi-val bs-kpi-val--alert" id="det-kpi-obs">43.16</div>
+      <div class="bs-kpi-sub" id="det-kpi-obs-sub">Real clinical cohort (n = 150)</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Mean T(y<sub>rep</sub>)</div>
+      <div class="bs-kpi-val bs-kpi-val--post" id="det-kpi-rep-mean">22.85</div>
+      <div class="bs-kpi-sub" id="det-kpi-rep-range">Range: [17.7, 30.8]</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Bayesian Predictive p<sub>B</sub></div>
+      <div class="bs-kpi-val bs-kpi-val--alert" id="det-kpi-pb">0.000</div>
+      <div class="bs-kpi-sub" id="det-kpi-pb-frac">0 / 50 replicates ≥ T(y)</div>
+    </div>
+    <div class="bs-kpi">
+      <div class="bs-kpi-label">Diagnostic Status</div>
+      <div class="bs-kpi-val bs-kpi-val--alert" id="det-kpi-status">SEVERE MISFIT</div>
+      <div class="bs-kpi-sub" id="det-kpi-status-sub">p<sub>B</sub> &lt; 0.02 or &gt; 0.98</div>
+    </div>
+  </div>
+
+  <div class="bs-verdict bs-verdict--harm" id="det-verdict-box" role="status" aria-live="polite">
+    <div>
+      <div class="bs-verdict-title" id="det-verdict-title">Caught! Naive Normal Fails Max Observed LOS (p<sub>B</sub> = 0.000)</div>
+      <p class="bs-verdict-desc" id="det-verdict-desc">Not a single one of the 50 Normal replicates produced a hospital stay as long as the real 43.2-day maximum. Switch the dropdown to "Sample Mean (blind to skew!)" to see why checking only the mean misses this completely (p<sub>B</sub> = 0.540).</p>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra-ppc-foundations" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-ppc-foundations">Stage 3 — Intuition-First Algebra &amp; PPC Foundations</h2>
+<span class="bs-stage-tag">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
+<section id="the-posterior-predictive-distribution-two-step-recipe" class="level3">
+<h3 class="anchored" data-anchor-id="the-posterior-predictive-distribution-two-step-recipe">3.1 The Posterior Predictive Distribution &amp; Two-Step Recipe</h3>
+<p><em>One-sentence intuition:</em> To ask what data our fitted model predicts for a repeat of today’s study, we average its simulated datasets over every plausible parameter value in the posterior—propagating both parameter uncertainty and outcome randomness.</p>
+<p>Formally, the <strong>posterior predictive distribution</strong> of a replicated dataset <span class="math inline">y_{\text{rep}}</span> of the same sample size <span class="math inline">n</span> (and same covariates <span class="math inline">X</span>) as the observed data <span class="math inline">y</span> is:</p>
+<p><span class="math display">p(y_{\text{rep}} \mid y) \;=\; \int p(y_{\text{rep}} \mid \theta)\, p(\theta \mid y)\, d\theta</span></p>
+<p>In practice, we never solve this high-dimensional integral analytically. Given <span class="math inline">S</span> posterior draws <span class="math inline">\theta^{(1)}, \dots, \theta^{(S)} \sim p(\theta \mid y)</span>, we execute the <strong>two-step PPC recipe</strong>:</p>
+<ol type="1">
+<li><strong>Draw parameters from the posterior:</strong> <span class="math inline">\theta^{(s)} \sim p(\theta \mid y)</span>.</li>
+<li><strong>Simulate a complete fake cohort of size <span class="math inline">n</span>:</strong> <span class="math inline">y_{\text{rep}}^{(s)} \sim p\bigl(y_{\text{rep}} \mid \theta^{(s)}\bigr)</span>.</li>
+</ol>
+<p>Repeating this for <span class="math inline">s = 1, \dots, S</span> yields an <span class="math inline">S \times n</span> matrix of replicated datasets that we overlay directly onto <span class="math inline">y</span>.</p>
+</section>
+<section id="test-quantities-the-bayesian-predictive-p-value-p_b" class="level3">
+<h3 class="anchored" data-anchor-id="test-quantities-the-bayesian-predictive-p-value-p_b">3.2 Test Quantities &amp; the Bayesian Predictive <span class="math inline">p</span>-Value (<span class="math inline">p_B</span>)</h3>
+<p><em>One-sentence intuition:</em> A Bayesian predictive <span class="math inline">p</span>-value simply counts the fraction of simulated fake cohorts whose summary statistic is at least as extreme as the real cohort’s statistic.</p>
+<p>For any chosen scalar <strong>test quantity</strong> <span class="math inline">T(y, \theta)</span> (which may depend on data alone, like <span class="math inline">\max(y)</span> or <span class="math inline">\frac{1}{n}\sum \mathbb{I}(y_i = 0)</span>, or on both data and parameters, like a Pearson <span class="math inline">\chi^2</span> discrepancy):</p>
+<p><span class="math display">p_B \;=\; P\bigl(T(y_{\text{rep}}, \theta) \ge T(y, \theta) \;\big|\; y\bigr) \;=\; \iint \mathbb{I}\bigl(T(y_{\text{rep}}, \theta) \ge T(y, \theta)\bigr)\, p(y_{\text{rep}} \mid \theta)\, p(\theta \mid y)\, dy_{\text{rep}}\, d\theta</span></p>
+<p>Using posterior predictive draws, this integral reduces to simple counting:</p>
+<p><span class="math display">p_B \;\approx\; \frac{1}{S} \sum_{s=1}^{S} \mathbb{I}\!\left(T\bigl(y_{\text{rep}}^{(s)}, \theta^{(s)}\bigr) \ge T\bigl(y, \theta^{(s)}\bigr)\right)</span></p>
+<ul>
+<li><strong><span class="math inline">p_B \approx 0.50</span> (roughly <code>0.05</code> to <code>0.95</code>):</strong> The observed feature sits comfortably inside the bulk of what the model generates—no evidence of misfit <em>on that specific feature</em>.</li>
+<li><strong><span class="math inline">p_B &lt; 0.02</span> or <span class="math inline">p_B &gt; 0.98</span>:</strong> The observed cohort lies in the extreme tail of the model’s predictive universe, signaling a genuine structural mismatch between model and reality.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>The Double-Dipping Trap (Never Audit Only a Sufficient Statistic!):</strong> In a Normal model <span class="math inline">y_i \sim \mathcal{N}(\mu, \sigma^2)</span>, the sample mean <span class="math inline">\bar{y}</span> and sample variance <span class="math inline">s^2</span> are <strong>sufficient statistics</strong> that directly pin down <span class="math inline">(\mu, \sigma)</span>. Similarly, in a Poisson model <span class="math inline">y_i \sim \text{Poisson}(\lambda)</span>, the sample mean <span class="math inline">\bar{y}</span> directly pins down <span class="math inline">\lambda</span>. Checking <span class="math inline">T(y) = \bar{y}</span> therefore asks <em>“Does a model forced to match the mean match the mean?”</em>—yielding a guaranteed, meaningless <span class="math inline">p_B \approx 0.50</span> even when the model is wildly wrong about skewness, zeros, or outliers! Always choose <strong>orthogonal test quantities</strong> (<code>min</code>, <code>max</code>, <code>prop_zero</code>, <code>IQR</code>, skewness, subgroup residuals) that the likelihood does not automatically force to match.</p>
+</div>
+</div>
+</section>
+<section id="advanced-fellow-bridge-why-double-use-of-data-makes-p_b-conservative-previewing-loo-pit" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge-why-double-use-of-data-makes-p_b-conservative-previewing-loo-pit">3.3 Advanced Fellow Bridge: Why Double Use of Data Makes <span class="math inline">p_B</span> Conservative (Previewing LOO-PIT)</h3>
+<p><em>One-sentence intuition:</em> Because the same observed dataset <span class="math inline">y</span> is used twice—first to pull the posterior <span class="math inline">p(\theta \mid y)</span> toward <span class="math inline">y</span>, and second to grade <span class="math inline">y_{\text{rep}}</span> against <span class="math inline">y</span>—standard <span class="math inline">p_B</span> values are slightly pulled toward <code>0.50</code>, making them conservative (harder to trigger false alarms, but slightly less sensitive to subtle misfit).</p>
+<p>Under a correctly specified model, a classical exact <span class="math inline">p</span>-value is <span class="math inline">\text{Uniform}(0, 1)</span>, whereas a standard posterior predictive <span class="math inline">p_B</span> is <strong>super-uniform</strong> (more concentrated around <span class="math inline">0.50</span> than <span class="math inline">\text{Uniform}(0, 1)</span>):</p>
+<p><span class="math display">\text{Var}(p_B) \;&lt;\; \frac{1}{12} \;=\; \text{Var}\bigl(\text{Uniform}(0, 1)\bigr)</span></p>
+<p>To eliminate double-dipping completely, modern Bayesian workflow (Gabry et al.&nbsp;2019; Track IV, Module 14) evaluates <strong>Leave-One-Out Posterior Predictive Checks</strong> using the <strong>LOO Probability Integral Transform (LOO-PIT)</strong>:</p>
+<p><span class="math display">u_i \;=\; P\bigl(y_{\text{rep}, i} \le y_i \;\big|\; y_{-i}\bigr), \qquad i = 1, \dots, n</span></p>
+<p>Because observation <span class="math inline">y_i</span> is held out when computing its predictive distribution <span class="math inline">p(y_{\text{rep}, i} \mid y_{-i})</span>, a well-calibrated model produces a flat <span class="math inline">\text{Uniform}(0, 1)</span> histogram of <span class="math inline">\{u_i\}_{i=1}^n</span>, whereas U-shaped histograms diagnose underdispersion (tails too narrow) and hump-shaped histograms diagnose overdispersion (tails too wide).</p>
+</section>
+<section id="iterative-model-expansion-turning-visual-defects-into-better-likelihoods" class="level3">
+<h3 class="anchored" data-anchor-id="iterative-model-expansion-turning-visual-defects-into-better-likelihoods">3.4 Iterative Model Expansion: Turning Visual Defects into Better Likelihoods</h3>
+<p><em>One-sentence intuition:</em> A failed PPC is not a verdict to discard your data or abandon Bayesian modeling—it is a blueprint telling you exactly which generative mechanism to add next.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Visual PPC Defect</th>
+<th style="text-align: left;">Naive Likelihood</th>
+<th style="text-align: left;">Expanded Likelihood</th>
+<th style="text-align: left;">Exact Generative Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Right skew + negative predictions</strong> (<code>LOS</code>, <code>CRP</code>)</td>
+<td style="text-align: left;"><span class="math inline">y_i \sim \mathcal{N}(\mu, \sigma^2)</span></td>
+<td style="text-align: left;"><strong>Shifted Log-Normal / Gamma</strong></td>
+<td style="text-align: left;"><span class="math inline">\log(y_i - c) \sim \mathcal{N}(\mu_{\log}, \sigma_{\log}^2)</span> enforces <span class="math inline">y_i &gt; c</span> and multiplicative right tails</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Zero spike + overdispersion</strong> (<code>Var &gt; Mean</code>)</td>
+<td style="text-align: left;"><span class="math inline">y_i \sim \text{Poisson}(\lambda)</span></td>
+<td style="text-align: left;"><strong>Negative Binomial / Hurdle-NB</strong></td>
+<td style="text-align: left;"><span class="math inline">\text{Var}(Y) = \mu + \frac{\mu^2}{\phi}</span> adds dispersion <span class="math inline">\phi</span>; Hurdle separates <span class="math inline">P(Y=0)=\pi_0</span> from <span class="math inline">Y \mid Y&gt;0</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Inflated <span class="math inline">\sigma</span> + flattened peak</strong> (<code>4%</code> outliers)</td>
+<td style="text-align: left;"><span class="math inline">y_i \sim \mathcal{N}(\mu, \sigma^2)</span></td>
+<td style="text-align: left;"><strong>Robust Student-<span class="math inline">t</span></strong></td>
+<td style="text-align: left;"><span class="math inline">y_i \sim \text{Student-}t(\nu, \mu, \sigma_{\text{scale}})</span> downweights extreme residuals automatically</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exact Generative Decompositions:</strong></p>
+<ol type="1">
+<li><p><strong>Negative Binomial (Overdispersed Counts):</strong> Adding a Gamma mixing layer <span class="math inline">\lambda_i \sim \text{Gamma}(\phi, \phi / \mu)</span> before <span class="math inline">Y_i \mid \lambda_i \sim \text{Poisson}(\lambda_i)</span> yields: <span class="math display">\mathbb{E}[Y_i] = \mu, \qquad \text{Var}(Y_i) = \mu + \frac{\mu^2}{\phi}</span> As <span class="math inline">\phi \to \infty</span>, the extra quadratic term vanishes and Negative Binomial reduces to Poisson (<span class="math inline">\text{Var} = \mu</span>). Small <span class="math inline">\phi</span> (e.g., <span class="math inline">\phi = 1.58</span> in our Seed-2026 cohort) produces heavy right-tail ward bursts.</p></li>
+<li><p><strong>Hurdle vs.&nbsp;Zero-Inflated Negative Binomial (Two-Part Count Models):</strong></p>
+<ul>
+<li><strong>Hurdle-NB</strong> separates <em>whether</em> any event occurs from <em>how many</em> events occur once the hurdle is crossed: <span class="math display">P(Y_i = 0) = \pi_0, \qquad P(Y_i = k) = (1 - \pi_0)\, \frac{\text{NB}(k \mid \mu, \phi)}{1 - \text{NB}(0 \mid \mu, \phi)} \quad (k \ge 1)</span></li>
+<li><strong>Zero-Inflated NB (ZINB)</strong> mixes structural zeros (probability <span class="math inline">\pi_{\text{struct}}</span>) with sampling zeros from the NB count process: <span class="math display">P(Y_i = 0) = \pi_{\text{struct}} + (1 - \pi_{\text{struct}})\, \text{NB}(0 \mid \mu, \phi)</span></li>
+</ul></li>
+<li><p><strong>Robust Student-<span class="math inline">t</span> Likelihood (Heavy-Tailed Biomarkers):</strong> <span class="math display">y_i \sim \text{Student-}t(\nu, \mu, \sigma_{\text{scale}}), \qquad \text{Var}(Y_i) = \sigma_{\text{scale}}^2 \frac{\nu}{\nu - 2} \quad (\nu &gt; 2)</span> As <span class="math inline">\nu \to \infty</span>, Student-<span class="math inline">t</span> converges to <span class="math inline">\mathcal{N}(\mu, \sigma_{\text{scale}}^2)</span>. At <span class="math inline">\nu \approx 3.05</span> (our Seed-2026 posterior), extreme <span class="math inline">5\text{–}7\text{ SD}</span> lab spikes are recognized as plausible tail events rather than forcing <span class="math inline">\sigma_{\text{scale}}</span> to double.</p></li>
+</ol>
+</section>
+<section id="complete-seed-2026-audit-summary-bayes_m07_ppc.csv" class="level3">
+<h3 class="anchored" data-anchor-id="complete-seed-2026-audit-summary-bayes_m07_ppc.csv">3.5 Complete Seed-2026 Audit Summary (<code>bayes_m07_ppc.csv</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Clinical Scenario (<code>n = 150</code>)</th>
+<th style="text-align: left;">Test Quantity <span class="math inline">T(y)</span></th>
+<th style="text-align: center;">Observed <span class="math inline">T(y)</span></th>
+<th style="text-align: center;">Naive Model Mean <span class="math inline">T(y_{\text{rep}})</span> (<span class="math inline">p_B</span>)</th>
+<th style="text-align: center;">Fixed Model Mean <span class="math inline">T(y_{\text{rep}})</span> (<span class="math inline">p_B</span>)</th>
+<th style="text-align: left;">Audit Takeaway</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Skewed LOS</strong></td>
+<td style="text-align: left;"><code>Mean</code></td>
+<td style="text-align: center;"><code>5.86 d</code></td>
+<td style="text-align: center;"><code>5.96 d</code> (<code>p_B = 0.54</code>)</td>
+<td style="text-align: center;"><code>5.77 d</code> (<code>p_B = 0.42</code>)</td>
+<td style="text-align: left;">Mean is blind to skew!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1. Skewed LOS</strong></td>
+<td style="text-align: left;"><code>Min</code> (<code>% &lt; 0 d</code>)</td>
+<td style="text-align: center;"><code>1.21 d</code> (<code>0.0%</code>)</td>
+<td style="text-align: center;"><code>-10.59 d</code> (<code>17.0%</code>, <code>p_B = 0.00</code>)</td>
+<td style="text-align: center;"><code>1.17 d</code> (<code>0.0%</code>, <code>p_B = 0.34</code>)</td>
+<td style="text-align: left;">Normal predicts negative stays</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Skewed LOS</strong></td>
+<td style="text-align: left;"><code>Max</code></td>
+<td style="text-align: center;"><code>43.16 d</code></td>
+<td style="text-align: center;"><code>22.85 d</code> (<code>p_B = 0.00</code>)</td>
+<td style="text-align: center;"><code>51.38 d</code> (<code>p_B = 0.50</code>)</td>
+<td style="text-align: left;">Log-Normal captures ICU tail</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Event Counts</strong></td>
+<td style="text-align: left;"><code>Mean</code></td>
+<td style="text-align: center;"><code>2.12</code></td>
+<td style="text-align: center;"><code>2.15</code> (<code>p_B = 0.54</code>)</td>
+<td style="text-align: center;"><code>2.20</code> (<code>p_B = 0.62</code>)</td>
+<td style="text-align: left;">Poisson matches mean only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2. Event Counts</strong></td>
+<td style="text-align: left;"><code>Prop. Zeros</code></td>
+<td style="text-align: center;"><code>48.7%</code></td>
+<td style="text-align: center;"><code>11.9%</code> (<code>p_B = 0.00</code>)</td>
+<td style="text-align: center;"><code>49.1%</code> (<code>p_B = 0.58</code>)</td>
+<td style="text-align: left;">Hurdle-NB recovers zero spike</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Event Counts</strong></td>
+<td style="text-align: left;"><code>SD</code> / <code>Max</code></td>
+<td style="text-align: center;"><code>3.03</code> / <code>13</code></td>
+<td style="text-align: center;"><code>1.47</code> (<code>0.00</code>) / <code>7.1</code> (<code>0.00</code>)</td>
+<td style="text-align: center;"><code>3.23</code> (<code>0.68</code>) / <code>16.9</code> (<code>0.86</code>)</td>
+<td style="text-align: left;">NB captures overdispersion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Biomarker</strong></td>
+<td style="text-align: left;"><code>IQR</code></td>
+<td style="text-align: center;"><code>7.93</code></td>
+<td style="text-align: center;"><code>12.32</code> (<code>p_B = 1.00</code>)</td>
+<td style="text-align: center;"><code>8.06</code> (<code>p_B = 0.48</code>)</td>
+<td style="text-align: left;">Normal stretches core by 55%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>3. Biomarker</strong></td>
+<td style="text-align: left;"><code>Max</code></td>
+<td style="text-align: center;"><code>90.80</code></td>
+<td style="text-align: center;"><code>75.90</code> (<code>p_B = 0.00</code>)</td>
+<td style="text-align: center;"><code>81.40</code> (<code>p_B = 0.20</code>)</td>
+<td style="text-align: left;">Student-<span class="math inline">t</span> (<span class="math inline">\nu \approx 3.05</span>) absorbs outliers</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-tag">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+<section id="lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify">Lab 4A — Complete PPC Workflow: Fit Naive <span class="math inline">\to</span> Simulate <code>200</code> <code>y_rep</code> Matrices <span class="math inline">\to</span> Upgrade &amp; Verify</h3>
+<p>Run the full Posterior Predictive Check pipeline on <code>shared/data/bayes_m07_ppc.csv</code>: fit a Naive Normal model to Skewed LOS, generate <code>200</code> posterior predictive datasets, audit <code>mean</code>, <code>sd</code>, <code>min</code>, <code>max</code>, and <code>prop_zero</code>, then upgrade to a shifted Log-Normal likelihood and confirm that every test quantity snaps into harmony.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete PPC Workflow (Seed 2026)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>y_los <span class="ot">&lt;-</span> dat<span class="sc">$</span>y_obs[dat<span class="sc">$</span>scenario <span class="sc">==</span> <span class="st">"skewed_los"</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(y_los)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Fit Naive Normal model via exact conjugate posterior &amp; generate 200 y_rep datasets</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sse <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_los <span class="sc">-</span> <span class="fu">mean</span>(y_los))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sigma_naive <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">rgamma</span>(S, <span class="at">shape =</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span>, <span class="at">rate =</span> sse <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>mu_naive    <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(S, <span class="at">mean =</span> <span class="fu">mean</span>(y_los), <span class="at">sd =</span> sigma_naive <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>y_rep_naive <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_len</span>(S), <span class="cf">function</span>(s) <span class="fu">rnorm</span>(n, mu_naive[s], sigma_naive[s]))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Upgrade to Shifted Log-Normal: log(y - 0.95) ~ Normal(mu_log, sigma_log)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>shift <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">log</span>(y_los <span class="sc">-</span> shift)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>sse_z <span class="ot">&lt;-</span> <span class="fu">sum</span>((z <span class="sc">-</span> <span class="fu">mean</span>(z))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>sigma_log <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">rgamma</span>(S, <span class="at">shape =</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span>, <span class="at">rate =</span> sse_z <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>mu_log    <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(S, <span class="at">mean =</span> <span class="fu">mean</span>(z), <span class="at">sd =</span> sigma_log <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>y_rep_fixed <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_len</span>(S), <span class="cf">function</span>(s) shift <span class="sc">+</span> <span class="fu">exp</span>(<span class="fu">rnorm</span>(n, mu_log[s], sigma_log[s])))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Audit T(y_rep) vs T(y) across five test quantities</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>ppc_audit <span class="ot">&lt;-</span> <span class="cf">function</span>(y_obs, y_rep_mat, label) {</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  stats <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean      =</span> mean,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd        =</span> sd,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">min       =</span> min,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">max       =</span> max,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop_zero =</span> <span class="cf">function</span>(x) <span class="fu">mean</span>(x <span class="sc">&lt;=</span> <span class="dv">0</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">--- PPC Audit: %s (S = %d replicates) ---</span><span class="sc">\n</span><span class="st">"</span>, label, <span class="fu">ncol</span>(y_rep_mat)))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">names</span>(stats)) {</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    t_obs <span class="ot">&lt;-</span> stats[[nm]](y_obs)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    t_rep <span class="ot">&lt;-</span> <span class="fu">apply</span>(y_rep_mat, <span class="dv">2</span>, stats[[nm]])</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    p_b   <span class="ot">&lt;-</span> <span class="fu">mean</span>(t_rep <span class="sc">&gt;=</span> t_obs)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"  %-10s | Obs = %7.2f | Rep mean = %7.2f | p_B = %.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>                nm, t_obs, <span class="fu">mean</span>(t_rep), p_b))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">ppc_audit</span>(y_los, y_rep_naive, <span class="st">"Naive Normal on Skewed LOS"</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">ppc_audit</span>(y_los, y_rep_fixed, <span class="st">"Fixed Log-Normal on Skewed LOS"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Visual PPC density overlay (Okabe-Ito palette)</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">density</span>(y_los), <span class="at">col =</span> <span class="st">"#D55E00"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">12</span>, <span class="dv">45</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.22</span>),</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"PPC Overlay: Naive Normal (Blue) vs. Real Skewed LOS (Vermilion)"</span>,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Hospital Length of Stay (Days)"</span>, <span class="at">ylab =</span> <span class="st">"Density"</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>) <span class="fu">lines</span>(<span class="fu">density</span>(y_rep_naive[, s]), <span class="at">col =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="dv">114</span><span class="sc">/</span><span class="dv">255</span>, <span class="dv">178</span><span class="sc">/</span><span class="dv">255</span>, <span class="fl">0.18</span>))</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(<span class="fu">density</span>(y_los), <span class="at">col =</span> <span class="st">"#D55E00"</span>, <span class="at">lwd =</span> <span class="dv">3</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete PPC Workflow (Seed 2026)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>y_los <span class="op">=</span> dat.loc[dat[<span class="st">"scenario"</span>] <span class="op">==</span> <span class="st">"skewed_los"</span>, <span class="st">"y_obs"</span>].to_numpy()</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(y_los)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Fit Naive Normal model via exact conjugate posterior &amp; generate 200 y_rep datasets</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>sse <span class="op">=</span> np.<span class="bu">sum</span>((y_los <span class="op">-</span> y_los.mean()) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>sigma_naive <span class="op">=</span> np.sqrt(<span class="fl">1.0</span> <span class="op">/</span> rng.gamma(shape<span class="op">=</span>(n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> <span class="fl">2.0</span>, scale<span class="op">=</span><span class="fl">2.0</span> <span class="op">/</span> sse, size<span class="op">=</span>S))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>mu_naive <span class="op">=</span> rng.normal(loc<span class="op">=</span>y_los.mean(), scale<span class="op">=</span>sigma_naive <span class="op">/</span> np.sqrt(n))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>y_rep_naive <span class="op">=</span> rng.normal(loc<span class="op">=</span>mu_naive[:, <span class="va">None</span>], scale<span class="op">=</span>sigma_naive[:, <span class="va">None</span>], size<span class="op">=</span>(S, n))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Upgrade to Shifted Log-Normal: log(y - 0.95) ~ Normal(mu_log, sigma_log)</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>shift <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.log(y_los <span class="op">-</span> shift)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>sse_z <span class="op">=</span> np.<span class="bu">sum</span>((z <span class="op">-</span> z.mean()) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>sigma_log <span class="op">=</span> np.sqrt(<span class="fl">1.0</span> <span class="op">/</span> rng.gamma(shape<span class="op">=</span>(n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> <span class="fl">2.0</span>, scale<span class="op">=</span><span class="fl">2.0</span> <span class="op">/</span> sse_z, size<span class="op">=</span>S))</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>mu_log <span class="op">=</span> rng.normal(loc<span class="op">=</span>z.mean(), scale<span class="op">=</span>sigma_log <span class="op">/</span> np.sqrt(n))</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>y_rep_fixed <span class="op">=</span> shift <span class="op">+</span> np.exp(rng.normal(loc<span class="op">=</span>mu_log[:, <span class="va">None</span>], scale<span class="op">=</span>sigma_log[:, <span class="va">None</span>], size<span class="op">=</span>(S, n)))</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Audit T(y_rep) vs T(y) across five test quantities</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ppc_audit(y_obs, y_rep, label):</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    checks <span class="op">=</span> {</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mean"</span>: <span class="kw">lambda</span> a: np.mean(a, axis<span class="op">=-</span><span class="dv">1</span>),</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="st">"sd"</span>: <span class="kw">lambda</span> a: np.std(a, axis<span class="op">=-</span><span class="dv">1</span>, ddof<span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        <span class="st">"min"</span>: <span class="kw">lambda</span> a: np.<span class="bu">min</span>(a, axis<span class="op">=-</span><span class="dv">1</span>),</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">"max"</span>: <span class="kw">lambda</span> a: np.<span class="bu">max</span>(a, axis<span class="op">=-</span><span class="dv">1</span>),</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">"prop_&lt;=0"</span>: <span class="kw">lambda</span> a: np.mean(a <span class="op">&lt;=</span> <span class="fl">0.0</span>, axis<span class="op">=-</span><span class="dv">1</span>),</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">--- PPC Audit: </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss"> (S = </span><span class="sc">{</span>y_rep<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> replicates) ---"</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, fn <span class="kw">in</span> checks.items():</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        t_obs <span class="op">=</span> <span class="bu">float</span>(fn(y_obs))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        t_rep <span class="op">=</span> fn(y_rep)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        p_b <span class="op">=</span> <span class="bu">float</span>(np.mean(t_rep <span class="op">&gt;=</span> t_obs))</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>name<span class="sc">:&lt;10s}</span><span class="ss"> | Obs = </span><span class="sc">{</span>t_obs<span class="sc">:7.2f}</span><span class="ss"> | Rep mean = </span><span class="sc">{</span>t_rep<span class="sc">.</span>mean()<span class="sc">:7.2f}</span><span class="ss"> | p_B = </span><span class="sc">{</span>p_b<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>ppc_audit(y_los, y_rep_naive, <span class="st">"Naive Normal on Skewed LOS"</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>ppc_audit(y_los, y_rep_fixed, <span class="st">"Fixed Log-Normal on Skewed LOS"</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Visual PPC histogram overlay (Okabe-Ito palette)</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.5</span>, <span class="fl">3.6</span>))</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">40</span>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>):</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    counts, edges <span class="op">=</span> np.histogram(y_rep_naive[s], bins<span class="op">=</span>bins, density<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="fl">0.5</span> <span class="op">*</span> (edges[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> edges[<span class="dv">1</span>:]), counts, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.18</span>, lw<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>counts_obs, edges <span class="op">=</span> np.histogram(y_los, bins<span class="op">=</span>bins, density<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="fl">0.5</span> <span class="op">*</span> (edges[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> edges[<span class="dv">1</span>:]), counts_obs, color<span class="op">=</span><span class="st">"#D55E00"</span>, lw<span class="op">=</span><span class="fl">2.8</span>, label<span class="op">=</span><span class="st">"Observed LOS (y)"</span>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="fl">1.4</span>, label<span class="op">=</span><span class="st">"Impossible boundary (0 days)"</span>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"PPC Overlay: Naive Normal (Blue) vs. Real Skewed LOS (Vermilion)"</span>)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Hospital Length of Stay (Days)"</span>)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Density"</span>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-checking-only-ty-meany-on-skewed-hospital-los">Lab 4B — “Break It” Cell: Checking Only <code>T(y) = mean(y)</code> on Skewed Hospital LOS</h3>
+<p>What happens when an analyst fits a Gaussian model to skewed hospital Length of Stay and certifies the model using <em>only</em> <code>T(y) = mean(y)</code>? Run the code—or click the live browser audit button below—to watch <code>mean(y)</code> hand out a spotless <strong><code>p_B ≈ 0.50</code></strong> while silently missing that <strong><code>~17–18%</code> of predicted hospital stays are negative days</strong>!</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Certifying a Normal LOS model using ONLY T(y) = mean(y)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>y_los <span class="ot">&lt;-</span> dat<span class="sc">$</span>y_obs[dat<span class="sc">$</span>scenario <span class="sc">==</span> <span class="st">"skewed_los"</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(y_los); S <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sse <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_los <span class="sc">-</span> <span class="fu">mean</span>(y_los))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sig <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">rgamma</span>(S, (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span>, sse <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>mu  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(S, <span class="fu">mean</span>(y_los), sig <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>y_rep <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_len</span>(S), <span class="cf">function</span>(s) <span class="fu">rnorm</span>(n, mu[s], sig[s]))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># BLIND CHECK (double-dipping on the fitted mean):</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>p_b_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">colMeans</span>(y_rep) <span class="sc">&gt;=</span> <span class="fu">mean</span>(y_los))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BLIND CHECK  T = mean(y)  -&gt; p_B = %.3f  (Looks 'perfect'!)</span><span class="sc">\n</span><span class="st">"</span>, p_b_mean))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># REALITY CHECK (domain boundary &amp; upper tail):</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>pct_neg <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(y_rep <span class="sc">&lt;</span> <span class="dv">0</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>p_b_min <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">apply</span>(y_rep, <span class="dv">2</span>, min) <span class="sc">&gt;=</span> <span class="fu">min</span>(y_los))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>p_b_max <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">apply</span>(y_rep, <span class="dv">2</span>, max) <span class="sc">&gt;=</span> <span class="fu">max</span>(y_los))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN REALITY: %.1f%% of simulated hospital stays are NEGATIVE (&lt; 0 days)!</span><span class="sc">\n</span><span class="st">"</span>, pct_neg))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"DOMAIN CHECK T = min(y)   -&gt; Obs = %.2f d | Rep mean = %.2f d | p_B = %.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            <span class="fu">min</span>(y_los), <span class="fu">mean</span>(<span class="fu">apply</span>(y_rep, <span class="dv">2</span>, min)), p_b_min))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"TAIL CHECK   T = max(y)   -&gt; Obs = %.2f d | Rep mean = %.2f d | p_B = %.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            <span class="fu">max</span>(y_los), <span class="fu">mean</span>(<span class="fu">apply</span>(y_rep, <span class="dv">2</span>, max)), p_b_max))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Certifying a Normal LOS model using ONLY T(y) = mean(y)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>dat <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m07_ppc.csv"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>y_los <span class="op">=</span> dat.loc[dat[<span class="st">"scenario"</span>] <span class="op">==</span> <span class="st">"skewed_los"</span>, <span class="st">"y_obs"</span>].to_numpy()</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>n, S <span class="op">=</span> <span class="bu">len</span>(y_los), <span class="dv">200</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>sse <span class="op">=</span> np.<span class="bu">sum</span>((y_los <span class="op">-</span> y_los.mean()) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>sig <span class="op">=</span> np.sqrt(<span class="fl">1.0</span> <span class="op">/</span> rng.gamma((n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> <span class="fl">2.0</span>, <span class="fl">2.0</span> <span class="op">/</span> sse, size<span class="op">=</span>S))</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> rng.normal(y_los.mean(), sig <span class="op">/</span> np.sqrt(n))</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>y_rep <span class="op">=</span> rng.normal(mu[:, <span class="va">None</span>], sig[:, <span class="va">None</span>], size<span class="op">=</span>(S, n))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># BLIND CHECK (double-dipping on the fitted mean):</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>p_b_mean <span class="op">=</span> np.mean(y_rep.mean(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> y_los.mean())</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BLIND CHECK  T = mean(y)  -&gt; p_B = </span><span class="sc">{</span>p_b_mean<span class="sc">:.3f}</span><span class="ss">  (Looks 'perfect'!)"</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># REALITY CHECK (domain boundary &amp; upper tail):</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>pct_neg <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> np.mean(y_rep <span class="op">&lt;</span> <span class="fl">0.0</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>p_b_min <span class="op">=</span> np.mean(y_rep.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> y_los.<span class="bu">min</span>())</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>p_b_max <span class="op">=</span> np.mean(y_rep.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> y_los.<span class="bu">max</span>())</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BROKEN REALITY: </span><span class="sc">{</span>pct_neg<span class="sc">:.1f}</span><span class="ss">% of simulated hospital stays are NEGATIVE (&lt; 0 days)!"</span>)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DOMAIN CHECK T = min(y)   -&gt; Obs = </span><span class="sc">{</span>y_los<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.2f}</span><span class="ss"> d | Rep mean = </span><span class="sc">{</span>y_rep<span class="sc">.</span><span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>)<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> d | p_B = </span><span class="sc">{</span>p_b_min<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"TAIL CHECK   T = max(y)   -&gt; Obs = </span><span class="sc">{</span>y_los<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> d | Rep mean = </span><span class="sc">{</span>y_rep<span class="sc">.</span><span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>)<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> d | p_B = </span><span class="sc">{</span>p_b_max<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Interactive Break-It PPC demonstration">
+  <div class="bs-widget-toolbar" style="margin-bottom:0.65rem;padding-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:700;color:#111827;">Live Browser Audit — Naive Normal on Skewed Hospital LOS (S = 200 fresh y<sub>rep</sub> cohorts):</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-breakit-ppc">Run Break-It Audit (200 y<sub>rep</sub> Draws)</button>
+  </div>
+  <pre id="breakit-ppc-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Break-It Audit" to see T(y) = mean(y) pass with p_B ≈ 0.50 while ~17–18% of simulated hospital stays fall below 0 days.</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-visual-model-checking-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-visual-model-checking-checklist">Stage 5 — Visual Model-Checking Checklist</h2>
+<span class="bs-stage-tag">Stage 5 · Clinical Verification Checklist</span>
+
+<ul class="bs-checklist" aria-label="Visual model-checking checklist">
+  <li>
+    <span class="bs-check-num">1</span>
+    <div>
+      <strong>Always Pair Density / Discrete Bar Overlays with Targeted Test Quantities:</strong> Global density curves (for continuous labs/durations) and discrete bar plots (for counts) catch broad shape defects immediately, while <em>T</em>(<em>y</em>) histograms quantify tail extremes, dispersion, and zero spikes with exact <em>p</em><sub>B</sub> values.
+    </div>
+  </li>
+  <li>
+    <span class="bs-check-num">2</span>
+    <div>
+      <strong>Never Rely on a Single Global Mean Check (Avoid Double-Dipping):</strong> Checking only <em>T</em>(<em>y</em>) = <em>ȳ</em> in a Normal or Poisson model grades the model on the exact statistic it was forced to match. Always audit orthogonal summaries: <code>min</code>, <code>max</code>, <code>IQR</code>, <code>prop_zero</code>, and variance-to-mean ratio.
+    </div>
+  </li>
+  <li>
+    <span class="bs-check-num">3</span>
+    <div>
+      <strong>Audit Hard Clinical Domain Boundaries:</strong> Verify that <em>y</em><sub>rep</sub> respects physical and biological support—strictly positive durations (<em>y</em> ≥ 0 or <em>y</em> ≥ 1 day), bounded clinical scores (<em>y</em> ∈ [0, 100]), and discrete integer counts. Any substantial mass outside valid clinical bounds demands a likelihood upgrade.
+    </div>
+  </li>
+  <li>
+    <span class="bs-check-num">4</span>
+    <div>
+      <strong>Inspect Stratified PPCs Across Key Clinical Subgroups:</strong> A model can pass a pooled cohort PPC while failing badly inside high-risk subgroups (e.g., ICU vs. general ward, elderly vs. young, or specific hospital sites). Always plot grouped PPCs (<code>ppc_stat_grouped</code> / <code>ppc_dens_overlay_grouped</code>) to catch missing interactions and subgroup heteroscedasticity.
+    </div>
+  </li>
+  <li>
+    <span class="bs-check-num">5</span>
+    <div>
+      <strong>Use the Exact Visual Defect to Guide Iterative Model Expansion:</strong> Treat every PPC failure as a constructive engineering clue—skewness → Log-Normal/Gamma; zero spike + overdispersion → Negative Binomial/Hurdle; heavy outliers → Student-<em>t</em>—never delete real clinical outliers just to appease a Gaussian model.
+    </div>
+  </li>
+</ul>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-tag">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.55rem;">You are reviewing a health-services study of <em>n</em> = 420 patients with heart failure examining predictors of <strong>annual emergency-department (ED) visits</strong> (observed range: <strong>0 to 24 visits/year</strong>; 44% had 0 visits; mean = 2.6 visits, variance = 14.8). The Statistical Analysis &amp; Results sections state:</p>
+  <blockquote style="margin:0.65rem 0 0.75rem;padding:0.75rem 1rem;background:#FFFFFF;border-left:3px solid #D55E00;border-radius:0 4px 4px 0;font-style:italic;color:#111827;" class="blockquote">
+    "Annual ED visit counts were modeled using Bayesian linear regression with a Gaussian likelihood, adjusting for age, ejection fraction, and prior hospitalization. The model achieved an acceptable goodness-of-fit (Bayesian R<sup>2</sup> = 0.24) and closely reproduced the cohort mean (2.6 visits/year), supporting linear risk-stratification forecasts for regional ED capacity planning."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Explain why reporting only Bayesian <em>R</em><sup>2</sup> and the global mean is inadequate here, identify the structural failures a PPC would expose, and compare a Poisson vs. Negative Binomial upgrade.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Expert Peer-Review Critique &amp; Poisson vs. Negative Binomial PPC Audit</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>1. Why Bayesian <em>R</em><sup>2</sup> = 0.24 and the Global Mean Hide Severe Misfit:</strong> Neither <em>R</em><sup>2</sup> nor the sample mean checks whether simulated patients resemble real ED utilization. A Gaussian linear regression fitted to skewed, zero-heavy integer counts (0 to 24 visits/year, SD = 3.85) will predict <strong>impossible negative ED visits</strong> for ~25–30% of low-risk patients, produce non-integer fractional visits, and systematically underestimate super-utilizers (15–24 visits/year)—rendering regional ED capacity forecasts dangerously miscalibrated.</p>
+
+      <p><strong>2. Collapsible Poisson vs. Negative Binomial PPC Audit (<em>n</em> = 420, Mean = 2.6, Var = 14.8):</strong></p>
+      <div class="bs-table-wrap">
+        
+<table class="bs-table caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">PPC Audit Metric</th>
+<th class="num" data-quarto-table-cell-role="th">Observed ED Data</th>
+<th class="num" data-quarto-table-cell-role="th">Gaussian Linear (Naive)</th>
+<th class="num" data-quarto-table-cell-role="th">Poisson GLM</th>
+<th class="num" data-quarto-table-cell-role="th">Negative Binomial / Hurdle-NB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Predicted Negative Visits (&lt; 0)</td>
+<td class="num">0.0%</td>
+<td class="num" style="color: #D55E00; font-weight: 700">~26% (Impossible!)</td>
+<td class="num">0.0%</td>
+<td class="num" style="color: #009E73; font-weight: 700">0.0%</td>
+</tr>
+<tr class="even">
+<td>Proportion of Zeros (0 visits/yr)</td>
+<td class="num">44.0%</td>
+<td class="num">0.0% (continuous)</td>
+<td class="num" style="color: #D55E00; font-weight: 700">~14% (p<sub>B</sub> = 0.00)</td>
+<td class="num" style="color: #009E73; font-weight: 700">~43% (p<sub>B</sub> ≈ 0.48)</td>
+</tr>
+<tr class="odd">
+<td>Variance-to-Mean Ratio (Dispersion)</td>
+<td class="num">5.69 (14.8 / 2.6)</td>
+<td class="num">5.69 (forced by σ)</td>
+<td class="num" style="color: #D55E00; font-weight: 700">~1.3 (p<sub>B</sub> = 0.00)</td>
+<td class="num" style="color: #009E73; font-weight: 700">~5.5 (p<sub>B</sub> ≈ 0.52)</td>
+</tr>
+<tr class="even">
+<td>Maximum Annual Visits (Super-Utilizers)</td>
+<td class="num">24 visits</td>
+<td class="num" style="color: #D55E00; font-weight: 700">~13 visits (p<sub>B</sub> = 0.00)</td>
+<td class="num" style="color: #D55E00; font-weight: 700">~11 visits (p<sub>B</sub> = 0.00)</td>
+<td class="num" style="color: #009E73; font-weight: 700">~22–26 visits (p<sub>B</sub> ≈ 0.55)</td>
+</tr>
+</tbody>
+</table>
+
+      </div>
+
+      <p><strong>3. Why Poisson Alone Is Not Enough Here:</strong> Upgrading from Gaussian to Poisson fixes the negative-visit bug, but the observed variance-to-mean ratio is <strong>5.69</strong> (strong overdispersion). A Poisson GLM enforces Var(<em>Y</em> | <em>X</em>) = μ<sub><em>i</em></sub>, so its PPC still fails both the 44% zero spike and the 24-visit super-utilizer tail. Expanding to a <strong>Negative Binomial</strong> (or <strong>Hurdle-NB</strong> if structural zeros persist after covariate adjustment) resolves both defects cleanly.</p>
+
+      <p style="margin-bottom:0;"><strong>Recommended Revision for Authors:</strong> <em>"Replace the Gaussian linear model with a Bayesian Negative Binomial (or Hurdle-NB) regression, and add a supplementary Posterior Predictive Check figure displaying (a) discrete rootogram/bar overlays of observed vs. simulated ED visit counts, (b) test-quantity PPCs for the proportion of zeros, variance-to-mean ratio, and maximum visit count, and (c) subgroup PPCs stratified by prior hospitalization."</em></p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Gelman A, Meng XL, Stern H. Posterior predictive assessment of model fitness via realized discrepancies. <em>Statistica Sinica</em>. 1996;6(4):733–807.</li>
+<li>Gabry J, Simpson D, Vehtari A, Betancourt M, Gelman A. Visualization in Bayesian workflow. <em>Journal of the Royal Statistical Society: Series A</em>. 2019;182(2):389–402.</li>
+<li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013. Chapter 6 (“Model checking”).</li>
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapters 3 and 12.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track II · Module 07: Posterior Predictive Checks</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    prior: "#56B4E9",
+    repNaive: "rgba(0, 114, 178, 0.22)",
+    repFixed: "rgba(0, 158, 115, 0.24)",
+    repBarNaive: "rgba(86, 180, 233, 0.34)",
+    repBarFixed: "rgba(0, 158, 115, 0.28)",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    likelihood: "#E69F00",
+    alert: "#D55E00",
+    alertFill: "rgba(213, 94, 0, 0.10)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Deterministic PRNG (Mulberry32) for zero-backend fallback & Break-It Lab */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function randGamma(shape, rng) {
+    if (shape < 1) return randGamma(shape + 1, rng) * Math.pow(rng(), 1 / shape);
+    const d = shape - 1 / 3;
+    const c = 1 / Math.sqrt(9 * d);
+    while (true) {
+      let x, v;
+      do {
+        x = randNormal(rng);
+        v = 1 + c * x;
+      } while (v <= 0);
+      v = v * v * v;
+      const u = rng();
+      if (u < 1 - 0.0331 * (x * x) * (x * x)) return d * v;
+      if (Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+    }
+  }
+
+  function randPoisson(lambda, rng) {
+    const L = Math.exp(-lambda);
+    let k = 0, p = 1;
+    do { k++; p *= rng(); } while (p > L);
+    return k - 1;
+  }
+
+  /* Basic Array Statistics */
+  function arrMean(a) {
+    let s = 0;
+    for (let i = 0; i < a.length; i++) s += a[i];
+    return s / a.length;
+  }
+
+  function arrSd(a) {
+    const m = arrMean(a);
+    let s = 0;
+    for (let i = 0; i < a.length; i++) {
+      const d = a[i] - m;
+      s += d * d;
+    }
+    return Math.sqrt(s / Math.max(1, a.length - 1));
+  }
+
+  function arrMin(a) {
+    let v = Infinity;
+    for (let i = 0; i < a.length; i++) if (a[i] < v) v = a[i];
+    return v;
+  }
+
+  function arrMax(a) {
+    let v = -Infinity;
+    for (let i = 0; i < a.length; i++) if (a[i] > v) v = a[i];
+    return v;
+  }
+
+  function arrQuantile(a, q) {
+    const s = Array.from(a).sort((x, y) => x - y);
+    const pos = (s.length - 1) * q;
+    const lo = Math.floor(pos);
+    const hi = Math.ceil(pos);
+    if (lo === hi) return s[lo];
+    return s[lo] + (pos - lo) * (s[hi] - s[lo]);
+  }
+
+  function arrIqr(a) {
+    return arrQuantile(a, 0.75) - arrQuantile(a, 0.25);
+  }
+
+  function arrPropZero(a) {
+    let c = 0;
+    for (let i = 0; i < a.length; i++) if (Math.abs(a[i]) < 1e-9) c++;
+    return c / a.length;
+  }
+
+  function arrPropNeg(a) {
+    let c = 0;
+    for (let i = 0; i < a.length; i++) if (a[i] < 0) c++;
+    return c / a.length;
+  }
+
+  const TEST_STATS = {
+    mean: {
+      label: "Sample Mean",
+      fmt: (v) => v.toFixed(2),
+      fn: arrMean
+    },
+    sd: {
+      label: "Sample SD",
+      fmt: (v) => v.toFixed(2),
+      fn: arrSd
+    },
+    max: {
+      label: "Max Observed Value",
+      fmt: (v) => v.toFixed(2),
+      fn: arrMax
+    },
+    prop_zero: {
+      label: "Proportion of Zeros",
+      fmt: (v) => (100 * v).toFixed(1) + "%",
+      fn: arrPropZero
+    },
+    min: {
+      label: "Min Observed Value",
+      fmt: (v) => v.toFixed(2),
+      fn: arrMin
+    },
+    iqr: {
+      label: "Interquartile Range (IQR)",
+      fmt: (v) => v.toFixed(2),
+      fn: arrIqr
+    }
+  };
+
+  /* Scenario Metadata */
+  const META = {
+    skewed_los: {
+      title: "Skewed Hospital Length of Stay (LOS)",
+      xLabel: "Hospital Length of Stay (Days)",
+      type: "continuous",
+      xMin: -14,
+      xMax: 46,
+      bw: 2.0,
+      showNegZone: true,
+      naiveName: "Naive Normal",
+      naiveFormula: "y ~ Normal(\u03BC, \u03C3)",
+      fixedName: "Fixed Log-Normal",
+      fixedFormula: "log(y \u2212 0.95) ~ Normal(\u03BC, \u03C3)",
+      defectLabel: "Impossible Stays (< 0 d)"
+    },
+    zero_inflated_counts: {
+      title: "Zero-Inflated Exacerbation Counts",
+      xLabel: "Annual Clinical Exacerbations (Count)",
+      type: "discrete",
+      maxK: 16,
+      naiveName: "Naive Poisson",
+      naiveFormula: "y ~ Poisson(\u03BB)",
+      fixedName: "Fixed Hurdle-NB",
+      fixedFormula: "Zero Hurdle + Trunc. NegBin(\u03BC, \u03C6)",
+      defectLabel: "Zero Spike (Obs vs. Rep)"
+    },
+    heavy_tail_biomarker: {
+      title: "Heavy-Tailed Serum Biomarker",
+      xLabel: "Serum Biomarker Index (U/L)",
+      type: "continuous",
+      xMin: 8,
+      xMax: 98,
+      bw: 3.0,
+      showOutlierRug: true,
+      naiveName: "Naive Normal",
+      naiveFormula: "y ~ Normal(\u03BC, \u03C3)",
+      fixedName: "Fixed Student-t",
+      fixedFormula: "y ~ Student-t(\u03BD \u2248 3.1, \u03BC, \u03C3)",
+      defectLabel: "Core Spread IQR (Obs vs. Rep)"
+    }
+  };
+
+  /* Store loaded scenarios: { yObs: number[], naiveReps: number[][], fixedReps: number[][] } */
+  const DATA = {};
+
+  /* Parse CSV text into DATA structure */
+  function parseCsv(text) {
+    const lines = text.trim().split(/\r?\n/);
+    const header = lines[0].split(",");
+    const naiveIdx = [];
+    const fixedIdx = [];
+    for (let i = 0; i < header.length; i++) {
+      const h = header[i].trim().replace(/^"|"$/g, "");
+      if (h.startsWith("naive_rep_")) naiveIdx.push(i);
+      else if (h.startsWith("fixed_rep_")) fixedIdx.push(i);
+    }
+    const grouped = {};
+    for (let r = 1; r < lines.length; r++) {
+      if (!lines[r].trim()) continue;
+      const cols = lines[r].split(",");
+      const sc = cols[0].trim().replace(/^"|"$/g, "");
+      if (!grouped[sc]) {
+        grouped[sc] = {
+          yObs: [],
+          naiveReps: Array.from({ length: naiveIdx.length }, () => []),
+          fixedReps: Array.from({ length: fixedIdx.length }, () => [])
+        };
+      }
+      grouped[sc].yObs.push(parseFloat(cols[2]));
+      for (let j = 0; j < naiveIdx.length; j++) {
+        grouped[sc].naiveReps[j].push(parseFloat(cols[naiveIdx[j]]));
+      }
+      for (let j = 0; j < fixedIdx.length; j++) {
+        grouped[sc].fixedReps[j].push(parseFloat(cols[fixedIdx[j]]));
+      }
+    }
+    Object.assign(DATA, grouped);
+  }
+
+  /* Deterministic local fallback if opened via file:// without fetch */
+  function buildFallbackData() {
+    const rng = createRng(2026);
+    const n = 150, R = 50;
+
+    /* 1. Skewed LOS */
+    const losObs = [];
+    for (let i = 0; i < n; i++) losObs.push(1.0 + Math.exp(1.05 + 1.02 * randNormal(rng)));
+    const losMean = arrMean(losObs), losSse = losObs.reduce((s, v) => s + (v - losMean) ** 2, 0);
+    const losNaive = [], losFixed = [];
+    const zLos = losObs.map((v) => Math.log(v - 0.95));
+    const zMean = arrMean(zLos), zSse = zLos.reduce((s, v) => s + (v - zMean) ** 2, 0);
+    for (let s = 0; s < R; s++) {
+      const sig = Math.sqrt(1 / randGamma((n - 1) / 2, rng) * (losSse / 2));
+      const mu = losMean + (sig / Math.sqrt(n)) * randNormal(rng);
+      const repN = [];
+      for (let i = 0; i < n; i++) repN.push(mu + sig * randNormal(rng));
+      losNaive.push(repN);
+
+      const sigZ = Math.sqrt(1 / randGamma((n - 1) / 2, rng) * (zSse / 2));
+      const muZ = zMean + (sigZ / Math.sqrt(n)) * randNormal(rng);
+      const repF = [];
+      for (let i = 0; i < n; i++) repF.push(0.95 + Math.exp(muZ + sigZ * randNormal(rng)));
+      losFixed.push(repF);
+    }
+    DATA.skewed_los = { yObs: losObs, naiveReps: losNaive, fixedReps: losFixed };
+
+    /* 2. Zero-Inflated Counts */
+    const ziObs = [];
+    for (let i = 0; i < n; i++) {
+      if (rng() < 0.38) ziObs.push(0);
+      else {
+        const lam = randGamma(1.5, rng) * (3.6 / 1.5);
+        ziObs.push(randPoisson(lam, rng));
+      }
+    }
+    const ziSum = ziObs.reduce((a, b) => a + b, 0);
+    const pZeroObs = arrPropZero(ziObs);
+    const ziNaive = [], ziFixed = [];
+    for (let s = 0; s < R; s++) {
+      const lam = randGamma(1 + ziSum, rng) / (0.5 + n);
+      const repN = [], repF = [];
+      for (let i = 0; i < n; i++) repN.push(randPoisson(lam, rng));
+      for (let i = 0; i < n; i++) {
+        if (rng() < pZeroObs) repF.push(0);
+        else {
+          let c = 0;
+          while (c === 0) c = randPoisson(randGamma(1.55, rng) * (3.5 / 1.55), rng);
+          repF.push(c);
+        }
+      }
+      ziNaive.push(repN);
+      ziFixed.push(repF);
+    }
+    DATA.zero_inflated_counts = { yObs: ziObs, naiveReps: ziNaive, fixedReps: ziFixed };
+
+    /* 3. Heavy-Tailed Biomarker */
+    const bioObs = [];
+    for (let i = 0; i < n - 6; i++) bioObs.push(50 + 6 * randNormal(rng));
+    [5.3, 5.8, 6.3, 6.8, -5.2, -5.9].forEach((z) => bioObs.push(50 + 6 * z));
+    const bMean = arrMean(bioObs), bSse = bioObs.reduce((s, v) => s + (v - bMean) ** 2, 0);
+    const bioNaive = [], bioFixed = [];
+    for (let s = 0; s < R; s++) {
+      const sig = Math.sqrt(1 / randGamma((n - 1) / 2, rng) * (bSse / 2));
+      const mu = bMean + (sig / Math.sqrt(n)) * randNormal(rng);
+      const repN = [], repF = [];
+      for (let i = 0; i < n; i++) repN.push(mu + sig * randNormal(rng));
+      for (let i = 0; i < n; i++) {
+        const chi2 = 2 * randGamma(1.55, rng);
+        repF.push(50.8 + 5.3 * randNormal(rng) / Math.sqrt(chi2 / 3.1));
+      }
+      bioNaive.push(repN);
+      bioFixed.push(repF);
+    }
+    DATA.heavy_tail_biomarker = { yObs: bioObs, naiveReps: bioNaive, fixedReps: bioFixed };
+  }
+
+  /* High-DPI Canvas Setup */
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width));
+    const h = Math.max(220, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* Gaussian KDE Evaluator */
+  function evalKde(samples, xs, bw) {
+    const n = samples.length;
+    const inv = 1 / (n * bw * Math.sqrt(2 * Math.PI));
+    const out = new Float64Array(xs.length);
+    for (let i = 0; i < xs.length; i++) {
+      const x = xs[i];
+      let sum = 0;
+      for (let j = 0; j < n; j++) {
+        const z = (x - samples[j]) / bw;
+        if (Math.abs(z) < 4.5) sum += Math.exp(-0.5 * z * z);
+      }
+      out[i] = sum * inv;
+    }
+    return out;
+  }
+
+  /* ==========================================================================
+     STAGE 1: Interactive PPC Overlay Gallery
+     ========================================================================== */
+  const heroState = { scenario: "skewed_los", model: "naive" };
+
+  function renderHero() {
+    const canvas = document.getElementById("canvas-ppc-hero");
+    if (!canvas || !DATA[heroState.scenario]) return;
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const sc = DATA[heroState.scenario];
+    const meta = META[heroState.scenario];
+    const reps = heroState.model === "naive" ? sc.naiveReps : sc.fixedReps;
+    const isNaive = heroState.model === "naive";
+
+    const pad = { l: 54, r: 22, t: 30, b: 44 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    if (meta.type === "continuous") {
+      const xMin = meta.xMin, xMax = meta.xMax;
+      const M = 140;
+      const xs = [];
+      for (let i = 0; i <= M; i++) xs.push(xMin + (i / M) * (xMax - xMin));
+
+      const obsKde = evalKde(sc.yObs, xs, meta.bw);
+      const repKdes = reps.map((r) => evalKde(r, xs, meta.bw));
+
+      let maxY = 1e-6;
+      for (let i = 0; i < obsKde.length; i++) if (obsKde[i] > maxY) maxY = obsKde[i];
+      for (let s = 0; s < repKdes.length; s++) {
+        for (let i = 0; i < repKdes[s].length; i++) {
+          if (repKdes[s][i] > maxY) maxY = repKdes[s][i];
+        }
+      }
+      maxY *= 1.12;
+
+      const xToPx = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+      const yToPx = (y) => pad.t + ph - (y / maxY) * ph;
+
+      /* Subtle horizontal gridlines */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const gy = pad.t + (g / 4) * ph;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, gy);
+        ctx.lineTo(w - pad.r, gy);
+        ctx.stroke();
+      }
+
+      /* Impossible negative LOS danger zone */
+      if (meta.showNegZone) {
+        const zeroX = xToPx(0);
+        ctx.fillStyle = isNaive ? "rgba(213, 94, 0, 0.09)" : "rgba(229, 231, 235, 0.35)";
+        ctx.fillRect(pad.l, pad.t, Math.max(0, zeroX - pad.l), ph);
+
+        ctx.save();
+        ctx.strokeStyle = isNaive ? C.alert : C.label;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(zeroX, pad.t);
+        ctx.lineTo(zeroX, pad.t + ph);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = isNaive ? C.alert : C.label;
+        ctx.font = "600 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Impossible (< 0 days)", (pad.l + zeroX) / 2, pad.t + 16);
+      }
+
+      /* Draw 50 translucent y_rep curves */
+      ctx.strokeStyle = isNaive ? C.repNaive : C.repFixed;
+      ctx.lineWidth = 1.3;
+      for (let s = 0; s < repKdes.length; s++) {
+        const kde = repKdes[s];
+        ctx.beginPath();
+        for (let i = 0; i <= M; i++) {
+          const px = xToPx(xs[i]);
+          const py = yToPx(kde[i]);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      /* Draw bold vermilion observed y curve */
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      for (let i = 0; i <= M; i++) {
+        const px = xToPx(xs[i]);
+        const py = yToPx(obsKde[i]);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      /* Outlier rug ticks for heavy-tailed biomarker */
+      if (meta.showOutlierRug) {
+        ctx.strokeStyle = C.alert;
+        ctx.lineWidth = 2.0;
+        for (let i = 0; i < sc.yObs.length; i++) {
+          const v = sc.yObs[i];
+          if (v < 24 || v > 78) {
+            const rx = xToPx(v);
+            ctx.beginPath();
+            ctx.moveTo(rx, pad.t + ph);
+            ctx.lineTo(rx, pad.t + ph - 11);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = C.alert;
+        ctx.font = "600 10.5px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("6 extreme outliers (5\u20137 SD)", w - pad.r - 6, pad.t + ph - 16);
+      }
+
+      /* X-axis ticks */
+      ctx.strokeStyle = "#9CA3AF";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t + ph);
+      ctx.lineTo(w - pad.r, pad.t + ph);
+      ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "500 11px ui-monospace, SFMono-Regular, monospace";
+      ctx.textAlign = "center";
+      const nTicks = 6;
+      for (let t = 0; t <= nTicks; t++) {
+        const xv = xMin + (t / nTicks) * (xMax - xMin);
+        const px = xToPx(xv);
+        ctx.fillText(Math.round(xv).toString(), px, pad.t + ph + 16);
+      }
+    } else {
+      /* Discrete bar overlay for Zero-Inflated Counts */
+      const maxK = meta.maxK;
+      const obsProps = new Array(maxK + 1).fill(0);
+      for (let i = 0; i < sc.yObs.length; i++) {
+        const k = Math.min(maxK, Math.max(0, Math.round(sc.yObs[i])));
+        obsProps[k] += 1 / sc.yObs.length;
+      }
+      const repProps = reps.map((r) => {
+        const p = new Array(maxK + 1).fill(0);
+        for (let i = 0; i < r.length; i++) {
+          const k = Math.min(maxK, Math.max(0, Math.round(r[i])));
+          p[k] += 1 / r.length;
+        }
+        return p;
+      });
+
+      let maxY = 0.05;
+      for (let k = 0; k <= maxK; k++) {
+        if (obsProps[k] > maxY) maxY = obsProps[k];
+        for (let s = 0; s < repProps.length; s++) {
+          if (repProps[s][k] > maxY) maxY = repProps[s][k];
+        }
+      }
+      maxY *= 1.15;
+
+      const slotW = pw / (maxK + 1);
+      const yToPx = (y) => pad.t + ph - (y / maxY) * ph;
+
+      /* Horizontal gridlines + Y labels */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.fillStyle = C.label;
+      ctx.font = "500 10.5px ui-monospace, SFMono-Regular, monospace";
+      ctx.textAlign = "right";
+      for (let g = 0; g <= 4; g++) {
+        const frac = g / 4;
+        const gy = pad.t + ph - frac * ph;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, gy);
+        ctx.lineTo(w - pad.r, gy);
+        ctx.stroke();
+        ctx.fillText((frac * maxY * 100).toFixed(0) + "%", pad.l - 7, gy + 3.5);
+      }
+
+      /* Draw Observed Bars (Bold Vermilion Outline + Soft Fill) */
+      for (let k = 0; k <= maxK; k++) {
+        const bx = pad.l + k * slotW + slotW * 0.14;
+        const bw = slotW * 0.72;
+        const by = yToPx(obsProps[k]);
+        ctx.fillStyle = "rgba(213, 94, 0, 0.16)";
+        ctx.fillRect(bx, by, bw, pad.t + ph - by);
+        ctx.strokeStyle = C.alert;
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(bx, by, bw, pad.t + ph - by);
+      }
+
+      /* Draw 50 y_rep profile lines + 90% interval dots */
+      ctx.strokeStyle = isNaive ? "rgba(0, 114, 178, 0.18)" : "rgba(0, 158, 115, 0.22)";
+      ctx.lineWidth = 1.2;
+      for (let s = 0; s < repProps.length; s++) {
+        ctx.beginPath();
+        for (let k = 0; k <= maxK; k++) {
+          const cx = pad.l + (k + 0.5) * slotW;
+          const cy = yToPx(repProps[s][k]);
+          if (k === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        }
+        ctx.stroke();
+      }
+
+      /* Mean y_rep lollipop markers */
+      const meanCol = isNaive ? C.posterior : C.teal;
+      for (let k = 0; k <= maxK; k++) {
+        const vals = repProps.map((p) => p[k]);
+        const m = arrMean(vals);
+        const lo = arrQuantile(vals, 0.05);
+        const hi = arrQuantile(vals, 0.95);
+        const cx = pad.l + (k + 0.5) * slotW;
+        ctx.strokeStyle = meanCol;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, yToPx(lo));
+        ctx.lineTo(cx, yToPx(hi));
+        ctx.stroke();
+
+        ctx.fillStyle = meanCol;
+        ctx.beginPath();
+        ctx.arc(cx, yToPx(m), 3.8, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+
+      /* X-axis ticks */
+      ctx.fillStyle = C.label;
+      ctx.font = "500 11px ui-monospace, SFMono-Regular, monospace";
+      ctx.textAlign = "center";
+      for (let k = 0; k <= maxK; k++) {
+        const cx = pad.l + (k + 0.5) * slotW;
+        ctx.fillText(k === maxK ? k + "+" : String(k), cx, pad.t + ph + 16);
+      }
+    }
+
+    /* Axis & Top Legend Labels */
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(meta.xLabel, pad.l + pw / 2, h - 8);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = C.alert;
+    ctx.fillText("\u2014 Observed Data y (n = 150)", pad.l + 4, 17);
+    ctx.fillStyle = isNaive ? C.posterior : C.teal;
+    ctx.fillText(
+      "\u2014 50 Replicates y_rep (" + (isNaive ? meta.naiveName : meta.fixedName) + ")",
+      pad.l + 195,
+      17
+    );
+
+    updateHeroKpis(sc, meta, reps, isNaive);
+  }
+
+  function updateHeroKpis(sc, meta, reps, isNaive) {
+    const obsMean = arrMean(sc.yObs);
+    const repMean = arrMean(reps.map(arrMean));
+    const obsMax = arrMax(sc.yObs);
+    const repMax = arrMean(reps.map(arrMax));
+
+    document.getElementById("ppc-kpi-model").textContent = isNaive ? meta.naiveName : meta.fixedName;
+    document.getElementById("ppc-kpi-model-sub").textContent = isNaive ? meta.naiveFormula : meta.fixedFormula;
+    document.getElementById("ppc-kpi-mean").textContent = `${obsMean.toFixed(2)} vs ${repMean.toFixed(2)}`;
+    document.getElementById("ppc-kpi-mean-sub").textContent = "Global mean always looks fine";
+    document.getElementById("ppc-kpi-defect-label").textContent = meta.defectLabel;
+    document.getElementById("ppc-kpi-max").textContent = `${obsMax.toFixed(1)} vs ${repMax.toFixed(1)}`;
+
+    const defectEl = document.getElementById("ppc-kpi-defect");
+    const defectSub = document.getElementById("ppc-kpi-defect-sub");
+    const maxSub = document.getElementById("ppc-kpi-max-sub");
+    const verdictEl = document.getElementById("ppc-kpi-verdict");
+    const verdictSub = document.getElementById("ppc-kpi-verdict-sub");
+    const banner = document.getElementById("ppc-hero-banner");
+
+    if (heroState.scenario === "skewed_los") {
+      const pctNeg = 100 * arrMean(reps.map(arrPropNeg));
+      defectEl.textContent = pctNeg.toFixed(1) + "%";
+      defectEl.style.color = isNaive ? C.alert : C.teal;
+      defectSub.textContent = `Observed: 0.0% (min ${arrMin(sc.yObs).toFixed(2)} d)`;
+      maxSub.textContent = isNaive ? "Right tail clipped (p_B = 0.00)" : "Tail matches (p_B = 0.50)";
+      banner.innerHTML = isNaive
+        ? `<strong>Visual Defect Detected (Skewed LOS — Naive Normal):</strong> The symmetric Normal curve matches the average stay (${obsMean.toFixed(2)} d), but predicts <strong>${pctNeg.toFixed(1)}% negative hospital stays</strong> (down to ${arrMean(reps.map(arrMin)).toFixed(1)} d) while severely clipping the 43.2-day ICU tail. Click <strong>Fixed Model</strong> to switch to Log-Normal.`
+        : `<strong>PPC Harmony Restored (Skewed LOS — Fixed Log-Normal):</strong> Modeling <code>log(y &minus; 0.95)</code> enforces strictly positive stays (<strong>0.0% negative days</strong>) and wraps all 50 replicates smoothly across both the early discharge peak and the 43-day right tail.`;
+    } else if (heroState.scenario === "zero_inflated_counts") {
+      const obsZ = 100 * arrPropZero(sc.yObs);
+      const repZ = 100 * arrMean(reps.map(arrPropZero));
+      const obsVmr = (arrSd(sc.yObs) ** 2) / obsMean;
+      const repVmr = arrMean(reps.map((r) => (arrSd(r) ** 2) / arrMean(r)));
+      defectEl.textContent = `${obsZ.toFixed(1)}% vs ${repZ.toFixed(1)}%`;
+      defectEl.style.color = isNaive ? C.alert : C.teal;
+      defectSub.textContent = `Var/Mean: ${obsVmr.toFixed(2)} vs ${repVmr.toFixed(2)}`;
+      maxSub.textContent = isNaive ? "Misses high-count wards" : "Matches overdispersed tail";
+      banner.innerHTML = isNaive
+        ? `<strong>Visual Defect Detected (Zero-Inflated Counts — Naive Poisson):</strong> Poisson forces Var = Mean, so it predicts only <strong>${repZ.toFixed(1)}% zeros</strong> (real: <strong>${obsZ.toFixed(1)}%</strong>) and caps cohorts near ${repMax.toFixed(1)} events (real max: ${obsMax.toFixed(0)}). Click <strong>Fixed Model</strong> to switch to Hurdle-NB.`
+        : `<strong>PPC Harmony Restored (Zero-Inflated Counts — Fixed Hurdle-NB):</strong> Separating structural zeros from a zero-truncated Negative Binomial recovers the exact <strong>${repZ.toFixed(1)}%</strong> zero spike, Var/Mean ratio (${repVmr.toFixed(2)}), and extreme counts simultaneously.`;
+    } else {
+      const obsIqr = arrIqr(sc.yObs);
+      const repIqr = arrMean(reps.map(arrIqr));
+      defectEl.textContent = `${obsIqr.toFixed(1)} vs ${repIqr.toFixed(1)}`;
+      defectEl.style.color = isNaive ? C.alert : C.teal;
+      defectSub.textContent = isNaive ? "Normal stretches core by +55%" : "Core scale protected";
+      maxSub.textContent = isNaive ? "Still underpredicts outliers" : "Heavy tails absorb 5\u20137 SD spikes";
+      banner.innerHTML = isNaive
+        ? `<strong>Visual Defect Detected (Outlier Biomarker — Naive Normal):</strong> Just 6 clinical outliers (4% of patients) stretch the Normal SD wildly, flattening the central peak (simulated IQR <strong>${repIqr.toFixed(1)}</strong> vs. observed <strong>${obsIqr.toFixed(1)}</strong>) while still missing the 90.8 U/L spike. Click <strong>Fixed Model</strong> to switch to Student-<em>t</em>.`
+        : `<strong>PPC Harmony Restored (Outlier Biomarker — Fixed Student-t):</strong> With &nu; &approx; 3.1 degrees of freedom, the Student-<em>t</em> likelihood absorbs the 6 extreme outliers in its heavy tails while snapping the central core IQR back to <strong>${repIqr.toFixed(1)}</strong> (real: ${obsIqr.toFixed(1)}).`;
+    }
+
+    verdictEl.textContent = isNaive ? "MISFIT" : "HARMONY";
+    verdictEl.style.color = isNaive ? C.alert : C.teal;
+    verdictSub.textContent = isNaive ? "Expand likelihood" : "Replicates match reality";
+    banner.classList.toggle("is-conflict", isNaive);
+  }
+
+  /* ==========================================================================
+     STAGE 2: Test-Quantity T(y) Detective Lab
+     ========================================================================== */
+  const detState = { scenario: "skewed_los", model: "naive", stat: "max" };
+
+  function renderDetective() {
+    const canvas = document.getElementById("canvas-detective");
+    if (!canvas || !DATA[detState.scenario]) return;
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const sc = DATA[detState.scenario];
+    const meta = META[detState.scenario];
+    const statDef = TEST_STATS[detState.stat];
+    const reps = detState.model === "naive" ? sc.naiveReps : sc.fixedReps;
+    const isNaive = detState.model === "naive";
+
+    const tObs = statDef.fn(sc.yObs);
+    const tReps = reps.map(statDef.fn);
+    const countGe = tReps.filter((v) => v >= tObs - 1e-12).length;
+    const pB = countGe / tReps.length;
+    const repMean = arrMean(tReps);
+    const repMin = arrMin(tReps);
+    const repMax = arrMax(tReps);
+
+    const pad = { l: 50, r: 24, t: 32, b: 44 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    let xLo = Math.min(repMin, tObs);
+    let xHi = Math.max(repMax, tObs);
+    const span = Math.max(1e-4, xHi - xLo);
+    xLo -= span * 0.12;
+    xHi += span * 0.12;
+
+    const nBins = 16;
+    const binW = (xHi - xLo) / nBins;
+    const counts = new Array(nBins).fill(0);
+    for (let i = 0; i < tReps.length; i++) {
+      let b = Math.floor((tReps[i] - xLo) / binW);
+      if (b < 0) b = 0;
+      if (b >= nBins) b = nBins - 1;
+      counts[b]++;
+    }
+    const maxC = Math.max(4, Math.max(...counts)) * 1.18;
+
+    const xToPx = (x) => pad.l + ((x - xLo) / (xHi - xLo)) * pw;
+    const yToPx = (c) => pad.t + ph - (c / maxC) * ph;
+
+    /* Gridlines */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const gy = pad.t + (g / 4) * ph;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, gy);
+      ctx.lineTo(w - pad.r, gy);
+      ctx.stroke();
+    }
+
+    /* Histogram bars of T(y_rep) */
+    for (let b = 0; b < nBins; b++) {
+      const bx0 = xToPx(xLo + b * binW);
+      const bx1 = xToPx(xLo + (b + 1) * binW);
+      const mid = xLo + (b + 0.5) * binW;
+      const by = yToPx(counts[b]);
+      const inTail = mid >= tObs;
+      ctx.fillStyle = inTail
+        ? (isNaive ? "rgba(0, 114, 178, 0.50)" : "rgba(0, 158, 115, 0.45)")
+        : (isNaive ? "rgba(86, 180, 233, 0.30)" : "rgba(0, 158, 115, 0.18)");
+      ctx.fillRect(bx0 + 1, by, Math.max(2, bx1 - bx0 - 2), pad.t + ph - by);
+      ctx.strokeStyle = isNaive ? C.posterior : C.teal;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx0 + 1, by, Math.max(2, bx1 - bx0 - 2), pad.t + ph - by);
+    }
+
+    /* Bold vermilion vertical line for Observed T(y) */
+    const obsPx = xToPx(tObs);
+    ctx.strokeStyle = C.alert;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(obsPx, pad.t);
+    ctx.lineTo(obsPx, pad.t + ph);
+    ctx.stroke();
+
+    /* Observed T(y) pill callout */
+    const pillText = `Observed T(y) = ${statDef.fmt(tObs)}`;
+    ctx.font = "700 11px Inter, sans-serif";
+    const tw = ctx.measureText(pillText).width + 14;
+    let pillX = obsPx - tw / 2;
+    if (pillX < pad.l + 4) pillX = pad.l + 4;
+    if (pillX + tw > w - pad.r - 4) pillX = w - pad.r - 4 - tw;
+    ctx.fillStyle = C.alert;
+    ctx.fillRect(pillX, 6, tw, 20);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "left";
+    ctx.fillText(pillText, pillX + 7, 20);
+
+    /* X-axis ticks */
+    ctx.strokeStyle = "#9CA3AF";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t + ph);
+    ctx.lineTo(w - pad.r, pad.t + ph);
+    ctx.stroke();
+
+    ctx.fillStyle = C.label;
+    ctx.font = "500 11px ui-monospace, SFMono-Regular, monospace";
+    ctx.textAlign = "center";
+    for (let t = 0; t <= 5; t++) {
+      const xv = xLo + (t / 5) * (xHi - xLo);
+      ctx.fillText(statDef.fmt(xv), xToPx(xv), pad.t + ph + 16);
+    }
+
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.fillText(`Simulated ${statDef.label} across S = ${tReps.length} Replicates`, pad.l + pw / 2, h - 8);
+
+    /* Update KPIs & Verdict */
+    document.getElementById("det-kpi-obs").textContent = statDef.fmt(tObs);
+    document.getElementById("det-kpi-rep-mean").textContent = statDef.fmt(repMean);
+    document.getElementById("det-kpi-rep-range").textContent = `Range: [${statDef.fmt(repMin)}, ${statDef.fmt(repMax)}]`;
+    document.getElementById("det-kpi-pb").textContent = pB.toFixed(3);
+    document.getElementById("det-kpi-pb-frac").textContent = `${countGe} / ${tReps.length} replicates \u2265 T(y)`;
+
+    /* Check degenerate exact-zero cases (e.g. prop_zero on continuous LOS/Biomarker where both obs & rep are 0) */
+    const isTrivialZero = (detState.stat === "prop_zero" && detState.scenario !== "zero_inflated_counts") ||
+                          (detState.stat === "min" && detState.scenario === "zero_inflated_counts");
+    const isMisfit = !isTrivialZero && (pB < 0.02 || pB > 0.98);
+    const isBorderline = !isTrivialZero && !isMisfit && (pB < 0.05 || pB > 0.95);
+
+    const pbEl = document.getElementById("det-kpi-pb");
+    const stEl = document.getElementById("det-kpi-status");
+    const stSub = document.getElementById("det-kpi-status-sub");
+    const vbox = document.getElementById("det-verdict-box");
+    const vtitle = document.getElementById("det-verdict-title");
+    const vdesc = document.getElementById("det-verdict-desc");
+
+    vbox.className = "bs-verdict";
+    if (isTrivialZero) {
+      pbEl.style.color = C.posterior;
+      stEl.style.color = C.posterior;
+      stEl.textContent = "NOT APPLICABLE";
+      stSub.textContent = "Boundary/zero statistic trivial here";
+      vbox.classList.add("bs-verdict--equiv");
+      vtitle.textContent = `${statDef.label} is not informative for ${meta.title}`;
+      vdesc.textContent = detState.scenario === "zero_inflated_counts"
+        ? "Every cohort (real and simulated) has a minimum count of 0. Switch to Proportion of Zeros, Sample SD, or Max Observed Value to expose the Poisson misfit."
+        : "Continuous measurements have exact 0.0% zeros. Switch to Min Observed Value (domain check), Max Observed Value, or IQR to audit this continuous dataset.";
+    } else if (isMisfit) {
+      pbEl.style.color = C.alert;
+      stEl.style.color = C.alert;
+      stEl.textContent = "SEVERE MISFIT";
+      stSub.textContent = "p_B < 0.02 or > 0.98";
+      vbox.classList.add("bs-verdict--harm");
+      vtitle.textContent = `Caught! ${isNaive ? meta.naiveName : meta.fixedName} Fails ${statDef.label} (p_B = ${pB.toFixed(3)})`;
+      vdesc.textContent = `The observed ${statDef.label} (${statDef.fmt(tObs)}) lies far outside the simulated distribution [${statDef.fmt(repMin)}, ${statDef.fmt(repMax)}]. Flip to "Fixed Model" to watch this test quantity snap into harmony!`;
+    } else if (isBorderline) {
+      pbEl.style.color = "#B45309";
+      stEl.style.color = "#B45309";
+      stEl.textContent = "BORDERLINE";
+      stSub.textContent = "Tail region (0.02\u20130.05)";
+      vbox.classList.add("bs-verdict--inconclusive");
+      vtitle.textContent = `Borderline Signal on ${statDef.label} (p_B = ${pB.toFixed(3)})`;
+      vdesc.textContent = `Observed ${statDef.fmt(tObs)} sits near the edge of the simulated replicates. Pair this with visual overlays and domain checks before finalizing the model.`;
+    } else {
+      pbEl.style.color = C.teal;
+      stEl.style.color = C.teal;
+      stEl.textContent = isNaive && detState.stat === "mean" ? "FAKE REASSURANCE" : "HARMONY";
+      stSub.textContent = "0.05 \u2264 p_B \u2264 0.95";
+      vbox.classList.add(isNaive && detState.stat === "mean" ? "bs-verdict--inconclusive" : "bs-verdict--benefit");
+      if (isNaive && detState.stat === "mean") {
+        vtitle.textContent = `Double-Dipping Trap! Sample Mean Looks "Fine" (p_B = ${pB.toFixed(3)}) Even Though the Model Is Broken`;
+        vdesc.textContent = `Because ${meta.naiveName} directly fits the sample mean, checking T(y) = Mean almost always gives p_B \u2248 0.50! Switch the dropdown to Max Observed Value, Proportion of Zeros, Min, or IQR to unmask the hidden misfit.`;
+      } else {
+        vtitle.textContent = `PPC Harmony: ${isNaive ? meta.naiveName : meta.fixedName} Matches ${statDef.label} (p_B = ${pB.toFixed(3)})`;
+        vdesc.textContent = `The observed ${statDef.label} (${statDef.fmt(tObs)}) sits squarely inside the simulated replicate distribution [${statDef.fmt(repMin)}, ${statDef.fmt(repMax)}].`;
+      }
+    }
+  }
+
+  /* ==========================================================================
+     STAGE 4B: Live Browser Break-It Audit Button
+     ========================================================================== */
+  let breakItRunCount = 0;
+  function runBreakItAudit() {
+    const out = document.getElementById("breakit-ppc-output");
+    if (!out || !DATA.skewed_los) return;
+    breakItRunCount++;
+    const rng = createRng(2026 + breakItRunCount * 17);
+    const y = DATA.skewed_los.yObs;
+    const n = y.length, S = 200;
+    const yMean = arrMean(y);
+    const sse = y.reduce((s, v) => s + (v - yMean) ** 2, 0);
+
+    let meanGe = 0, minGe = 0, maxGe = 0, negCount = 0, sumMin = 0, sumMax = 0;
+    const yMin = arrMin(y), yMax = arrMax(y);
+    for (let s = 0; s < S; s++) {
+      const sig = Math.sqrt((sse / 2) / randGamma((n - 1) / 2, rng));
+      const mu = yMean + (sig / Math.sqrt(n)) * randNormal(rng);
+      let sSum = 0, sMin = Infinity, sMax = -Infinity;
+      for (let i = 0; i < n; i++) {
+        const v = mu + sig * randNormal(rng);
+        sSum += v;
+        if (v < sMin) sMin = v;
+        if (v > sMax) sMax = v;
+        if (v < 0) negCount++;
+      }
+      if (sSum / n >= yMean) meanGe++;
+      if (sMin >= yMin) minGe++;
+      if (sMax >= yMax) maxGe++;
+      sumMin += sMin;
+      sumMax += sMax;
+    }
+
+    const pctNeg = (100 * negCount) / (S * n);
+    out.textContent =
+      `Run #${breakItRunCount} (S = 200 fresh Naive Normal y_rep cohorts on n = 150 Skewed LOS):\n` +
+      `  BLIND CHECK   T = mean(y) -> Obs = ${yMean.toFixed(2)} d | p_B = ${(meanGe / S).toFixed(3)}   <-- Looks "spotless"!\n` +
+      `  HIDDEN DEFECT % Negative  -> ${pctNeg.toFixed(1)}% of simulated hospital stays are < 0 days!\n` +
+      `  DOMAIN CHECK  T = min(y)  -> Obs = ${yMin.toFixed(2)} d | Rep mean = ${(sumMin / S).toFixed(2)} d | p_B = ${(minGe / S).toFixed(3)}\n` +
+      `  TAIL CHECK    T = max(y)  -> Obs = ${yMax.toFixed(2)} d | Rep mean = ${(sumMax / S).toFixed(2)} d | p_B = ${(maxGe / S).toFixed(3)}`;
+  }
+
+  /* ==========================================================================
+     Event Listeners & Initialization
+     ========================================================================== */
+  function bindEvents() {
+    /* Stage 1 Scenario Switcher */
+    document.querySelectorAll("[data-ppc-scenario]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        heroState.scenario = btn.getAttribute("data-ppc-scenario");
+        document.querySelectorAll("[data-ppc-scenario]").forEach((b) =>
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+        );
+        renderHero();
+      });
+    });
+
+    /* Stage 1 Model Toggle */
+    const btnHeroNaive = document.getElementById("btn-ppc-naive");
+    const btnHeroFixed = document.getElementById("btn-ppc-fixed");
+    btnHeroNaive.addEventListener("click", () => {
+      heroState.model = "naive";
+      btnHeroNaive.setAttribute("aria-pressed", "true");
+      btnHeroFixed.setAttribute("aria-pressed", "false");
+      renderHero();
+    });
+    btnHeroFixed.addEventListener("click", () => {
+      heroState.model = "fixed";
+      btnHeroNaive.setAttribute("aria-pressed", "false");
+      btnHeroFixed.setAttribute("aria-pressed", "true");
+      renderHero();
+    });
+
+    /* Stage 2 Scenario Switcher */
+    document.querySelectorAll("[data-det-scenario]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        detState.scenario = btn.getAttribute("data-det-scenario");
+        document.querySelectorAll("[data-det-scenario]").forEach((b) =>
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+        );
+        /* Pick the most dramatic default test quantity for each scenario */
+        const sel = document.getElementById("sel-test-stat");
+        if (detState.scenario === "zero_inflated_counts") sel.value = "prop_zero";
+        else if (detState.scenario === "heavy_tail_biomarker") sel.value = "iqr";
+        else sel.value = "max";
+        detState.stat = sel.value;
+        renderDetective();
+      });
+    });
+
+    /* Stage 2 Model Toggle */
+    const btnDetNaive = document.getElementById("btn-det-naive");
+    const btnDetFixed = document.getElementById("btn-det-fixed");
+    btnDetNaive.addEventListener("click", () => {
+      detState.model = "naive";
+      btnDetNaive.setAttribute("aria-pressed", "true");
+      btnDetFixed.setAttribute("aria-pressed", "false");
+      renderDetective();
+    });
+    btnDetFixed.addEventListener("click", () => {
+      detState.model = "fixed";
+      btnDetNaive.setAttribute("aria-pressed", "false");
+      btnDetFixed.setAttribute("aria-pressed", "true");
+      renderDetective();
+    });
+
+    /* Stage 2 Test Quantity Dropdown */
+    document.getElementById("sel-test-stat").addEventListener("change", (e) => {
+      detState.stat = e.target.value;
+      renderDetective();
+    });
+
+    /* Stage 4B Break-It Button */
+    const btnBreakIt = document.getElementById("btn-run-breakit-ppc");
+    if (btnBreakIt) btnBreakIt.addEventListener("click", runBreakItAudit);
+
+    window.addEventListener("resize", () => {
+      renderHero();
+      renderDetective();
+    });
+  }
+
+  function init() {
+    bindEvents();
+    fetch("../../shared/data/bayes_m07_ppc.csv")
+      .then((res) => {
+        if (!res.ok) throw new Error("CSV fetch failed");
+        return res.text();
+      })
+      .then((txt) => {
+        parseCsv(txt);
+        renderHero();
+        renderDetective();
+      })
+      .catch(() => {
+        buildFallbackData();
+        renderHero();
+        renderDetective();
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

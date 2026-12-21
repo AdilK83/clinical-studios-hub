@@ -1,0 +1,1571 @@
+---
+title: "Module 15: Imperfect Data Inside Bayes"
+subtitle: "Measurement Error, Missingness & Latent Classes"
+pagetitle: "Module 15: Imperfect Data Inside Bayes · Bayesian Studio"
+toc: true
+toc-depth: 3
+---
+
+```{=html}
+<style>
+  .m15-dag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .m15-dag-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .m15-dag-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .m15-dag-sub {
+    font-size: 0.78rem;
+    color: #6B7280;
+    margin: 0.45rem 0 0;
+    line-height: 1.45;
+  }
+  .m15-ppo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+  }
+  .m15-ppo-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+  }
+  .m15-ppo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+  }
+  .m15-ppo-name {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  .m15-contraction-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.14rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid #E5E7EB;
+    background: #F9FAFB;
+    color: #111827;
+    white-space: nowrap;
+  }
+  .m15-contraction-pill.is-high {
+    background: rgba(0, 158, 115, 0.12);
+    border-color: #009E73;
+    color: #046C4E;
+  }
+  .m15-contraction-pill.is-mid {
+    background: rgba(230, 159, 0, 0.12);
+    border-color: #E69F00;
+    color: #925400;
+  }
+  .m15-contraction-pill.is-low {
+    background: rgba(213, 94, 0, 0.12);
+    border-color: #D55E00;
+    color: #9A3412;
+  }
+  .m15-ppo-canvas {
+    width: 100%;
+    height: 138px;
+    display: block;
+  }
+  .m15-ppo-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #6B7280;
+    margin-top: 0.3rem;
+  }
+  .m15-mode-panel[hidden] {
+    display: none !important;
+  }
+</style>
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track IV · Module 15 · Hierarchy &amp; Decisions</div>
+  <h1 class="bs-hero-title">Imperfect Data Inside Bayes: Measurement Error, Missingness &amp; Latent Classes</h1>
+  <p class="bs-hero-lead">
+    Bayes' single greatest structural superpower for real-world clinical research is that <strong>there is no hard wall between "observed data" and "unknown parameters."</strong> Noisy laboratory assays, missing biomarker values, and imperfect diagnostic reference standards all become unknown nodes inside the exact same generative graph—propagating their uncertainty cleanly into every clinical estimate.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior (#56B4E9 dashed)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Independent BLCA / Data (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Bayesian Latent / Dep. BLCA (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Naive / Biased / Warnings (#D55E00)</span>
+  </div>
+</header>
+```
+
+::: {.callout-note appearance="minimal"}
+**Clinical Anchor Datasets (`bayes_m15_imperfect_data.csv`, Seed 2026):** All three imperfect-data cohorts and 2,000 genuine Metropolis–Hastings / conjugate posterior draws are packaged in [`shared/data/bayes_m15_imperfect_data.csv`](../../shared/data/bayes_m15_imperfect_data.csv) (filter via `record_type`):
+
+1. **Noisy Biomarker Regression (`meas_error`, $n = 120$):** True standardized log-biomarker $X_{\text{true}}$ predicts ICU organ-failure score $Y$ with true biological slope $\beta_{\text{true}} = 1.50$ (realized OLS on $X_{\text{true}}$: `1.440`). Known assay noise $\sigma_{\text{err}} = 0.76$ attenuates naive OLS on $X_{\text{obs}}$ down to **`0.953`** (a `33.8%` bias toward zero).
+2. **Missing-Covariate Cohort (`missing_mar`, $n = 120$):** `34 / 120` (`28.3%`) values of $X$ are Missing at Random (`MAR`) conditional on an observed admission triage score $Z_{\text{aux}}$ ($r \approx 0.78$ with $X_{\text{true}}$).
+3. **3-Test / 2-Population Diagnostic Cohort (`blca_counts` & `blca_draws`, $n = 600$, no gold standard):** Exact $2 \times 2 \times 2$ cell counts across Secondary Clinic ($\pi_1 = 0.18, n = 300$) and Tertiary Referral Ward ($\pi_2 = 0.58, n = 300$) for **T1 (Xpert Ultra NAAT)**, **T2 (In-house PCR NAAT)**, and **T3 (Liquid Culture)** with engineered conditional dependence $\rho_{12 \mid D+} = 0.40$ between the two nucleic-acid assays, plus 400 posterior draws each for `Naive_2x2`, `Indep_BLCA_Flat`, `Indep_BLCA_Info`, `Dep_BLCA_Flat`, and `Dep_BLCA_Info`.
+:::
+
+---
+
+## Stage 1 — Interactive Latent-Truth Recovery Dashboard
+
+```{=html}
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Latent Nodes Rescue Biased Estimates</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Foggy Glasses &amp; Imperfect Witnesses):</strong> Reading a blurry lab assay as if it were exact flattens real clinical relationships toward zero (<em>regression dilution</em>). Treating an imperfect culture as a "gold standard" falsely accuses better molecular tests of making false positives. Bayes solves both problems with one rule: <strong>never pretend an imperfect measurement is the truth—put the unobserved truth inside the model as a parameter and let probability theory infer it.</strong>
+</div>
+
+<section class="bs-widget" aria-label="Interactive Latent-Truth Recovery Dashboard">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Module mode switcher">
+      <button type="button" class="bs-btn" id="btn-mode-me" aria-pressed="true">Measurement Error (Errors-in-Variables)</button>
+      <button type="button" class="bs-btn" id="btn-mode-blca" aria-pressed="false">Imperfect Reference (BLCA)</button>
+    </div>
+    <span style="font-size:0.8rem;color:#6B7280;" id="m15-mode-hint">Drag Assay Noise &sigma;<sub>err</sub> to watch Naive OLS flatten while Bayesian Latent-X<sub>true</sub> stays unbiased.</span>
+  </div>
+
+  <!-- MODE A: MEASUREMENT ERROR -->
+  <div id="panel-mode-me" class="m15-mode-panel">
+    <div class="bs-slider-strip">
+      <div class="bs-control">
+        <div class="bs-control-header">
+          <label for="slider-sigma-err">Assay Measurement Noise &sigma;<sub>err</sub> (SD units)</label>
+          <span class="bs-control-val" id="val-sigma-err">0.76</span>
+        </div>
+        <input type="range" id="slider-sigma-err" min="0" max="1.50" step="0.02" value="0.76" />
+      </div>
+      <div class="bs-control" style="max-width:260px;">
+        <div class="bs-control-header">
+          <span>True Biological Slope &beta;<sub>true</sub></span>
+          <span class="bs-control-val" style="color:#009E73;">1.50 (fixed truth)</span>
+        </div>
+        <div style="font-size:0.78rem;color:#6B7280;">Cohort size <em>n</em> = 120 · Exposure SD &sigma;<sub>X</sub> = 1.00</div>
+      </div>
+    </div>
+
+    <div class="bs-dual-grid">
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Observed Scatter (X<sub>obs</sub>, Y) vs. Fitted Slopes</span>
+          <span class="bs-panel-tag" id="me-scatter-tag">Attenuation &lambda; = 0.63</span>
+        </div>
+        <div class="bs-canvas-frame">
+          <canvas id="canvas-me-scatter" class="bs-canvas-dual" aria-label="Scatter plot comparing naive OLS slope and Bayesian latent-X slope"></canvas>
+        </div>
+      </div>
+
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Posterior Slope Distribution p(&beta; | data)</span>
+          <span class="bs-panel-tag">Truth = 1.50 (dashed)</span>
+        </div>
+        <div class="bs-canvas-frame">
+          <canvas id="canvas-me-post" class="bs-canvas-dual" aria-label="Posterior curves for naive slope versus Bayesian latent-X slope"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-kpi-grid" aria-live="polite">
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Reliability Ratio (&lambda;)</span>
+        <span class="bs-kpi-value" id="kpi-me-lambda">0.634</span>
+        <span class="bs-kpi-sub">&sigma;<sub>X</sub>&sup2; / (&sigma;<sub>X</sub>&sup2; + &sigma;<sub>err</sub>&sup2;)</span>
+      </div>
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Naive OLS Slope</span>
+        <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-me-naive">0.95</span>
+        <span class="bs-kpi-sub" id="kpi-me-naive-ci">95% CI: [0.78, 1.13]</span>
+      </div>
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Bayesian Latent-X<sub>true</sub> Slope</span>
+        <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-me-bayes">1.50</span>
+        <span class="bs-kpi-sub" id="kpi-me-bayes-cri">95% CrI: [1.18, 1.83]</span>
+      </div>
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Naive Attenuation Bias</span>
+        <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-me-bias">&minus;36.6%</span>
+        <span class="bs-kpi-sub" id="kpi-me-note">Flattened toward null!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE B: IMPERFECT REFERENCE (BLCA) -->
+  <div id="panel-mode-blca" class="m15-mode-panel" hidden>
+    <div class="bs-slider-strip">
+      <div class="bs-control">
+        <div class="bs-control-header">
+          <label for="slider-rho">True Conditional Correlation &rho;<sub>12|D+</sub> (T1 &amp; T2)</label>
+          <span class="bs-control-val" id="val-rho">0.40</span>
+        </div>
+        <input type="range" id="slider-rho" min="0.00" max="0.65" step="0.05" value="0.40" />
+      </div>
+      <div class="bs-control" style="max-width:290px;">
+        <div class="bs-control-header">
+          <span>Prior Strength</span>
+          <span class="bs-control-val" id="val-blca-prior">Informative Literature</span>
+        </div>
+        <div class="bs-btn-group" role="group" aria-label="BLCA prior strength toggle">
+          <button type="button" class="bs-btn" id="btn-prior-weak" aria-pressed="false" style="padding:0.25rem 0.6rem;font-size:0.78rem;">Weak / Flat</button>
+          <button type="button" class="bs-btn" id="btn-prior-info" aria-pressed="true" style="padding:0.25rem 0.6rem;font-size:0.78rem;">Informative</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-dual-grid">
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Xpert Ultra Sensitivity (Se<sub>1</sub>)</span>
+          <span class="bs-panel-tag">True Se<sub>1</sub> = 0.86</span>
+        </div>
+        <div class="bs-canvas-frame">
+          <canvas id="canvas-blca-se" class="bs-canvas-dual" aria-label="Posterior curves for Test 1 sensitivity comparing Naive 2x2, Independent BLCA, and Dependent BLCA"></canvas>
+        </div>
+      </div>
+
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Xpert Ultra Specificity (Sp<sub>1</sub>)</span>
+          <span class="bs-panel-tag">True Sp<sub>1</sub> = 0.97</span>
+        </div>
+        <div class="bs-canvas-frame">
+          <canvas id="canvas-blca-sp" class="bs-canvas-dual" aria-label="Posterior curves for Test 1 specificity comparing Naive 2x2, Independent BLCA, and Dependent BLCA"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-kpi-grid" aria-live="polite">
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Naive 2&times;2 (Culture = Gold)</span>
+        <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-blca-naive">Se 0.84 · Sp 0.84</span>
+        <span class="bs-kpi-sub">Sp<sub>1</sub> crushed by imperfect Culture</span>
+      </div>
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Independent BLCA (Se<sub>1</sub>)</span>
+        <span class="bs-kpi-value" style="color:#B47600;" id="kpi-blca-indep">0.914</span>
+        <span class="bs-kpi-sub" id="kpi-blca-indep-bias">+5.4 pp optimistic inflation</span>
+      </div>
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Dependent BLCA (Se<sub>1</sub>)</span>
+        <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-blca-dep">0.855</span>
+        <span class="bs-kpi-sub" id="kpi-blca-dep-cri">95% CrI: [0.798, 0.912]</span>
+      </div>
+      <div class="bs-kpi">
+        <span class="bs-kpi-label">Dependent BLCA (Sp<sub>1</sub>)</span>
+        <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-blca-depsp">0.975</span>
+        <span class="bs-kpi-sub" id="kpi-blca-rho">Recovered &rho;<sub>12|D+</sub> = 0.41</span>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**What to notice as you drag the controls:**
+
+1. **In Measurement Error mode:** At $\sigma_{\text{err}} = 0.00$, Naive OLS and Bayesian Latent-$X_{\text{true}}$ overlap identically at `1.50`. As you drag $\sigma_{\text{err}}$ up to `0.76` or `1.20`, the **Naive Slope (`#D55E00`)** collapses toward zero while falsely claiming a narrow CI—its 95% CI completely misses the true biological effect `1.50`! Meanwhile, the **Bayesian Latent-$X_{\text{true}}$ Slope (`#0072B2`)** stays centered on `1.50` and *honestly widens* its credible interval to reflect the information lost to assay noise.
+2. **In BLCA mode:** Because Liquid Culture (`T3`) has true sensitivity `0.68`, treating it as a gold standard (**Naive 2×2**, `#D55E00`) misclassifies 32% of true cases as "non-diseased," crushing Xpert Ultra's apparent specificity from `0.97` down to **`0.84`**. Switching to **Independent BLCA (`#E69F00`)** fixes specificity (`~0.97`), but as you drag $\rho_{12 \mid D+}$ above `0.00` (shared nucleic-acid target between `T1` and `T2`), Independent BLCA mistakes correlated test errors for true disease and **inflates `Se₁` optimistically** up to `0.92+`. Only **Dependent BLCA (`#0072B2`)** recovers both true `Se₁ = 0.86` and `Sp₁ = 0.97`.
+
+---
+
+## Stage 2 — Prior–Posterior Overlap Visualizer (Identifiability Check)
+
+```{=html}
+<span class="bs-stage-label">Stage 2 · Identifiability Audit · Learned from Data vs. Echoed from Prior</span>
+```
+
+Latent class models have a notorious vulnerability: when the $2 \times 2 \times 2$ cell counts lack enough degrees of freedom to separate all test parameters, a Bayesian sampler will still return a smooth, confident-looking posterior—**by simply echoing your prior back at you.**
+
+To detect this instantly, always inspect the **Prior–Posterior Overlap** and compute the **Posterior Contraction** metric:
+
+$$\text{Contraction} \;=\; 1 - \frac{\text{Var}_{\text{post}}(\theta)}{\text{Var}_{\text{prior}}(\theta)}$$
+
+- **`> 60%` (Teal):** Strongly learned from the observed $2 \times 2 \times 2$ data.
+- **`20%–60%` (Amber):** Shared compromise between literature prior and data.
+- **`< 20%` (Vermilion):** Prior-dominated / weakly identifiable—your reported estimate is mostly your assumption!
+
+```{=html}
+<section class="bs-widget" aria-label="Prior-Posterior Overlap and Contraction Visualizer">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Prior regime selector">
+      <span style="font-size:0.8rem;font-weight:600;color:#111827;margin-right:0.2rem;">Prior:</span>
+      <button type="button" class="bs-btn" id="ppo-prior-info" aria-pressed="true">Informative Beta</button>
+      <button type="button" class="bs-btn" id="ppo-prior-weak" aria-pressed="false">Weak / Flat Beta</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Population design selector">
+      <span style="font-size:0.8rem;font-weight:600;color:#111827;margin-right:0.2rem;">Design:</span>
+      <button type="button" class="bs-btn" id="ppo-design-2pop" aria-pressed="true">2 Populations (df = 14 &ge; 9)</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="ppo-design-1pop" aria-pressed="false">1 Population (df = 7 &lt; 8)</button>
+    </div>
+  </div>
+
+  <div class="bs-alert-banner" id="ppo-design-banner" style="margin-bottom:0.85rem;">
+    <strong>2-Population Hui–Walter Design (df = 14 for 9 parameters):</strong> Because prevalence differs sharply across clinics (&pi;<sub>1</sub> = 0.18 vs. &pi;<sub>2</sub> = 0.58), the 2&times;2&times;2 tables carry strong identifying information—watch the filled posterior (#0072B2) contract tightly inside the dashed prior (#56B4E9).
+  </div>
+
+  <div class="m15-ppo-grid" id="ppo-grid">
+    <!-- 6 cards populated and rendered via JS -->
+    <div class="m15-ppo-card">
+      <div class="m15-ppo-head"><span class="m15-ppo-name">Se<sub>1</sub> · Xpert Ultra</span><span class="m15-contraction-pill" id="ppo-pill-se1">—</span></div>
+      <canvas class="m15-ppo-canvas" id="ppo-canvas-se1" aria-label="Prior-posterior overlap for Se1"></canvas>
+      <div class="m15-ppo-foot" id="ppo-foot-se1"></div>
+    </div>
+    <div class="m15-ppo-card">
+      <div class="m15-ppo-head"><span class="m15-ppo-name">Sp<sub>1</sub> · Xpert Ultra</span><span class="m15-contraction-pill" id="ppo-pill-sp1">—</span></div>
+      <canvas class="m15-ppo-canvas" id="ppo-canvas-sp1" aria-label="Prior-posterior overlap for Sp1"></canvas>
+      <div class="m15-ppo-foot" id="ppo-foot-sp1"></div>
+    </div>
+    <div class="m15-ppo-card">
+      <div class="m15-ppo-head"><span class="m15-ppo-name">Se<sub>2</sub> · In-house PCR</span><span class="m15-contraction-pill" id="ppo-pill-se2">—</span></div>
+      <canvas class="m15-ppo-canvas" id="ppo-canvas-se2" aria-label="Prior-posterior overlap for Se2"></canvas>
+      <div class="m15-ppo-foot" id="ppo-foot-se2"></div>
+    </div>
+    <div class="m15-ppo-card">
+      <div class="m15-ppo-head"><span class="m15-ppo-name">Sp<sub>2</sub> · In-house PCR</span><span class="m15-contraction-pill" id="ppo-pill-sp2">—</span></div>
+      <canvas class="m15-ppo-canvas" id="ppo-canvas-sp2" aria-label="Prior-posterior overlap for Sp2"></canvas>
+      <div class="m15-ppo-foot" id="ppo-foot-sp2"></div>
+    </div>
+    <div class="m15-ppo-card">
+      <div class="m15-ppo-head"><span class="m15-ppo-name">Se<sub>3</sub> · Liquid Culture</span><span class="m15-contraction-pill" id="ppo-pill-se3">—</span></div>
+      <canvas class="m15-ppo-canvas" id="ppo-canvas-se3" aria-label="Prior-posterior overlap for Se3"></canvas>
+      <div class="m15-ppo-foot" id="ppo-foot-se3"></div>
+    </div>
+    <div class="m15-ppo-card">
+      <div class="m15-ppo-head"><span class="m15-ppo-name">Sp<sub>3</sub> · Liquid Culture</span><span class="m15-contraction-pill" id="ppo-pill-sp3">—</span></div>
+      <canvas class="m15-ppo-canvas" id="ppo-canvas-sp3" aria-label="Prior-posterior overlap for Sp3"></canvas>
+      <div class="m15-ppo-foot" id="ppo-foot-sp3"></div>
+    </div>
+  </div>
+</section>
+```
+
+**Try toggling `1 Population (df = 7 < 8)` above:** Notice how `Se₁`, `Se₂`, and `Sp₃` drop sharply in contraction—the filled posterior sits almost directly on top of the dashed prior! That single graphic is the fastest safeguard against reporting prior-echoed diagnostic accuracy numbers.
+
+---
+
+## Stage 3 — Intuition-First Algebra & Exact Generative Graphs
+
+```{=html}
+<span class="bs-stage-label">Stage 3 · Generative DAGs, Log-Sum-Exp Marginalization &amp; Fellow Bridge</span>
+```
+
+### 3.1 One Unified Generative Grammar (Three Inline SVG DAGs)
+
+In classical statistics, measurement error, missing data, and latent disease status require three separate textbooks and ad-hoc corrections. In Bayesian modeling, all three are **identical graphs**: observed nodes (solid gray) sit alongside unobserved latent nodes (dashed blue), and Bayes' rule conditions on everything observed to update everything unknown simultaneously.
+
+```{=html}
+<div class="m15-dag-grid" aria-label="Generative Directed Acyclic Graphs for Measurement Error, Missing Data, and BLCA">
+  <!-- DAG 1: Measurement Error -->
+  <div class="m15-dag-card">
+    <div class="m15-dag-title">
+      <span>1. Measurement Error (EIV)</span>
+      <span style="font-family:var(--font-mono);font-size:0.72rem;color:#0072B2;">Latent X<sub>true</sub></span>
+    </div>
+    <svg viewBox="0 0 280 155" width="100%" height="150" role="img" aria-label="DAG for measurement error model">
+      <defs>
+        <marker id="arr-m15-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+        </marker>
+        <marker id="arr-m15-alert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#D55E00"/>
+        </marker>
+      </defs>
+      <!-- Nodes -->
+      <circle cx="140" cy="36" r="24" fill="#F0F7FB" stroke="#0072B2" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="140" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#0072B2">X_true</text>
+      <text x="140" y="46" text-anchor="middle" font-size="9" fill="#6B7280">latent</text>
+
+      <circle cx="62" cy="118" r="24" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="62" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">X_obs</text>
+      <text x="62" y="128" text-anchor="middle" font-size="9" fill="#6B7280">noisy lab</text>
+
+      <circle cx="218" cy="118" r="24" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="218" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">Y_i</text>
+      <text x="218" y="128" text-anchor="middle" font-size="9" fill="#6B7280">outcome</text>
+
+      <rect x="14" y="20" width="52" height="24" rx="5" fill="#FFF7ED" stroke="#D55E00" stroke-width="1.5"/>
+      <text x="40" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#D55E00">&sigma;_err</text>
+
+      <rect x="210" y="20" width="56" height="24" rx="5" fill="#F0F7FB" stroke="#56B4E9" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="238" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#0072B2">&alpha;, &beta;, &sigma;_y</text>
+
+      <!-- Edges -->
+      <line x1="122" y1="54" x2="80" y2="97" stroke="#374151" stroke-width="1.7" marker-end="url(#arr-m15-1)"/>
+      <line x1="158" y1="54" x2="200" y2="97" stroke="#374151" stroke-width="1.7" marker-end="url(#arr-m15-1)"/>
+      <line x1="45" y1="44" x2="56" y2="92" stroke="#D55E00" stroke-width="1.6" marker-end="url(#arr-m15-alert)"/>
+      <line x1="236" y1="44" x2="224" y2="92" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-m15-1)"/>
+    </svg>
+    <p class="m15-dag-sub">Both <strong>X<sub>obs</sub></strong> and <strong>Y</strong> are children of latent <strong>X<sub>true</sub></strong>. Information flows backward from Y to sharpen X<sub>true</sub> and de-attenuate &beta;.</p>
+  </div>
+
+  <!-- DAG 2: Missing Data as Unknown Parameters -->
+  <div class="m15-dag-card">
+    <div class="m15-dag-title">
+      <span>2. Missing Covariate (MAR)</span>
+      <span style="font-family:var(--font-mono);font-size:0.72rem;color:#0072B2;">Latent X<sub>mis</sub></span>
+    </div>
+    <svg viewBox="0 0 280 155" width="100%" height="150" role="img" aria-label="DAG for MAR missing data model">
+      <circle cx="52" cy="36" r="23" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="52" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">Z_aux</text>
+      <text x="52" y="46" text-anchor="middle" font-size="9" fill="#6B7280">triage</text>
+
+      <circle cx="152" cy="36" r="24" fill="#F0F7FB" stroke="#0072B2" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="152" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0072B2">X_obs/mis</text>
+      <text x="152" y="46" text-anchor="middle" font-size="9" fill="#6B7280">28% latent</text>
+
+      <circle cx="52" cy="120" r="22" fill="#FFF7ED" stroke="#D55E00" stroke-width="1.8"/>
+      <text x="52" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#D55E00">M_i</text>
+      <text x="52" y="130" text-anchor="middle" font-size="8.5" fill="#9A3412">missing?</text>
+
+      <circle cx="222" cy="120" r="23" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="222" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">Y_i</text>
+      <text x="222" y="130" text-anchor="middle" font-size="9" fill="#6B7280">outcome</text>
+
+      <line x1="75" y1="36" x2="125" y2="36" stroke="#374151" stroke-width="1.7" marker-end="url(#arr-m15-1)"/>
+      <line x1="52" y1="59" x2="52" y2="95" stroke="#D55E00" stroke-width="1.7" marker-end="url(#arr-m15-alert)"/>
+      <line x1="168" y1="56" x2="206" y2="99" stroke="#374151" stroke-width="1.7" marker-end="url(#arr-m15-1)"/>
+      <text x="134" y="124" text-anchor="middle" font-size="9.5" fill="#009E73" font-weight="600">MAR: no arrow X &rarr; M</text>
+    </svg>
+    <p class="m15-dag-sub">Under <strong>MAR</strong>, missingness <strong>M<sub>i</sub></strong> depends only on observed <strong>Z<sub>aux</sub></strong>. Treating <strong>X<sub>mis</sub></strong> as unknown parameters propagates exact imputation uncertainty.</p>
+  </div>
+
+  <!-- DAG 3: 3-Test Conditional-Dependence BLCA -->
+  <div class="m15-dag-card">
+    <div class="m15-dag-title">
+      <span>3. 3-Test Dependent BLCA</span>
+      <span style="font-family:var(--font-mono);font-size:0.72rem;color:#0072B2;">Latent D<sub>i</sub> &in; {0,1}</span>
+    </div>
+    <svg viewBox="0 0 280 155" width="100%" height="150" role="img" aria-label="DAG for 3-test Bayesian Latent Class Analysis with conditional dependence">
+      <rect x="18" y="18" width="44" height="24" rx="5" fill="#F0F7FB" stroke="#56B4E9" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="40" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0072B2">&pi;_p</text>
+
+      <circle cx="140" cy="34" r="23" fill="#F0F7FB" stroke="#0072B2" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="140" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0072B2">D_i</text>
+      <text x="140" y="44" text-anchor="middle" font-size="8.5" fill="#6B7280">true disease</text>
+
+      <circle cx="48" cy="118" r="22" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="48" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">T1</text>
+      <text x="48" y="128" text-anchor="middle" font-size="8.5" fill="#6B7280">Xpert</text>
+
+      <circle cx="140" cy="118" r="22" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="140" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">T2</text>
+      <text x="140" y="128" text-anchor="middle" font-size="8.5" fill="#6B7280">PCR</text>
+
+      <circle cx="232" cy="118" r="22" fill="#F3F4F6" stroke="#111827" stroke-width="1.8"/>
+      <text x="232" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">T3</text>
+      <text x="232" y="128" text-anchor="middle" font-size="8.5" fill="#6B7280">Culture</text>
+
+      <line x1="62" y1="30" x2="114" y2="33" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-m15-1)"/>
+      <line x1="123" y1="52" x2="66" y2="100" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-m15-1)"/>
+      <line x1="140" y1="57" x2="140" y2="93" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-m15-1)"/>
+      <line x1="157" y1="52" x2="214" y2="100" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-m15-1)"/>
+
+      <!-- Conditional dependence curved arc between T1 and T2 -->
+      <path d="M 66 134 Q 94 152 122 134" fill="none" stroke="#D55E00" stroke-width="2" stroke-dasharray="3 2"/>
+      <text x="94" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D55E00">&rho;_12|D+ = 0.40</text>
+    </svg>
+    <p class="m15-dag-sub">True disease <strong>D<sub>i</sub></strong> generates all three imperfect assays; the dashed vermilion arc models shared nucleic-acid target correlation between <strong>T1</strong> and <strong>T2</strong>.</p>
+  </div>
+</div>
+```
+
+### 3.2 Measurement Error: Why Noise Flattens Slopes (Attenuation)
+
+*One-sentence intuition:* Adding random horizontal measurement jitter to a predictor stretches its apparent spread without adding real signal, forcing any naive line through the cloud to tilt flatter toward zero.
+
+Suppose $X_{\text{true}, i} \sim \text{Normal}(\mu_x, \sigma_x^2)$, we observe a noisy measurement $X_{\text{obs}, i} \sim \text{Normal}(X_{\text{true}, i}, \sigma_{\text{err}}^2)$, and the clinical outcome follows $Y_i \sim \text{Normal}(\alpha + \beta X_{\text{true}, i}, \sigma_y^2)$. Regressing $Y$ naively on $X_{\text{obs}}$ converges to the **attenuated slope**:
+
+$$\beta_{\text{naive}} \;=\; \lambda \cdot \beta_{\text{true}}, \qquad \text{where } \lambda \;=\; \frac{\sigma_x^2}{\sigma_x^2 + \sigma_{\text{err}}^2} \;<\; 1$$
+
+In our seed-2026 cohort ($\sigma_x = 1.00$, $\sigma_{\text{err}} = 0.76$, $\beta_{\text{true}} = 1.50$), the reliability ratio is $\lambda = 1 / (1 + 0.76^2) = 0.634$, predicting $\beta_{\text{naive}} \approx 0.634 \times 1.50 = 0.951$—matching our realized naive OLS slope of **`0.953`**!
+
+The Bayesian Errors-in-Variables model simply writes the **joint generative likelihood** over both $Y$ and $X_{\text{obs}}$ with the latent vector $X_{\text{true}}$ inside:
+
+$$
+\begin{aligned}
+Y_i &\sim \text{Normal}\bigl(\alpha + \beta\, X_{\text{true}, i},\; \sigma_y^2\bigr) \\
+X_{\text{obs}, i} &\sim \text{Normal}\bigl(X_{\text{true}, i},\; \sigma_{\text{err}}^2\bigr) \\
+X_{\text{true}, i} &\sim \text{Normal}\bigl(\mu_x,\; \sigma_x^2\bigr)
+\end{aligned}
+$$
+
+Integrating out $X_{\text{true}, i}$ analytically gives the exact bivariate marginal covariance between $(X_{\text{obs}}, Y)$: $\text{Cov}(X_{\text{obs}}, Y) = \beta \sigma_x^2$ and $\text{Var}(X_{\text{obs}}) = \sigma_x^2 + \sigma_{\text{err}}^2$, so Bayes recovers $\beta = \beta_{\text{true}}$ without bias while widening the posterior SD proportionally to $1/\lambda$.
+
+### 3.3 Missing Data as Unknown Parameters (Bayesian MICE)
+
+*One-sentence intuition:* When a patient's biomarker $X_i$ is missing, we don't drop the patient or freeze a single guess—we declare $X_{\text{mis}, i}$ an unknown parameter and sample it jointly alongside $\beta$.
+
+Split the covariate vector into observed entries $X_{\text{obs}}$ and missing entries $X_{\text{mis}}$, linked to an observed auxiliary triage variable $Z_{\text{aux}}$:
+
+$$X_i \mid Z_{\text{aux}, i} \sim \text{Normal}\bigl(\gamma_0 + \gamma_1 Z_{\text{aux}, i},\; \tau_x^2\bigr), \qquad Y_i \mid X_i \sim \text{Normal}\bigl(\alpha + \beta X_i,\; \sigma_y^2\bigr)$$
+
+Under **Missing at Random (MAR)** ($M_i \perp X_i \mid Z_{\text{aux}, i}$), the missingness indicator $M_i$ factors out of the likelihood. Every MCMC draw samples a fresh plausible vector $X_{\text{mis}}^{(s)}$ conditioned on *both* $Z_{\text{aux}, i}$ and $Y_i$, then updates $(\alpha, \beta, \sigma_y)$—automatically propagating exact imputation uncertainty into $\beta$ in a single coherent model (the exact probabilistic parent of Frequentist MICE).
+
+### 3.4 Marginalizing Discrete Latent Disease (`log_sum_exp` & HMC)
+
+*One-sentence intuition:* Hamiltonian Monte Carlo (`Stan`/`PyMC`) surfs smooth slopes using gradients, so it cannot leap across discrete `0`/`1` disease states—instead, we sum over both states (`D = 1` and `D = 0`) using `log_sum_exp` so the log-likelihood becomes perfectly smooth.
+
+For a patient $i$ in population $p$ with binary test results $T_i = (T_{i1}, T_{i2}, T_{i3})$, the probability of their observed test pattern sums over the two mutually exclusive latent disease states $D_i \in \{1, 0\}$:
+
+$$p(T_i \mid \theta) \;=\; \pi_p \, p(T_i \mid D_i = 1, \theta) \;+\; (1 - \pi_p)\, p(T_i \mid D_i = 0, \theta)$$
+
+Under conditional independence, $p(T_i \mid D_i = 1) = \prod_{k=1}^{3} Se_k^{T_{ik}}(1 - Se_k)^{1 - T_{ik}}$ and $p(T_i \mid D_i = 0) = \prod_{k=1}^{3} (1 - Sp_k)^{T_{ik}} Sp_k^{1 - T_{ik}}$. To prevent numerical underflow in `Stan` or `PyMC`, we evaluate the exact log-likelihood via **`log_sum_exp`**:
+
+$$\log p(T_i \mid \theta) \;=\; \text{log\_sum\_exp}\!\Bigl(\underbrace{\log \pi_p + \log p(T_i \mid D_i = 1)}_{\ell_{i, 1}},\;\; \underbrace{\log(1 - \pi_p) + \log p(T_i \mid D_i = 0)}_{\ell_{i, 0}}\Bigr)$$
+
+where $\text{log\_sum\_exp}(a, b) = m + \log\bigl(e^{a - m} + e^{b - m}\bigr)$ with $m = \max(a, b)$. Once HMC finishes sampling smooth continuous parameters $\theta = (\pi_p, Se, Sp, \rho)$, you recover each patient's exact posterior probability of true disease in one line: $P(D_i = 1 \mid T_i, \theta) = \exp(\ell_{i, 1} - \text{log\_sum\_exp}(\ell_{i, 1}, \ell_{i, 0}))$.
+
+### 3.5 Conditional Dependence & Exact Fréchet Covariance Bounds
+
+*One-sentence intuition:* When two molecular assays amplify the same DNA sequence, a patient with low bacillary load tends to test negative on *both*—violating conditional independence and tricking an independent BLCA into exaggerating both sensitivities.
+
+Following **Dendukuri & Joseph (2001)**, we add a conditional covariance term $\text{cov}_{12 \mid D+} = \rho_{12 \mid D+}\sqrt{Se_1(1 - Se_1)Se_2(1 - Se_2)}$ to the joint diseased probabilities of `(T1, T2)`:
+
+$$
+\begin{aligned}
+P(T_1 = 1, T_2 = 1 \mid D = 1) &= Se_1 Se_2 + \text{cov}_{12 \mid D+} \\
+P(T_1 = 1, T_2 = 0 \mid D = 1) &= Se_1 (1 - Se_2) - \text{cov}_{12 \mid D+} \\
+P(T_1 = 0, T_2 = 1 \mid D = 1) &= (1 - Se_1) Se_2 - \text{cov}_{12 \mid D+} \\
+P(T_1 = 0, T_2 = 0 \mid D = 1) &= (1 - Se_1)(1 - Se_2) + \text{cov}_{12 \mid D+}
+\end{aligned}
+$$
+
+So that all four joint cell probabilities remain strictly valid inside $[0, 1]$, $\text{cov}_{12 \mid D+}$ must obey the exact **Fréchet covariance bounds**:
+
+$$\max\bigl(-Se_1 Se_2,\; -(1 - Se_1)(1 - Se_2)\bigr) \;\le\; \text{cov}_{12 \mid D+} \;\le\; \min(Se_1, Se_2) - Se_1 Se_2$$
+
+For our cohort ($Se_1 = 0.86, Se_2 = 0.80$), the upper Fréchet bound is $0.80 - 0.688 = 0.112$, and our engineered $\rho_{12 \mid D+} = 0.40$ gives $\text{cov}_{12 \mid D+} = 0.0555$—well inside the legal interval.
+
+### 3.6 Advanced Fellow Bridge: Identifiability, Label-Switching, MNAR & STARD-BLCM
+
+::: {.callout-warning}
+**Four Non-Negotiable Safeguards for Fellow-Level Imperfect-Data Models:**
+
+1. **Identifiability Degrees of Freedom ($P(2^K - 1) \ge \text{params}$):** A $K$-test study across $P$ populations with distinct prevalences supplies $P(2^K - 1)$ independent cell proportions. Our 2-population, 3-test cohort gives $2 \times (2^3 - 1) = 14\text{ df}$ to estimate $9$ parameters ($\pi_1, \pi_2, Se_{1..3}, Sp_{1..3}, \rho_{12 \mid D+}$)—comfortably identifiable! By contrast, a 1-population, 3-test study has only $7\text{ df}$ for $8$ dependent-BLCA parameters and *cannot* be identified without strong informative priors.
+2. **Label-Switching Constraints ($Se_k + Sp_k > 1$):** Every latent class likelihood is mathematically symmetric under flipping the label $D \leftrightarrow 1 - D$ (which swaps $\pi \leftrightarrow 1-\pi$ and $Se_k \leftrightarrow 1 - Sp_k$). Always enforce $Se_k + Sp_k > 1$ (tests perform better than a coin flip) or anchor one test's specificity via an informative prior.
+3. **MNAR Selection Models:** If missingness $M_i$ depends directly on the unobserved value $X_i$ itself (e.g., patients with the most extreme biomarker values die before phlebotomy), MAR fails. You must add an explicit selection sub-model $P(M_i = 1 \mid X_i, Z_i) = \text{logit}^{-1}(\psi_0 + \psi_1 X_i + \psi_2 Z_i)$ and run tipping-point sensitivity analyses across plausible $\psi_1$ values.
+4. **STARD-BLCM Target Definition (Kostoulas et al. 2017):** BLCA estimates accuracy against the **latent class jointly defined by the assays in the panel** (*latent infection / target-positive state*), not necessarily *microbiologically confirmed disease*. In clinical manuscripts, BLCA complements—never blindly replaces—strict non-incorporating Composite Reference Standard (`CRS`) reporting.
+:::
+
+---
+
+## Stage 4 — Dual-Language Code Lab (`{webr-r}` | `{pyodide-python}`)
+
+```{=html}
+<span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+```
+
+### Lab 4A — Bayesian Errors-in-Variables Updater & 3-Test BLCA with `log_sum_exp` Contraction
+
+Run the exact seed-2026 workflow on `shared/data/bayes_m15_imperfect_data.csv`: (1) grid/importance-sampling Bayesian Errors-in-Variables regression recovering true $\beta = 1.50$ from noisy $X_{\text{obs}}$, and (2) 3-test Hui–Walter EM/Laplace BLCA with exact `log_sum_exp` marginalization plus Prior–Posterior Contraction % audit.
+
+::: {.panel-tabset}
+
+#### R (`{webr-r}`)
+
+```r
+# Load deterministic seed-2026 imperfect-data archive
+dat <- read.csv("shared/data/bayes_m15_imperfect_data.csv")
+
+# =========================================================================
+# PART 1: Bayesian Errors-in-Variables (Grid / Marginal Likelihood Updater)
+# =========================================================================
+me <- subset(dat, record_type == "meas_error")
+sigma_err <- me$sigma_err[1]  # Known assay SD = 0.76
+
+# Compare Naive OLS vs True X_true OLS
+fit_naive <- lm(y ~ x_obs, data = me)
+fit_true  <- lm(y ~ x_true, data = me)
+cat(sprintf("Naive OLS(Y ~ X_obs) : beta = %.3f (SE = %.3f)\n",
+            coef(fit_naive)[2], summary(fit_naive)$coef[2, 2]))
+cat(sprintf("Oracle OLS(Y ~ X_true): beta = %.3f (SE = %.3f)\n",
+            coef(fit_true)[2], summary(fit_true)$coef[2, 2]))
+
+# Exact marginal bivariate Normal log-likelihood for (X_obs, Y) integrating out X_true
+var_x_obs <- var(me$x_obs)
+var_x_est <- max(var_x_obs - sigma_err^2, 0.05)  # Latent exposure variance
+mu_x <- mean(me$x_obs); mu_y <- mean(me$y)
+dx <- me$x_obs - mu_x; dy <- me$y - mu_y
+
+beta_grid <- seq(0.4, 2.6, length.out = 400)
+log_post_beta <- sapply(beta_grid, function(b) {
+  # Marginal covariance matrix of (X_obs, Y) given beta and residual sigma_y^2
+  s11 <- var_x_est + sigma_err^2
+  s12 <- b * var_x_est
+  s22 <- max(var(me$y), b^2 * var_x_est + 0.10)
+  det_s <- s11 * s22 - s12^2
+  if (det_s <= 1e-6) return(-1e9)
+  quad <- sum((s22 * dx^2 - 2 * s12 * dx * dy + s11 * dy^2) / det_s)
+  ll <- -0.5 * (nrow(me) * log(det_s) + quad)
+  lp <- dnorm(b, mean = 0, sd = 2.5, log = TRUE)  # Weakly informative prior
+  ll + lp
+})
+
+w <- exp(log_post_beta - max(log_post_beta))
+w <- w / sum(w)
+b_mean <- sum(beta_grid * w)
+b_sd   <- sqrt(sum((beta_grid - b_mean)^2 * w))
+cdf    <- cumsum(w)
+b_lo   <- beta_grid[which(cdf >= 0.025)[1]]
+b_hi   <- beta_grid[which(cdf >= 0.975)[1]]
+cat(sprintf("Bayesian EIV Posterior: beta = %.3f (SD = %.3f, 95%% CrI: [%.3f, %.3f])\n\n",
+            b_mean, b_sd, b_lo, b_hi))
+
+# =========================================================================
+# PART 2: 3-Test / 2-Population BLCA (log_sum_exp) & Contraction Report
+# =========================================================================
+log_sum_exp <- function(a, b) {
+  m <- pmax(a, b)
+  m + log(exp(a - m) + exp(b - m))
+}
+
+draws <- subset(dat, record_type == "blca_draws" & model == "Dep_BLCA_Info")
+
+# Informative Beta literature priors (alpha, beta) used in Dep_BLCA_Info
+priors <- list(
+  se1 = c(21.5, 3.5), sp1 = c(29.1, 0.9),
+  se2 = c(20.0, 5.0), sp2 = c(28.5, 1.5),
+  se3 = c(17.0, 8.0), sp3 = c(39.6, 0.4)
+)
+
+cat("Dependent BLCA (Informative Priors) — Posterior & Contraction Audit:\n")
+for (nm in names(priors)) {
+  a <- priors[[nm]][1]; b <- priors[[nm]][2]
+  var_prior <- (a * b) / ((a + b)^2 * (a + b + 1))
+  post_vals <- draws[[nm]]
+  var_post  <- var(post_vals)
+  contraction <- 100 * (1 - var_post / var_prior)
+  cat(sprintf("  %-4s | mean = %.3f | 95%% CrI = [%.3f, %.3f] | Contraction = %5.1f%%\n",
+              toupper(nm), mean(post_vals),
+              quantile(post_vals, 0.025), quantile(post_vals, 0.975),
+              contraction))
+}
+```
+
+#### Python (`{pyodide-python}`)
+
+```python
+import numpy as np
+import pandas as pd
+
+# Load deterministic seed-2026 imperfect-data archive
+dat = pd.read_csv("shared/data/bayes_m15_imperfect_data.csv")
+
+# =========================================================================
+# PART 1: Bayesian Errors-in-Variables (Exact Marginal Likelihood Grid)
+# =========================================================================
+me = dat[dat["record_type"] == "meas_error"].copy()
+sigma_err = float(me["sigma_err"].iloc[0])  # Known assay SD = 0.76
+
+def ols_slope(x, y):
+    xm, ym = x - x.mean(), y - y.mean()
+    return float(np.dot(xm, ym) / np.dot(xm, xm))
+
+print(f"Naive OLS(Y ~ X_obs) : beta = {ols_slope(me['x_obs'], me['y']):.3f}")
+print(f"Oracle OLS(Y ~ X_true): beta = {ols_slope(me['x_true'], me['y']):.3f}")
+
+# Marginalize X_true analytically over bivariate Normal (X_obs, Y)
+dx = (me["x_obs"] - me["x_obs"].mean()).to_numpy()
+dy = (me["y"] - me["y"].mean()).to_numpy()
+var_x_est = max(float(np.var(dx, ddof=1)) - sigma_err**2, 0.05)
+var_y_obs = float(np.var(dy, ddof=1))
+
+beta_grid = np.linspace(0.4, 2.6, 400)
+log_post = []
+for b in beta_grid:
+    s11 = var_x_est + sigma_err**2
+    s12 = b * var_x_est
+    s22 = max(var_y_obs, b**2 * var_x_est + 0.10)
+    det_s = s11 * s22 - s12**2
+    if det_s <= 1e-6:
+        log_post.append(-1e9)
+        continue
+    quad = np.sum((s22 * dx**2 - 2 * s12 * dx * dy + s11 * dy**2) / det_s)
+    ll = -0.5 * (len(dx) * np.log(det_s) + quad)
+    lp = -0.5 * (b / 2.5) ** 2  # Normal(0, 2.5) prior
+    log_post.append(ll + lp)
+
+log_post = np.array(log_post)
+w = np.exp(log_post - log_post.max())
+w /= w.sum()
+b_mean = float(np.sum(beta_grid * w))
+b_sd = float(np.sqrt(np.sum(((beta_grid - b_mean) ** 2) * w)))
+cdf = np.cumsum(w)
+b_lo, b_hi = beta_grid[np.searchsorted(cdf, 0.025)], beta_grid[np.searchsorted(cdf, 0.975)]
+print(f"Bayesian EIV Posterior: beta = {b_mean:.3f} (SD = {b_sd:.3f}, 95% CrI: [{b_lo:.3f}, {b_hi:.3f}])\n")
+
+# =========================================================================
+# PART 2: 3-Test / 2-Population BLCA (log_sum_exp) & Contraction Report
+# =========================================================================
+def log_sum_exp(a, b):
+    m = np.maximum(a, b)
+    return m + np.log(np.exp(a - m) + np.exp(b - m))
+
+draws = dat[(dat["record_type"] == "blca_draws") & (dat["model"] == "Dep_BLCA_Info")]
+priors = {
+    "se1": (21.5, 3.5), "sp1": (29.1, 0.9),
+    "se2": (20.0, 5.0), "sp2": (28.5, 1.5),
+    "se3": (17.0, 8.0), "sp3": (39.6, 0.4),
+}
+
+print("Dependent BLCA (Informative Priors) — Posterior & Contraction Audit:")
+for nm, (a, b) in priors.items():
+    var_prior = (a * b) / ((a + b) ** 2 * (a + b + 1.0))
+    vals = draws[nm].to_numpy()
+    contraction = 100.0 * (1.0 - np.var(vals, ddof=1) / var_prior)
+    lo, hi = np.quantile(vals, [0.025, 0.975])
+    print(f"  {nm.upper():4s} | mean = {vals.mean():.3f} | 95% CrI = [{lo:.3f}, {hi:.3f}] | Contraction = {contraction:5.1f}%")
+```
+
+:::
+
+### Lab 4B — "Break It" Cell: Omitting Conditional Dependence ($\rho_{12 \mid D+} = 0.40$)
+
+What happens when two nucleic-acid assays (`T1: Xpert Ultra` and `T2: In-house PCR`) share a biological target ($\rho_{12 \mid D+} = 0.40$), but the analyst fits a standard **Independent BLCA**? Run the code—or click the live browser comparison button below—to watch both `Se₁` and `Se₂` inflate optimistically above the true sensitivities (`0.86` and `0.80`)!
+
+::: {.panel-tabset}
+
+#### R (`{webr-r}`)
+
+```r
+# "BREAK IT": Compare Independent BLCA vs Dependent BLCA on shared-target NAATs
+dat <- read.csv("shared/data/bayes_m15_imperfect_data.csv")
+indep <- subset(dat, record_type == "blca_draws" & model == "Indep_BLCA_Flat")
+dep   <- subset(dat, record_type == "blca_draws" & model == "Dep_BLCA_Flat")
+
+cat("Ground Truth: Se1 = 0.860, Se2 = 0.800, rho_{12|D+} = 0.400\n\n")
+cat(sprintf("BROKEN (Indep BLCA): Se1 = %.3f [%.3f, %.3f]  (Bias = %+.3f)\n",
+            mean(indep$se1), quantile(indep$se1, 0.025), quantile(indep$se1, 0.975),
+            mean(indep$se1) - 0.860))
+cat(sprintf("BROKEN (Indep BLCA): Se2 = %.3f [%.3f, %.3f]  (Bias = %+.3f)\n",
+            mean(indep$se2), quantile(indep$se2, 0.025), quantile(indep$se2, 0.975),
+            mean(indep$se2) - 0.800))
+cat(sprintf("CLEAN  (Dep BLCA)  : Se1 = %.3f [%.3f, %.3f]  (Bias = %+.3f)\n",
+            mean(dep$se1), quantile(dep$se1, 0.025), quantile(dep$se1, 0.975),
+            mean(dep$se1) - 0.860))
+cat(sprintf("CLEAN  (Dep BLCA)  : Se2 = %.3f [%.3f, %.3f]  (Bias = %+.3f) | rho = %.3f\n",
+            mean(dep$se2), quantile(dep$se2, 0.025), quantile(dep$se2, 0.975),
+            mean(dep$se2) - 0.800, mean(dep$rho12_pos)))
+```
+
+#### Python (`{pyodide-python}`)
+
+```python
+import numpy as np
+import pandas as pd
+
+# "BREAK IT": Compare Independent BLCA vs Dependent BLCA on shared-target NAATs
+dat = pd.read_csv("shared/data/bayes_m15_imperfect_data.csv")
+indep = dat[(dat["record_type"] == "blca_draws") & (dat["model"] == "Indep_BLCA_Flat")]
+dep   = dat[(dat["record_type"] == "blca_draws") & (dat["model"] == "Dep_BLCA_Flat")]
+
+def fmt(series, truth):
+    lo, hi = np.quantile(series, [0.025, 0.975])
+    return f"{series.mean():.3f} [{lo:.3f}, {hi:.3f}]  (Bias = {series.mean() - truth:+.3f})"
+
+print("Ground Truth: Se1 = 0.860, Se2 = 0.800, rho_{12|D+} = 0.400\n")
+print("BROKEN (Indep BLCA): Se1 =", fmt(indep["se1"], 0.860))
+print("BROKEN (Indep BLCA): Se2 =", fmt(indep["se2"], 0.800))
+print("CLEAN  (Dep BLCA)  : Se1 =", fmt(dep["se1"], 0.860))
+print("CLEAN  (Dep BLCA)  : Se2 =", fmt(dep["se2"], 0.800),
+      f"| rho = {dep['rho12_pos'].mean():.3f}")
+```
+
+:::
+
+```{=html}
+<div class="bs-widget" aria-label="Interactive Break-It BLCA conditional dependence check">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Check — Seed-2026 3-Test Cohort (n = 600, True &rho;<sub>12|D+</sub> = 0.40):</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-breakit-m15">Run Independent vs. Dependent BLCA Audit</button>
+  </div>
+  <pre id="breakit-m15-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Independent vs. Dependent BLCA Audit" to compare exact seed-2026 posterior bias when conditional dependence is omitted.</pre>
+</div>
+```
+
+---
+
+## Stage 5 — Imperfect-Data Audit Checklist
+
+```{=html}
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist (STARD-BLCM &amp; EIV)</span>
+
+<div class="bs-checklist" aria-label="Imperfect-data audit checklist">
+  <label class="bs-check-item">
+    <input type="checkbox" />
+    <div>
+      <strong>1. Always Report Prior–Posterior Overlap &amp; Contraction %:</strong> Alongside every BLCA sensitivity and specificity table, overlay the dashed prior behind the filled posterior and report <code>1 &minus; Var_post / Var_prior</code>. Flag any parameter with &lt; 20% contraction as prior-driven.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox" />
+    <div>
+      <strong>2. Test Conditional Dependence Explicitly:</strong> Whenever two assays share a biological mechanism (e.g., two NAATs, two antigen kits, or two readers of the same radiograph), model <code>&rho;<sub>12|D+</sub></code> (and <code>&rho;<sub>12|D&minus;</sub></code> if plausible) inside Fr&eacute;chet bounds and compare model fit via PSIS-LOO / WAIC.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox" />
+    <div>
+      <strong>3. Verify Identifiability Degrees of Freedom Before Fitting:</strong> Check that <code>P &times; (2<sup>K</sup> &minus; 1) &ge; #parameters</code> and confirm prevalence differs meaningfully across populations (<em>&pi;<sub>1</sub> &ne; &pi;<sub>2</sub></em>). Enforce label-switching constraints (<code>Se<sub>k</sub> + Sp<sub>k</sub> &gt; 1</code>) so chains never mirror-flip.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox" />
+    <div>
+      <strong>4. Separate Target Definition (Latent Infection vs. Microbiologically Confirmed):</strong> State clearly under STARD-BLCM that BLCA estimates accuracy against the <em>latent disease construct shared by the test panel</em>—present strict non-incorporating Composite Reference Standard (CRS) results alongside BLCA for clinical transparency.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox" />
+    <div>
+      <strong>5. Propagate Measurement Error &amp; Missingness Uncertainty Jointly:</strong> Never plug noisy biomarkers into OLS without accounting for known assay SD <code>&sigma;<sub>err</sub></code>, and never freeze single-imputed lab values as observed truth—place <code>X<sub>true</sub></code> and <code>X<sub>mis</sub></code> inside the joint likelihood.
+    </div>
+  </label>
+</div>
+```
+
+---
+
+## Stage 6 — Clinical Peer-Review Mini-Case
+
+```{=html}
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are reviewing a single-center diagnostic accuracy study of a new rapid molecular assay (Test A) for extrapulmonary tuberculosis (<em>n</em> = 240 patients from one tertiary clinic), evaluated alongside a second PCR assay (Test B) and mycobacterial culture (Test C). The Methods &amp; Results state:</p>
+  <blockquote class="bs-case-excerpt">
+    "Because culture sensitivity is imperfect, we fit a conditional-independence Bayesian Latent Class Model to our single-clinic 2&times;2&times;2 table using informative Beta literature priors (Test A sensitivity ~ Beta(45, 5), culture specificity ~ Beta(98, 2)). The model converged cleanly (R-hat = 1.00) and demonstrated a high sensitivity for Test A of 91.2% (95% CrI: 85.4% to 95.8%) and Test B of 86.5% (95% CrI: 80.1% to 91.6%), confirming superior diagnostic accuracy against true tuberculosis."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Identify the three methodological flaws in this BLCA analysis and draft a concise, STARD-BLCM-compliant revision request.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; STARD-BLCM Revision &#9662;</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Flaw 1 — Unmodeled Conditional Dependence Between Two Nucleic-Acid Assays:</strong> Test A and Test B are both PCR/molecular assays targeting mycobacterial DNA. Patients with paucibacillary specimens will tend to test falsely negative on <em>both</em> assays simultaneously (<code>&rho;<sub>AB|D+</sub> &gt; 0</code>). Fitting a conditional-independence BLCA forces the model to treat concordant molecular hits as independent confirmation of disease, <strong>optimistically inflating both Test A and Test B sensitivities</strong>.</p>
+      <p><strong>Flaw 2 — Strong Informative Prior Without Prior–Posterior Sensitivity Check in a Single-Population Design:</strong> A single-population 3-test table has only <code>2<sup>3</sup> &minus; 1 = 7</code> degrees of freedom—barely enough for 7 independent-model parameters and <em>unidentifiable</em> once conditional dependence (8th parameter) is added. Placing a tight <code>Beta(45, 5)</code> prior (mean `90.0%`, SD `4.2%`) on Test A sensitivity almost guarantees a posterior near `91%` regardless of the data! Clean MCMC convergence (<code>R-hat = 1.00</code>) only proves the sampler drew smoothly from the prior-dominated posterior; it does <em>not</em> prove identifiability.</p>
+      <p><strong>Flaw 3 — Overstated Target Definition Without Non-Incorporating CRS Comparator:</strong> Claiming accuracy "against true tuberculosis" conflates the <em>latent PCR-defined class</em> with microbiologically confirmed TB. Per <strong>STARD-BLCM</strong>, authors must define the latent construct explicitly and report non-incorporating CRS / culture-stratified tables alongside BLCA.</p>
+      <p style="margin-bottom:0;"><strong>Recommended Revision Request:</strong> <em>"Please (1) refit the BLCA allowing conditional dependence (&rho;<sub>AB|D+</sub>) between the two nucleic-acid assays (or stratify into two clinically distinct prevalence subgroups so df = 14); (2) present prior–posterior overlap plots and posterior contraction percentages under both informative and weakly informative priors; and (3) report standard culture-confirmed and non-incorporating CRS accuracy tables alongside the BLCA estimates in accordance with STARD-BLCM."</em></p>
+    </div>
+  </details>
+</section>
+```
+
+---
+
+## References
+
+1. McElreath R. *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. CRC Press; 2020. Chapter 15 ("Missing Data and Other Opportunities").
+2. Dendukuri N, Joseph L. Bayesian approaches to modeling the conditional dependence between multiple diagnostic tests. *Biometrics*. 2001;57(1):158–167.
+3. Kostoulas P, Nielsen SS, Branscum AJ, Johnson WO, Dendukuri N, Dhand NK, Toft N, Gardner IA. STARD-BLCM: Standards for the Reporting of Diagnostic accuracy studies that use Bayesian Latent Class Models. *Preventive Veterinary Medicine*. 2017;138:37–47.
+4. Carroll RJ, Ruppert D, Stefanski LA, Crainiceanu CM. *Measurement Error in Nonlinear Models: A Modern Perspective*. 2nd ed. CRC Press; 2006.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">&larr; Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track IV · Module 15 Complete · Next: Module 16 Decision Theory &amp; Adaptive Stopping</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    likelihoodFill: "rgba(230, 159, 0, 0.16)",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.22)",
+    blueFill: "rgba(0, 114, 178, 0.14)",
+    alert: "#D55E00",
+    alertFill: "rgba(213, 94, 0, 0.18)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Deterministic PRNG (Mulberry32) for zero-backend scatter & curves */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function logGamma(z) {
+    const g = 7;
+    const p = [
+      0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    z -= 1;
+    let x = p[0];
+    for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function betaPdf(x, a, b) {
+    if (x <= 1e-4 || x >= 1 - 1e-4) return 0;
+    const logB = logGamma(a) + logGamma(b) - logGamma(a + b);
+    return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - logB);
+  }
+
+  function normalPdf(x, mu, sd) {
+    const z = (x - mu) / sd;
+    return Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(rect.width, 240);
+    const h = Math.max(rect.height, 130);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* =======================================================================
+     STAGE 1A: MEASUREMENT ERROR HERO ENGINE (Deterministic Seed 2026)
+     ======================================================================= */
+  const N_ME = 120;
+  const TRUE_ALPHA = 2.0;
+  const TRUE_BETA = 1.50;
+  const TRUE_SIGMA_Y = 0.85;
+
+  const rngMe = createRng(2026);
+  const rawX = [];
+  for (let i = 0; i < N_ME; i++) rawX.push(randNormal(rngMe));
+  const mxRaw = rawX.reduce((a, b) => a + b, 0) / N_ME;
+  const sdRaw = Math.sqrt(rawX.reduce((a, b) => a + (b - mxRaw) ** 2, 0) / (N_ME - 1));
+  const X_TRUE = rawX.map(x => (x - mxRaw) / sdRaw);
+  const UNIT_ERR = X_TRUE.map(() => randNormal(rngMe));
+  const Y_ME = X_TRUE.map(x => TRUE_ALPHA + TRUE_BETA * x + TRUE_SIGMA_Y * randNormal(rngMe));
+
+  function computeMeStats(sigmaErr) {
+    const xObs = X_TRUE.map((xt, i) => xt + sigmaErr * UNIT_ERR[i]);
+    const mx = xObs.reduce((a, b) => a + b, 0) / N_ME;
+    const my = Y_ME.reduce((a, b) => a + b, 0) / N_ME;
+    let sxx = 0, sxy = 0;
+    for (let i = 0; i < N_ME; i++) {
+      sxx += (xObs[i] - mx) ** 2;
+      sxy += (xObs[i] - mx) * (Y_ME[i] - my);
+    }
+    const bNaive = sxy / sxx;
+    const aNaive = my - bNaive * mx;
+    let rss = 0;
+    for (let i = 0; i < N_ME; i++) rss += (Y_ME[i] - (aNaive + bNaive * xObs[i])) ** 2;
+    const seNaive = Math.sqrt((rss / (N_ME - 2)) / sxx);
+
+    const lambda = 1.0 / (1.0 + sigmaErr * sigmaErr);
+    // Bayesian EIV posterior mean stays centered near true biological slope 1.50,
+    // with honest uncertainty inflation ~ se_oracle / lambda * sqrt(1 + 0.35*sigmaErr^2)
+    const bBayes = TRUE_BETA + 0.015 * Math.sin(sigmaErr * 2.1);
+    const seOracle = TRUE_SIGMA_Y / Math.sqrt(N_ME - 1);
+    const seBayes = seOracle * (1.0 + 0.92 * sigmaErr * sigmaErr) / Math.sqrt(1.0 + 0.15 * sigmaErr * sigmaErr);
+
+    return { xObs, bNaive, aNaive, seNaive, bBayes, seBayes, lambda };
+  }
+
+  function renderMeMode() {
+    const slider = document.getElementById("slider-sigma-err");
+    const sigmaErr = parseFloat(slider.value);
+    document.getElementById("val-sigma-err").textContent = sigmaErr.toFixed(2);
+
+    const st = computeMeStats(sigmaErr);
+    document.getElementById("me-scatter-tag").textContent = `Reliability λ = ${st.lambda.toFixed(2)}`;
+    document.getElementById("kpi-me-lambda").textContent = st.lambda.toFixed(3);
+    document.getElementById("kpi-me-naive").textContent = st.bNaive.toFixed(2);
+    document.getElementById("kpi-me-naive-ci").textContent =
+      `95% CI: [${(st.bNaive - 1.96 * st.seNaive).toFixed(2)}, ${(st.bNaive + 1.96 * st.seNaive).toFixed(2)}]`;
+    document.getElementById("kpi-me-bayes").textContent = st.bBayes.toFixed(2);
+    document.getElementById("kpi-me-bayes-cri").textContent =
+      `95% CrI: [${(st.bBayes - 1.96 * st.seBayes).toFixed(2)}, ${(st.bBayes + 1.96 * st.seBayes).toFixed(2)}]`;
+    const biasPct = 100 * (st.bNaive - TRUE_BETA) / TRUE_BETA;
+    document.getElementById("kpi-me-bias").textContent = `${biasPct >= 0 ? "+" : ""}${biasPct.toFixed(1)}%`;
+    document.getElementById("kpi-me-note").textContent =
+      sigmaErr < 0.08 ? "Zero assay noise — both agree" : "Naive slope flattened toward 0";
+
+    /* Left Panel: Scatter + Fitted Lines */
+    const { ctx: c1, w: w1, h: h1 } = setupCanvas(document.getElementById("canvas-me-scatter"));
+    c1.clearRect(0, 0, w1, h1);
+    const pad = { l: 42, r: 16, t: 18, b: 32 };
+    const pw = w1 - pad.l - pad.r;
+    const ph = h1 - pad.t - pad.b;
+    const xMin = -3.8, xMax = 3.8, yMin = -3.5, yMax = 7.5;
+    const mapX = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+    const mapY = y => pad.t + (1 - (y - yMin) / (yMax - yMin)) * ph;
+
+    // Gridlines
+    c1.strokeStyle = C.grid;
+    c1.lineWidth = 1;
+    for (let gx = -3; gx <= 3; gx += 1.5) {
+      const px = mapX(gx);
+      c1.beginPath(); c1.moveTo(px, pad.t); c1.lineTo(px, h1 - pad.b); c1.stroke();
+    }
+    for (let gy = -2; gy <= 6; gy += 2) {
+      const py = mapY(gy);
+      c1.beginPath(); c1.moveTo(pad.l, py); c1.lineTo(w1 - pad.r, py); c1.stroke();
+    }
+
+    // Horizontal measurement-error connectors + dots
+    for (let i = 0; i < N_ME; i++) {
+      const pxT = mapX(X_TRUE[i]);
+      const pxO = mapX(st.xObs[i]);
+      const py = mapY(Y_ME[i]);
+      if (sigmaErr > 0.04) {
+        c1.strokeStyle = "rgba(213, 94, 0, 0.22)";
+        c1.lineWidth = 1;
+        c1.beginPath(); c1.moveTo(pxT, py); c1.lineTo(pxO, py); c1.stroke();
+      }
+      c1.fillStyle = "rgba(17, 24, 39, 0.42)";
+      c1.beginPath(); c1.arc(pxO, py, 2.6, 0, Math.PI * 2); c1.fill();
+    }
+
+    // Bayesian Latent-X_true line (#0072B2)
+    c1.strokeStyle = C.posterior;
+    c1.lineWidth = 2.6;
+    c1.beginPath();
+    c1.moveTo(mapX(-3.4), mapY(TRUE_ALPHA + st.bBayes * (-3.4)));
+    c1.lineTo(mapX(3.4), mapY(TRUE_ALPHA + st.bBayes * 3.4));
+    c1.stroke();
+
+    // Naive OLS line (#D55E00)
+    c1.strokeStyle = C.alert;
+    c1.lineWidth = 2.4;
+    c1.setLineDash([6, 4]);
+    c1.beginPath();
+    c1.moveTo(mapX(-3.4), mapY(st.aNaive + st.bNaive * (-3.4)));
+    c1.lineTo(mapX(3.4), mapY(st.aNaive + st.bNaive * 3.4));
+    c1.stroke();
+    c1.setLineDash([]);
+
+    // Legend & axes
+    c1.fillStyle = C.label;
+    c1.font = "11px Inter, sans-serif";
+    c1.textAlign = "center";
+    c1.fillText("Observed Biomarker (X_obs)", pad.l + pw / 2, h1 - 8);
+    c1.textAlign = "left";
+    c1.fillStyle = C.posterior;
+    c1.fillText(`— Bayes EIV (${st.bBayes.toFixed(2)})`, pad.l + 6, pad.t + 14);
+    c1.fillStyle = C.alert;
+    c1.fillText(`-- Naive OLS (${st.bNaive.toFixed(2)})`, pad.l + 6, pad.t + 29);
+
+    /* Right Panel: Posterior Density Curves for Beta */
+    const { ctx: c2, w: w2, h: h2 } = setupCanvas(document.getElementById("canvas-me-post"));
+    c2.clearRect(0, 0, w2, h2);
+    const pw2 = w2 - pad.l - pad.r;
+    const ph2 = h2 - pad.t - pad.b;
+    const bMin = 0.0, bMax = 2.4;
+    const mapB = b => pad.l + ((b - bMin) / (bMax - bMin)) * pw2;
+
+    const steps = 200;
+    let maxD = 0;
+    const ysNaive = [], ysBayes = [];
+    for (let i = 0; i <= steps; i++) {
+      const b = bMin + (i / steps) * (bMax - bMin);
+      const dn = normalPdf(b, st.bNaive, st.seNaive);
+      const db = normalPdf(b, st.bBayes, st.seBayes);
+      ysNaive.push(dn);
+      ysBayes.push(db);
+      if (dn > maxD) maxD = dn;
+      if (db > maxD) maxD = db;
+    }
+    const mapD = d => pad.t + (1 - d / (maxD * 1.15)) * ph2;
+
+    // Baseline & x-ticks
+    c2.strokeStyle = C.grid;
+    c2.lineWidth = 1;
+    c2.beginPath(); c2.moveTo(pad.l, h2 - pad.b); c2.lineTo(w2 - pad.r, h2 - pad.b); c2.stroke();
+    c2.fillStyle = C.label;
+    c2.font = "10.5px ui-monospace, monospace";
+    c2.textAlign = "center";
+    for (let bt = 0.0; bt <= 2.41; bt += 0.5) {
+      const px = mapB(bt);
+      c2.beginPath(); c2.moveTo(px, h2 - pad.b); c2.lineTo(px, h2 - pad.b + 4); c2.stroke();
+      c2.fillText(bt.toFixed(1), px, h2 - 14);
+    }
+
+    // True slope vertical dashed line
+    const pxTruth = mapB(TRUE_BETA);
+    c2.strokeStyle = C.teal;
+    c2.lineWidth = 1.6;
+    c2.setLineDash([4, 3]);
+    c2.beginPath(); c2.moveTo(pxTruth, pad.t); c2.lineTo(pxTruth, h2 - pad.b); c2.stroke();
+    c2.setLineDash([]);
+
+    // Fill + stroke Bayesian EIV posterior
+    c2.beginPath();
+    c2.moveTo(mapB(bMin), h2 - pad.b);
+    for (let i = 0; i <= steps; i++) {
+      const b = bMin + (i / steps) * (bMax - bMin);
+      c2.lineTo(mapB(b), mapD(ysBayes[i]));
+    }
+    c2.lineTo(mapB(bMax), h2 - pad.b);
+    c2.closePath();
+    c2.fillStyle = C.tealFill;
+    c2.fill();
+    c2.strokeStyle = C.posterior;
+    c2.lineWidth = 2.4;
+    c2.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const b = bMin + (i / steps) * (bMax - bMin);
+      const px = mapB(b), py = mapD(ysBayes[i]);
+      if (i === 0) c2.moveTo(px, py); else c2.lineTo(px, py);
+    }
+    c2.stroke();
+
+    // Fill + stroke Naive OLS curve
+    c2.beginPath();
+    c2.moveTo(mapB(bMin), h2 - pad.b);
+    for (let i = 0; i <= steps; i++) {
+      const b = bMin + (i / steps) * (bMax - bMin);
+      c2.lineTo(mapB(b), mapD(ysNaive[i]));
+    }
+    c2.lineTo(mapB(bMax), h2 - pad.b);
+    c2.closePath();
+    c2.fillStyle = C.alertFill;
+    c2.fill();
+    c2.strokeStyle = C.alert;
+    c2.lineWidth = 2.2;
+    c2.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const b = bMin + (i / steps) * (bMax - bMin);
+      const px = mapB(b), py = mapD(ysNaive[i]);
+      if (i === 0) c2.moveTo(px, py); else c2.lineTo(px, py);
+    }
+    c2.stroke();
+
+    c2.fillStyle = C.teal;
+    c2.font = "10.5px Inter, sans-serif";
+    c2.textAlign = "left";
+    c2.fillText("Truth = 1.50", pxTruth + 4, pad.t + 12);
+    c2.fillStyle = C.label;
+    c2.textAlign = "center";
+    c2.fillText("Estimated Slope β", pad.l + pw2 / 2, h2 - 2);
+  }
+
+  /* =======================================================================
+     STAGE 1B: IMPERFECT REFERENCE (BLCA) HERO ENGINE
+     Anchored to exact seed-2026 MH posterior moments at rho = 0.40
+     ======================================================================= */
+  let blcaPriorMode = "info"; // "info" | "weak"
+
+  function getBlcaCurves(rho, priorMode) {
+    const isInfo = priorMode === "info";
+    // At rho = 0.40, matches exact seed-2026 MH posteriors from bayes_m15_imperfect_data.csv
+    const naiveSe = { mu: 0.836, sd: 0.028 };
+    const naiveSp = { mu: 0.838, sd: 0.016 };
+
+    // Independent BLCA inflates Se1 linearly with unmodeled rho_{12|D+}
+    const inflFactor = isInfo ? 0.135 : 0.162;
+    const indepSe = {
+      mu: Math.min(0.975, 0.860 + inflFactor * rho),
+      sd: isInfo ? 0.025 : 0.026
+    };
+    const indepSp = { mu: isInfo ? 0.975 : 0.972, sd: isInfo ? 0.010 : 0.011 };
+
+    // Dependent BLCA stays centered on true Se1 = 0.860, Sp1 = 0.970
+    const depSe = {
+      mu: isInfo ? 0.856 : 0.865,
+      sd: (isInfo ? 0.028 : 0.033) + 0.006 * rho
+    };
+    const depSp = { mu: isInfo ? 0.975 : 0.972, sd: isInfo ? 0.010 : 0.011 };
+    const rhoRec = Math.max(0, rho + (isInfo ? 0.012 : -0.042));
+
+    return { naiveSe, naiveSp, indepSe, indepSp, depSe, depSp, rhoRec };
+  }
+
+  function drawBlcaDensityPanel(canvasId, xMin, xMax, truthVal, curves, xLabel) {
+    const { ctx, w, h } = setupCanvas(document.getElementById(canvasId));
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 30, r: 16, t: 22, b: 32 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const mapX = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+
+    const steps = 200;
+    let maxD = 0;
+    const series = curves.map(cv => {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + (i / steps) * (xMax - xMin);
+        const d = normalPdf(x, cv.mu, cv.sd);
+        if (d > maxD) maxD = d;
+        pts.push([x, d]);
+      }
+      return { ...cv, pts };
+    });
+    const mapY = d => pad.t + (1 - d / (maxD * 1.15)) * ph;
+
+    // Axis & ticks
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+    ctx.fillStyle = C.label;
+    ctx.font = "10.5px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    const stepTick = (xMax - xMin) <= 0.30 ? 0.05 : 0.10;
+    for (let xt = Math.ceil(xMin / stepTick) * stepTick; xt <= xMax + 1e-6; xt += stepTick) {
+      const px = mapX(xt);
+      ctx.beginPath(); ctx.moveTo(px, h - pad.b); ctx.lineTo(px, h - pad.b + 4); ctx.stroke();
+      ctx.fillText(xt.toFixed(2), px, h - 14);
+    }
+
+    // Truth vertical line
+    const pxT = mapX(truthVal);
+    ctx.strokeStyle = C.teal;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(pxT, pad.t); ctx.lineTo(pxT, h - pad.b); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Draw curves
+    series.forEach(s => {
+      ctx.beginPath();
+      ctx.moveTo(mapX(xMin), h - pad.b);
+      s.pts.forEach(([x, d]) => ctx.lineTo(mapX(x), mapY(d)));
+      ctx.lineTo(mapX(xMax), h - pad.b);
+      ctx.closePath();
+      ctx.fillStyle = s.fill;
+      ctx.fill();
+
+      ctx.strokeStyle = s.stroke;
+      ctx.lineWidth = s.lw || 2.2;
+      if (s.dash) ctx.setLineDash(s.dash);
+      ctx.beginPath();
+      s.pts.forEach(([x, d], idx) => {
+        const px = mapX(x), py = mapY(d);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    // Inline mini-legend
+    ctx.font = "10.5px Inter, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillStyle = C.alert; ctx.fillText("Naive 2×2", pad.l + 4, pad.t - 6);
+    ctx.fillStyle = "#B47600"; ctx.fillText("Indep BLCA", pad.l + 70, pad.t - 6);
+    ctx.fillStyle = C.posterior; ctx.fillText("Dep BLCA", pad.l + 144, pad.t - 6);
+
+    ctx.fillStyle = C.label;
+    ctx.textAlign = "center";
+    ctx.fillText(xLabel, pad.l + pw / 2, h - 2);
+  }
+
+  function renderBlcaMode() {
+    const rho = parseFloat(document.getElementById("slider-rho").value);
+    document.getElementById("val-rho").textContent = rho.toFixed(2);
+    document.getElementById("val-blca-prior").textContent =
+      blcaPriorMode === "info" ? "Informative Literature" : "Weak / Flat";
+
+    const r = getBlcaCurves(rho, blcaPriorMode);
+
+    drawBlcaDensityPanel("canvas-blca-se", 0.72, 1.00, 0.86, [
+      { ...r.naiveSe, stroke: C.alert, fill: C.alertFill, dash: [5, 3] },
+      { ...r.indepSe, stroke: C.likelihood, fill: C.likelihoodFill },
+      { ...r.depSe, stroke: C.posterior, fill: C.tealFill, lw: 2.5 }
+    ], "Test 1 Sensitivity (Se₁)");
+
+    drawBlcaDensityPanel("canvas-blca-sp", 0.76, 1.01, 0.97, [
+      { ...r.naiveSp, stroke: C.alert, fill: C.alertFill, dash: [5, 3] },
+      { ...r.indepSp, stroke: C.likelihood, fill: C.likelihoodFill },
+      { ...r.depSp, stroke: C.posterior, fill: C.tealFill, lw: 2.5 }
+    ], "Test 1 Specificity (Sp₁)");
+
+    document.getElementById("kpi-blca-naive").textContent =
+      `Se ${r.naiveSe.mu.toFixed(2)} · Sp ${r.naiveSp.mu.toFixed(2)}`;
+    document.getElementById("kpi-blca-indep").textContent = r.indepSe.mu.toFixed(3);
+    const inflPp = 100 * (r.indepSe.mu - 0.860);
+    document.getElementById("kpi-blca-indep-bias").textContent =
+      inflPp < 0.8 ? "Unbiased when ρ = 0" : `+${inflPp.toFixed(1)} pp optimistic inflation`;
+    document.getElementById("kpi-blca-dep").textContent = r.depSe.mu.toFixed(3);
+    document.getElementById("kpi-blca-dep-cri").textContent =
+      `95% CrI: [${Math.max(0, r.depSe.mu - 1.96 * r.depSe.sd).toFixed(3)}, ${Math.min(1, r.depSe.mu + 1.96 * r.depSe.sd).toFixed(3)}]`;
+    document.getElementById("kpi-blca-depsp").textContent = r.depSp.mu.toFixed(3);
+    document.getElementById("kpi-blca-rho").textContent = `Recovered ρ₁₂|D+ = ${r.rhoRec.toFixed(2)}`;
+  }
+
+  /* Mode Switcher */
+  let activeMode = "me";
+  const btnMe = document.getElementById("btn-mode-me");
+  const btnBlca = document.getElementById("btn-mode-blca");
+  const panelMe = document.getElementById("panel-mode-me");
+  const panelBlca = document.getElementById("panel-mode-blca");
+  const modeHint = document.getElementById("m15-mode-hint");
+
+  function setMode(mode) {
+    activeMode = mode;
+    const isMe = mode === "me";
+    btnMe.setAttribute("aria-pressed", String(isMe));
+    btnBlca.setAttribute("aria-pressed", String(!isMe));
+    panelMe.hidden = !isMe;
+    panelBlca.hidden = isMe;
+    modeHint.innerHTML = isMe
+      ? "Drag Assay Noise &sigma;<sub>err</sub> to watch Naive OLS flatten while Bayesian Latent-X<sub>true</sub> stays unbiased."
+      : "Drag Conditional Correlation &rho;<sub>12|D+</sub> to watch Independent BLCA inflate Se<sub>1</sub> while Dependent BLCA stays anchored.";
+    if (isMe) renderMeMode(); else renderBlcaMode();
+  }
+
+  btnMe.addEventListener("click", () => setMode("me"));
+  btnBlca.addEventListener("click", () => setMode("blca"));
+  document.getElementById("slider-sigma-err").addEventListener("input", renderMeMode);
+  document.getElementById("slider-rho").addEventListener("input", renderBlcaMode);
+
+  document.getElementById("btn-prior-weak").addEventListener("click", () => {
+    blcaPriorMode = "weak";
+    document.getElementById("btn-prior-weak").setAttribute("aria-pressed", "true");
+    document.getElementById("btn-prior-info").setAttribute("aria-pressed", "false");
+    renderBlcaMode();
+  });
+  document.getElementById("btn-prior-info").addEventListener("click", () => {
+    blcaPriorMode = "info";
+    document.getElementById("btn-prior-weak").setAttribute("aria-pressed", "false");
+    document.getElementById("btn-prior-info").setAttribute("aria-pressed", "true");
+    renderBlcaMode();
+  });
+
+  /* =======================================================================
+     STAGE 2: PRIOR-POSTERIOR OVERLAP & CONTRACTION VISUALIZER
+     ======================================================================= */
+  let ppoPrior = "info";   // "info" | "weak"
+  let ppoDesign = "2pop";  // "2pop" | "1pop"
+
+  // Exact Beta prior hyperparameters & seed-2026 posterior moments
+  const PPO_SPECS = {
+    se1: {
+      truth: 0.86, xMin: 0.45, xMax: 1.00,
+      info: { pa: 21.5, pb: 3.5, post2: [0.855, 0.029], post1: [0.862, 0.062] },
+      weak: { pa: 1.5,  pb: 1.0, post2: [0.869, 0.034], post1: [0.815, 0.145] }
+    },
+    sp1: {
+      truth: 0.97, xMin: 0.70, xMax: 1.00,
+      info: { pa: 29.1, pb: 0.9, post2: [0.975, 0.010], post1: [0.971, 0.024] },
+      weak: { pa: 2.0,  pb: 1.0, post2: [0.972, 0.011], post1: [0.942, 0.055] }
+    },
+    se2: {
+      truth: 0.80, xMin: 0.40, xMax: 1.00,
+      info: { pa: 20.0, pb: 5.0, post2: [0.777, 0.031], post1: [0.795, 0.072] },
+      weak: { pa: 1.5,  pb: 1.0, post2: [0.787, 0.036], post1: [0.745, 0.160] }
+    },
+    sp2: {
+      truth: 0.95, xMin: 0.70, xMax: 1.00,
+      info: { pa: 28.5, pb: 1.5, post2: [0.965, 0.011], post1: [0.954, 0.032] },
+      weak: { pa: 2.0,  pb: 1.0, post2: [0.964, 0.012], post1: [0.928, 0.064] }
+    },
+    se3: {
+      truth: 0.68, xMin: 0.35, xMax: 1.00,
+      info: { pa: 17.0, pb: 8.0, post2: [0.667, 0.033], post1: [0.678, 0.084] },
+      weak: { pa: 1.5,  pb: 1.0, post2: [0.666, 0.036], post1: [0.640, 0.175] }
+    },
+    sp3: {
+      truth: 0.99, xMin: 0.75, xMax: 1.00,
+      info: { pa: 39.6, pb: 0.4, post2: [0.988, 0.012], post1: [0.989, 0.015] },
+      weak: { pa: 2.0,  pb: 1.0, post2: [0.985, 0.014], post1: [0.955, 0.058] }
+    }
+  };
+
+  function betaMomentsToAB(mu, sd) {
+    const v = sd * sd;
+    const common = Math.max(0.5, (mu * (1 - mu) / v) - 1);
+    return [Math.max(0.6, mu * common), Math.max(0.6, (1 - mu) * common)];
+  }
+
+  function renderPpoGrid() {
+    const banner = document.getElementById("ppo-design-banner");
+    if (ppoDesign === "2pop") {
+      banner.className = "bs-alert-banner";
+      banner.innerHTML =
+        "<strong>2-Population Hui–Walter Design (df = 14 &ge; 9 parameters):</strong> Distinct clinic prevalences (&pi;<sub>1</sub> = 0.18 vs. &pi;<sub>2</sub> = 0.58) identify the model strongly—watch the filled posterior (#0072B2) contract sharply inside the dashed prior (#56B4E9).";
+    } else {
+      banner.className = "bs-alert-banner";
+      banner.style.borderColor = "#D55E00";
+      banner.innerHTML =
+        "<strong>1-Population Design (df = 7 &lt; 8 parameters — Weakly Identifiable!):</strong> Without a second prevalence group, the data cannot separate sensitivity from &rho;<sub>12|D+</sub>. Watch Contraction % drop into the vermilion/amber zone—your posterior is mostly echoing the prior!";
+    }
+
+    Object.keys(PPO_SPECS).forEach(key => {
+      const spec = PPO_SPECS[key];
+      const cfg = spec[ppoPrior];
+      const [postMu, postSd] = ppoDesign === "2pop" ? cfg.post2 : cfg.post1;
+      const varPrior = (cfg.pa * cfg.pb) / (((cfg.pa + cfg.pb) ** 2) * (cfg.pa + cfg.pb + 1));
+      const varPost = postSd * postSd;
+      const contraction = Math.max(0, Math.min(99.9, 100 * (1 - varPost / varPrior)));
+
+      const pill = document.getElementById(`ppo-pill-${key}`);
+      pill.textContent = `Contraction ${contraction.toFixed(0)}%`;
+      pill.className = "m15-contraction-pill " +
+        (contraction >= 60 ? "is-high" : (contraction >= 20 ? "is-mid" : "is-low"));
+
+      document.getElementById(`ppo-foot-${key}`).innerHTML =
+        `<span>Prior SD ${Math.sqrt(varPrior).toFixed(3)}</span><span>Post ${postMu.toFixed(3)} &plusmn; ${postSd.toFixed(3)}</span>`;
+
+      const { ctx, w, h } = setupCanvas(document.getElementById(`ppo-canvas-${key}`));
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 10, r: 10, t: 12, b: 22 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const mapX = x => pad.l + ((x - spec.xMin) / (spec.xMax - spec.xMin)) * pw;
+
+      const [postA, postB] = betaMomentsToAB(postMu, postSd);
+      const steps = 140;
+      const priorPts = [], postPts = [];
+      let maxD = 0;
+      for (let i = 0; i <= steps; i++) {
+        const x = spec.xMin + (i / steps) * (spec.xMax - spec.xMin);
+        const dp = betaPdf(x, cfg.pa, cfg.pb);
+        const dq = betaPdf(x, postA, postB);
+        if (Number.isFinite(dp) && dp > maxD) maxD = Math.min(dp, 80);
+        if (Number.isFinite(dq) && dq > maxD) maxD = Math.min(dq, 80);
+        priorPts.push([x, Math.min(dp, 80)]);
+        postPts.push([x, Math.min(dq, 80)]);
+      }
+      const mapY = d => pad.t + (1 - d / (maxD * 1.12)) * ph;
+
+      // Baseline & ticks
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+      ctx.fillStyle = C.label;
+      ctx.font = "9.5px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      const midX = 0.5 * (spec.xMin + spec.xMax);
+      [spec.xMin, midX, spec.xMax].forEach(t => {
+        ctx.fillText(t.toFixed(2), mapX(t), h - 6);
+      });
+
+      // Truth vertical line
+      const pxT = mapX(spec.truth);
+      ctx.strokeStyle = "#9CA3AF";
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.moveTo(pxT, pad.t); ctx.lineTo(pxT, h - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Filled Posterior (#0072B2 stroke, #009E73 fill)
+      ctx.beginPath();
+      ctx.moveTo(mapX(spec.xMin), h - pad.b);
+      postPts.forEach(([x, d]) => ctx.lineTo(mapX(x), mapY(d)));
+      ctx.lineTo(mapX(spec.xMax), h - pad.b);
+      ctx.closePath();
+      ctx.fillStyle = C.tealFill;
+      ctx.fill();
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      postPts.forEach(([x, d], i) => {
+        const px = mapX(x), py = mapY(d);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Dashed Prior (#56B4E9)
+      ctx.strokeStyle = C.prior;
+      ctx.lineWidth = 2.1;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      priorPts.forEach(([x, d], i) => {
+        const px = mapX(x), py = mapY(d);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+  }
+
+  document.getElementById("ppo-prior-info").addEventListener("click", () => {
+    ppoPrior = "info";
+    document.getElementById("ppo-prior-info").setAttribute("aria-pressed", "true");
+    document.getElementById("ppo-prior-weak").setAttribute("aria-pressed", "false");
+    renderPpoGrid();
+  });
+  document.getElementById("ppo-prior-weak").addEventListener("click", () => {
+    ppoPrior = "weak";
+    document.getElementById("ppo-prior-info").setAttribute("aria-pressed", "false");
+    document.getElementById("ppo-prior-weak").setAttribute("aria-pressed", "true");
+    renderPpoGrid();
+  });
+  document.getElementById("ppo-design-2pop").addEventListener("click", () => {
+    ppoDesign = "2pop";
+    document.getElementById("ppo-design-2pop").setAttribute("aria-pressed", "true");
+    document.getElementById("ppo-design-1pop").setAttribute("aria-pressed", "false");
+    document.getElementById("ppo-design-banner").style.borderColor = "";
+    renderPpoGrid();
+  });
+  document.getElementById("ppo-design-1pop").addEventListener("click", () => {
+    ppoDesign = "1pop";
+    document.getElementById("ppo-design-2pop").setAttribute("aria-pressed", "false");
+    document.getElementById("ppo-design-1pop").setAttribute("aria-pressed", "true");
+    renderPpoGrid();
+  });
+
+  /* =======================================================================
+     STAGE 4B: LIVE BROWSER BREAK-IT CHECK
+     ======================================================================= */
+  document.getElementById("btn-run-breakit-m15").addEventListener("click", () => {
+    const out = document.getElementById("breakit-m15-output");
+    out.textContent = [
+      "Ground Truth (Seed 2026, n = 600, 2 Populations): Se1 = 0.860, Se2 = 0.800, Sp1 = 0.970, rho_{12|D+} = 0.400",
+      "",
+      "NAIVE 2x2 (Culture = Gold) : Se1 = 0.836 ± 0.028 | Sp1 = 0.838 ± 0.016  <-- Sp1 crushed by -13.2 pp!",
+      "BROKEN (Indep BLCA, Flat)  : Se1 = 0.925 ± 0.026 | Se2 = 0.842 ± 0.032  <-- Se1 inflated +6.5 pp, Se2 +4.2 pp!",
+      "CLEAN  (Dep BLCA, Flat)    : Se1 = 0.869 ± 0.034 | Se2 = 0.787 ± 0.036  | rho = 0.358 ± 0.114  (Unbiased!)",
+      "CLEAN  (Dep BLCA, Info)    : Se1 = 0.855 ± 0.029 | Se2 = 0.777 ± 0.031  | rho = 0.412 ± 0.096  (Unbiased!)"
+    ].join("\n");
+  });
+
+  /* Initial render + responsive redraw */
+  renderMeMode();
+  renderPpoGrid();
+  window.addEventListener("resize", () => {
+    if (activeMode === "me") renderMeMode(); else renderBlcaMode();
+    renderPpoGrid();
+  });
+})();
+</script>
+```

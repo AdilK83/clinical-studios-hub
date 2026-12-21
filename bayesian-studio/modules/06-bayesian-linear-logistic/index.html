@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 06: Bayesian Linear &amp; Logistic Regression · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-posterior-line-cloud-canvas" id="toc-stage-1-interactive-posterior-line-cloud-canvas" class="nav-link active" data-scroll-target="#stage-1-interactive-posterior-line-cloud-canvas">Stage 1 — Interactive Posterior Line-Cloud Canvas</a></li>
+  <li><a href="#stage-2-bayesian-logistic-prior-archetype-switcher" id="toc-stage-2-bayesian-logistic-prior-archetype-switcher" class="nav-link" data-scroll-target="#stage-2-bayesian-logistic-prior-archetype-switcher">Stage 2 — Bayesian Logistic Prior Archetype Switcher</a></li>
+  <li><a href="#stage-3-intuition-first-algebra-derivations" id="toc-stage-3-intuition-first-algebra-derivations" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-derivations">Stage 3 — Intuition-First Algebra &amp; Derivations</a>
+  <ul class="collapse">
+  <li><a href="#bayesian-linear-regression-precision-matrices-the-bowtie-effect" id="toc-bayesian-linear-regression-precision-matrices-the-bowtie-effect" class="nav-link" data-scroll-target="#bayesian-linear-regression-precision-matrices-the-bowtie-effect">3.1 Bayesian Linear Regression: Precision Matrices &amp; the Bowtie Effect</a></li>
+  <li><a href="#bayesian-logistic-regression-exact-likelihood-log-odds-symmetry" id="toc-bayesian-logistic-regression-exact-likelihood-log-odds-symmetry" class="nav-link" data-scroll-target="#bayesian-logistic-regression-exact-likelihood-log-odds-symmetry">3.2 Bayesian Logistic Regression: Exact Likelihood &amp; Log-Odds Symmetry</a></li>
+  <li><a href="#advanced-fellow-bridge-complete-quasi-complete-separation" id="toc-advanced-fellow-bridge-complete-quasi-complete-separation" class="nav-link" data-scroll-target="#advanced-fellow-bridge-complete-quasi-complete-separation">3.3 Advanced Fellow Bridge: Complete &amp; Quasi-Complete Separation</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch" id="toc-lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch" class="nav-link" data-scroll-target="#lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch">Lab 4A — Exact Bayesian Linear &amp; Laplace Logistic Regression from Scratch</a></li>
+  <li><a href="#lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior" id="toc-lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior">Lab 4B — “Break It” Cell: Complete Separation Exploding <code>glm()</code> vs.&nbsp;Calm Bayesian Posterior</a></li>
+  </ul></li>
+  <li><a href="#stage-5-modeling-hygiene-checklist" id="toc-stage-5-modeling-hygiene-checklist" class="nav-link" data-scroll-target="#stage-5-modeling-hygiene-checklist">Stage 5 — Modeling Hygiene Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 06: Bayesian Linear &amp; Logistic Regression</h1>
+<p class="subtitle lead">Posterior Line Clouds, Uncertainty Ribbons &amp; Log-Odds Translation</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track II · Module 06 · Generative Regression</div>
+  <h1 class="bs-hero-title">Bayesian Linear &amp; Logistic Regression: Posterior Line Clouds &amp; Uncertainty</h1>
+  <p class="bs-hero-lead">
+    Replace the rigid single "best-fit line" of frequentist regression with a <strong>living cloud of plausible lines</strong>. Master the crisp visual separation between mean-line uncertainty and next-patient prediction uncertainty, model binary outcomes on the symmetric log-odds scale, and translate posterior draws into individualized Absolute Risk Reductions (<code>ARR</code>).
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior / Skeptical (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Prediction / Optimistic (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior Lines &amp; Mean Ribbon (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Observed Data / OLS / Null (#D55E00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Clinical Anchor Dataset (<code>bayes_m06_lin_log.csv</code>, Seed 2026):</strong> Two tidy clinical datasets are packaged in <a href="../../shared/data/bayes_m06_lin_log.csv"><code>shared/data/bayes_m06_lin_log.csv</code></a>: (1) an outpatient vascular cohort of <strong><code>n = 80</code> adults</strong> (<code>age_centered</code> around 55 years, <code>severity_score</code>, and <code>systolic_bp</code> with residual noise <span class="math inline">\sigma \approx 12\text{ mmHg}</span>), and (2) a randomized binary-outcome clinical trial of <strong><code>n = 160</code> patients</strong> (with an early <strong><code>n = 36</code> pilot subset</strong>) recording <code>treatment</code>, standardized <code>baseline_risk_z</code>, and 30-day major adverse <code>outcome</code>, alongside <strong>4,000 pre-computed Laplace posterior draws</strong> <span class="math inline">(\alpha, \beta_{\text{trt}}, \beta_{\text{risk}})</span> for instant ribbon and <code>ARR</code> rendering.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-posterior-line-cloud-canvas" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-posterior-line-cloud-canvas">Stage 1 — Interactive Posterior Line-Cloud Canvas</h2>
+<span class="bs-stage-label">Stage 1 · Hero Graphic · From One Rigid Line to a Cloud of Plausible Worlds</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (The Flexible Yardstick Pinned at the Center of Gravity):</strong> Imagine balancing a stiff ruler on a single tack placed at the average patient's coordinates (<em>x̄, ȳ</em>). When you only have 8 patients, the ruler teeters wildly at both ends—creating a classic <strong>"bowtie"</strong> shape that is tightest at the center and widest at the extremes. Adding patients pins the tilt firmly down, yet even with 80 patients, individual future patients still scatter ±23 mmHg around the average line because of biological noise (σ).
+</div>
+
+<section class="bs-widget" aria-label="Interactive Bayesian Linear Regression Line Cloud">
+  <div class="bs-slider-strip" style="margin-bottom:0.75rem;">
+    <div class="bs-control" style="flex: 1 1 280px;">
+      <div class="bs-control-header">
+        <label for="m06-n-slider">Dataset Size (<em>n</em> adults enrolled)</label>
+        <span class="bs-control-val" id="m06-n-val">n = 8 patients (early clinic series)</span>
+      </div>
+      <input type="range" id="m06-n-slider" min="8" max="80" step="1" value="8">
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Regression overlay toggles">
+      <button type="button" class="bs-btn" id="btn-toggle-mean" aria-pressed="true">Show 95% Mean Ribbon (E[Y|X])</button>
+      <button type="button" class="bs-btn" id="btn-toggle-pred" aria-pressed="false">Show 95% Prediction Ribbon (Y<sub>new</sub>|X)</button>
+      <button type="button" class="bs-btn" id="btn-toggle-ols" aria-pressed="false">Overlay Frequentist OLS Line</button>
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-line-cloud" class="bs-canvas-main" style="height:370px;" aria-label="Bayesian linear regression posterior line cloud with mean and prediction ribbons"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Data Centroid (x̄, ȳ)</span>
+      <span class="bs-kpi-value" id="m06-kpi-centroid">—</span>
+      <span class="bs-kpi-sub">Bowtie pinch point</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Posterior Slope (β)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m06-kpi-slope">—</span>
+      <span class="bs-kpi-sub" id="m06-kpi-slope-cri">95% CrI: —</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Residual Noise (σ)</span>
+      <span class="bs-kpi-value" id="m06-kpi-sigma">—</span>
+      <span class="bs-kpi-sub">Irreducible patient scatter</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">95% Mean Width (at +15y)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="m06-kpi-meanw">—</span>
+      <span class="bs-kpi-sub">Shrinks as 1 / √n</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">95% Pred Width (at +15y)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="m06-kpi-predw">—</span>
+      <span class="bs-kpi-sub">Bounded below by ~4σ</span>
+    </div>
+  </div>
+</section>
+<p><strong>What to notice as you drag the slider from <code>n = 8</code> to <code>n = 80</code>:</strong></p>
+<ol type="1">
+<li><strong>The Bowtie Pinch:</strong> At <code>n = 8</code>, the 40 translucent deep-blue posterior lines (<code>#0072B2</code>) fan dramatically at young and old ages, yet pinch tightly around the centroid <span class="math inline">(\bar{x}, \bar{y}) = (-8.2\text{ yrs}, 124.6\text{ mmHg})</span>. Extrapolating far outside the observed age range magnifies slope uncertainty.</li>
+<li><strong>Mean Ribbon vs.&nbsp;Prediction Ribbon:</strong> Turn on both ribbons and slide <code>n</code> up to <code>80</code>. The <strong>95% Mean Ribbon</strong> (<code>E[Y | X]</code>, teal <code>#009E73</code>) shrinks to a narrow band (<span class="math inline">\approx \pm 4\text{ mmHg}</span> at <span class="math inline">+15</span> years above mean age) because we know the <em>population average</em> blood pressure precisely. By contrast, the <strong>95% Prediction Ribbon</strong> (<code>Y_new | X</code>, amber <code>#E69F00</code>) refuses to collapse—staying <span class="math inline">\approx \pm 23\text{ mmHg}</span> wide because the <em>next individual patient</em> still carries residual biological noise <span class="math inline">\sigma \approx 12\text{ mmHg}</span>.</li>
+<li><strong>Overlaying OLS:</strong> Toggle <code>Overlay Frequentist OLS Line</code> to see how a single dashed line hides the entire fan of plausible slopes when <code>n</code> is small, and nearly coincides with the posterior mean line once <code>n = 80</code>.</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-bayesian-logistic-prior-archetype-switcher" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-bayesian-logistic-prior-archetype-switcher">Stage 2 — Bayesian Logistic Prior Archetype Switcher</h2>
+<span class="bs-stage-label">Stage 2 · Second Interactive Toy · Prior Shifts &amp; Relative-to-Absolute Translation</span>
+<p>In a randomized clinical trial with a binary adverse outcome, different clinical stakeholders walk into the room with different prior beliefs before seeing the trial data:</p>
+<ul>
+<li><strong>Skeptical Prior (<span class="math inline">\text{OR} \approx 1</span>):</strong> <span class="math inline">\beta_{\text{trt}} \sim \mathcal{N}(0, 0.35^2)</span> — assumes most new drugs have modest or null effects (95% prior <span class="math inline">\text{OR} \in [0.50, 1.99]</span>).</li>
+<li><strong>Weakly Informative Prior (Default):</strong> <span class="math inline">\beta_{\text{trt}} \sim \mathcal{N}(0, 1.50^2)</span> — lets the trial data speak while ruling out impossible <span class="math inline">\text{OR} = 10^8</span> artifacts.</li>
+<li><strong>Optimistic Prior:</strong> <span class="math inline">\beta_{\text{trt}} \sim \mathcal{N}(-0.80, 0.35^2)</span> — reflects strong preclinical or Phase II enthusiasm centered at <span class="math inline">\text{OR} = 0.45</span>.</li>
+</ul>
+<p>Toggle the <strong>Prior Archetype</strong> and switch between the <strong>Early Pilot (<code>n = 36</code>: Control 6/18 vs.&nbsp;Treatment 4/18)</strong> and the <strong>Full Trial (<code>n = 160</code>: Control 28/80 vs.&nbsp;Treatment 23/80)</strong> below. Watch both panels update simultaneously: (a) all three overlaid <strong>log-OR posterior curves</strong> on the left, and (b) the translated <strong>Absolute Risk Reduction (<code>ARR</code>)</strong> probability curves for a <strong>Low-Risk</strong> (<span class="math inline">z = -1.2</span>) vs.&nbsp;<strong>High-Risk</strong> (<span class="math inline">z = +1.2</span>) patient on the right.</p>
+<section class="bs-widget" aria-label="Bayesian Logistic Prior Archetype Switcher">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Prior archetype selector">
+      <span style="font-size:0.8rem;font-weight:700;color:#111827;margin-right:0.2rem;">Prior:</span>
+      <button type="button" class="bs-btn" data-prior="skeptical" aria-pressed="false">Skeptical (OR ≈ 1)</button>
+      <button type="button" class="bs-btn" data-prior="weak" aria-pressed="true">Weakly Informative</button>
+      <button type="button" class="bs-btn" data-prior="optimistic" aria-pressed="false">Optimistic (OR ≈ 0.45)</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Trial size selector">
+      <span style="font-size:0.8rem;font-weight:700;color:#111827;margin-right:0.2rem;">Dataset:</span>
+      <button type="button" class="bs-btn" data-cohort="pilot" aria-pressed="true">Pilot (n = 36)</button>
+      <button type="button" class="bs-btn" data-cohort="full" aria-pressed="false">Full Trial (n = 160)</button>
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">(a) Log-OR Posterior Shift (3 Overlaid Priors)</span>
+        <span class="bs-panel-tag" id="m06-logor-tag">Pilot n = 36 · Active: Weak</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-logor" class="bs-canvas-dual" style="height:270px;" aria-label="Overlaid log-OR posterior curves for Skeptical, Weakly Informative, and Optimistic priors"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">(b) Individualized ARR: Low-Risk vs. High-Risk</span>
+        <span class="bs-panel-tag" id="m06-arr-tag">Same OR → Different ARR</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-arr" class="bs-canvas-dual" style="height:270px;" aria-label="Translated Absolute Risk Reduction posterior curves for low-risk and high-risk patients"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Active Log-OR (β<sub>trt</sub>)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m06-kpi-logor">—</span>
+      <span class="bs-kpi-sub" id="m06-kpi-logor-sd">Posterior SD: —</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Odds Ratio (Median)</span>
+      <span class="bs-kpi-value" id="m06-kpi-or">—</span>
+      <span class="bs-kpi-sub" id="m06-kpi-or-cri">95% CrI: —</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">P(Benefit: OR &lt; 1)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="m06-kpi-pben">—</span>
+      <span class="bs-kpi-sub">Posterior probability</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Low-Risk ARR (z = −1.2)</span>
+      <span class="bs-kpi-value" id="m06-kpi-arr-lo">—</span>
+      <span class="bs-kpi-sub" id="m06-kpi-arr-lo-cri">95% CrI: —</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">High-Risk ARR (z = +1.2)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="m06-kpi-arr-hi">—</span>
+      <span class="bs-kpi-sub" id="m06-kpi-arr-hi-cri">95% CrI: —</span>
+    </div>
+  </div>
+</section>
+<p><strong>Why Panel (b) matters at the bedside:</strong> In the Full Trial (<code>n = 160</code>, Weakly Informative prior), a single treatment coefficient (<code>OR = 0.58</code>, 95% CrI <code>[0.29, 1.21]</code>, <span class="math inline">P(\text{OR} &lt; 1) = 93.3\%</span>) hides baseline risk. Pushing the 4,000 posterior draws <span class="math inline">(\alpha^{(s)}, \beta_{\text{trt}}^{(s)}, \beta_{\text{risk}}^{(s)})</span> through the inverse-logit function reveals that the <strong>exact same drug</strong> yields an expected <strong>ARR of <code>+4.6 percentage points</code></strong> for a low-risk patient (<code>12.2%</code> <span class="math inline">\to</span> <code>7.6%</code>) versus <strong><code>+13.1 percentage points</code></strong> for a high-risk patient (<code>62.1%</code> <span class="math inline">\to</span> <code>49.0%</code>)—nearly <strong>three times the absolute clinical benefit</strong>!</p>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra-derivations" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-derivations">Stage 3 — Intuition-First Algebra &amp; Derivations</h2>
+<span class="bs-stage-label">Stage 3 · Exact Equations, Covariance Geometry &amp; Fellow Bridge</span>
+<section id="bayesian-linear-regression-precision-matrices-the-bowtie-effect" class="level3">
+<h3 class="anchored" data-anchor-id="bayesian-linear-regression-precision-matrices-the-bowtie-effect">3.1 Bayesian Linear Regression: Precision Matrices &amp; the Bowtie Effect</h3>
+<p><em>One-sentence intuition:</em> Bayesian linear regression is a precision-weighted compromise between your prior parameter vector <span class="math inline">\mu_0</span> and the data’s least-squares information matrix <span class="math inline">X^\top X / \sigma^2</span>.</p>
+<p>For continuous outcomes <span class="math inline">y_i</span> (systolic blood pressure) modeled on predictor <span class="math inline">x_i</span> (centered age):</p>
+<p><span class="math display">
+\begin{aligned}
+y_i \mid \alpha, \beta, \sigma &amp;\sim \mathcal{N}(\mu_i, \sigma^2) \\
+\mu_i &amp;= \alpha + \beta x_i \\
+\theta = \begin{pmatrix} \alpha \\ \beta \end{pmatrix} &amp;\sim \mathcal{N}(\mu_0, \Sigma_0)
+\end{aligned}
+</span></p>
+<p>Conditional on residual variance <span class="math inline">\sigma^2</span> (or jointly under a conjugate <strong>Normal–Inverse-Gamma</strong> prior <span class="math inline">\sigma^2 \sim \text{Inv-Gamma}(a_0, b_0)</span>), the posterior over <span class="math inline">\theta = (\alpha, \beta)^\top</span> is exact Multivariate Normal:</p>
+<p><span class="math display">
+\Sigma_{\text{post}} = \left(\frac{1}{\sigma^2} X^\top X + \Sigma_0^{-1}\right)^{-1},
+\qquad
+\mu_{\text{post}} = \Sigma_{\text{post}} \left(\frac{1}{\sigma^2} X^\top y + \Sigma_0^{-1}\mu_0\right)
+</span></p>
+<p>When <span class="math inline">\sigma^2</span> is unknown under the conjugate Normal–Inverse-Gamma family, the posterior variance updates cleanly via <span class="math inline">a_n = a_0 + n/2</span> and <span class="math inline">b_n = b_0 + \frac{1}{2}\bigl(y^\top y + \mu_0^\top \Sigma_0^{-1}\mu_0 - \mu_{\text{post}}^\top \Sigma_{\text{post}}^{-1}\mu_{\text{post}}\bigr)</span>, yielding exact Student-<span class="math inline">t</span> marginal posteriors for <span class="math inline">(\alpha, \beta)</span> and exact Student-<span class="math inline">t</span> predictive intervals.</p>
+<p><strong>Why uncentered <span class="math inline">X</span> creates strong negative correlation between <span class="math inline">\alpha</span> and <span class="math inline">\beta</span>:</strong> Write out the <span class="math inline">2 \times 2</span> data precision matrix:</p>
+<p><span class="math display">
+\frac{1}{\sigma^2} X^\top X = \frac{1}{\sigma^2}
+\begin{pmatrix}
+n &amp; n\bar{x} \\
+n\bar{x} &amp; \sum_{i=1}^n x_i^2
+\end{pmatrix}
+</span></p>
+<p>When <span class="math inline">X</span> is <strong>uncentered</strong> (e.g., raw age with <span class="math inline">\bar{x} \approx 54\text{ yrs}</span>), the off-diagonal term <span class="math inline">n\bar{x}/\sigma^2</span> is huge and positive. Inverting the matrix flips its sign, creating a steep negative posterior correlation (<span class="math inline">\text{cor}(\alpha_{\text{raw}}, \beta) = -0.978</span> in our <code>n = 80</code> cohort!): tilting the slope slightly upward forces the intercept at age <code>0</code> to plummet downward. Centering age (<span class="math inline">x_i = \text{age}_i - 55</span>, so <span class="math inline">\bar{x} \approx 0</span>) drives the off-diagonal nearly to zero (<span class="math inline">\text{cor}(\alpha, \beta) = +0.090</span>), making the intercept directly interpretable as mean SBP for a 55-year-old adult.</p>
+<p><strong>Mean Ribbon vs.&nbsp;Prediction Ribbon at any new patient <span class="math inline">x^*</span>:</strong> For <span class="math inline">x^{*\top} = (1, x^*)</span>, the posterior mean line <span class="math inline">\mu(x^*) = x^{*\top}\theta</span> and a new individual patient <span class="math inline">Y_{\text{new}} \mid x^*</span> have exact variances:</p>
+<p><span class="math display">
+\begin{aligned}
+\text{Var}\bigl(\mathbb{E}[Y \mid x^*] \mid D\bigr) &amp;= \underbrace{x^{*\top} \Sigma_{\text{post}} x^*}_{\text{Epistemic (bowtie — shrinks as } 1/n\text{)}} \\[6pt]
+\text{Var}\bigl(Y_{\text{new}} \mid x^*, D\bigr) &amp;= \underbrace{x^{*\top} \Sigma_{\text{post}} x^*}_{\text{Epistemic}} \;+\; \underbrace{\sigma^2}_{\text{Aleatoric (never vanishes!)}}
+\end{aligned}
+</span></p>
+<p>Because <span class="math inline">x^{*\top}\Sigma_{\text{post}} x^*</span> grows quadratically with <span class="math inline">(x^* - \bar{x})^2</span>, the <strong>Mean Ribbon</strong> pinches tightly at <span class="math inline">\bar{x}</span> and flares outward—the geometric source of the bowtie effect!</p>
+</section>
+<section id="bayesian-logistic-regression-exact-likelihood-log-odds-symmetry" class="level3">
+<h3 class="anchored" data-anchor-id="bayesian-logistic-regression-exact-likelihood-log-odds-symmetry">3.2 Bayesian Logistic Regression: Exact Likelihood &amp; Log-Odds Symmetry</h3>
+<p><em>One-sentence intuition:</em> Probabilities are trapped inside <span class="math inline">[0, 1]</span>, so we map them to the unconstrained log-odds line <span class="math inline">(-\infty, +\infty)</span> where effects add cleanly and symmetrically—then push posterior draws back to probabilities before making clinical decisions.</p>
+<p>For binary outcomes <span class="math inline">y_i \in \{0, 1\}</span> with linear predictor <span class="math inline">\eta_i = X_i \beta = \alpha + \beta_{\text{trt}} \cdot \text{trt}_i + \beta_{\text{risk}} \cdot z_i</span> and probability <span class="math inline">p_i = \text{logit}^{-1}(\eta_i) = \frac{1}{1 + e^{-\eta_i}}</span>, the exact log-posterior is:</p>
+<p><span class="math display">
+\log p(\beta \mid y, X) \;=\; \sum_{i=1}^{n} \Bigl[ y_i \eta_i - \log\bigl(1 + e^{\eta_i}\bigr) \Bigr] \;+\; \log p(\beta) \;+\; \text{const}
+</span></p>
+<p>Under a Gaussian prior <span class="math inline">\beta \sim \mathcal{N}(\mu_0, \Sigma_0)</span>, the log-posterior is strictly concave and smooth. A few iterations of <strong>Newton–Raphson</strong> find the exact Maximum A Posteriori mode <span class="math inline">\hat\beta_{\text{MAP}}</span>, and the negative Hessian gives the exact <strong>Laplace covariance matrix</strong>:</p>
+<p><span class="math display">
+\nabla \log p(\beta \mid y) = X^\top(y - p) - \Sigma_0^{-1}(\beta - \mu_0),
+\qquad
+H(\hat\beta) = X^\top W X + \Sigma_0^{-1},
+\qquad
+\Sigma_{\text{Laplace}} = H(\hat\beta)^{-1}
+</span></p>
+<p>where <span class="math inline">W = \text{diag}\bigl(\hat p_i (1 - \hat p_i)\bigr)</span>. Drawing <span class="math inline">\beta^{(s)} \sim \mathcal{N}(\hat\beta_{\text{MAP}}, \Sigma_{\text{Laplace}})</span> takes milliseconds in any browser and gives exact individualized probability and <code>ARR</code> posteriors for any patient profile <span class="math inline">z</span>:</p>
+<p><span class="math display">
+p_0^{(s)}(z) = \text{logit}^{-1}\!\bigl(\alpha^{(s)} + \beta_{\text{risk}}^{(s)} z\bigr),
+\qquad
+p_1^{(s)}(z) = \text{logit}^{-1}\!\bigl(\alpha^{(s)} + \beta_{\text{trt}}^{(s)} + \beta_{\text{risk}}^{(s)} z\bigr),
+\qquad
+\text{ARR}^{(s)}(z) = p_0^{(s)}(z) - p_1^{(s)}(z)
+</span></p>
+<p><strong>Why log-odds &amp; log-HR symmetry matters:</strong> On the raw Odds Ratio (or Hazard Ratio) scale, a 50% reduction (<span class="math inline">\text{OR} = 0.50</span>) is compressed into <span class="math inline">(0, 1)</span> while an equivalent 2-fold harm (<span class="math inline">\text{OR} = 2.00</span>) stretches across <span class="math inline">(1, \infty)</span>. On the log scale, <span class="math inline">\log(0.50) = -0.693</span> and <span class="math inline">\log(2.00) = +0.693</span> are perfectly symmetric around <span class="math inline">0</span>, making zero-centered Gaussian/Student-<span class="math inline">t</span> priors balanced between benefit and harm.</p>
+</section>
+<section id="advanced-fellow-bridge-complete-quasi-complete-separation" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge-complete-quasi-complete-separation">3.3 Advanced Fellow Bridge: Complete &amp; Quasi-Complete Separation</h3>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>How Weakly Informative Priors Solve Separation Without Dropping Covariates (Gelman et al.&nbsp;2008):</strong> Suppose a clinical subgroup or treatment arm experiences <strong>zero events</strong> (e.g., <code>0/22</code> deaths in minimally invasive surgery vs.&nbsp;<code>4/24</code> in open surgery). In frequentist maximum likelihood (<code>glm()</code>), the log-likelihood keeps increasing monotonically as <span class="math inline">\beta_{\text{trt}} \to -\infty</span> (pushing <span class="math inline">\hat p_1 \to 0</span>). Consequently:</p>
+<ul>
+<li>The MLE diverges to <span class="math inline">-\infty</span> (software stops arbitrarily at <span class="math inline">\hat\beta \approx -19</span>, reporting <span class="math inline">\text{OR} \approx 10^{-9}</span> or <code>0.00</code>).</li>
+<li>Because <span class="math inline">\hat p_1(1 - \hat p_1) \to 0</span>, the Fisher information <span class="math inline">X^\top W X</span> collapses to zero, causing the Wald standard error to explode (<span class="math inline">\text{SE} &gt; 3{,}700</span>) and the 95% Wald CI to span <code>[0.00, Inf]</code> with a meaningless <span class="math inline">p = 0.996</span>!</li>
+</ul>
+<p>Adding a weakly informative prior <span class="math inline">\beta_{\text{trt}} \sim \mathcal{N}(0, 1.5^2)</span> (or Gelman’s default <span class="math inline">\text{Cauchy}(0, 2.5)</span> / Student-<span class="math inline">t</span> on standardized predictors) contributes a strictly positive precision floor <span class="math inline">\Sigma_0^{-1}</span> to the Hessian <span class="math inline">H(\beta) = X^\top W X + \Sigma_0^{-1}</span>. The posterior remains strictly unimodal, finite, and honest about small-sample uncertainty—without ever deleting clinically important covariates from your model.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-label">Stage 4 · From-Scratch Bayesian Linear &amp; Logistic Regression + Break-It Lab</span>
+<section id="lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-exact-bayesian-linear-laplace-logistic-regression-from-scratch">Lab 4A — Exact Bayesian Linear &amp; Laplace Logistic Regression from Scratch</h3>
+<p>Both scripts below require <strong>zero heavy compilers or MCMC backends</strong>. They load <code>shared/data/bayes_m06_lin_log.csv</code>, compute the exact Bayesian linear regression precision matrix, fit Bayesian logistic regression via Newton–Raphson MAP + Hessian covariance sampling, and translate posterior draws into Low-Risk vs.&nbsp;High-Risk <code>ARR</code> intervals.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. EXACT BAYESIAN LINEAR REGRESSION (Closed-Form Precision Matrix)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>lin <span class="ot">&lt;-</span> <span class="fu">subset</span>(df, record_type <span class="sc">==</span> <span class="st">"linear_cohort"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>X_lin <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, lin<span class="sc">$</span>age_centered)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>y_lin <span class="ot">&lt;-</span> lin<span class="sc">$</span>systolic_bp</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fl">12.0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>mu0_lin <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">130</span>, <span class="dv">0</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>P0_lin  <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">20</span><span class="sc">^</span><span class="dv">2</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>Prec_post <span class="ot">&lt;-</span> (<span class="fu">t</span>(X_lin) <span class="sc">%*%</span> X_lin) <span class="sc">/</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> P0_lin</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Cov_post  <span class="ot">&lt;-</span> <span class="fu">solve</span>(Prec_post)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>mu_post   <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(Cov_post <span class="sc">%*%</span> ((<span class="fu">t</span>(X_lin) <span class="sc">%*%</span> y_lin) <span class="sc">/</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> P0_lin <span class="sc">%*%</span> mu0_lin))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean vs. Prediction 95% Ribbon width at age_centered = +15 years</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>x_star   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">15</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>mean_hat <span class="ot">&lt;-</span> <span class="fu">sum</span>(x_star <span class="sc">*</span> mu_post)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>sd_mean  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">as.numeric</span>(<span class="fu">t</span>(x_star) <span class="sc">%*%</span> Cov_post <span class="sc">%*%</span> x_star))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>sd_pred  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(sd_mean<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> sigma<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Linear Posterior (n=%d): alpha = %.2f (SD %.2f), beta = %.3f (SD %.3f)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>            <span class="fu">nrow</span>(lin), mu_post[<span class="dv">1</span>], <span class="fu">sqrt</span>(Cov_post[<span class="dv">1</span>, <span class="dv">1</span>]), mu_post[<span class="dv">2</span>], <span class="fu">sqrt</span>(Cov_post[<span class="dv">2</span>, <span class="dv">2</span>])))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"At age_centered = +15y: E[Y|X] = %.1f (95%% Mean CrI +/-%.1f mmHg | 95%% Pred CrI +/-%.1f mmHg)</span><span class="sc">\n\n</span><span class="st">"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>            mean_hat, <span class="fl">1.96</span> <span class="sc">*</span> sd_mean, <span class="fl">1.96</span> <span class="sc">*</span> sd_pred))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. BAYESIAN LOGISTIC REGRESSION (Newton-Raphson MAP + Laplace Hessian)</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>fit_bayes_logit <span class="ot">&lt;-</span> <span class="cf">function</span>(X, y, mu0, sd0) {</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  P0 <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">1</span> <span class="sc">/</span> sd0<span class="sc">^</span><span class="dv">2</span>, <span class="fu">length</span>(mu0))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  beta <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(mu0)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (iter <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>) {</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    eta  <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(<span class="fu">as.numeric</span>(X <span class="sc">%*%</span> beta), <span class="sc">-</span><span class="dv">30</span>), <span class="dv">30</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    p    <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>eta))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    w    <span class="ot">&lt;-</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    grad <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> (y <span class="sc">-</span> p) <span class="sc">-</span> P0 <span class="sc">%*%</span> (beta <span class="sc">-</span> mu0))</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    H    <span class="ot">&lt;-</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> (X <span class="sc">*</span> w) <span class="sc">+</span> P0</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    step <span class="ot">&lt;-</span> <span class="fu">solve</span>(H, grad)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    beta <span class="ot">&lt;-</span> beta <span class="sc">+</span> step</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">max</span>(<span class="fu">abs</span>(step)) <span class="sc">&lt;</span> <span class="fl">1e-10</span>) <span class="cf">break</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  eta <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(<span class="fu">as.numeric</span>(X <span class="sc">%*%</span> beta), <span class="sc">-</span><span class="dv">30</span>), <span class="dv">30</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  p   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>eta))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  H   <span class="ot">&lt;-</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> (X <span class="sc">*</span> (p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p))) <span class="sc">+</span> P0</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">map =</span> beta, <span class="at">cov =</span> <span class="fu">solve</span>(H))</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>logd  <span class="ot">&lt;-</span> <span class="fu">subset</span>(df, record_type <span class="sc">==</span> <span class="st">"logistic_trial"</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>X_log <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, logd<span class="sc">$</span>treatment, logd<span class="sc">$</span>baseline_risk_z)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>fit_w <span class="ot">&lt;-</span> <span class="fu">fit_bayes_logit</span>(X_log, logd<span class="sc">$</span>outcome, <span class="at">mu0 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">sd0 =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>))</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample 4,000 posterior draws via Cholesky factor</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(fit_w<span class="sc">$</span>cov))</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">3</span> <span class="sc">*</span> <span class="dv">4000</span>), <span class="at">nrow =</span> <span class="dv">3</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">t</span>(fit_w<span class="sc">$</span>map <span class="sc">+</span> L <span class="sc">%*%</span> Z)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Translate draws to OR and individualized ARR (Low-Risk z=-1.2 vs High-Risk z=+1.2)</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>or_draws <span class="ot">&lt;-</span> <span class="fu">exp</span>(draws[, <span class="dv">2</span>])</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>arr_fn <span class="ot">&lt;-</span> <span class="cf">function</span>(z) {</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  p0 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>(draws[, <span class="dv">1</span>] <span class="sc">+</span> draws[, <span class="dv">3</span>] <span class="sc">*</span> z)))</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  p1 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>(draws[, <span class="dv">1</span>] <span class="sc">+</span> draws[, <span class="dv">2</span>] <span class="sc">+</span> draws[, <span class="dv">3</span>] <span class="sc">*</span> z)))</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  p0 <span class="sc">-</span> p1</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>arr_lo <span class="ot">&lt;-</span> <span class="fu">arr_fn</span>(<span class="sc">-</span><span class="fl">1.2</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>arr_hi <span class="ot">&lt;-</span> <span class="fu">arr_fn</span>(<span class="sc">+</span><span class="fl">1.2</span>)</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Logistic Full Trial (n=160, Weak Prior): OR median = %.2f (95%% CrI: [%.2f, %.2f]), P(OR &lt; 1) = %.1f%%</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>            <span class="fu">median</span>(or_draws), <span class="fu">quantile</span>(or_draws, <span class="fl">0.025</span>), <span class="fu">quantile</span>(or_draws, <span class="fl">0.975</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(or_draws <span class="sc">&lt;</span> <span class="dv">1</span>)))</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"  Low-Risk  (z=-1.2): ARR = %+.1f pp (95%% CrI: [%+.1f, %+.1f] pp)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(arr_lo), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">quantile</span>(arr_lo, <span class="fl">0.025</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">quantile</span>(arr_lo, <span class="fl">0.975</span>)))</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"  High-Risk (z=+1.2): ARR = %+.1f pp (95%% CrI: [%+.1f, %+.1f] pp)</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(arr_hi), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">quantile</span>(arr_hi, <span class="fl">0.025</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">quantile</span>(arr_hi, <span class="fl">0.975</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m06_lin_log.csv"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. EXACT BAYESIAN LINEAR REGRESSION (Closed-Form Precision Matrix)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>lin <span class="op">=</span> df[df[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"linear_cohort"</span>]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>X_lin <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(lin)), lin[<span class="st">"age_centered"</span>].values])</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>y_lin <span class="op">=</span> lin[<span class="st">"systolic_bp"</span>].values</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">12.0</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>mu0_lin <span class="op">=</span> np.array([<span class="fl">130.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>P0_lin <span class="op">=</span> np.diag([<span class="fl">1.0</span> <span class="op">/</span> <span class="fl">20.0</span><span class="op">**</span><span class="dv">2</span>, <span class="fl">1.0</span> <span class="op">/</span> <span class="fl">2.0</span><span class="op">**</span><span class="dv">2</span>])</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>Prec_post <span class="op">=</span> (X_lin.T <span class="op">@</span> X_lin) <span class="op">/</span> sigma<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> P0_lin</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>Cov_post <span class="op">=</span> np.linalg.inv(Prec_post)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>mu_post <span class="op">=</span> Cov_post <span class="op">@</span> ((X_lin.T <span class="op">@</span> y_lin) <span class="op">/</span> sigma<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> P0_lin <span class="op">@</span> mu0_lin)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean vs. Prediction 95% Ribbon width at age_centered = +15 years</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>x_star <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">15.0</span>])</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>mean_hat <span class="op">=</span> <span class="bu">float</span>(x_star <span class="op">@</span> mu_post)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>sd_mean <span class="op">=</span> <span class="bu">float</span>(np.sqrt(x_star <span class="op">@</span> Cov_post <span class="op">@</span> x_star))</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>sd_pred <span class="op">=</span> <span class="bu">float</span>(np.sqrt(sd_mean<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> sigma<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Linear Posterior (n=</span><span class="sc">{</span><span class="bu">len</span>(lin)<span class="sc">}</span><span class="ss">): alpha = </span><span class="sc">{</span>mu_post[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss"> (SD </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(Cov_post[<span class="dv">0</span>,<span class="dv">0</span>])<span class="sc">:.2f}</span><span class="ss">), "</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"beta = </span><span class="sc">{</span>mu_post[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> (SD </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(Cov_post[<span class="dv">1</span>,<span class="dv">1</span>])<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"At age_centered = +15y: E[Y|X] = </span><span class="sc">{</span>mean_hat<span class="sc">:.1f}</span><span class="ss"> "</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(95% Mean CrI +/-</span><span class="sc">{</span><span class="fl">1.96</span><span class="op">*</span>sd_mean<span class="sc">:.1f}</span><span class="ss"> mmHg | 95% Pred CrI +/-</span><span class="sc">{</span><span class="fl">1.96</span><span class="op">*</span>sd_pred<span class="sc">:.1f}</span><span class="ss"> mmHg)</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. BAYESIAN LOGISTIC REGRESSION (Newton-Raphson MAP + Laplace Hessian)</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"># ==============================================================================</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit_bayes_logit(X, y, mu0, sd0):</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    P0 <span class="op">=</span> np.diag(<span class="fl">1.0</span> <span class="op">/</span> (sd0<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> mu0.astype(<span class="bu">float</span>).copy()</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">30</span>):</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        eta <span class="op">=</span> np.clip(X <span class="op">@</span> beta, <span class="op">-</span><span class="dv">30</span>, <span class="dv">30</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>eta))</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> p <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> p)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        grad <span class="op">=</span> X.T <span class="op">@</span> (y <span class="op">-</span> p) <span class="op">-</span> P0 <span class="op">@</span> (beta <span class="op">-</span> mu0)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        H <span class="op">=</span> X.T <span class="op">@</span> (X <span class="op">*</span> w[:, <span class="va">None</span>]) <span class="op">+</span> P0</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        step <span class="op">=</span> np.linalg.solve(H, grad)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        beta <span class="op">+=</span> step</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(step)) <span class="op">&lt;</span> <span class="fl">1e-10</span>:</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    eta <span class="op">=</span> np.clip(X <span class="op">@</span> beta, <span class="op">-</span><span class="dv">30</span>, <span class="dv">30</span>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>eta))</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> X.T <span class="op">@</span> (X <span class="op">*</span> (p <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> p))[:, <span class="va">None</span>]) <span class="op">+</span> P0</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> beta, np.linalg.inv(H)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>logd <span class="op">=</span> df[df[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"logistic_trial"</span>]</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>X_log <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(logd)), logd[<span class="st">"treatment"</span>].values, logd[<span class="st">"baseline_risk_z"</span>].values])</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>y_log <span class="op">=</span> logd[<span class="st">"outcome"</span>].values</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>bmap, cov <span class="op">=</span> fit_bayes_logit(X_log, y_log, np.zeros(<span class="dv">3</span>), np.array([<span class="fl">2.5</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>]))</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> rng.multivariate_normal(bmap, cov, size<span class="op">=</span><span class="dv">4000</span>)</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>or_draws <span class="op">=</span> np.exp(draws[:, <span class="dv">1</span>])</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> arr_fn(z):</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    p0 <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>(draws[:, <span class="dv">0</span>] <span class="op">+</span> draws[:, <span class="dv">2</span>] <span class="op">*</span> z)))</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    p1 <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>(draws[:, <span class="dv">0</span>] <span class="op">+</span> draws[:, <span class="dv">1</span>] <span class="op">+</span> draws[:, <span class="dv">2</span>] <span class="op">*</span> z)))</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> p0 <span class="op">-</span> p1</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>arr_lo, arr_hi <span class="op">=</span> arr_fn(<span class="op">-</span><span class="fl">1.2</span>), arr_fn(<span class="op">+</span><span class="fl">1.2</span>)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Logistic Full Trial (n=160, Weak Prior): OR median = </span><span class="sc">{</span>np<span class="sc">.</span>median(or_draws)<span class="sc">:.2f}</span><span class="ss"> "</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(95% CrI: [</span><span class="sc">{</span>np<span class="sc">.</span>quantile(or_draws, <span class="fl">0.025</span>)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>np<span class="sc">.</span>quantile(or_draws, <span class="fl">0.975</span>)<span class="sc">:.2f}</span><span class="ss">]), "</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"P(OR &lt; 1) = </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>(or_draws <span class="op">&lt;</span> <span class="dv">1</span>)<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Low-Risk  (z=-1.2): ARR = </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>arr_lo<span class="sc">.</span>mean()<span class="sc">:+.1f}</span><span class="ss"> pp "</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(95% CrI: [</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>np<span class="sc">.</span>quantile(arr_lo, <span class="fl">0.025</span>)<span class="sc">:+.1f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>np<span class="sc">.</span>quantile(arr_lo, <span class="fl">0.975</span>)<span class="sc">:+.1f}</span><span class="ss">] pp)"</span>)</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  High-Risk (z=+1.2): ARR = </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>arr_hi<span class="sc">.</span>mean()<span class="sc">:+.1f}</span><span class="ss"> pp "</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(95% CrI: [</span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>np<span class="sc">.</span>quantile(arr_hi, <span class="fl">0.025</span>)<span class="sc">:+.1f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>np<span class="sc">.</span>quantile(arr_hi, <span class="fl">0.975</span>)<span class="sc">:+.1f}</span><span class="ss">] pp)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-complete-separation-exploding-glm-vs.-calm-bayesian-posterior">Lab 4B — “Break It” Cell: Complete Separation Exploding <code>glm()</code> vs.&nbsp;Calm Bayesian Posterior</h3>
+<p>Construct a small surgical cohort with <strong>complete separation</strong> (<code>0/22</code> deaths in minimally invasive arm vs.&nbsp;<code>4/24</code> in open arm). Watch standard unregularized logistic regression (<code>glm()</code>) explode to <span class="math inline">\text{OR} \approx 10^8</span> (when coding open vs.&nbsp;minimally invasive) with <span class="math inline">\text{SE} &gt; 3{,}700</span>, while weakly informative Bayesian logistic regression returns a calm, finite posterior.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y_sep    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>open_arm <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">24</span>)) <span class="co"># 1 = Open surgery, 0 = Minimally invasive</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Standard frequentist glm() explodes to OR ~ 1.7e+08 with SE ~ 3,780!</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fit_mle <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(y_sep <span class="sc">~</span> open_arm, <span class="at">family =</span> <span class="fu">binomial</span>()))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>b_mle   <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_mle)[<span class="st">"open_arm"</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>se_mle  <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_mle)<span class="sc">$</span>coefficients[<span class="st">"open_arm"</span>, <span class="st">"Std. Error"</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN Frequentist glm(): log-OR = %+.2f (SE = %.1f), OR = %.2e</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            b_mle, se_mle, <span class="fu">exp</span>(b_mle)))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Weakly informative Bayesian logistic prior N(0, 1.5^2) on log-OR</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>X_sep <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, open_arm)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>fit_b <span class="ot">&lt;-</span> <span class="fu">fit_bayes_logit</span>(X_sep, y_sep, <span class="at">mu0 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">sd0 =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">1.5</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>b_map <span class="ot">&lt;-</span> fit_b<span class="sc">$</span>map[<span class="dv">2</span>]</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>b_sd  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(fit_b<span class="sc">$</span>cov[<span class="dv">2</span>, <span class="dv">2</span>])</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  Bayes Weak Prior : log-OR = %+.3f (SD = %.3f), OR = %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            b_map, b_sd, <span class="fu">exp</span>(b_map), <span class="fu">exp</span>(b_map <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> b_sd), <span class="fu">exp</span>(b_map <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> b_sd)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Complete separation (0/22 deaths in minimally invasive vs 4/24 in open)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>y_sep <span class="op">=</span> np.array([<span class="dv">0</span>]<span class="op">*</span><span class="dv">22</span> <span class="op">+</span> [<span class="dv">1</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="dv">0</span>]<span class="op">*</span><span class="dv">20</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>open_arm <span class="op">=</span> np.array([<span class="dv">0</span>]<span class="op">*</span><span class="dv">22</span> <span class="op">+</span> [<span class="dv">1</span>]<span class="op">*</span><span class="dv">24</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>X_sep <span class="op">=</span> np.column_stack([np.ones(<span class="dv">46</span>), open_arm])</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># BROKEN: Unregularized MLE (12 Newton-Raphson iterations -&gt; diverges toward +infinity!)</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>beta_mle <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>):</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    eta <span class="op">=</span> np.clip(X_sep <span class="op">@</span> beta_mle, <span class="op">-</span><span class="dv">30</span>, <span class="dv">30</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>eta))</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> X_sep.T <span class="op">@</span> (X_sep <span class="op">*</span> (p <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> p))[:, <span class="va">None</span>]) <span class="op">+</span> <span class="fl">1e-12</span> <span class="op">*</span> np.eye(<span class="dv">2</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    beta_mle <span class="op">+=</span> np.linalg.solve(H, X_sep.T <span class="op">@</span> (y_sep <span class="op">-</span> p))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>se_mle <span class="op">=</span> np.sqrt(np.linalg.inv(H)[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"BROKEN Unregularized MLE : log-OR = </span><span class="sc">{</span>beta_mle[<span class="dv">1</span>]<span class="sc">:+.2f}</span><span class="ss"> (SE = </span><span class="sc">{</span>se_mle<span class="sc">:.1f}</span><span class="ss">), OR = </span><span class="sc">{</span>np<span class="sc">.</span>exp(beta_mle[<span class="dv">1</span>])<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># CLEAN: Weakly informative Bayesian logistic prior N(0, 1.5^2) on log-OR</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>bmap, cov <span class="op">=</span> fit_bayes_logit(X_sep, y_sep, np.zeros(<span class="dv">2</span>), np.array([<span class="fl">2.5</span>, <span class="fl">1.5</span>]))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>sd_b <span class="op">=</span> np.sqrt(cov[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLEAN  Bayes Weak Prior  : log-OR = </span><span class="sc">{</span>bmap[<span class="dv">1</span>]<span class="sc">:+.3f}</span><span class="ss"> (SD = </span><span class="sc">{</span>sd_b<span class="sc">:.3f}</span><span class="ss">), "</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"OR = </span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss"> (95% CrI: [</span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>]<span class="op">-</span><span class="fl">1.96</span><span class="op">*</span>sd_b)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>np<span class="sc">.</span>exp(bmap[<span class="dv">1</span>]<span class="op">+</span><span class="fl">1.96</span><span class="op">*</span>sd_b)<span class="sc">:.2f}</span><span class="ss">])"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Interactive Break-It Separation Check">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Check — Complete Separation (0/22 vs. 4/24 deaths):</span>
+    <div class="bs-btn-group">
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-sep-compare">Run MLE vs. Bayes Separation Check</button>
+    </div>
+  </div>
+  <pre id="m06-sep-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run MLE vs. Bayes Separation Check" to watch unregularized Newton-Raphson diverge to OR &gt; 10^8 while a N(0, 1.5^2) prior stabilizes the posterior immediately.</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-modeling-hygiene-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-modeling-hygiene-checklist">Stage 5 — Modeling Hygiene Checklist</h2>
+<span class="bs-stage-label">Stage 5 · Clinical Regression Verification Checklist</span>
+
+<div class="bs-checklist" aria-label="Bayesian regression modeling hygiene checklist">
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>1. Center Continuous Predictors Before Setting Intercept Priors:</strong> Subtract a clinically meaningful reference (e.g., <code>age - 55</code>) so the intercept represents an average adult rather than a newborn at age 0, eliminating the pathological negative posterior correlation between α and β.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>2. Inspect Bowtie Extrapolation &amp; Separate Mean vs. Prediction Ribbons:</strong> Never present a narrow 95% Mean Ribbon (<code>E[Y|X]</code>) as a forecast for an individual patient. Always display the wider Prediction Ribbon (<code>Y_new|X</code>) for bedside decisions, and flag predictions outside the observed <code>X</code> support.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>3. Report Both Relative (<code>OR</code>) and Absolute (<code>ARR</code>) Posterior Summaries:</strong> A single Odds Ratio hides baseline risk. Push posterior draws back onto the probability scale for at least two representative risk profiles (e.g., low-risk vs. high-risk patients) and report <code>P(benefit &gt; 0)</code> alongside 95% credible intervals.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>4. Handle Separation via Weakly Informative Regularization, Not Variable Deletion:</strong> When a subgroup has zero events, do not drop clinically essential confounders or publish <code>OR = 0.00 [0.00, Inf]</code>. Place principled weakly informative priors (e.g., <code>Normal(0, 1.5^2)</code> or Student-<em>t</em>) on log-odds coefficients and report sensitivity across prior widths.
+    </div>
+  </label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique · Complete Separation in Surgery</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are peer-reviewing a retrospective surgical series comparing minimally invasive resection (<code>n = 22</code>, <strong>0</strong> 30-day deaths) against open resection (<code>n = 24</code>, <strong>4</strong> 30-day deaths) for high-risk pancreatic lesions. The authors' Results section states:</p>
+  <blockquote class="bs-case-excerpt blockquote">
+    "In multivariable logistic regression, minimally invasive resection was associated with an odds ratio of 0.00 (95% CI: 0.00 to ∞, p = 0.996) for 30-day mortality. Because this association was not statistically significant (p = 0.996), surgical approach was removed from the final risk model and we conclude that minimally invasive surgery shows no evidence of mortality reduction."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Diagnose why standard logistic regression produced <code>OR = 0.00, p = 0.996</code> despite a `0/22` vs. `4/24` mortality gap, and propose a principled Bayesian reanalysis.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Collapsible Bayesian Weakly-Informative Reanalysis &amp; Peer-Review Response ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Diagnosis — Complete Separation &amp; the Hauck–Donner Wald Failure:</strong> Because zero deaths occurred in the minimally invasive arm (<code>0/22</code> vs. <code>4/24</code>), the binomial log-likelihood has no finite maximum: the MLE shoots toward <code>β → −∞</code> (<code>OR → 0</code>). Simultaneously, the predicted variance <code>p(1 − p)</code> collapses to zero, inflating the Wald standard error to <code>&gt; 3,700</code> and driving the Wald <em>z</em>-statistic toward 0 (<code>p = 0.996</code>). Concluding "no evidence of benefit" or deleting surgical approach from the model is a severe statistical artifact.</p>
+      <p><strong>Bayesian Weakly-Informative Reanalysis (<code>α ~ N(0, 2.5²)</code>, <code>β<sub>trt</sub> ~ N(0, 1.5²)</code>):</strong></p>
+      <ul style="margin-top:0.25rem;margin-bottom:0.6rem;">
+        <li><strong>Log-Odds Ratio:</strong> MAP = <code>−1.630</code> (posterior SD = <code>0.991</code>) — completely finite and well-behaved.</li>
+        <li><strong>Odds Ratio:</strong> Posterior median = <strong><code>0.19</code></strong> (95% CrI: <strong><code>[0.03, 1.38]</code></strong>), with <strong><code>P(OR &lt; 1) = 94.8%</code></strong>.</li>
+        <li><strong>Absolute Risk Reduction (ARR):</strong> Posterior mean = <strong><code>+11.3 percentage points</code></strong> (95% CrI: <strong><code>[−2.9, +28.6] pp</code></strong>).</li>
+      </ul>
+      <p style="margin-bottom:0;"><strong>Recommended Revision:</strong> <em>"Because zero deaths occurred in the minimally invasive arm (0/22 vs. 4/24), we fit a Bayesian logistic regression with weakly informative Normal(0, 1.5²) priors on the log-odds ratio. Minimally invasive resection was associated with lower 30-day mortality (median OR = 0.19, 95% CrI: 0.03 to 1.38; posterior probability of benefit P(OR &lt; 1) = 94.8%; ARR = +11.3 percentage points, 95% CrI: −2.9 to +28.6 pp), warranting confirmation in a larger prospective cohort."</em></p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapters 4 (“Geocentric Models”), 10 (“Big Entropy and the Generalized Linear Model”), and 11 (“God Spiked the Integers”).</li>
+<li>Gelman A, Jakulin A, Pittau MG, Su YS. A weakly informative default prior distribution for logistic and other regression models. <em>Annals of Applied Statistics</em>. 2008;2(4):1360–1383.</li>
+<li>Spiegelhalter DJ, Abrams KR, Myles JP. <em>Bayesian Approaches to Clinical Trials and Health-Care Evaluation</em>. John Wiley &amp; Sons; 2004. Chapters 3 and 5.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track II · Module 06 Complete · Bayesian Linear &amp; Logistic Regression</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    prior: "#56B4E9",
+    priorFill: "rgba(86, 180, 233, 0.16)",
+    likelihood: "#E69F00",
+    likelihoodFill: "rgba(230, 159, 0, 0.16)",
+    posterior: "#0072B2",
+    posteriorLine: "rgba(0, 114, 178, 0.22)",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.22)",
+    alert: "#D55E00",
+    alertFill: "rgba(213, 94, 0, 0.18)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Exact Seed-2026 Fallback Data (identical to shared/data/bayes_m06_lin_log.csv) */
+  const FALLBACK_LIN = [
+    [6.2,2.9,150.5],[-13.0,7.7,115.4],[1.7,2.9,120.1],[-1.0,2.2,136.4],[-8.0,4.9,120.9],[-30.2,6.5,108.0],[-8.8,5.0,132.3],[-12.2,3.6,113.3],
+    [1.4,7.1,127.5],[-5.7,9.3,130.5],[-4.9,1.5,118.7],[-8.8,7.7,120.8],[-2.7,4.1,139.0],[-2.7,6.8,126.7],[-30.6,1.7,104.3],[16.2,4.5,145.6],
+    [7.4,3.3,113.5],[2.6,4.1,136.9],[-9.7,3.1,139.5],[8.3,5.7,139.3],[-3.9,7.2,122.9],[-2.0,4.1,144.7],[-16.7,4.6,121.5],[17.6,3.0,154.9],
+    [0.6,6.8,137.5],[22.9,6.0,158.5],[20.8,2.2,161.4],[0.7,7.7,144.1],[7.7,2.9,139.5],[20.7,3.1,137.5],[-6.3,2.4,130.3],[2.0,2.9,125.7],
+    [-3.1,4.4,154.5],[4.0,6.0,140.6],[2.2,3.7,122.5],[14.0,4.6,161.7],[7.1,4.5,131.4],[-10.7,7.1,107.9],[6.9,9.1,130.8],[-9.9,3.1,122.1],
+    [-13.9,8.4,120.8],[9.3,8.8,150.0],[-14.5,5.4,118.5],[3.7,6.6,115.2],[-10.0,1.9,116.4],[17.0,5.8,167.2],[8.5,4.0,132.0],[-4.8,4.7,120.9],
+    [9.6,6.0,139.5],[5.1,6.9,158.1],[-14.0,4.9,110.7],[-2.5,9.7,145.8],[-11.2,6.1,117.6],[5.4,4.6,131.8],[-7.7,5.8,122.9],[-2.8,4.8,138.8],
+    [-14.8,3.0,124.8],[-11.5,5.9,137.0],[1.6,6.7,148.2],[-12.0,5.7,149.1],[-1.7,5.7,132.5],[2.0,5.3,104.1],[-2.4,6.5,125.8],[-3.5,2.7,116.9],
+    [-20.8,7.1,115.2],[-3.3,3.4,140.8],[-21.6,5.6,109.3],[13.8,6.4,135.2],[-12.0,5.4,129.0],[1.8,2.2,137.8],[6.2,5.0,134.0],[0.1,5.6,137.8],
+    [16.2,6.8,153.0],[-10.2,5.9,129.6],[5.3,6.0,130.8],[-11.7,7.1,134.5],[25.5,3.7,123.3],[8.3,3.9,144.2],[-4.1,5.0,133.6],[9.4,5.6,164.4]
+  ];
+
+  const FALLBACK_LOG = [
+    [1,1,-0.67,1],[1,0,-0.60,0],[1,1,0.74,0],[1,1,0.60,0],[1,0,1.11,1],[1,0,-0.01,1],[1,0,0.61,1],[1,0,1.12,1],
+    [1,1,-0.71,0],[1,1,1.76,0],[1,1,-0.73,0],[1,0,-1.63,0],[1,0,-0.12,1],[1,1,0.20,0],[1,0,-0.68,0],[1,1,-1.02,0],
+    [1,1,-0.67,1],[1,0,1.12,0],[1,0,-2.10,0],[1,1,-2.09,0],[1,0,-1.29,0],[1,0,1.07,0],[1,0,0.89,0],[1,1,-0.84,0],
+    [1,1,0.05,0],[1,0,0.62,1],[1,1,0.49,0],[1,0,0.53,0],[1,1,0.20,0],[1,1,0.33,1],[1,0,-1.44,0],[1,1,2.11,1],
+    [1,1,-0.18,0],[1,1,0.49,0],[1,0,-1.36,0],[1,0,-0.37,0],[0,1,0.76,1],[0,0,0.15,0],[0,1,0.26,0],[0,1,-1.31,0],
+    [0,1,0.49,0],[0,0,-0.51,0],[0,1,-1.66,0],[0,0,0.62,1],[0,1,0.02,0],[0,1,-0.73,0],[0,1,0.28,0],[0,0,-1.86,0],
+    [0,0,2.08,1],[0,1,-2.36,0],[0,0,0.33,0],[0,0,-0.23,0],[0,1,-1.18,1],[0,1,0.33,1],[0,1,-0.41,0],[0,1,1.53,1],
+    [0,1,-1.10,0],[0,1,1.34,0],[0,1,0.55,1],[0,0,-1.06,0],[0,0,-0.19,0],[0,0,-0.91,0],[0,0,-2.00,0],[0,1,1.91,1],
+    [0,1,1.57,0],[0,1,0.14,0],[0,0,-1.42,0],[0,1,0.51,1],[0,0,-0.99,1],[0,0,0.60,0],[0,0,0.87,1],[0,1,0.19,0],
+    [0,0,-0.07,0],[0,1,1.08,1],[0,1,1.07,1],[0,1,0.42,1],[0,0,-0.12,1],[0,1,0.94,0],[0,1,0.20,1],[0,1,1.45,1],
+    [0,1,-1.28,0],[0,0,-0.08,1],[0,1,1.10,0],[0,0,-0.69,1],[0,0,-1.73,0],[0,1,0.57,1],[0,1,-0.60,0],[0,1,-0.49,0],
+    [0,0,0.77,1],[0,0,2.11,1],[0,1,0.04,0],[0,0,0.95,1],[0,1,-2.12,0],[0,0,0.09,1],[0,1,-1.74,0],[0,0,-1.70,0],
+    [0,0,1.41,1],[0,1,0.70,0],[0,1,0.58,0],[0,1,-0.53,0],[0,0,-1.28,0],[0,1,0.43,0],[0,0,-1.13,0],[0,1,2.42,1],
+    [0,0,0.08,1],[0,1,0.32,0],[0,1,-1.58,0],[0,0,0.52,1],[0,0,1.14,1],[0,1,0.31,0],[0,0,0.06,0],[0,1,1.57,1],
+    [0,0,0.72,1],[0,1,0.63,0],[0,0,1.07,1],[0,1,0.34,0],[0,1,3.14,0],[0,0,0.35,0],[0,0,1.07,1],[0,0,0.92,0],
+    [0,0,0.72,0],[0,1,1.06,0],[0,1,0.35,0],[0,1,-1.94,0],[0,0,-0.80,0],[0,1,2.34,1],[0,0,1.92,1],[0,0,-0.11,0],
+    [0,0,-2.51,0],[0,0,-0.76,0],[0,1,-1.51,0],[0,0,-1.68,0],[0,0,0.95,0],[0,1,0.12,0],[0,1,1.44,1],[0,0,-1.33,0],
+    [0,0,-1.00,0],[0,0,0.64,1],[0,1,1.16,1],[0,1,-0.17,0],[0,1,-0.96,0],[0,0,1.85,0],[0,0,1.68,0],[0,1,1.06,0],
+    [0,0,0.81,0],[0,1,-1.19,0],[0,0,-2.03,0],[0,0,2.12,1],[0,0,0.30,0],[0,0,-0.82,0],[0,0,1.52,0],[0,0,-0.61,0],
+    [0,1,-0.46,0],[0,0,0.44,0],[0,0,-1.40,0],[0,0,-0.50,1],[0,0,-1.06,0],[0,1,1.17,1],[0,1,0.33,0],[0,0,-0.29,0]
+  ];
+
+  let linData = FALLBACK_LIN.map(function (r) { return { x: r[0], sev: r[1], y: r[2] }; });
+  let logData = FALLBACK_LOG.map(function (r) { return { isPilot: r[0] === 1, trt: r[1], z: r[2], y: r[3] }; });
+
+  /* Deterministic PRNG (Mulberry32) + Box-Muller */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function normalPdf(x, mu, sd) {
+    const z = (x - mu) / sd;
+    return Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
+  }
+
+  function invLogit(eta) {
+    if (eta >= 0) {
+      const z = Math.exp(-eta);
+      return 1 / (1 + z);
+    }
+    const z = Math.exp(eta);
+    return z / (1 + z);
+  }
+
+  function quantile(sorted, q) {
+    if (!sorted.length) return NaN;
+    const pos = (sorted.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    return sorted[base + 1] !== undefined
+      ? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+      : sorted[base];
+  }
+
+  function setupCanvas(canvas, minH) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = Math.max(minH || 240, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* ========================================================================
+     STAGE 1 — BAYESIAN LINEAR REGRESSION LINE CLOUD
+     ======================================================================== */
+  let stateS1 = {
+    n: 8,
+    showMean: true,
+    showPred: false,
+    showOls: false
+  };
+
+  /* Fixed 40 standard bivariate normal pairs so lines morph smoothly as n changes */
+  const Z_LINES = (function () {
+    const rng = createRng(202601);
+    const out = [];
+    for (let i = 0; i < 40; i++) {
+      out.push([randNormal(rng), randNormal(rng)]);
+    }
+    return out;
+  })();
+
+  function fitLinearBayes(pts) {
+    const n = pts.length;
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let i = 0; i < n; i++) {
+      sx += pts[i].x;
+      sy += pts[i].y;
+      sxx += pts[i].x * pts[i].x;
+      sxy += pts[i].x * pts[i].y;
+    }
+    const xBar = sx / n;
+    const yBar = sy / n;
+
+    /* OLS fit */
+    const detOls = n * sxx - sx * sx;
+    const bOls = detOls > 1e-9 ? (n * sxy - sx * sy) / detOls : 0;
+    const aOls = yBar - bOls * xBar;
+
+    let rss = 0;
+    for (let i = 0; i < n; i++) {
+      const r = pts[i].y - (aOls + bOls * pts[i].x);
+      rss += r * r;
+    }
+    /* Empirical Bayes / Conjugate Inv-Gamma posterior mean sigma (prior a0=3, b0=3*144) */
+    const aN = 3 + n / 2;
+    const bN = 3 * 144 + 0.5 * rss;
+    const sigmaHat = Math.sqrt(bN / (aN - 1));
+    const sig2 = sigmaHat * sigmaHat;
+
+    /* Weakly informative Normal prior: alpha ~ N(130, 20^2), beta ~ N(0, 2^2) */
+    const p00 = 1 / 400;
+    const p11 = 1 / 4;
+    const mu0a = 130;
+    const mu0b = 0;
+
+    const P00 = n / sig2 + p00;
+    const P01 = sx / sig2;
+    const P11 = sxx / sig2 + p11;
+    const det = P00 * P11 - P01 * P01;
+
+    const C00 = P11 / det;
+    const C01 = -P01 / det;
+    const C11 = P00 / det;
+
+    const r0 = sy / sig2 + p00 * mu0a;
+    const r1 = sxy / sig2 + p11 * mu0b;
+    const muA = C00 * r0 + C01 * r1;
+    const muB = C01 * r0 + C11 * r1;
+
+    /* Cholesky of 2x2 posterior covariance */
+    const L00 = Math.sqrt(Math.max(1e-12, C00));
+    const L10 = C01 / L00;
+    const L11 = Math.sqrt(Math.max(1e-12, C11 - L10 * L10));
+
+    return {
+      n, xBar, yBar, aOls, bOls, sigmaHat, sig2,
+      muA, muB, C00, C01, C11, L00, L10, L11
+    };
+  }
+
+  function renderStage1() {
+    const canvas = document.getElementById("canvas-line-cloud");
+    if (!canvas) return;
+    const { ctx, w, h } = setupCanvas(canvas, 370);
+    const pts = linData.slice(0, stateS1.n);
+    const fit = fitLinearBayes(pts);
+
+    const pad = { l: 58, r: 22, t: 26, b: 44 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const xMin = -34, xMax = 30;
+    const yMin = 80, yMax = 190;
+    const tx = function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * pw; };
+    const ty = function (y) { return pad.t + ph - ((y - yMin) / (yMax - yMin)) * ph; };
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    /* Gridlines */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let yv = 90; yv <= 180; yv += 30) {
+      const py = ty(yv);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+    }
+    for (let xv = -30; xv <= 30; xv += 10) {
+      const px = tx(xv);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+    }
+
+    /* Clip plotting area */
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, pw, ph);
+    ctx.clip();
+
+    const gridSteps = 80;
+    const xs = [];
+    for (let i = 0; i <= gridSteps; i++) {
+      xs.push(xMin + (i / gridSteps) * (xMax - xMin));
+    }
+
+    /* 1. 95% Prediction Ribbon (Y_new | X) */
+    if (stateS1.showPred) {
+      ctx.beginPath();
+      for (let i = 0; i <= gridSteps; i++) {
+        const x = xs[i];
+        const m = fit.muA + fit.muB * x;
+        const vMean = fit.C00 + 2 * x * fit.C01 + x * x * fit.C11;
+        const sdP = Math.sqrt(vMean + fit.sig2);
+        const px = tx(x), py = ty(m + 1.96 * sdP);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      for (let i = gridSteps; i >= 0; i--) {
+        const x = xs[i];
+        const m = fit.muA + fit.muB * x;
+        const vMean = fit.C00 + 2 * x * fit.C01 + x * x * fit.C11;
+        const sdP = Math.sqrt(vMean + fit.sig2);
+        ctx.lineTo(tx(x), ty(m - 1.96 * sdP));
+      }
+      ctx.closePath();
+      ctx.fillStyle = C.likelihoodFill;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(230, 159, 0, 0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    /* 2. 95% Mean Ribbon (E[Y | X]) */
+    if (stateS1.showMean) {
+      ctx.beginPath();
+      for (let i = 0; i <= gridSteps; i++) {
+        const x = xs[i];
+        const m = fit.muA + fit.muB * x;
+        const sdM = Math.sqrt(Math.max(0, fit.C00 + 2 * x * fit.C01 + x * x * fit.C11));
+        const px = tx(x), py = ty(m + 1.96 * sdM);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      for (let i = gridSteps; i >= 0; i--) {
+        const x = xs[i];
+        const m = fit.muA + fit.muB * x;
+        const sdM = Math.sqrt(Math.max(0, fit.C00 + 2 * x * fit.C01 + x * x * fit.C11));
+        ctx.lineTo(tx(x), ty(m - 1.96 * sdM));
+      }
+      ctx.closePath();
+      ctx.fillStyle = C.tealFill;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0, 158, 115, 0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    /* 3. 40 Translucent Deep-Blue Posterior Regression Lines */
+    ctx.strokeStyle = C.posteriorLine;
+    ctx.lineWidth = 1.45;
+    for (let k = 0; k < Z_LINES.length; k++) {
+      const z0 = Z_LINES[k][0], z1 = Z_LINES[k][1];
+      const aDraw = fit.muA + fit.L00 * z0;
+      const bDraw = fit.muB + fit.L10 * z0 + fit.L11 * z1;
+      ctx.beginPath();
+      ctx.moveTo(tx(xMin), ty(aDraw + bDraw * xMin));
+      ctx.lineTo(tx(xMax), ty(aDraw + bDraw * xMax));
+      ctx.stroke();
+    }
+
+    /* Posterior Mean Line */
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(tx(xMin), ty(fit.muA + fit.muB * xMin));
+    ctx.lineTo(tx(xMax), ty(fit.muA + fit.muB * xMax));
+    ctx.stroke();
+
+    /* 4. Optional Frequentist OLS Overlay */
+    if (stateS1.showOls) {
+      ctx.save();
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(tx(xMin), ty(fit.aOls + fit.bOls * xMin));
+      ctx.lineTo(tx(xMax), ty(fit.aOls + fit.bOls * xMax));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* 5. Observed Patients */
+    for (let i = 0; i < pts.length; i++) {
+      ctx.beginPath();
+      ctx.arc(tx(pts[i].x), ty(pts[i].y), 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = C.alert;
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    /* 6. Centroid Bowtie Crosshair (x_bar, y_bar) */
+    const cx = tx(fit.xBar), cy = ty(fit.yBar);
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
+    ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.restore();
+
+    /* Axes & Labels */
+    ctx.strokeStyle = "#9CA3AF";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph);
+    ctx.stroke();
+
+    ctx.fillStyle = C.label;
+    ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (let yv = 90; yv <= 180; yv += 30) {
+      ctx.fillText(String(yv), pad.l - 8, ty(yv));
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    for (let xv = -30; xv <= 30; xv += 10) {
+      ctx.fillText((xv > 0 ? "+" : "") + xv, tx(xv), pad.t + ph + 7);
+    }
+
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 12px Inter, -apple-system, sans-serif";
+    ctx.fillText("Age Centered Around 55 Years (years)", pad.l + pw / 2, h - 15);
+
+    ctx.save();
+    ctx.translate(16, pad.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillText("Systolic Blood Pressure (mmHg)", 0, 0);
+    ctx.restore();
+
+    /* Update KPIs */
+    const sdB = Math.sqrt(fit.C11);
+    const xProbe = 15;
+    const sdM15 = Math.sqrt(Math.max(0, fit.C00 + 2 * xProbe * fit.C01 + xProbe * xProbe * fit.C11));
+    const sdP15 = Math.sqrt(sdM15 * sdM15 + fit.sig2);
+
+    document.getElementById("m06-n-val").textContent =
+      "n = " + fit.n + " patients" + (fit.n <= 15 ? " (wide bowtie fan)" : (fit.n >= 60 ? " (tight mean line)" : ""));
+    document.getElementById("m06-kpi-centroid").textContent =
+      "(" + (fit.xBar >= 0 ? "+" : "") + fit.xBar.toFixed(1) + "y, " + fit.yBar.toFixed(1) + ")";
+    document.getElementById("m06-kpi-slope").textContent =
+      (fit.muB >= 0 ? "+" : "") + fit.muB.toFixed(2) + " mmHg/yr";
+    document.getElementById("m06-kpi-slope-cri").textContent =
+      "95% CrI: [" + (fit.muB - 1.96 * sdB).toFixed(2) + ", " + (fit.muB + 1.96 * sdB).toFixed(2) + "]";
+    document.getElementById("m06-kpi-sigma").textContent = fit.sigmaHat.toFixed(1) + " mmHg";
+    document.getElementById("m06-kpi-meanw").textContent = "\u00B1" + (1.96 * sdM15).toFixed(1) + " mmHg";
+    document.getElementById("m06-kpi-predw").textContent = "\u00B1" + (1.96 * sdP15).toFixed(1) + " mmHg";
+  }
+
+  /* ========================================================================
+     STAGE 2 — BAYESIAN LOGISTIC PRIOR ARCHETYPE SWITCHER
+     ======================================================================== */
+  const PRIORS = {
+    skeptical:  { label: "Skeptical",  mu0: [-0.80,  0.00, 0.00], sd0: [2.5, 0.35, 2.5], color: C.prior,      fill: C.priorFill },
+    weak:       { label: "Weak",       mu0: [ 0.00,  0.00, 0.00], sd0: [2.5, 1.50, 2.5], color: C.posterior,  fill: C.tealFill },
+    optimistic: { label: "Optimistic", mu0: [-0.80, -0.80, 0.00], sd0: [2.5, 0.35, 2.5], color: C.likelihood, fill: C.likelihoodFill }
+  };
+
+  let stateS2 = {
+    prior: "weak",
+    cohort: "pilot" // "pilot" (n=36) | "full" (n=160)
+  };
+
+  function solve3x3(A, b) {
+    /* Gaussian elimination with partial pivoting for 3x3 */
+    const M = [
+      [A[0][0], A[0][1], A[0][2], b[0]],
+      [A[1][0], A[1][1], A[1][2], b[1]],
+      [A[2][0], A[2][1], A[2][2], b[2]]
+    ];
+    for (let col = 0; col < 3; col++) {
+      let piv = col;
+      for (let r = col + 1; r < 3; r++) {
+        if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      }
+      const tmp = M[col]; M[col] = M[piv]; M[piv] = tmp;
+      const div = M[col][col];
+      for (let c = col; c < 4; c++) M[col][c] /= div;
+      for (let r = 0; r < 3; r++) {
+        if (r === col) continue;
+        const f = M[r][col];
+        for (let c = col; c < 4; c++) M[r][c] -= f * M[col][c];
+      }
+    }
+    return [M[0][3], M[1][3], M[2][3]];
+  }
+
+  function invert3x3(A) {
+    const e0 = solve3x3(A, [1, 0, 0]);
+    const e1 = solve3x3(A, [0, 1, 0]);
+    const e2 = solve3x3(A, [0, 0, 1]);
+    return [
+      [e0[0], e1[0], e2[0]],
+      [e0[1], e1[1], e2[1]],
+      [e0[2], e1[2], e2[2]]
+    ];
+  }
+
+  function chol3x3(S) {
+    const L = [[0,0,0],[0,0,0],[0,0,0]];
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j <= i; j++) {
+        let sum = S[i][j];
+        for (let k = 0; k < j; k++) sum -= L[i][k] * L[j][k];
+        L[i][j] = (i === j) ? Math.sqrt(Math.max(1e-12, sum)) : sum / L[j][j];
+      }
+    }
+    return L;
+  }
+
+  function fitLogit3(rows, mu0, sd0) {
+    const p0 = [1 / (sd0[0] * sd0[0]), 1 / (sd0[1] * sd0[1]), 1 / (sd0[2] * sd0[2])];
+    let beta = [mu0[0], mu0[1], mu0[2]];
+    let H = [[0,0,0],[0,0,0],[0,0,0]];
+    for (let iter = 0; iter < 30; iter++) {
+      const g = [-p0[0] * (beta[0] - mu0[0]), -p0[1] * (beta[1] - mu0[1]), -p0[2] * (beta[2] - mu0[2])];
+      H = [[p0[0], 0, 0], [0, p0[1], 0], [0, 0, p0[2]]];
+      for (let i = 0; i < rows.length; i++) {
+        const x0 = 1, x1 = rows[i].trt, x2 = rows[i].z;
+        const eta = Math.max(-30, Math.min(30, beta[0] * x0 + beta[1] * x1 + beta[2] * x2));
+        const p = invLogit(eta);
+        const w = p * (1 - p);
+        const diff = rows[i].y - p;
+        g[0] += x0 * diff; g[1] += x1 * diff; g[2] += x2 * diff;
+        H[0][0] += w * x0 * x0; H[0][1] += w * x0 * x1; H[0][2] += w * x0 * x2;
+        H[1][1] += w * x1 * x1; H[1][2] += w * x1 * x2;
+        H[2][2] += w * x2 * x2;
+      }
+      H[1][0] = H[0][1]; H[2][0] = H[0][2]; H[2][1] = H[1][2];
+      const step = solve3x3(H, g);
+      beta[0] += step[0]; beta[1] += step[1]; beta[2] += step[2];
+      if (Math.max(Math.abs(step[0]), Math.abs(step[1]), Math.abs(step[2])) < 1e-10) break;
+    }
+    const cov = invert3x3(H);
+    return { map: beta, cov: cov };
+  }
+
+  /* Cache Laplace fits + 2,500 draws for smooth instant switching */
+  let logitCache = {};
+
+  function getLogitFit(cohortKey, priorKey) {
+    const key = cohortKey + "_" + priorKey;
+    if (logitCache[key]) return logitCache[key];
+    const sub = cohortKey === "pilot"
+      ? logData.filter(function (r) { return r.isPilot; })
+      : logData;
+    const pr = PRIORS[priorKey];
+    const res = fitLogit3(sub, pr.mu0, pr.sd0);
+    const L = chol3x3(res.cov);
+    const rng = createRng(202606);
+    const S = 2500;
+    const arrLo = [], arrHi = [], orDraws = [];
+    for (let s = 0; s < S; s++) {
+      const z0 = randNormal(rng), z1 = randNormal(rng), z2 = randNormal(rng);
+      const a = res.map[0] + L[0][0] * z0;
+      const bt = res.map[1] + L[1][0] * z0 + L[1][1] * z1;
+      const br = res.map[2] + L[2][0] * z0 + L[2][1] * z1 + L[2][2] * z2;
+      orDraws.push(Math.exp(bt));
+      const p0Lo = invLogit(a + br * (-1.2));
+      const p1Lo = invLogit(a + bt + br * (-1.2));
+      arrLo.push(p0Lo - p1Lo);
+      const p0Hi = invLogit(a + br * (1.2));
+      const p1Hi = invLogit(a + bt + br * (1.2));
+      arrHi.push(p0Hi - p1Hi);
+    }
+    arrLo.sort(function (a, b) { return a - b; });
+    arrHi.sort(function (a, b) { return a - b; });
+    orDraws.sort(function (a, b) { return a - b; });
+    const meanArr = function (arr) {
+      let s = 0; for (let i = 0; i < arr.length; i++) s += arr[i];
+      return s / arr.length;
+    };
+    const pBen = orDraws.filter(function (v) { return v < 1; }).length / S;
+    const out = {
+      map: res.map,
+      sdTrt: Math.sqrt(res.cov[1][1]),
+      orMed: quantile(orDraws, 0.5),
+      orLo: quantile(orDraws, 0.025),
+      orHi: quantile(orDraws, 0.975),
+      pBen: pBen,
+      arrLo: arrLo,
+      arrHi: arrHi,
+      arrLoMean: meanArr(arrLo),
+      arrLoQ: [quantile(arrLo, 0.025), quantile(arrLo, 0.975)],
+      arrHiMean: meanArr(arrHi),
+      arrHiQ: [quantile(arrHi, 0.025), quantile(arrHi, 0.975)]
+    };
+    logitCache[key] = out;
+    return out;
+  }
+
+  function kdeCurve(samples, xMin, xMax, M, bw) {
+    const xs = [], ys = [];
+    let maxY = 1e-9;
+    const n = samples.length;
+    const inv = 1 / (n * bw * Math.sqrt(2 * Math.PI));
+    for (let i = 0; i <= M; i++) {
+      const x = xMin + (i / M) * (xMax - xMin);
+      let s = 0;
+      for (let j = 0; j < n; j += 2) {
+        const u = (x - samples[j]) / bw;
+        if (u > -4 && u < 4) s += Math.exp(-0.5 * u * u);
+      }
+      const y = s * 2 * inv;
+      xs.push(x); ys.push(y);
+      if (y > maxY) maxY = y;
+    }
+    return { xs, ys, maxY };
+  }
+
+  function renderStage2() {
+    const cLog = document.getElementById("canvas-logor");
+    const cArr = document.getElementById("canvas-arr");
+    if (!cLog || !cArr) return;
+
+    const cohort = stateS2.cohort;
+    const activePrior = stateS2.prior;
+    const fits = {
+      skeptical: getLogitFit(cohort, "skeptical"),
+      weak: getLogitFit(cohort, "weak"),
+      optimistic: getLogitFit(cohort, "optimistic")
+    };
+    const act = fits[activePrior];
+
+    /* Panel (a): Overlaid Log-OR Posterior Curves */
+    {
+      const { ctx, w, h } = setupCanvas(cLog, 270);
+      const pad = { l: 42, r: 16, t: 24, b: 38 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const xMin = -2.2, xMax = 1.2;
+
+      let maxY = 0.01;
+      const keys = ["skeptical", "weak", "optimistic"];
+      keys.forEach(function (k) {
+        const peak = normalPdf(fits[k].map[1], fits[k].map[1], fits[k].sdTrt);
+        if (peak > maxY) maxY = peak;
+      });
+      maxY *= 1.15;
+
+      const tx = function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * pw; };
+      const ty = function (y) { return pad.t + ph - (y / maxY) * ph; };
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      /* Null line at log-OR = 0 */
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(tx(0), pad.t); ctx.lineTo(tx(0), pad.t + ph); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = C.alert;
+      ctx.font = "600 10.5px ui-monospace, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("Null (OR=1)", tx(0) + 4, pad.t + 11);
+
+      /* Draw inactive curves first, active curve on top */
+      const order = keys.filter(function (k) { return k !== activePrior; }).concat([activePrior]);
+      order.forEach(function (k) {
+        const f = fits[k];
+        const pr = PRIORS[k];
+        const isAct = (k === activePrior);
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const x = xMin + (i / 140) * (xMax - xMin);
+          const y = normalPdf(x, f.map[1], f.sdTrt);
+          if (i === 0) ctx.moveTo(tx(x), ty(y)); else ctx.lineTo(tx(x), ty(y));
+        }
+        if (isAct) {
+          ctx.lineTo(tx(xMax), pad.t + ph);
+          ctx.lineTo(tx(xMin), pad.t + ph);
+          ctx.closePath();
+          ctx.fillStyle = pr.fill;
+          ctx.fill();
+          ctx.beginPath();
+          for (let i = 0; i <= 140; i++) {
+            const x = xMin + (i / 140) * (xMax - xMin);
+            const y = normalPdf(x, f.map[1], f.sdTrt);
+            if (i === 0) ctx.moveTo(tx(x), ty(y)); else ctx.lineTo(tx(x), ty(y));
+          }
+        }
+        ctx.save();
+        if (k === "skeptical" && !isAct) ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = pr.color;
+        ctx.globalAlpha = isAct ? 1.0 : 0.45;
+        ctx.lineWidth = isAct ? 2.6 : 1.7;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      /* Axis */
+      ctx.strokeStyle = "#9CA3AF";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10.5px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0].forEach(function (v) {
+        ctx.fillText(v.toFixed(1), tx(v), pad.t + ph + 6);
+      });
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px Inter, sans-serif";
+      ctx.fillText("Treatment Log-Odds Ratio (\u03B2_trt < 0 favors treatment)", pad.l + pw / 2, h - 14);
+    }
+
+    /* Panel (b): Individualized ARR Posterior Curves (Low-Risk vs High-Risk) */
+    {
+      const { ctx, w, h } = setupCanvas(cArr, 270);
+      const pad = { l: 42, r: 16, t: 24, b: 38 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const xMin = -0.15, xMax = 0.42;
+
+      const kdeLo = kdeCurve(act.arrLo, xMin, xMax, 120, 0.018);
+      const kdeHi = kdeCurve(act.arrHi, xMin, xMax, 120, 0.025);
+      const maxY = Math.max(kdeLo.maxY, kdeHi.maxY) * 1.15;
+
+      const tx = function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * pw; };
+      const ty = function (y) { return pad.t + ph - (y / maxY) * ph; };
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      /* Null ARR = 0 */
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(tx(0), pad.t); ctx.lineTo(tx(0), pad.t + ph); ctx.stroke();
+      ctx.restore();
+
+      function drawKde(kde, strokeCol, fillCol) {
+        ctx.beginPath();
+        for (let i = 0; i < kde.xs.length; i++) {
+          const px = tx(kde.xs[i]), py = ty(kde.ys[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.lineTo(tx(xMax), pad.t + ph);
+        ctx.lineTo(tx(xMin), pad.t + ph);
+        ctx.closePath();
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i < kde.xs.length; i++) {
+          const px = tx(kde.xs[i]), py = ty(kde.ys[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2.3;
+        ctx.stroke();
+      }
+
+      drawKde(kdeLo, C.posterior, C.tealFill);
+      drawKde(kdeHi, C.likelihood, C.likelihoodFill);
+
+      /* Mini legend inside Panel (b) */
+      ctx.font = "600 10.5px Inter, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillStyle = C.posterior;
+      ctx.fillText("\u25A0 Low-Risk (z = -1.2)", pad.l + pw - 4, pad.t + 10);
+      ctx.fillStyle = C.likelihood;
+      ctx.fillText("\u25A0 High-Risk (z = +1.2)", pad.l + pw - 4, pad.t + 25);
+
+      /* Axis */
+      ctx.strokeStyle = "#9CA3AF";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10.5px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      [-0.10, 0.0, 0.10, 0.20, 0.30, 0.40].forEach(function (v) {
+        ctx.fillText((v > 0 ? "+" : "") + Math.round(v * 100) + "%", tx(v), pad.t + ph + 6);
+      });
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px Inter, sans-serif";
+      ctx.fillText("Absolute Risk Reduction: ARR = P(Event|Ctrl) \u2212 P(Event|Trt)", pad.l + pw / 2, h - 14);
+    }
+
+    /* Update Tags & KPIs */
+    document.getElementById("m06-logor-tag").textContent =
+      (cohort === "pilot" ? "Pilot n = 36" : "Full Trial n = 160") + " · Active: " + PRIORS[activePrior].label;
+    document.getElementById("m06-kpi-logor").textContent =
+      (act.map[1] >= 0 ? "+" : "") + act.map[1].toFixed(3);
+    document.getElementById("m06-kpi-logor-sd").textContent = "Posterior SD: " + act.sdTrt.toFixed(3);
+    document.getElementById("m06-kpi-or").textContent = act.orMed.toFixed(2);
+    document.getElementById("m06-kpi-or-cri").textContent =
+      "95% CrI: [" + act.orLo.toFixed(2) + ", " + act.orHi.toFixed(2) + "]";
+    document.getElementById("m06-kpi-pben").textContent = (act.pBen * 100).toFixed(1) + "%";
+    document.getElementById("m06-kpi-arr-lo").textContent =
+      (act.arrLoMean >= 0 ? "+" : "") + (act.arrLoMean * 100).toFixed(1) + " pp";
+    document.getElementById("m06-kpi-arr-lo-cri").textContent =
+      "95% CrI: [" + (act.arrLoQ[0] >= 0 ? "+" : "") + (act.arrLoQ[0] * 100).toFixed(1) + ", " +
+      (act.arrLoQ[1] >= 0 ? "+" : "") + (act.arrLoQ[1] * 100).toFixed(1) + "]";
+    document.getElementById("m06-kpi-arr-hi").textContent =
+      (act.arrHiMean >= 0 ? "+" : "") + (act.arrHiMean * 100).toFixed(1) + " pp";
+    document.getElementById("m06-kpi-arr-hi-cri").textContent =
+      "95% CrI: [" + (act.arrHiQ[0] >= 0 ? "+" : "") + (act.arrHiQ[0] * 100).toFixed(1) + ", " +
+      (act.arrHiQ[1] >= 0 ? "+" : "") + (act.arrHiQ[1] * 100).toFixed(1) + "]";
+  }
+
+  /* ========================================================================
+     STAGE 4B — LIVE BROWSER SEPARATION CHECK
+     ======================================================================== */
+  function runSeparationCheck() {
+    /* 0/22 in minimally invasive (x=0), 4/24 in open (x=1) */
+    const y = [];
+    const x = [];
+    for (let i = 0; i < 22; i++) { y.push(0); x.push(0); }
+    for (let i = 0; i < 4; i++) { y.push(1); x.push(1); }
+    for (let i = 0; i < 20; i++) { y.push(0); x.push(1); }
+
+    function fit2(p0Diag, iters) {
+      let b0 = 0, b1 = 0, h00 = 0, h01 = 0, h11 = 0;
+      for (let it = 0; it < iters; it++) {
+        let g0 = -p0Diag[0] * b0, g1 = -p0Diag[1] * b1;
+        h00 = p0Diag[0]; h01 = 0; h11 = p0Diag[1];
+        for (let i = 0; i < y.length; i++) {
+          const eta = Math.max(-30, Math.min(30, b0 + b1 * x[i]));
+          const p = invLogit(eta);
+          const w = p * (1 - p);
+          g0 += (y[i] - p);
+          g1 += x[i] * (y[i] - p);
+          h00 += w;
+          h01 += w * x[i];
+          h11 += w * x[i] * x[i];
+        }
+        const det = h00 * h11 - h01 * h01;
+        const s0 = (h11 * g0 - h01 * g1) / det;
+        const s1 = (-h01 * g0 + h00 * g1) / det;
+        b0 += s0; b1 += s1;
+        if (Math.max(Math.abs(s0), Math.abs(s1)) < 1e-10) break;
+      }
+      const det = h00 * h11 - h01 * h01;
+      return { b0, b1, sd1: Math.sqrt(h00 / det) };
+    }
+
+    const mle = fit2([1e-12, 1e-12], 14);
+    const bay = fit2([1 / 6.25, 1 / 2.25], 25);
+
+    const out = [
+      "Dataset: Minimally Invasive = 0/22 deaths  vs.  Open Surgery = 4/24 deaths",
+      "-------------------------------------------------------------------------",
+      "BROKEN Unregularized MLE (14 Newton steps):",
+      "  log-OR (Open vs. MI) = " + mle.b1.toFixed(2) + "   SE = " + mle.sd1.toFixed(1) + "   OR = " + Math.exp(mle.b1).toExponential(2) + "  (diverging!)",
+      "",
+      "CLEAN  Bayesian Weakly Informative Prior  beta ~ Normal(0, 1.5^2):",
+      "  log-OR (Open vs. MI) = +" + bay.b1.toFixed(3) + "   SD = " + bay.sd1.toFixed(3),
+      "  OR (Open vs. MI)     = " + Math.exp(bay.b1).toFixed(2) + "   95% CrI = [" +
+        Math.exp(bay.b1 - 1.96 * bay.sd1).toFixed(2) + ", " + Math.exp(bay.b1 + 1.96 * bay.sd1).toFixed(2) + "]",
+      "  OR (MI vs. Open)     = " + Math.exp(-bay.b1).toFixed(2) + "   95% CrI = [" +
+        Math.exp(-bay.b1 - 1.96 * bay.sd1).toFixed(2) + ", " + Math.exp(-bay.b1 + 1.96 * bay.sd1).toFixed(2) + "]"
+    ].join("\n");
+    document.getElementById("m06-sep-output").textContent = out;
+  }
+
+  /* ========================================================================
+     LOAD CSV WITH SEAMLESS ZERO-BACKEND FALLBACK + WIRE CONTROLS
+     ======================================================================== */
+  function loadCsvData() {
+    return fetch("../../shared/data/bayes_m06_lin_log.csv")
+      .then(function (res) {
+        if (!res.ok) throw new Error("CSV unavailable");
+        return res.text();
+      })
+      .then(function (text) {
+        const lines = text.trim().split(/\r?\n/);
+        const parsedLin = [];
+        const parsedLog = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",");
+          const rtype = cols[0].replace(/"/g, "");
+          if (rtype === "linear_cohort") {
+            parsedLin.push({ x: Number(cols[2]), sev: Number(cols[3]), y: Number(cols[4]) });
+          } else if (rtype === "logistic_trial") {
+            parsedLog.push({
+              isPilot: Number(cols[5]) === 1,
+              trt: Number(cols[6]),
+              z: Number(cols[7]),
+              y: Number(cols[8])
+            });
+          }
+        }
+        if (parsedLin.length === 80) linData = parsedLin;
+        if (parsedLog.length === 160) { logData = parsedLog; logitCache = {}; }
+      })
+      .catch(function () { /* Fallback arrays already match CSV exactly */ });
+  }
+
+  function wireControls() {
+    const slider = document.getElementById("m06-n-slider");
+    if (slider) {
+      slider.addEventListener("input", function () {
+        stateS1.n = Number(slider.value);
+        renderStage1();
+      });
+    }
+
+    function bindToggle(id, prop) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        stateS1[prop] = !stateS1[prop];
+        btn.setAttribute("aria-pressed", String(stateS1[prop]));
+        renderStage1();
+      });
+    }
+    bindToggle("btn-toggle-mean", "showMean");
+    bindToggle("btn-toggle-pred", "showPred");
+    bindToggle("btn-toggle-ols", "showOls");
+
+    document.querySelectorAll("[data-prior]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        stateS2.prior = btn.getAttribute("data-prior");
+        document.querySelectorAll("[data-prior]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderStage2();
+      });
+    });
+
+    document.querySelectorAll("[data-cohort]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        stateS2.cohort = btn.getAttribute("data-cohort");
+        document.querySelectorAll("[data-cohort]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderStage2();
+      });
+    });
+
+    const sepBtn = document.getElementById("btn-sep-compare");
+    if (sepBtn) sepBtn.addEventListener("click", runSeparationCheck);
+
+    window.addEventListener("resize", function () {
+      renderStage1();
+      renderStage2();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    wireControls();
+    renderStage1();
+    renderStage2();
+    loadCsvData().then(function () {
+      renderStage1();
+      renderStage2();
+    });
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

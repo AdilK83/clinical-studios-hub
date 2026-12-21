@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 12: Diagnostics That Talk · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-neals-funnel-unroller-hero-graphic" id="toc-stage-1-interactive-neals-funnel-unroller-hero-graphic" class="nav-link active" data-scroll-target="#stage-1-interactive-neals-funnel-unroller-hero-graphic">Stage 1 — Interactive Neal’s Funnel Unroller (Hero Graphic)</a></li>
+  <li><a href="#stage-2-healthy-vs.-broken-diagnostic-gallery" id="toc-stage-2-healthy-vs.-broken-diagnostic-gallery" class="nav-link" data-scroll-target="#stage-2-healthy-vs.-broken-diagnostic-gallery">Stage 2 — “Healthy vs.&nbsp;Broken” Diagnostic Gallery</a></li>
+  <li><a href="#stage-3-intuition-first-algebra-exact-definitions" id="toc-stage-3-intuition-first-algebra-exact-definitions" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-exact-definitions">Stage 3 — Intuition-First Algebra &amp; Exact Definitions</a>
+  <ul class="collapse">
+  <li><a href="#split-rank-normalized-widehatr-vehtari-et-al.-2021" id="toc-split-rank-normalized-widehatr-vehtari-et-al.-2021" class="nav-link" data-scroll-target="#split-rank-normalized-widehatr-vehtari-et-al.-2021">3.1 Split Rank-Normalized <span class="math inline">\widehat{R}</span> (Vehtari et al.&nbsp;2021)</a></li>
+  <li><a href="#effective-sample-size-bulk-ess-vs.-tail-ess" id="toc-effective-sample-size-bulk-ess-vs.-tail-ess" class="nav-link" data-scroll-target="#effective-sample-size-bulk-ess-vs.-tail-ess">3.2 Effective Sample Size: Bulk ESS vs.&nbsp;Tail ESS</a></li>
+  <li><a href="#divergent-transitions-e-bfmi-built-in-smoke-alarms" id="toc-divergent-transitions-e-bfmi-built-in-smoke-alarms" class="nav-link" data-scroll-target="#divergent-transitions-e-bfmi-built-in-smoke-alarms">3.3 Divergent Transitions &amp; E-BFMI: Built-In Smoke Alarms</a></li>
+  <li><a href="#exact-centered-vs.-non-centered-reparameterization-proof" id="toc-exact-centered-vs.-non-centered-reparameterization-proof" class="nav-link" data-scroll-target="#exact-centered-vs.-non-centered-reparameterization-proof">3.4 Exact Centered vs.&nbsp;Non-Centered Reparameterization Proof</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-exact-split-rank-normalized-widehatr-bulktail-ess-automated-audit" id="toc-lab-4a-exact-split-rank-normalized-widehatr-bulktail-ess-automated-audit" class="nav-link" data-scroll-target="#lab-4a-exact-split-rank-normalized-widehatr-bulktail-ess-automated-audit">Lab 4A — Exact Split Rank-Normalized <span class="math inline">\widehat{R}</span>, Bulk/Tail ESS &amp; Automated Audit</a></li>
+  <li><a href="#lab-4b-break-it-cell-ignoring-42-divergent-transitions-in-a-hospital-mortality-study" id="toc-lab-4b-break-it-cell-ignoring-42-divergent-transitions-in-a-hospital-mortality-study" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-ignoring-42-divergent-transitions-in-a-hospital-mortality-study">Lab 4B — “Break It” Cell: Ignoring 42 Divergent Transitions in a Hospital Mortality Study</a></li>
+  </ul></li>
+  <li><a href="#stage-5-complete-mcmc-sign-off-checklist-before-publishing-any-result" id="toc-stage-5-complete-mcmc-sign-off-checklist-before-publishing-any-result" class="nav-link" data-scroll-target="#stage-5-complete-mcmc-sign-off-checklist-before-publishing-any-result">Stage 5 — Complete MCMC Sign-Off Checklist (Before Publishing Any Result)</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 12: Diagnostics That Talk — Trace, Trank, R-hat, ESS &amp; Neal’s Funnel</h1>
+<p class="subtitle lead">Catching Silent Sampler Failures Before a Clinical Number Gets Published</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track III · Module 12 · Inside MCMC</div>
+  <h1 class="bs-hero-title">Diagnostics That Talk: Trace, Trank, R-hat, ESS &amp; Neal's Funnel</h1>
+  <p class="bs-hero-lead">
+    An MCMC sampler never throws a syntax error when it silently misses half of your posterior—it simply hands you a smooth, confident, <strong>wrong</strong> table of hospital effects. This module builds an unmistakable diagnostic dashboard (Trank plots, split rank-normalized <strong>&amp;Rcirc;</strong>, Bulk &amp; Tail ESS, and E-BFMI) and demonstrates the legendary <strong>Centered vs. Non-Centered Neal's Funnel</strong> repair.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Chain 1 / Healthy Posterior (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Chain 2 / Reference (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Chain 3 / Caution (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Divergences &amp; Red Flags (#D55E00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Clinical Anchor Dataset (<code>bayes_m12_diagnostics_funnel.csv</code>, Seed 2026):</strong> Four pre-computed 4-chain MCMC suites (<code>1,000</code> post-warmup draws <span class="math inline">\times</span> <code>4</code> chains = <code>4,000</code> draws per suite; <code>16,000</code> rows total) modeling between-hospital log-odds mortality variation (<span class="math inline">\tau</span>) in an 8-center clinical proxy: (1) <strong>Healthy Model</strong> (<span class="math inline">\widehat{R} = 1.00</span>, Bulk ESS <code>2,162</code>, Tail ESS <code>3,225</code>, <code>0</code> divergences), (2) <strong>Non-Stationary / Drifting Chain</strong> (<span class="math inline">\widehat{R} = 1.09</span>, uneven trank plot), (3) <strong>Centered Neal’s Funnel</strong> (<code>67</code> vermilion divergences clustered strictly inside <span class="math inline">\log(\tau) &lt; -1.0</span>, biasing <span class="math inline">\hat{\tau}</span> upward to <code>1.49</code>!), and (4) <strong>Non-Centered Neal’s Funnel</strong> (<code>0</code> divergences, unbiased <span class="math inline">\hat{\tau} = 0.82</span>). Packaged in <a href="../../shared/data/bayes_m12_diagnostics_funnel.csv"><code>shared/data/bayes_m12_diagnostics_funnel.csv</code></a>.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-neals-funnel-unroller-hero-graphic" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-neals-funnel-unroller-hero-graphic">Stage 1 — Interactive Neal’s Funnel Unroller (Hero Graphic)</h2>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Centered vs. Non-Centered Geometry</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (The Glass Funnel &amp; the Marble):</strong> Imagine rolling a marble inside a glass wine funnel whose stem narrows to a needle tip as between-hospital variance τ → 0. A Hamiltonian sampler tuned for the wide upper bowl takes steps too large for the narrow neck—so its trajectory crashes into the glass wall (<strong>vermilion divergent transitions</strong>) and bounces back upward. Because the sampler refuses to enter the neck, it <em>systematically overestimates</em> τ. Writing <code>θ<sub>j</sub> = μ + τ · z<sub>j</sub></code> with <code>z<sub>j</sub> ∼ Normal(0, 1)</code> unrolls the glass funnel into a flat, round cereal bowl—same statistical model, zero crashes!
+</div>
+
+<section class="bs-widget" aria-label="Interactive Neal's Funnel Unroller">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Parameterization toggle">
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-param-centered" aria-pressed="true">Centered (Broken): θ<sub>1</sub> ∼ Normal(μ, τ)</button>
+      <button type="button" class="bs-btn" id="btn-param-noncentered" aria-pressed="false">Non-Centered (Repaired): θ<sub>1</sub> = μ + τ·z<sub>1</sub></button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Display options">
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:600;color:#374151;cursor:pointer;">
+        <input type="checkbox" id="chk-funnel-neck" checked="" style="accent-color:#D55E00;">
+        Highlight narrow neck (log τ &lt; −1.0)
+      </label>
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title" id="funnel-plot-title">Centered Geometry: (θ<sub>1</sub>, log τ)</span>
+        <span class="bs-panel-tag" id="funnel-plot-tag" style="color:#D55E00;font-weight:700;">67 Divergences in Neck</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-funnel" style="width:100%;height:340px;display:block;" aria-label="2D scatter plot of Neal's Funnel showing divergent transitions in the narrow neck vs smooth non-centered cloud"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Paired Diagnostic Comparison (Centered vs. Non-Centered)</span>
+        <span class="bs-panel-tag" id="funnel-bar-tag">Same Model · Different Geometry</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-funnel-bars" style="width:100%;height:340px;display:block;" aria-label="Paired bar comparison of estimated tau, R-hat, Bulk ESS, Tail ESS, and Divergences"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Estimated Group SD (τ)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="f-kpi-tau">1.490</span>
+      <span class="bs-kpi-sub" id="f-kpi-tau-sub">True unbiased: 0.815 (+83% bias!)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Split Rank-Norm R̂</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="f-kpi-rhat">1.109</span>
+      <span class="bs-kpi-sub" id="f-kpi-rhat-sub">Target: ≤ 1.01 (FAIL)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bulk ESS (Mean/Med)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="f-kpi-bess">56</span>
+      <span class="bs-kpi-sub" id="f-kpi-bess-sub">Target: ≥ 400 (FAIL)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Tail ESS (95% CrI)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="f-kpi-tess">392</span>
+      <span class="bs-kpi-sub" id="f-kpi-tess-sub">Target: ≥ 400 (FAIL)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Divergent Transitions</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="f-kpi-divs">67</span>
+      <span class="bs-kpi-sub" id="f-kpi-divs-sub">100% inside log(τ) &lt; −1.0</span>
+    </div>
+  </div>
+</section>
+<p><strong>What to notice when you toggle Centered ↔︎ Non-Centered:</strong></p>
+<ol type="1">
+<li>Under <strong>Centered (<code>Broken</code>)</strong>, all <code>67</code> vermilion divergent transitions (<code>#D55E00</code>) jam strictly inside the narrow funnel neck (<code>log(tau) &lt; -1.0</code>). Because HMC bounces out of the neck, the sample mean of <span class="math inline">\tau</span> inflates to <strong><code>1.490</code></strong> (nearly <strong>double</strong> the true value <strong><code>0.815</code></strong>!), falsely exaggerating between-hospital mortality variation.</li>
+<li>Click <strong>Non-Centered (<code>Repaired</code>)</strong>: the exact same statistical model unrolls into a smooth, isotropic Gaussian cloud in <span class="math inline">(z_1, \log\tau)</span> space. Divergences drop instantaneously from <code>67</code> to <strong><code>0</code></strong>, <span class="math inline">\widehat{R}</span> locks at <strong><code>1.000</code></strong>, Bulk ESS leaps from <code>56</code> to <strong><code>2,327</code></strong>, Tail ESS leaps to <strong><code>3,467</code></strong>, and the sampler explores all the way down to <span class="math inline">\log(\tau) \approx -2.5</span> to recover the unbiased <span class="math inline">\hat{\tau} = 0.815</span>.</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-healthy-vs.-broken-diagnostic-gallery" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-healthy-vs.-broken-diagnostic-gallery">Stage 2 — “Healthy vs.&nbsp;Broken” Diagnostic Gallery</h2>
+<span class="bs-stage-label">Stage 2 · Synchronized Diagnostic Dashboard · Trace, Trank &amp; ACF</span>
+<p>Squinting at four overlapping trace plots is notoriously unreliable: chains with identical means can hide variance mismatches, slow drift, or sluggish tail mixing. Switch between the four canonical MCMC regimes below to see how <strong>Trace Plots</strong>, <strong>Trank (Rank) Histograms</strong>, <strong>Autocorrelation Bars</strong>, and the <strong>Traffic-Light Strip</strong> work together to expose every failure mode.</p>
+<section class="bs-widget" aria-label="Healthy vs Broken MCMC Diagnostic Gallery">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Diagnostic scenario selector">
+      <button type="button" class="bs-btn" data-scenario="healthy" aria-pressed="true">1. Healthy</button>
+      <button type="button" class="bs-btn" data-scenario="low_ess" aria-pressed="false">2. Poor Mixing (Low ESS)</button>
+      <button type="button" class="bs-btn" data-scenario="drift" aria-pressed="false">3. Chain Drift (Bad R̂)</button>
+      <button type="button" class="bs-btn" data-scenario="bimodal" aria-pressed="false">4. Bimodal Split Chains</button>
+    </div>
+    <span class="bs-panel-tag" id="gal-caption" style="font-weight:600;color:#111827;">4 chains × 1,000 post-warmup draws</span>
+  </div>
+
+  <!-- Traffic-Light Diagnostic Strip -->
+  <div id="gal-traffic-strip" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.9rem;" aria-live="polite">
+    <span class="bs-badge" id="tl-rhat">R̂: 1.002 · PASS</span>
+    <span class="bs-badge" id="tl-bess">Bulk ESS: 2,162 · PASS</span>
+    <span class="bs-badge" id="tl-tess">Tail ESS: 3,225 · PASS</span>
+    <span class="bs-badge" id="tl-divs">Divergences: 0 · PASS</span>
+    <span class="bs-badge" id="tl-verdict" style="font-weight:700;">VERDICT: SAFE TO PUBLISH</span>
+  </div>
+
+  <div class="bs-panel-card" style="margin-bottom:0.85rem;">
+    <div class="bs-panel-head">
+      <span class="bs-panel-title">A. Multi-Chain Caterpillar Trace Plot (4 Chains)</span>
+      <span class="bs-panel-tag" id="gal-trace-note">Fuzzy stationary caterpillar · chains indistinguishable</span>
+    </div>
+    <div class="bs-canvas-frame">
+      <canvas id="canvas-trace" style="width:100%;height:200px;display:block;" aria-label="Multi-chain MCMC trace plot"></canvas>
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">B. Trank Plot (Overlaid Rank Histograms)</span>
+        <span class="bs-panel-tag" id="gal-trank-note">Uniform around dashed line = chains agree</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-trank" style="width:100%;height:210px;display:block;" aria-label="Overlaid rank histogram trank plot across 4 chains"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">C. Autocorrelation Function (ACF, Lags 1–25)</span>
+        <span class="bs-panel-tag" id="gal-acf-note">Fast drop to 0 = high ESS</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-acf" style="width:100%;height:210px;display:block;" aria-label="Autocorrelation bar plot across lags 1 to 25"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <p id="gal-takeaway" style="margin:0.8rem 0 0;font-size:0.88rem;color:#374151;">
+    <strong>Healthy Regime:</strong> All four chains explore the exact same distribution at every iteration. The rank histogram hugs the dashed uniform expectation (<code>50</code> draws/bin per chain across 20 bins), autocorrelation vanishes by lag 3, and both Bulk and Tail ESS exceed 2,000.
+  </p>
+</section>
+<p><strong>Why Trank Plots beat Trace Plots:</strong> In a dense trace plot of 4,000 draws, the top-drawn chain visually obscures the chains beneath it. A <strong>Trank (Trace Rank) Plot</strong> replaces every raw draw with its global rank across all chains (<span class="math inline">1 \dots 4{,}000</span>) and bins each chain’s ranks into a step histogram. If all chains truly sample the same posterior, every chain must have an <strong>equal, flat uniform share</strong> of low, middle, and high ranks. The instant one chain drifts, widens, or locks into a separate mode, its rank histogram spikes dramatically above the uniform dashed line!</p>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra-exact-definitions" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-exact-definitions">Stage 3 — Intuition-First Algebra &amp; Exact Definitions</h2>
+<span class="bs-stage-label">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
+<section id="split-rank-normalized-widehatr-vehtari-et-al.-2021" class="level3">
+<h3 class="anchored" data-anchor-id="split-rank-normalized-widehatr-vehtari-et-al.-2021">3.1 Split Rank-Normalized <span class="math inline">\widehat{R}</span> (Vehtari et al.&nbsp;2021)</h3>
+<p><em>One-sentence intuition:</em> Split every chain in half to catch within-chain drift, convert raw draws to normal rank-scores (both raw and folded around the median) so heavy tails and variance mismatches cannot hide, then compare between-chain spread <span class="math inline">B</span> against within-chain spread <span class="math inline">W</span>.</p>
+<p>Why did the classic Gelman–Rubin <span class="math inline">\widehat{R}</span> fail? Two chains centered at the exact same mean <span class="math inline">\mu = 0</span>—one with <span class="math inline">\text{SD} = 1</span> and one with <span class="math inline">\text{SD} = 4</span>—have <strong>zero between-chain mean difference</strong> (<span class="math inline">B \approx 0</span>), fooling classic <span class="math inline">\widehat{R}</span> into reporting <code>1.00</code>! Similarly, heavy-tailed posteriors with infinite variance (e.g., Cauchy) broke classic variance ratios.</p>
+<p>Vehtari et al.&nbsp;(2021) fixed both flaws in four steps across <span class="math inline">M</span> chains of length <span class="math inline">N</span>:</p>
+<ol type="1">
+<li><strong>Split each chain in half</strong> into <span class="math inline">2M</span> half-chains of length <span class="math inline">n = N/2</span> (catching non-stationary drift within a single chain).</li>
+<li><strong>Rank-normalize</strong> all <span class="math inline">S = 2Mn</span> draws using Blom’s normal-score transformation: <span class="math display">z_i \;=\; \Phi^{-1}\!\left(\frac{r_i - \tfrac{3}{8}}{S + \tfrac{1}{4}}\right)</span> where <span class="math inline">r_i</span> is the average rank of draw <span class="math inline">i</span> and <span class="math inline">\Phi^{-1}</span> is the standard Normal inverse CDF.</li>
+<li><strong>Compute between-chain variance <span class="math inline">B</span> and within-chain variance <span class="math inline">W</span></strong> on the <span class="math inline">2M</span> split rank-normalized chains: <span class="math display">B \;=\; \frac{n}{2M - 1}\sum_{m=1}^{2M}\bigl(\bar{z}_{\cdot m} - \bar{z}_{\cdot\cdot}\bigr)^2, \qquad W \;=\; \frac{1}{2M}\sum_{m=1}^{2M} s_m^2, \qquad \widehat{\text{var}}^+ \;=\; \frac{n-1}{n}W + \frac{1}{n}B</span> <span class="math display">\widehat{R}_{\text{bulk}} \;=\; \sqrt{\frac{\widehat{\text{var}}^+}{W}}</span></li>
+<li><strong>Fold around the median</strong> by transforming <span class="math inline">x_i \mapsto |x_i - \text{median}(x)|</span>, rank-normalize again to compute <span class="math inline">\widehat{R}_{\text{folded}}</span> (which turns a <em>variance</em> mismatch into a <em>location</em> mismatch!), and report: <span class="math display">\widehat{R} \;=\; \max\!\bigl(\widehat{R}_{\text{bulk}},\; \widehat{R}_{\text{folded}}\bigr)</span></li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Modern Threshold: <span class="math inline">\widehat{R} \le 1.01</span> (Not the Legacy <code>1.10</code> Rule!):</strong> Historical textbooks tolerated <span class="math inline">\widehat{R} &lt; 1.10</span>, but Vehtari et al.&nbsp;(2021) demonstrated that <span class="math inline">\widehat{R} = 1.08</span> can still mask severe chain non-stationarity, missing modes, and 50%+ bias in hierarchical variance estimates. Modern Bayesian workflows (Stan, ArviZ, <code>posterior</code>) enforce <strong><span class="math inline">\widehat{R} \le 1.01</span></strong> for every parameter before interpreting results.</p>
+</div>
+</div>
+</section>
+<section id="effective-sample-size-bulk-ess-vs.-tail-ess" class="level3">
+<h3 class="anchored" data-anchor-id="effective-sample-size-bulk-ess-vs.-tail-ess">3.2 Effective Sample Size: Bulk ESS vs.&nbsp;Tail ESS</h3>
+<p><em>One-sentence intuition:</em> Autocorrelated MCMC draws repeat nearby information—so <span class="math inline">4{,}000</span> sluggish draws might carry only the statistical precision of <span class="math inline">140</span> independent coin flips, especially in the extreme 5% tails that define your 95% credible interval.</p>
+<p>For <span class="math inline">S</span> total post-warmup draws with multi-chain lag-<span class="math inline">k</span> autocorrelation <span class="math inline">\rho_k</span>:</p>
+<p><span class="math display">\text{ESS} \;=\; \frac{S}{1 + 2\displaystyle\sum_{k=1}^{\infty} \rho_k}</span></p>
+<p>In practice, the sum is truncated using Geyer’s <strong>initial positive monotone sequence</strong> over consecutive pairs <span class="math inline">\hat{P}_m = \hat{\rho}_{2m} + \hat{\rho}_{2m+1}</span> until <span class="math inline">\hat{P}_m &lt; 0</span>, preventing noisy high-lag fluctuations from destabilizing <span class="math inline">\text{ESS}</span>.</p>
+<ul>
+<li><strong>Bulk ESS (<span class="math inline">\text{ESS}_{\text{bulk}}</span>):</strong> Computed on the rank-normalized draws <span class="math inline">z_i</span>. Measures simulation precision for the <strong>center</strong> of the posterior (mean, median).</li>
+<li><strong>Tail ESS (<span class="math inline">\text{ESS}_{\text{tail}}</span>):</strong> Minimum of ESS computed on the 5% and 95% tail indicators <span class="math inline">\mathbb{I}(x \le q_{0.05})</span> and <span class="math inline">\mathbb{I}(x \le q_{0.95})</span>. Measures simulation precision for the <strong>95% credible interval endpoints</strong>.</li>
+</ul>
+<p>A model can easily exhibit <strong><code>Bulk ESS = 2,000</code></strong> (rock-solid posterior mean) while simultaneously suffering <strong><code>Tail ESS = 140</code></strong> (jittery, unreliable 95% credible interval bounds) whenever chains explore the center smoothly but stick intermittently in the tails! Target <strong>both</strong> <span class="math inline">\text{ESS}_{\text{bulk}} \ge 400</span> and <span class="math inline">\text{ESS}_{\text{tail}} \ge 400</span> (<span class="math inline">\ge 100</span> per chain).</p>
+</section>
+<section id="divergent-transitions-e-bfmi-built-in-smoke-alarms" class="level3">
+<h3 class="anchored" data-anchor-id="divergent-transitions-e-bfmi-built-in-smoke-alarms">3.3 Divergent Transitions &amp; E-BFMI: Built-In Smoke Alarms</h3>
+<p><em>One-sentence intuition:</em> A divergent transition is not a software bug to silence—it is a priceless geometric smoke alarm telling you the exact coordinates where posterior curvature changes too abruptly for the leapfrog integrator.</p>
+<p>Hamiltonian Monte Carlo simulates a frictionless puck sliding over the potential energy surface <span class="math inline">U(q) = -\log p(q \mid D)</span> with kinetic energy <span class="math inline">K(p) = \tfrac{1}{2} p^\top M^{-1} p</span>. Exact Hamiltonian dynamics conserve total energy <span class="math inline">H(q, p) = U(q) + K(p)</span>. The numerical <strong>leapfrog integrator</strong> approximates this trajectory in discrete steps of size <span class="math inline">\epsilon</span>. When the local curvature (second derivative of <span class="math inline">-\log p</span>) spikes far above <span class="math inline">1/\epsilon^2</span>—as in Neal’s Funnel where curvature explodes as <span class="math inline">1/\tau^2</span> when <span class="math inline">\tau \to 0</span>—the discrete leapfrog approximation destabilizes and total energy <span class="math inline">H</span> shoots toward <span class="math inline">+\infty</span>.</p>
+<p>Stan/PyMC immediately flags this event as a <strong>divergent transition</strong> and records its coordinates. Rather than discarding the warning, plotting divergent draws in vermilion (<code>#D55E00</code>) pinpoints the exact region the sampler failed to explore!</p>
+<p>A companion energy diagnostic is the <strong>Energy Bayesian Fraction of Missing Information (E-BFMI)</strong>:</p>
+<p><span class="math display">\text{E-BFMI} \;=\; \frac{\sum_{t=2}^{N} (E_t - E_{t-1})^2}{\sum_{t=1}^{N} (E_t - \bar{E})^2}</span></p>
+<p>Values <strong><span class="math inline">\text{E-BFMI} &lt; 0.30</span></strong> indicate that momentum resampling cannot traverse the energy levels efficiently (often signaling heavy tails or a funnel neck).</p>
+</section>
+<section id="exact-centered-vs.-non-centered-reparameterization-proof" class="level3">
+<h3 class="anchored" data-anchor-id="exact-centered-vs.-non-centered-reparameterization-proof">3.4 Exact Centered vs.&nbsp;Non-Centered Reparameterization Proof</h3>
+<p><em>One-sentence intuition:</em> Writing <span class="math inline">\theta_j = \mu + \tau z_j</span> leaves the statistical model 100% mathematically identical, yet mathematically flattens the funnel into an isotropic sphere because the prior on <span class="math inline">z_j</span> no longer depends on <span class="math inline">\tau</span>.</p>
+<p>Consider a hierarchical model with <span class="math inline">J</span> clinical centers (<span class="math inline">j = 1, \dots, J</span>):</p>
+<p><strong>Centered Parameterization (CP):</strong> <span class="math display">\tau \sim p(\tau), \qquad \mu \sim p(\mu), \qquad \theta_j \mid \mu, \tau \sim \mathcal{N}(\mu, \tau^2)</span> The conditional density for each center is: <span class="math display">p(\theta_j \mid \mu, \tau) \;=\; \frac{1}{\sqrt{2\pi}\,\tau}\exp\!\left(-\frac{(\theta_j - \mu)^2}{2\tau^2}\right)</span> Notice the geometric trap: as <span class="math inline">\tau \to 0</span>, the cross-sectional width of <span class="math inline">\theta_j</span> shrinks exponentially with <span class="math inline">\log\tau</span>, causing the Hessian curvature <span class="math inline">\partial^2 (-\log p)/\partial \theta_j^2 = 1/\tau^2 \to \infty</span>! No single global step size <span class="math inline">\epsilon</span> can simultaneously navigate the wide mouth (<span class="math inline">\tau \approx 3</span>) and the needle-thin neck (<span class="math inline">\tau \approx 0.05</span>).</p>
+<p><strong>Non-Centered Parameterization (NCP):</strong> Define the deterministic affine map <span class="math inline">\theta_j = g(z_j; \mu, \tau) = \mu + \tau z_j</span> with independent standard normal latent variables <span class="math inline">z_j \sim \mathcal{N}(0, 1)</span>. By the <strong>Change-of-Variables Theorem</strong>, the induced density of <span class="math inline">\theta_j \mid \mu, \tau</span> is:</p>
+<p><span class="math display">p_{\text{NCP}}(\theta_j \mid \mu, \tau) \;=\; p_Z\!\left(\frac{\theta_j - \mu}{\tau}\right) \cdot \left|\frac{\partial z_j}{\partial \theta_j}\right| \;=\; \frac{1}{\sqrt{2\pi}}\exp\!\left(-\frac{(\theta_j - \mu)^2}{2\tau^2}\right) \cdot \frac{1}{\tau} \;=\; p_{\text{CP}}(\theta_j \mid \mu, \tau)</span></p>
+<p>The joint distribution <span class="math inline">p(\mu, \tau, \boldsymbol{\theta}, \mathbf{y})</span> is <strong>algebraically identical</strong>—yet in the sampler’s coordinate space <span class="math inline">(z_1, \dots, z_J, \log\tau)</span>, the prior factorizes cleanly as <span class="math inline">p(\mathbf{z}, \log\tau) = p(\log\tau)\prod_{j=1}^J \mathcal{N}(z_j \mid 0, 1)</span>, so <span class="math inline">z_j</span> and <span class="math inline">\log\tau</span> are <strong>geometrically decoupled</strong> with constant unit curvature everywhere!</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Advanced Fellow Rule — When Centered <em>Beats</em> Non-Centered:</strong> Non-centered is not universally superior! The choice depends on how strongly the <strong>likelihood</strong> pins <span class="math inline">\theta_j</span> relative to the prior <span class="math inline">\tau</span>: - <strong>Weak/moderate data per group</strong> (small <span class="math inline">n_j</span>, few events per hospital, e.g., 8-schools or rare adverse events): prior geometry dominates <span class="math inline">\implies</span> <strong>Non-Centered wins</strong> by eliminating the prior funnel. - <strong>Very large data per group</strong> (<span class="math inline">n_j \to \infty</span>, tight group likelihood <span class="math inline">\sigma_j \ll \tau</span>): the likelihood pins <span class="math inline">\theta_j \approx \bar{y}_j</span> tightly. Under Non-Centered, <span class="math inline">z_j = (\theta_j - \mu)/\tau</span> is forced to trace a narrow curved ridge (an <em>inverted</em> funnel!), whereas under <strong>Centered</strong>, <span class="math inline">\theta_j</span> is nearly independent of <span class="math inline">\tau</span> <span class="math inline">\implies</span> <strong>Centered wins</strong>! In rich multi-center studies with uneven hospital sizes, you can even mix both (Non-Centered for small hospitals, Centered for high-volume centers).</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+<section id="lab-4a-exact-split-rank-normalized-widehatr-bulktail-ess-automated-audit" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-exact-split-rank-normalized-widehatr-bulktail-ess-automated-audit">Lab 4A — Exact Split Rank-Normalized <span class="math inline">\widehat{R}</span>, Bulk/Tail ESS &amp; Automated Audit</h3>
+<p>Reproduce the complete Vehtari et al.&nbsp;(2021) diagnostic audit directly on <code>shared/data/bayes_m12_diagnostics_funnel.csv</code>, computing split rank-normalized <span class="math inline">\widehat{R}</span> (max of bulk and folded), Bulk ESS, Tail ESS, E-BFMI, and proving quantitatively how Centered Neal’s Funnel inflates <span class="math inline">\hat{\tau}</span> by <code>+83%</code>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exact Vehtari et al. (2021) Diagnostics on shared/data/bayes_m12_diagnostics_funnel.csv</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m12_diagnostics_funnel.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rank_norm <span class="ot">&lt;-</span> <span class="cf">function</span>(mat) {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># mat: n_draws x n_chains</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">length</span>(mat)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">rank</span>(<span class="fu">as.numeric</span>(mat), <span class="at">ties.method =</span> <span class="st">"average"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">matrix</span>(<span class="fu">qnorm</span>((r <span class="sc">-</span> <span class="fl">0.375</span>) <span class="sc">/</span> (S <span class="sc">+</span> <span class="fl">0.25</span>)), <span class="at">nrow =</span> <span class="fu">nrow</span>(mat), <span class="at">ncol =</span> <span class="fu">ncol</span>(mat))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>split_mat <span class="ot">&lt;-</span> <span class="cf">function</span>(mat) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">floor</span>(<span class="fu">nrow</span>(mat) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cbind</span>(mat[<span class="dv">1</span><span class="sc">:</span>h, , <span class="at">drop =</span> <span class="cn">FALSE</span>], mat[(h <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>(<span class="dv">2</span> <span class="sc">*</span> h), , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>rhat_basic <span class="ot">&lt;-</span> <span class="cf">function</span>(smat) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(smat); m <span class="ot">&lt;-</span> <span class="fu">ncol</span>(smat)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  cmeans <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(smat)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  B <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="fu">var</span>(cmeans)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  W <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">apply</span>(smat, <span class="dv">2</span>, var))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (W <span class="sc">&lt;</span> <span class="fl">1e-15</span>) <span class="fu">return</span>(<span class="fl">1.0</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>(((n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> n <span class="sc">*</span> W <span class="sc">+</span> B <span class="sc">/</span> n) <span class="sc">/</span> W)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>ess_basic <span class="ot">&lt;-</span> <span class="cf">function</span>(smat) {</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(smat); m <span class="ot">&lt;-</span> <span class="fu">ncol</span>(smat)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  cmeans <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(smat)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  B <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="fu">var</span>(cmeans)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  W <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">apply</span>(smat, <span class="dv">2</span>, var))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (W <span class="sc">&lt;</span> <span class="fl">1e-15</span>) <span class="fu">return</span>(m <span class="sc">*</span> n)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  var_plus <span class="ot">&lt;-</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> n <span class="sc">*</span> W <span class="sc">+</span> B <span class="sc">/</span> n</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  max_lag <span class="ot">&lt;-</span> <span class="fu">min</span>(n <span class="sc">-</span> <span class="dv">1</span>, <span class="dv">200</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  ac <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">0</span><span class="sc">:</span>max_lag, <span class="cf">function</span>(lag) {</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (lag <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="fl">1.0</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    acov <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>m, <span class="cf">function</span>(j) {</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>      x <span class="ot">&lt;-</span> smat[, j] <span class="sc">-</span> cmeans[j]</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sum</span>(x[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> lag)] <span class="sc">*</span> x[(lag <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n]) <span class="sc">/</span> n</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.0</span> <span class="sc">-</span> (W <span class="sc">-</span> acov) <span class="sc">/</span> var_plus</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Initial positive monotone sequence</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  pairs <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">0</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> (<span class="dv">2</span> <span class="sc">*</span> k <span class="sc">+</span> <span class="dv">2</span> <span class="sc">&lt;=</span> <span class="fu">length</span>(ac)) {</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    pk <span class="ot">&lt;-</span> ac[<span class="dv">2</span> <span class="sc">*</span> k <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">+</span> ac[<span class="dv">2</span> <span class="sc">*</span> k <span class="sc">+</span> <span class="dv">2</span>]</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (pk <span class="sc">&lt;</span> <span class="dv">0</span>) <span class="cf">break</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    pairs <span class="ot">&lt;-</span> <span class="fu">c</span>(pairs, pk)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> k <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(pairs) <span class="sc">&gt;</span> <span class="dv">1</span>) {</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(pairs)) pairs[i] <span class="ot">&lt;-</span> <span class="fu">min</span>(pairs[i], pairs[i <span class="sc">-</span> <span class="dv">1</span>])</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  tau_hat <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">1.0</span> <span class="sc">+</span> <span class="fl">2.0</span> <span class="sc">*</span> <span class="fu">sum</span>(pairs))</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">min</span>(m <span class="sc">*</span> n, (m <span class="sc">*</span> n) <span class="sc">/</span> tau_hat)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>audit_suite <span class="ot">&lt;-</span> <span class="cf">function</span>(sub) {</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  chains <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(sub<span class="sc">$</span>chain))</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  lt_mat <span class="ot">&lt;-</span> <span class="fu">sapply</span>(chains, <span class="cf">function</span>(c) sub<span class="sc">$</span>log_tau[sub<span class="sc">$</span>chain <span class="sc">==</span> c])</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  en_mat <span class="ot">&lt;-</span> <span class="fu">sapply</span>(chains, <span class="cf">function</span>(c) sub<span class="sc">$</span>energy[sub<span class="sc">$</span>chain <span class="sc">==</span> c])</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  z_bulk <span class="ot">&lt;-</span> <span class="fu">rank_norm</span>(lt_mat)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  z_fold <span class="ot">&lt;-</span> <span class="fu">rank_norm</span>(<span class="fu">abs</span>(lt_mat <span class="sc">-</span> <span class="fu">median</span>(lt_mat)))</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  rhat <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">rhat_basic</span>(<span class="fu">split_mat</span>(z_bulk)), <span class="fu">rhat_basic</span>(<span class="fu">split_mat</span>(z_fold)))</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  bess <span class="ot">&lt;-</span> <span class="fu">ess_basic</span>(<span class="fu">split_mat</span>(z_bulk))</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  q05 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(lt_mat, <span class="fl">0.05</span>); q95 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(lt_mat, <span class="fl">0.95</span>)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  tess <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fu">ess_basic</span>(<span class="fu">split_mat</span>(lt_mat <span class="sc">&lt;=</span> q05)), <span class="fu">ess_basic</span>(<span class="fu">split_mat</span>(lt_mat <span class="sc">&lt;=</span> q95)))</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  ebfmi <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">apply</span>(en_mat, <span class="dv">2</span>, <span class="cf">function</span>(e) <span class="fu">sum</span>(<span class="fu">diff</span>(e)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((e <span class="sc">-</span> <span class="fu">mean</span>(e))<span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  divs <span class="ot">&lt;-</span> <span class="fu">sum</span>(sub<span class="sc">$</span>divergent)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  flag <span class="ot">&lt;-</span> <span class="cf">if</span> (divs <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> rhat <span class="sc">&lt;=</span> <span class="fl">1.01</span> <span class="sc">&amp;&amp;</span> bess <span class="sc">&gt;=</span> <span class="dv">400</span> <span class="sc">&amp;&amp;</span> tess <span class="sc">&gt;=</span> <span class="dv">400</span> <span class="sc">&amp;&amp;</span> ebfmi <span class="sc">&gt;</span> <span class="fl">0.3</span>) <span class="st">"PASS"</span> <span class="cf">else</span> <span class="st">"RED FLAG"</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">suite =</span> sub<span class="sc">$</span>suite[<span class="dv">1</span>], <span class="at">mean_tau =</span> <span class="fu">round</span>(<span class="fu">mean</span>(sub<span class="sc">$</span>tau), <span class="dv">3</span>),</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">rhat =</span> <span class="fu">round</span>(rhat, <span class="dv">4</span>), <span class="at">bulk_ess =</span> <span class="fu">round</span>(bess), <span class="at">tail_ess =</span> <span class="fu">round</span>(tess),</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">divergences =</span> divs, <span class="at">e_bfmi =</span> <span class="fu">round</span>(ebfmi, <span class="dv">2</span>), <span class="at">status =</span> flag</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>report <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(df, df<span class="sc">$</span>suite), audit_suite))</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(report, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm, rankdata</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m12_diagnostics_funnel.csv"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rank_norm(mat):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># mat shape: (n_chains, n_draws)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> rankdata(mat.ravel(), method<span class="op">=</span><span class="st">"average"</span>).reshape(mat.shape)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> norm.ppf((r <span class="op">-</span> <span class="fl">0.375</span>) <span class="op">/</span> (mat.size <span class="op">+</span> <span class="fl">0.25</span>))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> split_chains(mat):</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> mat.shape[<span class="dv">1</span>] <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.vstack([mat[:, :h], mat[:, h:<span class="dv">2</span><span class="op">*</span>h]])</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rhat_basic(smat):</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    m, n <span class="op">=</span> smat.shape</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    cmeans <span class="op">=</span> smat.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    B <span class="op">=</span> n <span class="op">*</span> np.var(cmeans, ddof<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> np.mean(np.var(smat, axis<span class="op">=</span><span class="dv">1</span>, ddof<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> W <span class="op">&lt;</span> <span class="fl">1e-15</span>:</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">1.0</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.sqrt(((n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> n <span class="op">*</span> W <span class="op">+</span> B <span class="op">/</span> n) <span class="op">/</span> W))</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ess_basic(smat):</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    m, n <span class="op">=</span> smat.shape</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    cmeans <span class="op">=</span> smat.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    B <span class="op">=</span> n <span class="op">*</span> np.var(cmeans, ddof<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> np.mean(np.var(smat, axis<span class="op">=</span><span class="dv">1</span>, ddof<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> W <span class="op">&lt;</span> <span class="fl">1e-15</span>:</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">float</span>(m <span class="op">*</span> n)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    var_plus <span class="op">=</span> (n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> n <span class="op">*</span> W <span class="op">+</span> B <span class="op">/</span> n</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    centered <span class="op">=</span> smat <span class="op">-</span> cmeans[:, <span class="va">None</span>]</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    max_lag <span class="op">=</span> <span class="bu">min</span>(n <span class="op">-</span> <span class="dv">1</span>, <span class="dv">200</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    ac <span class="op">=</span> [<span class="fl">1.0</span>]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> lag <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_lag <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        acov <span class="op">=</span> np.mean(np.<span class="bu">sum</span>(centered[:, :<span class="op">-</span>lag] <span class="op">*</span> centered[:, lag:], axis<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> n)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        ac.append(<span class="fl">1.0</span> <span class="op">-</span> (W <span class="op">-</span> acov) <span class="op">/</span> var_plus)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> []</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="dv">2</span> <span class="op">*</span> k <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="bu">len</span>(ac):</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        pk <span class="op">=</span> ac[<span class="dv">2</span> <span class="op">*</span> k] <span class="op">+</span> ac[<span class="dv">2</span> <span class="op">*</span> k <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> pk <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        pairs.append(pk <span class="cf">if</span> <span class="kw">not</span> pairs <span class="cf">else</span> <span class="bu">min</span>(pk, pairs[<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        k <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    tau_hat <span class="op">=</span> <span class="bu">max</span>(<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">1.0</span> <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> <span class="bu">sum</span>(pairs))</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(<span class="bu">min</span>(m <span class="op">*</span> n, (m <span class="op">*</span> n) <span class="op">/</span> tau_hat))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> suite, sub <span class="kw">in</span> df.groupby(<span class="st">"suite"</span>, sort<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    lt <span class="op">=</span> np.vstack([sub.loc[sub.chain <span class="op">==</span> c, <span class="st">"log_tau"</span>].to_numpy() <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">5</span>)])</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    en <span class="op">=</span> np.vstack([sub.loc[sub.chain <span class="op">==</span> c, <span class="st">"energy"</span>].to_numpy() <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">5</span>)])</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    zb <span class="op">=</span> rank_norm(lt)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    zf <span class="op">=</span> rank_norm(np.<span class="bu">abs</span>(lt <span class="op">-</span> np.median(lt)))</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    rhat <span class="op">=</span> <span class="bu">max</span>(rhat_basic(split_chains(zb)), rhat_basic(split_chains(zf)))</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    bess <span class="op">=</span> ess_basic(split_chains(zb))</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    q05, q95 <span class="op">=</span> np.quantile(lt, [<span class="fl">0.05</span>, <span class="fl">0.95</span>])</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    tess <span class="op">=</span> <span class="bu">min</span>(ess_basic(split_chains((lt <span class="op">&lt;=</span> q05).astype(<span class="bu">float</span>))),</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>               ess_basic(split_chains((lt <span class="op">&lt;=</span> q95).astype(<span class="bu">float</span>))))</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    ebfmi <span class="op">=</span> np.mean([np.<span class="bu">sum</span>(np.diff(e)<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> np.<span class="bu">sum</span>((e <span class="op">-</span> e.mean())<span class="op">**</span><span class="dv">2</span>) <span class="cf">for</span> e <span class="kw">in</span> en])</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    divs <span class="op">=</span> <span class="bu">int</span>(sub[<span class="st">"divergent"</span>].<span class="bu">sum</span>())</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    status <span class="op">=</span> <span class="st">"PASS"</span> <span class="cf">if</span> (divs <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> rhat <span class="op">&lt;=</span> <span class="fl">1.01</span> <span class="kw">and</span> bess <span class="op">&gt;=</span> <span class="dv">400</span> <span class="kw">and</span> tess <span class="op">&gt;=</span> <span class="dv">400</span> <span class="kw">and</span> ebfmi <span class="op">&gt;</span> <span class="fl">0.3</span>) <span class="cf">else</span> <span class="st">"RED FLAG"</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    rows.append({</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>        <span class="st">"suite"</span>: suite, <span class="st">"mean_tau"</span>: <span class="bu">round</span>(sub[<span class="st">"tau"</span>].mean(), <span class="dv">3</span>),</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>        <span class="st">"rhat"</span>: <span class="bu">round</span>(rhat, <span class="dv">4</span>), <span class="st">"bulk_ess"</span>: <span class="bu">round</span>(bess), <span class="st">"tail_ess"</span>: <span class="bu">round</span>(tess),</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>        <span class="st">"divergences"</span>: divs, <span class="st">"e_bfmi"</span>: <span class="bu">round</span>(ebfmi, <span class="dv">2</span>), <span class="st">"status"</span>: status</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-ignoring-42-divergent-transitions-in-a-hospital-mortality-study" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-ignoring-42-divergent-transitions-in-a-hospital-mortality-study">Lab 4B — “Break It” Cell: Ignoring 42 Divergent Transitions in a Hospital Mortality Study</h3>
+<p>What happens if an analyst shrugs off <code>42</code> divergent transitions (<em>“42 out of 4,000 draws is barely 1%!”</em>) and publishes the Centered model’s between-hospital variation <span class="math inline">\tau</span>? Run the code or click the live browser audit button below to see how dropping or ignoring divergent neck trajectories systematically inflates hospital heterogeneity and distorts hospital-specific shrinkage!</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Ignoring divergences in a hierarchical hospital mortality study</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m12_diagnostics_funnel.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>cen <span class="ot">&lt;-</span> <span class="fu">subset</span>(df, suite <span class="sc">==</span> <span class="st">"centered_funnel"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>ncp <span class="ot">&lt;-</span> <span class="fu">subset</span>(df, suite <span class="sc">==</span> <span class="st">"noncentered_funnel"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Even if you naively "delete" the divergent rows, the bias gets WORSE!</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>cen_drop <span class="ot">&lt;-</span> <span class="fu">subset</span>(cen, divergent <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"BROKEN Centered (all draws, %d divs):    mean(tau) = %.3f  [95%% CrI: %.2f, %.2f]</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="fu">sum</span>(cen<span class="sc">$</span>divergent), <span class="fu">mean</span>(cen<span class="sc">$</span>tau), <span class="fu">quantile</span>(cen<span class="sc">$</span>tau, <span class="fl">0.025</span>), <span class="fu">quantile</span>(cen<span class="sc">$</span>tau, <span class="fl">0.975</span>)))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"WORSE  Centered (deleting div rows!):    mean(tau) = %.3f  [95%% CrI: %.2f, %.2f]</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mean</span>(cen_drop<span class="sc">$</span>tau), <span class="fu">quantile</span>(cen_drop<span class="sc">$</span>tau, <span class="fl">0.025</span>), <span class="fu">quantile</span>(cen_drop<span class="sc">$</span>tau, <span class="fl">0.975</span>)))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CLEAN  Non-Centered (0 divergences):     mean(tau) = %.3f  [95%% CrI: %.2f, %.2f]</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            <span class="fu">mean</span>(ncp<span class="sc">$</span>tau), <span class="fu">quantile</span>(ncp<span class="sc">$</span>tau, <span class="fl">0.025</span>), <span class="fu">quantile</span>(ncp<span class="sc">$</span>tau, <span class="fl">0.975</span>)))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Upward bias from ignoring funnel geometry: +%.1f%%</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">mean</span>(cen<span class="sc">$</span>tau) <span class="sc">-</span> <span class="fu">mean</span>(ncp<span class="sc">$</span>tau)) <span class="sc">/</span> <span class="fu">mean</span>(ncp<span class="sc">$</span>tau)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Ignoring divergences in a hierarchical hospital mortality study</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m12_diagnostics_funnel.csv"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>cen <span class="op">=</span> df[df[<span class="st">"suite"</span>] <span class="op">==</span> <span class="st">"centered_funnel"</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>ncp <span class="op">=</span> df[df[<span class="st">"suite"</span>] <span class="op">==</span> <span class="st">"noncentered_funnel"</span>]</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>cen_drop <span class="op">=</span> cen[cen[<span class="st">"divergent"</span>] <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, s <span class="kw">in</span> [</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    (<span class="ss">f"BROKEN Centered (all draws, </span><span class="sc">{</span><span class="bu">int</span>(cen.divergent.<span class="bu">sum</span>())<span class="sc">}</span><span class="ss"> divs)"</span>, cen[<span class="st">"tau"</span>]),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"WORSE  Centered (deleting div rows!)"</span>, cen_drop[<span class="st">"tau"</span>]),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"CLEAN  Non-Centered (0 divergences) "</span>, ncp[<span class="st">"tau"</span>]),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> np.quantile(s, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">: mean(tau) = </span><span class="sc">{</span>s<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">  [95% CrI: </span><span class="sc">{</span>lo<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>bias_pct <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> (cen[<span class="st">"tau"</span>].mean() <span class="op">-</span> ncp[<span class="st">"tau"</span>].mean()) <span class="op">/</span> ncp[<span class="st">"tau"</span>].mean()</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Upward bias from ignoring funnel geometry: +</span><span class="sc">{</span>bias_pct<span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Interactive Break-It Divergence Audit">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Audit — Ignoring vs. Deleting vs. Repairing Funnel Divergences:</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-m12-breakit">Run Live Funnel Bias Audit</button>
+  </div>
+  <pre id="m12-breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run Live Funnel Bias Audit" to compare Centered (ignoring divergences), Centered (naively deleting divergent rows), and Non-Centered (zero divergences).</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-complete-mcmc-sign-off-checklist-before-publishing-any-result" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-complete-mcmc-sign-off-checklist-before-publishing-any-result">Stage 5 — Complete MCMC Sign-Off Checklist (Before Publishing Any Result)</h2>
+<span class="bs-stage-label">Stage 5 · Mandatory Pre-Publication Sign-Off Gates</span>
+
+<div class="bs-checklist" aria-label="Complete MCMC sign-off checklist">
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>1. Divergences == 0 (Fix Geometry First!):</strong> Never publish a model with even a handful of divergent transitions—and never simply crank <code>adapt_delta = 0.999</code> as a Band-Aid. First inspect a pairs plot of <code>(θ<sub>j</sub>, log τ)</code> and switch to a <strong>Non-Centered parameterization</strong> (<code>θ<sub>j</sub> = μ + τ·z<sub>j</sub></code>) so the funnel disappears at the root.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>2. Split Rank-Normalized R̂ ≤ 1.01 for <em>Every</em> Parameter:</strong> Check not only the primary treatment effect, but also every hierarchical scale (τ), intercept (μ), and hospital-level random effect (θ<sub>j</sub>). Reject the obsolete <code>1.10</code> rule.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>3. Bulk ESS ≥ 400 AND Tail ESS ≥ 400 (≥ 100 per Chain):</strong> Verify that both the posterior center (Bulk ESS) and the 5th/95th tail quantiles (Tail ESS) have at least 400 effective draws across 4 chains before reporting 95% credible intervals.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>4. Uniform Overlapping Trank (Rank) Histograms:</strong> Visually confirm that all 4 chains produce flat, overlapping rank histograms around the uniform expectation—catching subtle drift, variance inflation, or sticky modes that trace plots obscure.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>5. E-BFMI &gt; 0.30 Across All Chains:</strong> Confirm that Hamiltonian momentum resampling explores the full energy distribution efficiently without stalling in heavy tails or narrow hierarchical necks.
+    </div>
+  </label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are reviewing a 12-center ICU sepsis mortality study submitted to a critical-care journal. The authors fit a Centered Bayesian hierarchical logistic regression (<code>θ<sub>j</sub> ∼ Normal(μ, τ)</code>) and write in their Statistical Methods &amp; Results:</p>
+  <blockquote class="bs-case-excerpt blockquote">
+    "We ran 4 MCMC chains of 1,000 post-warmup draws each in Stan. Convergence was acceptable across all parameters (maximum R̂ = 1.08, well below the standard 1.10 threshold). Although 56 divergent transitions occurred (1.4% of draws), visual inspection of trace plots showed stable mixing across chains, so the divergent iterations were excluded from final summaries. Between-hospital mortality variation was substantial (τ = 1.44 log-odds, 95% CrI: 0.72 to 2.38), indicating large unexplained quality gaps across participating ICUs."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Identify every fatal MCMC diagnostic error in this paragraph and explain why the authors' headline conclusion about "large unexplained quality gaps" is likely an artifact of sampler failure.</p>
+
+  <details class="bs-rebuttal">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; Non-Centered Reanalysis ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Fatal Error 1 — Outdated R̂ = 1.08 &amp; Missing ESS / Trank Diagnostics:</strong> Under Vehtari et al. (2021), <code>R̂ = 1.08</code> fails the modern <strong>R̂ ≤ 1.01</strong> standard and signals unresolved chain disagreement. Worse, the authors omit <code>Bulk ESS</code>, <code>Tail ESS</code>, <code>E-BFMI</code>, and <code>Trank</code> histograms—relying solely on visual squinting at overlapping trace plots.</p>
+      <p><strong>Fatal Error 2 — Ignoring &amp; Deleting 56 Divergent Transitions (Classic Neal's Funnel Bias):</strong> Excluding divergent rows is a statistical catastrophe: those 56 divergences are not random noise, they are concentrated strictly inside the narrow hierarchical funnel neck (<code>log(τ) &lt; −1.0</code>) where small between-hospital variance lives. Deleting them <em>removes the very evidence that hospitals may be similar</em>, biasing <code>τ</code> sharply upward!</p>
+      <p><strong>Non-Centered Reanalysis Outcome:</strong> Re-parameterizing the exact same statistical model as <code>θ<sub>j</sub> = μ + τ·z<sub>j</sub></code> with <code>z<sub>j</sub> ∼ Normal(0, 1)</code> eliminates all <code>56</code> divergences (<strong>0 divergences</strong>, <code>R̂ = 1.00</code>, <code>Bulk ESS &gt; 2,200</code>, <code>Tail ESS &gt; 2,500</code>, <code>E-BFMI = 0.90</code>). Once HMC freely explores the neck, the true between-hospital SD drops nearly in half from <strong><code>τ = 1.44</code></strong> down to <strong><code>τ = 0.78</code> (95% CrI: 0.14 to 1.68)</strong>—reversing the headline claim of extreme inter-ICU quality gaps and increasing partial pooling across smaller ICUs.</p>
+      <p style="margin-bottom:0;"><strong>Editorial Recommendation:</strong> <em>Major Revision Required. Re-fit using a Non-Centered parameterization (verify 0 divergences, split rank-normalized R̂ ≤ 1.01, Bulk/Tail ESS ≥ 400, E-BFMI &gt; 0.30, and uniform trank plots) before re-interpreting between-hospital variance.</em></p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Vehtari A, Gelman A, Simpson D, Carpenter B, Bürkner PC. Rank-normalization, folding, and localization: An improved <span class="math inline">\widehat{R}</span> for assessing convergence of MCMC. <em>Bayesian Analysis</em>. 2021;16(2):667–718.</li>
+<li>Betancourt M, Girolami M. Hamiltonian Monte Carlo for hierarchical models. In: Upadhyay SK, Singh U, Dey DK, Loganathan A, eds.&nbsp;<em>Current Trends in Bayesian Methodology with Applications</em>. CRC Press; 2015:79–101.</li>
+<li>Gelman A, Vehtari A, Simpson D, et al.&nbsp;Bayesian Workflow. <em>arXiv preprint arXiv:2011.01808</em>. 2020.</li>
+<li>Stan Development Team. <em>Stan User’s Guide: Diagnosing Biased Inference with Divergences &amp; Reparameterization</em>. Version 2.34; 2024.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track III · Module 12 Complete · Next: Track IV Hierarchy &amp; Decisions</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    blue: "#0072B2",
+    teal: "#009E73",
+    amber: "#E69F00",
+    sky: "#56B4E9",
+    vermilion: "#D55E00",
+    vermilionFill: "rgba(213, 94, 0, 0.12)",
+    tealFill: "rgba(0, 158, 115, 0.18)",
+    blueFill: "rgba(0, 114, 178, 0.14)",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827",
+    bg: "#FFFFFF"
+  };
+
+  const CHAIN_COLORS = [C.blue, C.teal, C.amber, C.sky];
+
+  /* Deterministic PRNG (Mulberry32) for zero-backend instant rendering */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function ar1(rng, n, mean, sd, phi) {
+    const out = new Float64Array(n);
+    let x = mean + randNormal(rng) * sd;
+    const innov = sd * Math.sqrt(Math.max(1e-9, 1 - phi * phi));
+    for (let i = 0; i < n; i++) {
+      x = mean + phi * (x - mean) + randNormal(rng) * innov;
+      out[i] = x;
+    }
+    return out;
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(220, Math.round(rect.width));
+    const h = Math.max(160, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* =========================================================================
+     STAGE 1 DATA & RENDERER: Neal's Funnel Unroller (Centered vs Non-Centered)
+     ========================================================================= */
+  const funnelState = {
+    mode: "centered", // "centered" | "noncentered"
+    showNeck: true,
+    centered: null,
+    noncentered: null,
+    stats: {
+      centered: { meanTau: 1.490, medTau: 1.235, rhat: 1.109, bulkEss: 56, tailEss: 392, divs: 67, ebfmi: 0.22, crLow: 0.45, crHigh: 3.12 },
+      noncentered: { meanTau: 0.815, medTau: 0.645, rhat: 1.000, bulkEss: 2327, tailEss: 3467, divs: 0, ebfmi: 0.90, crLow: 0.17, crHigh: 2.34 }
+    }
+  };
+
+  function buildFallbackFunnel() {
+    const rng = createRng(202612);
+    const cen = [];
+    const ncp = [];
+    // Generate 1,400 visual points per mode (matching exact CSV distribution)
+    for (let c = 0; c < 4; c++) {
+      const offset = (c - 1.5) * 0.22;
+      const ltC = ar1(rng, 350, 0.16 + offset, 0.62, 0.88);
+      const zC = ar1(rng, 350, 0.0, 1.0, 0.58);
+      const muC = ar1(rng, 350, 0.08, 0.28, 0.45);
+      for (let i = 0; i < 350; i++) {
+        let lt = ltC[i];
+        let div = 0;
+        if (lt < -1.0) {
+          if (rng() < 0.56) {
+            lt = -0.92 + Math.abs(lt + 1.0) * 0.85 + randNormal(rng) * 0.12;
+          } else {
+            lt = Math.max(-2.2, -1.03 - Math.abs(lt + 1.0) * 0.72);
+            div = 1;
+          }
+        }
+        lt = Math.min(1.45, lt);
+        const tau = Math.exp(lt);
+        const z1 = zC[i] * (div ? 0.68 : 1.0);
+        const th1 = muC[i] + tau * z1;
+        cen.push({ th1, z1, lt, tau, div });
+      }
+    }
+    for (let c = 0; c < 4; c++) {
+      const ltN = ar1(rng, 350, -0.44, 0.68, 0.28);
+      const zN = ar1(rng, 350, 0.0, 1.0, 0.18);
+      const muN = ar1(rng, 350, 0.08, 0.28, 0.22);
+      for (let i = 0; i < 350; i++) {
+        const lt = Math.max(-2.75, Math.min(1.35, ltN[i]));
+        const tau = Math.exp(lt);
+        const th1 = muN[i] + tau * zN[i];
+        ncp.push({ th1, z1: zN[i], lt, tau, div: 0 });
+      }
+    }
+    funnelState.centered = cen;
+    funnelState.noncentered = ncp;
+  }
+
+  function tryLoadCsv() {
+    if (typeof fetch !== "function" || window.location.protocol === "file:") return;
+    fetch("../../shared/data/bayes_m12_diagnostics_funnel.csv")
+      .then((res) => (res.ok ? res.text() : Promise.reject()))
+      .then((txt) => {
+        const lines = txt.trim().split(/\r?\n/);
+        if (lines.length < 100) return;
+        const cen = [];
+        const ncp = [];
+        let cenTauSum = 0, cenDivs = 0, cenN = 0;
+        let ncpTauSum = 0, ncpN = 0;
+        const cenTaus = [], cenDropTaus = [], ncpTaus = [];
+        for (let i = 1; i < lines.length; i++) {
+          const p = lines[i].split(",");
+          const suite = p[0];
+          const th1 = parseFloat(p[3]);
+          const z1 = parseFloat(p[4]);
+          const lt = parseFloat(p[6]);
+          const tau = parseFloat(p[7]);
+          const div = parseInt(p[8], 10);
+          if (suite === "centered_funnel") {
+            cenTauSum += tau; cenN++; cenTaus.push(tau);
+            if (div === 1) cenDivs++; else cenDropTaus.push(tau);
+            if (div === 1 || i % 3 === 0) cen.push({ th1, z1, lt, tau, div });
+          } else if (suite === "noncentered_funnel") {
+            ncpTauSum += tau; ncpN++; ncpTaus.push(tau);
+            if (i % 3 === 0) ncp.push({ th1, z1, lt, tau, div: 0 });
+          }
+        }
+        if (cenN > 0 && ncpN > 0) {
+          cenTaus.sort((a, b) => a - b);
+          cenDropTaus.sort((a, b) => a - b);
+          ncpTaus.sort((a, b) => a - b);
+          funnelState.centered = cen;
+          funnelState.noncentered = ncp;
+          funnelState.stats.centered.meanTau = cenTauSum / cenN;
+          funnelState.stats.centered.divs = cenDivs;
+          funnelState.stats.centered.crLow = cenTaus[Math.floor(0.025 * cenN)];
+          funnelState.stats.centered.crHigh = cenTaus[Math.floor(0.975 * cenN)];
+          funnelState.stats.centered.dropMean = cenDropTaus.reduce((a, b) => a + b, 0) / cenDropTaus.length;
+          funnelState.stats.centered.dropLow = cenDropTaus[Math.floor(0.025 * cenDropTaus.length)];
+          funnelState.stats.centered.dropHigh = cenDropTaus[Math.floor(0.975 * cenDropTaus.length)];
+          funnelState.stats.noncentered.meanTau = ncpTauSum / ncpN;
+          funnelState.stats.noncentered.crLow = ncpTaus[Math.floor(0.025 * ncpN)];
+          funnelState.stats.noncentered.crHigh = ncpTaus[Math.floor(0.975 * ncpN)];
+          renderFunnel();
+        }
+      })
+      .catch(() => { /* Keep deterministic fallback silently */ });
+  }
+
+  function renderFunnel() {
+    const canvas = document.getElementById("canvas-funnel");
+    const barCanvas = document.getElementById("canvas-funnel-bars");
+    if (!canvas || !barCanvas) return;
+
+    const { ctx, w, h } = setupCanvas(canvas);
+    const pad = { l: 48, r: 18, t: 20, b: 38 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const isCen = funnelState.mode === "centered";
+    const pts = isCen ? funnelState.centered : funnelState.noncentered;
+
+    const xMin = isCen ? -6.5 : -3.8;
+    const xMax = isCen ? 6.5 : 3.8;
+    const yMin = -2.8;
+    const yMax = 1.6;
+    const mapX = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+    const mapY = (y) => pad.t + ((yMax - y) / (yMax - yMin)) * ph;
+
+    ctx.clearRect(0, 0, w, h);
+
+    /* Neck danger zone shading (log(tau) < -1.0) */
+    if (funnelState.showNeck) {
+      const yNeck = mapY(-1.0);
+      ctx.fillStyle = isCen ? "rgba(213, 94, 0, 0.08)" : "rgba(0, 158, 115, 0.07)";
+      ctx.fillRect(pad.l, yNeck, pw, pad.t + ph - yNeck);
+      ctx.strokeStyle = isCen ? C.vermilion : C.teal;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yNeck);
+      ctx.lineTo(w - pad.r, yNeck);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = isCen ? C.vermilion : C.teal;
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(
+        isCen ? "Funnel Neck (log τ < -1.0): Divergences jammed here!" : "Deep Neck Explored Cleanly (0 divergences)",
+        w - pad.r - 6,
+        yNeck + 14
+      );
+    }
+
+    /* Theoretical funnel envelope (+/- 2 * exp(log_tau)) in Centered mode */
+    if (isCen) {
+      ctx.strokeStyle = "rgba(86, 180, 233, 0.65)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let k = 0; k <= 60; k++) {
+          const ly = yMin + (k / 60) * (yMax - yMin);
+          const x = 0.08 + sgn * 2.0 * Math.exp(ly);
+          const px = Math.max(pad.l, Math.min(w - pad.r, mapX(x)));
+          const py = mapY(ly);
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+
+    /* Grid & Axes */
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    /* Non-divergent draws first */
+    ctx.fillStyle = isCen ? "rgba(0, 114, 178, 0.30)" : "rgba(0, 158, 115, 0.34)";
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (p.div === 1) continue;
+      const xv = isCen ? p.th1 : p.z1;
+      if (xv < xMin || xv > xMax) continue;
+      ctx.beginPath();
+      ctx.arc(mapX(xv), mapY(p.lt), 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* Vermilion divergent transitions on top */
+    if (isCen) {
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (p.div !== 1) continue;
+        const px = mapX(p.th1);
+        const py = mapY(p.lt);
+        ctx.fillStyle = C.vermilion;
+        ctx.beginPath();
+        ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    /* Axis ticks & labels */
+    ctx.fillStyle = C.label;
+    ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    const xTicks = isCen ? [-6, -3, 0, 3, 6] : [-3, -1.5, 0, 1.5, 3];
+    for (const xt of xTicks) {
+      ctx.fillText(String(xt), mapX(xt), h - pad.b + 14);
+    }
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11px Inter, sans-serif";
+    ctx.fillText(isCen ? "Hospital Effect θ₁ (Centered)" : "Standardized Effect z₁ = (θ₁ − μ) / τ (Non-Centered)", pad.l + pw / 2, h - 8);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.label;
+    ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    for (const yt of [-2.5, -1.5, -0.5, 0.5, 1.5]) {
+      ctx.fillText(yt.toFixed(1), pad.l - 6, mapY(yt) + 3.5);
+    }
+    ctx.save();
+    ctx.translate(14, pad.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11px Inter, sans-serif";
+    ctx.fillText("log(τ)", 0, 0);
+    ctx.restore();
+
+    /* Paired Horizontal Comparison Bars */
+    renderFunnelBars(barCanvas);
+    updateFunnelKpis();
+  }
+
+  function renderFunnelBars(canvas) {
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const sc = funnelState.stats.centered;
+    const sn = funnelState.stats.noncentered;
+    const metrics = [
+      { label: "Est. Group SD τ", cen: sc.meanTau, ncp: sn.meanTau, max: 1.8, fmt: (v) => v.toFixed(3), note: "True ≈ 0.82" },
+      { label: "Split R-hat (≤1.01)", cen: sc.rhat, ncp: sn.rhat, max: 1.15, min: 0.98, fmt: (v) => v.toFixed(3), note: "Target ≤ 1.01" },
+      { label: "Bulk ESS (≥400)", cen: sc.bulkEss, ncp: sn.bulkEss, max: 3600, fmt: (v) => Math.round(v).toLocaleString(), note: "Higher = better" },
+      { label: "Tail ESS (≥400)", cen: sc.tailEss, ncp: sn.tailEss, max: 3600, fmt: (v) => Math.round(v).toLocaleString(), note: "95% CrI precision" },
+      { label: "Divergences (0)", cen: sc.divs, ncp: sn.divs, max: 75, fmt: (v) => String(Math.round(v)), note: "Must be 0" }
+    ];
+
+    const pad = { l: 16, r: 62, t: 30, b: 14 };
+    const rowH = (h - pad.t - pad.b) / metrics.length;
+    const barW = w - pad.l - pad.r;
+
+    /* Legend at top */
+    ctx.font = "600 10.5px Inter, sans-serif";
+    ctx.fillStyle = C.vermilion;
+    ctx.fillRect(pad.l, 10, 11, 11);
+    ctx.fillStyle = C.ink;
+    ctx.textAlign = "left";
+    ctx.fillText("Centered (Broken)", pad.l + 16, 19);
+
+    ctx.fillStyle = C.teal;
+    ctx.fillRect(pad.l + 138, 10, 11, 11);
+    ctx.fillStyle = C.ink;
+    ctx.fillText("Non-Centered (Repaired)", pad.l + 154, 19);
+
+    metrics.forEach((m, idx) => {
+      const y0 = pad.t + idx * rowH;
+      const minV = m.min || 0;
+      const fracC = Math.max(0.02, Math.min(1, (m.cen - minV) / (m.max - minV)));
+      const fracN = Math.max(0.02, Math.min(1, (m.ncp - minV) / (m.max - minV)));
+
+      /* Label */
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11px Inter, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(m.label, pad.l, y0 + 13);
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(m.note, w - 12, y0 + 13);
+
+      /* Centered bar */
+      const by1 = y0 + 19;
+      ctx.fillStyle = "#F3F4F6";
+      ctx.fillRect(pad.l, by1, barW, 11);
+      ctx.fillStyle = funnelState.mode === "centered" ? C.vermilion : "rgba(213, 94, 0, 0.45)";
+      ctx.fillRect(pad.l, by1, barW * fracC, 11);
+      ctx.fillStyle = C.vermilion;
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(m.fmt(m.cen), pad.l + barW + 6, by1 + 9);
+
+      /* Non-centered bar */
+      const by2 = y0 + 33;
+      ctx.fillStyle = "#F3F4F6";
+      ctx.fillRect(pad.l, by2, barW, 11);
+      ctx.fillStyle = funnelState.mode === "noncentered" ? C.teal : "rgba(0, 158, 115, 0.45)";
+      ctx.fillRect(pad.l, by2, barW * fracN, 11);
+      ctx.fillStyle = "#007A59";
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(m.fmt(m.ncp), pad.l + barW + 6, by2 + 9);
+    });
+  }
+
+  function updateFunnelKpis() {
+    const isCen = funnelState.mode === "centered";
+    const s = isCen ? funnelState.stats.centered : funnelState.stats.noncentered;
+    const cls = isCen ? "bs-kpi-value bs-kpi-value--alert" : "bs-kpi-value bs-kpi-value--teal";
+
+    document.getElementById("funnel-plot-title").innerHTML = isCen
+      ? "Centered Geometry: (&theta;<sub>1</sub>, log &tau;)"
+      : "Non-Centered Geometry: (z<sub>1</sub>, log &tau;)";
+    const tag = document.getElementById("funnel-plot-tag");
+    tag.textContent = isCen ? `${s.divs} Divergences in Neck` : "0 Divergences · Smooth Cloud";
+    tag.style.color = isCen ? C.vermilion : "#007A59";
+
+    const setKpi = (id, val, subId, subText) => {
+      const el = document.getElementById(id);
+      el.textContent = val;
+      el.className = cls;
+      document.getElementById(subId).textContent = subText;
+    };
+
+    const biasPct = Math.round(((funnelState.stats.centered.meanTau - funnelState.stats.noncentered.meanTau) / funnelState.stats.noncentered.meanTau) * 100);
+    setKpi("f-kpi-tau", s.meanTau.toFixed(3), "f-kpi-tau-sub", isCen ? `Biased +${biasPct}% upward!` : "Unbiased posterior mean");
+    setKpi("f-kpi-rhat", s.rhat.toFixed(3), "f-kpi-rhat-sub", isCen ? "Target: ≤ 1.01 (FAIL)" : "Target: ≤ 1.01 (PASS)");
+    setKpi("f-kpi-bess", Math.round(s.bulkEss).toLocaleString(), "f-kpi-bess-sub", isCen ? "Target: ≥ 400 (FAIL)" : "Target: ≥ 400 (PASS)");
+    setKpi("f-kpi-tess", Math.round(s.tailEss).toLocaleString(), "f-kpi-tess-sub", isCen ? "Target: ≥ 400 (FAIL)" : "Target: ≥ 400 (PASS)");
+    setKpi("f-kpi-divs", String(s.divs), "f-kpi-divs-sub", isCen ? "100% inside log(τ) < −1.0" : "Zero geometric failures");
+  }
+
+  /* =========================================================================
+     STAGE 2 DATA & RENDERER: Healthy vs. Broken Diagnostic Gallery
+     ========================================================================= */
+  const galleryScenarios = {};
+
+  function buildGalleryScenarios() {
+    const rng = createRng(202699);
+    const N = 400; // 400 draws per chain for fast crisp rendering (4 chains = 1,600 draws)
+
+    // 1. Healthy
+    const healthy = [];
+    for (let c = 0; c < 4; c++) healthy.push(ar1(rng, N, 0.0, 1.0, 0.22));
+    galleryScenarios.healthy = {
+      chains: healthy,
+      rhat: 1.002, bess: 2162, tess: 3225, divs: 0,
+      verdict: "SAFE TO PUBLISH", level: "pass",
+      traceNote: "Fuzzy stationary caterpillar · all 4 chains overlap",
+      trankNote: "Flat uniform bars around dashed expectation",
+      acfNote: "Drops to 0 by lag 3 → high ESS",
+      takeaway: "<strong>Healthy Regime:</strong> All four chains explore the exact same distribution at every iteration. The rank histogram hugs the dashed uniform expectation, autocorrelation vanishes by lag 3, and both Bulk and Tail ESS exceed 2,000."
+    };
+
+    // 2. Poor Mixing (Low ESS)
+    const lowEss = [];
+    for (let c = 0; c < 4; c++) lowEss.push(ar1(rng, N, 0.0, 1.0, 0.94));
+    galleryScenarios.low_ess = {
+      chains: lowEss,
+      rhat: 1.018, bess: 165, tess: 138, divs: 0,
+      verdict: "CAUTION · LOW ESS", level: "warn",
+      traceNote: "Slow meandering snakes · high serial correlation",
+      trankNote: "Lumpy uneven rank stacks across chains",
+      acfNote: "Autocorrelation stays > 0.40 past lag 15!",
+      takeaway: "<strong>Poor Mixing (Low ESS):</strong> Even though all four chains hover near the same center, slow random-walk autocorrelation (φ = 0.94) collapses Bulk ESS to 165 and Tail ESS to 138—making 95% credible intervals noisy and unreliable."
+    };
+
+    // 3. Chain Drift (Bad R-hat)
+    const drift = [];
+    for (let c = 0; c < 3; c++) drift.push(ar1(rng, N, 0.0, 0.92, 0.45));
+    const c4 = ar1(rng, N, 0.0, 1.65, 0.72);
+    for (let i = 0; i < N; i++) c4[i] += 1.05 * (i / N) - 0.25;
+    drift.push(c4);
+    galleryScenarios.drift = {
+      chains: drift,
+      rhat: 1.092, bess: 288, tess: 81, divs: 0,
+      verdict: "DO NOT PUBLISH · R̂ > 1.01", level: "fail",
+      traceNote: "Chain 4 (sky blue) drifts upward with wider variance",
+      trankNote: "Chain 4 dominates extreme right/left rank bins!",
+      acfNote: "Elevated lag autocorrelation from non-stationarity",
+      takeaway: "<strong>Chain Drift &amp; Variance Mismatch (R&#x0302; = 1.09):</strong> Chain 4 drifts upward with inflated spread. In the trace plot it can be easy to miss at a glance, but the Trank histogram screams immediately—and split folded rank-normalized R&#x0302; flags 1.092 (well above 1.01)."
+    };
+
+    // 4. Bimodal Split Chains
+    const bimodal = [
+      ar1(rng, N, -1.85, 0.48, 0.40),
+      ar1(rng, N, -1.80, 0.50, 0.42),
+      ar1(rng, N, +1.85, 0.48, 0.38),
+      ar1(rng, N, +1.82, 0.52, 0.40)
+    ];
+    galleryScenarios.bimodal = {
+      chains: bimodal,
+      rhat: 1.742, bess: 12, tess: 24, divs: 0,
+      verdict: "CRITICAL FAILURE · SPLIT MODES", level: "fail",
+      traceNote: "Chains 1–2 trapped at −1.8; Chains 3–4 trapped at +1.8",
+      trankNote: "Zero overlap: lower half vs. upper half ranks!",
+      acfNote: "Within-chain ACF looks fine, but pooled ACF = 0.95!",
+      takeaway: "<strong>Bimodal Split Chains (R&#x0302; = 1.74):</strong> Each chain looks calm in isolation, yet Chains 1–2 never cross to the mode occupied by Chains 3–4 (classic label-switching or unidentifiable mixture). Trank plots separate completely into left vs. right halves!"
+    };
+  }
+
+  let currentScenario = "healthy";
+
+  function computeAcf(chains, maxLag) {
+    // Pooled multi-chain autocorrelation
+    const all = [];
+    for (const ch of chains) for (let i = 0; i < ch.length; i++) all.push(ch[i]);
+    const grand = all.reduce((a, b) => a + b, 0) / all.length;
+    const totalVar = all.reduce((a, b) => a + (b - grand) ** 2, 0) / all.length;
+    const acf = [];
+    for (let lag = 1; lag <= maxLag; lag++) {
+      let sum = 0, cnt = 0;
+      for (const ch of chains) {
+        for (let t = 0; t < ch.length - lag; t++) {
+          sum += (ch[t] - grand) * (ch[t + lag] - grand);
+          cnt++;
+        }
+      }
+      acf.push(totalVar > 1e-12 ? (sum / cnt) / totalVar : 0);
+    }
+    return acf;
+  }
+
+  function styleBadge(el, level) {
+    if (level === "pass") {
+      el.style.background = "rgba(0, 158, 115, 0.12)";
+      el.style.borderColor = "rgba(0, 158, 115, 0.45)";
+      el.style.color = "#006B4E";
+    } else if (level === "warn") {
+      el.style.background = "rgba(230, 159, 0, 0.14)";
+      el.style.borderColor = "rgba(230, 159, 0, 0.55)";
+      el.style.color = "#8A5B00";
+    } else {
+      el.style.background = "rgba(213, 94, 0, 0.12)";
+      el.style.borderColor = "rgba(213, 94, 0, 0.50)";
+      el.style.color = "#A84700";
+    }
+  }
+
+  function renderGallery() {
+    const sc = galleryScenarios[currentScenario];
+    if (!sc) return;
+
+    /* Traffic-Light Strip */
+    const tlRhat = document.getElementById("tl-rhat");
+    const tlBess = document.getElementById("tl-bess");
+    const tlTess = document.getElementById("tl-tess");
+    const tlDivs = document.getElementById("tl-divs");
+    const tlVerdict = document.getElementById("tl-verdict");
+
+    const rLev = sc.rhat <= 1.01 ? "pass" : sc.rhat <= 1.05 ? "warn" : "fail";
+    const bLev = sc.bess >= 400 ? "pass" : sc.bess >= 150 ? "warn" : "fail";
+    const tLev = sc.tess >= 400 ? "pass" : sc.tess >= 150 ? "warn" : "fail";
+    const dLev = sc.divs === 0 ? "pass" : "fail";
+
+    tlRhat.textContent = `R̂: ${sc.rhat.toFixed(3)} · ${rLev.toUpperCase()}`;
+    tlBess.textContent = `Bulk ESS: ${sc.bess.toLocaleString()} · ${bLev.toUpperCase()}`;
+    tlTess.textContent = `Tail ESS: ${sc.tess.toLocaleString()} · ${tLev.toUpperCase()}`;
+    tlDivs.textContent = `Divergences: ${sc.divs} · ${dLev.toUpperCase()}`;
+    tlVerdict.textContent = `VERDICT: ${sc.verdict}`;
+
+    styleBadge(tlRhat, rLev);
+    styleBadge(tlBess, bLev);
+    styleBadge(tlTess, tLev);
+    styleBadge(tlDivs, dLev);
+    styleBadge(tlVerdict, sc.level);
+
+    document.getElementById("gal-trace-note").textContent = sc.traceNote;
+    document.getElementById("gal-trank-note").textContent = sc.trankNote;
+    document.getElementById("gal-acf-note").textContent = sc.acfNote;
+    document.getElementById("gal-takeaway").innerHTML = sc.takeaway;
+
+    /* A. Trace Plot */
+    const cTrace = document.getElementById("canvas-trace");
+    if (cTrace) {
+      const { ctx, w, h } = setupCanvas(cTrace);
+      const pad = { l: 42, r: 16, t: 14, b: 28 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      ctx.clearRect(0, 0, w, h);
+
+      let yMin = Infinity, yMax = -Infinity;
+      for (const ch of sc.chains) {
+        for (let i = 0; i < ch.length; i++) {
+          if (ch[i] < yMin) yMin = ch[i];
+          if (ch[i] > yMax) yMax = ch[i];
+        }
+      }
+      const margin = (yMax - yMin) * 0.12 || 0.5;
+      yMin -= margin; yMax += margin;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t);
+      ctx.lineTo(pad.l, h - pad.b);
+      ctx.lineTo(w - pad.r, h - pad.b);
+      ctx.stroke();
+
+      sc.chains.forEach((ch, cIdx) => {
+        ctx.strokeStyle = CHAIN_COLORS[cIdx];
+        ctx.globalAlpha = 0.78;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let i = 0; i < ch.length; i++) {
+          const x = pad.l + (i / (ch.length - 1)) * pw;
+          const y = pad.t + ((yMax - ch[i]) / (yMax - yMin)) * ph;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1.0;
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(yMax.toFixed(1), pad.l - 6, pad.t + 8);
+      ctx.fillText(((yMax + yMin) / 2).toFixed(1), pad.l - 6, pad.t + ph / 2 + 3);
+      ctx.fillText(yMin.toFixed(1), pad.l - 6, h - pad.b);
+      ctx.textAlign = "center";
+      ctx.fillText("Post-warmup Iteration (Chain 1–4)", pad.l + pw / 2, h - 7);
+    }
+
+    /* B. Trank (Rank) Histogram */
+    const cTrank = document.getElementById("canvas-trank");
+    if (cTrank) {
+      const { ctx, w, h } = setupCanvas(cTrank);
+      const pad = { l: 38, r: 14, t: 16, b: 30 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      ctx.clearRect(0, 0, w, h);
+
+      const nBins = 16;
+      const flat = [];
+      sc.chains.forEach((ch, cIdx) => {
+        for (let i = 0; i < ch.length; i++) flat.push({ v: ch[i], c: cIdx });
+      });
+      flat.sort((a, b) => a.v - b.v);
+      const S = flat.length;
+      const bins = Array.from({ length: 4 }, () => new Array(nBins).fill(0));
+      for (let i = 0; i < S; i++) {
+        const b = Math.min(nBins - 1, Math.floor((i / S) * nBins));
+        bins[flat[i].c][b]++;
+      }
+      const expected = (S / 4) / nBins;
+      let maxCnt = expected * 1.9;
+      for (let c = 0; c < 4; c++) for (let b = 0; b < nBins; b++) if (bins[c][b] > maxCnt) maxCnt = bins[c][b];
+      maxCnt *= 1.12;
+
+      /* Axes */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t);
+      ctx.lineTo(pad.l, h - pad.b);
+      ctx.lineTo(w - pad.r, h - pad.b);
+      ctx.stroke();
+
+      /* Uniform expectation dashed line */
+      const yExp = pad.t + (1 - expected / maxCnt) * ph;
+      ctx.strokeStyle = C.ink;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yExp);
+      ctx.lineTo(w - pad.r, yExp);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* Step histograms per chain */
+      const binW = pw / nBins;
+      bins.forEach((counts, cIdx) => {
+        ctx.strokeStyle = CHAIN_COLORS[cIdx];
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let b = 0; b < nBins; b++) {
+          const x0 = pad.l + b * binW;
+          const x1 = x0 + binW;
+          const y = pad.t + (1 - counts[b] / maxCnt) * ph;
+          if (b === 0) ctx.moveTo(x0, y); else ctx.lineTo(x0, y);
+          ctx.lineTo(x1, y);
+        }
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(String(Math.round(maxCnt)), pad.l - 5, pad.t + 8);
+      ctx.fillText("0", pad.l - 5, h - pad.b);
+      ctx.textAlign = "center";
+      ctx.fillText("Rank Bin (Lowest → Highest)", pad.l + pw / 2, h - 8);
+    }
+
+    /* C. Autocorrelation (ACF) Bar Plot */
+    const cAcf = document.getElementById("canvas-acf");
+    if (cAcf) {
+      const { ctx, w, h } = setupCanvas(cAcf);
+      const pad = { l: 38, r: 14, t: 16, b: 30 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      ctx.clearRect(0, 0, w, h);
+
+      const maxLag = 25;
+      const acf = computeAcf(sc.chains, maxLag);
+      const yZero = pad.t + ph * 0.85;
+      const mapY = (v) => yZero - v * (ph * 0.82);
+
+      /* Axes & zero line */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t);
+      ctx.lineTo(pad.l, h - pad.b);
+      ctx.moveTo(pad.l, yZero);
+      ctx.lineTo(w - pad.r, yZero);
+      ctx.stroke();
+
+      /* Bars */
+      const slot = pw / maxLag;
+      const bw = Math.max(4, slot * 0.65);
+      for (let i = 0; i < maxLag; i++) {
+        const v = acf[i];
+        const x = pad.l + i * slot + (slot - bw) / 2;
+        const y = mapY(v);
+        ctx.fillStyle = Math.abs(v) > 0.35 ? C.vermilion : Math.abs(v) > 0.15 ? C.amber : C.blue;
+        ctx.fillRect(x, Math.min(y, yZero), bw, Math.abs(y - yZero));
+      }
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("1.0", pad.l - 5, mapY(1.0) + 3);
+      ctx.fillText("0.5", pad.l - 5, mapY(0.5) + 3);
+      ctx.fillText("0.0", pad.l - 5, yZero + 3);
+      ctx.textAlign = "center";
+      ctx.fillText("Lag k (1 to 25)", pad.l + pw / 2, h - 8);
+    }
+  }
+
+  /* =========================================================================
+     WIRE CONTROLS & BREAK-IT BUTTON
+     ========================================================================= */
+  function init() {
+    buildFallbackFunnel();
+    buildGalleryScenarios();
+    renderFunnel();
+    renderGallery();
+    tryLoadCsv();
+
+    const btnCen = document.getElementById("btn-param-centered");
+    const btnNcp = document.getElementById("btn-param-noncentered");
+    const chkNeck = document.getElementById("chk-funnel-neck");
+
+    btnCen.addEventListener("click", () => {
+      funnelState.mode = "centered";
+      btnCen.setAttribute("aria-pressed", "true");
+      btnNcp.setAttribute("aria-pressed", "false");
+      renderFunnel();
+    });
+
+    btnNcp.addEventListener("click", () => {
+      funnelState.mode = "noncentered";
+      btnCen.setAttribute("aria-pressed", "false");
+      btnNcp.setAttribute("aria-pressed", "true");
+      renderFunnel();
+    });
+
+    chkNeck.addEventListener("change", () => {
+      funnelState.showNeck = chkNeck.checked;
+      renderFunnel();
+    });
+
+    document.querySelectorAll("[data-scenario]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentScenario = btn.getAttribute("data-scenario");
+        document.querySelectorAll("[data-scenario]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn))
+        );
+        renderGallery();
+      });
+    });
+
+    const btnBreak = document.getElementById("btn-run-m12-breakit");
+    const outBreak = document.getElementById("m12-breakit-output");
+    if (btnBreak && outBreak) {
+      btnBreak.addEventListener("click", () => {
+        const sc = funnelState.stats.centered;
+        const sn = funnelState.stats.noncentered;
+        const dropM = sc.dropMean || 1.512;
+        const dropL = sc.dropLow || 0.52;
+        const dropH = sc.dropHigh || 3.15;
+        const biasAll = ((sc.meanTau - sn.meanTau) / sn.meanTau * 100).toFixed(1);
+        const biasDrop = ((dropM - sn.meanTau) / sn.meanTau * 100).toFixed(1);
+        outBreak.textContent =
+          `[Seed 2026 · 8-Center Hierarchical Mortality Proxy · 4 chains x 1,000 draws]\n` +
+          `BROKEN Centered (ignoring ${sc.divs} divergences):  mean(tau) = ${sc.meanTau.toFixed(3)}  [95% CrI: ${sc.crLow.toFixed(2)}, ${sc.crHigh.toFixed(2)}]  (+${biasAll}% bias!)\n` +
+          `WORSE  Centered (deleting ${sc.divs} div rows!):   mean(tau) = ${dropM.toFixed(3)}  [95% CrI: ${dropL.toFixed(2)}, ${dropH.toFixed(2)}]  (+${biasDrop}% bias!)\n` +
+          `CLEAN  Non-Centered (0 divergences):      mean(tau) = ${sn.meanTau.toFixed(3)}  [95% CrI: ${sn.crLow.toFixed(2)}, ${sn.crHigh.toFixed(2)}]  (UNBIASED)\n\n` +
+          `Takeaway: Deleting divergent rows removes the few draws that reached the narrow neck (log tau < -1.0), making the upward bias EVEN WORSE. Always reparameterize!`;
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      renderFunnel();
+      renderGallery();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

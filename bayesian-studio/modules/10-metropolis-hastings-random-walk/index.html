@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 10: Metropolis–Hastings Random Walk · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II: Generative Regression</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III: Inside MCMC</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-live-animated-metropolis-particle-canvas" id="toc-stage-1-live-animated-metropolis-particle-canvas" class="nav-link active" data-scroll-target="#stage-1-live-animated-metropolis-particle-canvas">Stage 1 — Live Animated Metropolis Particle Canvas</a></li>
+  <li><a href="#stage-2-trace-plot-autocorrelation-side-by-side-trio" id="toc-stage-2-trace-plot-autocorrelation-side-by-side-trio" class="nav-link" data-scroll-target="#stage-2-trace-plot-autocorrelation-side-by-side-trio">Stage 2 — Trace Plot &amp; Autocorrelation Side-by-Side Trio</a></li>
+  <li><a href="#stage-3-intuition-first-algebra-exact-proofs" id="toc-stage-3-intuition-first-algebra-exact-proofs" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra-exact-proofs">Stage 3 — Intuition-First Algebra &amp; Exact Proofs</a>
+  <ul class="collapse">
+  <li><a href="#the-markov-property-metropolishastings-acceptance-rule" id="toc-the-markov-property-metropolishastings-acceptance-rule" class="nav-link" data-scroll-target="#the-markov-property-metropolishastings-acceptance-rule">3.1 The Markov Property &amp; Metropolis–Hastings Acceptance Rule</a></li>
+  <li><a href="#exact-proof-of-detailed-balance-reversibility" id="toc-exact-proof-of-detailed-balance-reversibility" class="nav-link" data-scroll-target="#exact-proof-of-detailed-balance-reversibility">3.2 Exact Proof of Detailed Balance (Reversibility)</a></li>
+  <li><a href="#why-random-walk-dies-in-correlated-valleys" id="toc-why-random-walk-dies-in-correlated-valleys" class="nav-link" data-scroll-target="#why-random-walk-dies-in-correlated-valleys">3.3 Why Random Walk Dies in Correlated Valleys</a></li>
+  <li><a href="#advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling" id="toc-advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling" class="nav-link" data-scroll-target="#advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling">3.4 Advanced Fellow Bridge: Asymmetric Proposals, Gibbs Sampling &amp; Optimal Scaling</a></li>
+  </ul></li>
+  <li><a href="#stage-4-dual-language-code-lab-webr-r-pyodide-python" id="toc-stage-4-dual-language-code-lab-webr-r-pyodide-python" class="nav-link" data-scroll-target="#stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth" id="toc-lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth" class="nav-link" data-scroll-target="#lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth">Lab 4A — From-Scratch Log-Space Metropolis–Hastings Sampler (Verified Against Analytical Truth)</a></li>
+  <li><a href="#lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps" id="toc-lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps" class="nav-link" data-scroll-target="#lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps">Lab 4B — “Break It” Cell: Trapped on One Peak of a Bimodal Posterior (5,000 Steps)</a></li>
+  </ul></li>
+  <li><a href="#stage-5-mixing-warmup-checklist" id="toc-stage-5-mixing-warmup-checklist" class="nav-link" data-scroll-target="#stage-5-mixing-warmup-checklist">Stage 5 — Mixing &amp; Warmup Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case" id="toc-stage-6-clinical-peer-review-mini-case" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 10: Metropolis–Hastings Random Walk</h1>
+<p class="subtitle lead">Animated Particles, Proposal Tuning &amp; Why Correlation Breaks Random Walks</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+  .m10-trio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  @media (max-width: 860px) {
+    .m10-trio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .m10-hero-canvas {
+    width: 100%;
+    height: 460px;
+    display: block;
+    background: #FFFFFF;
+  }
+  @media (max-width: 640px) {
+    .m10-hero-canvas {
+      height: 360px;
+    }
+  }
+  .m10-trio-canvas {
+    width: 100%;
+    height: 155px;
+    display: block;
+    background: #FFFFFF;
+  }
+  .m10-acf-canvas {
+    width: 100%;
+    height: 105px;
+    display: block;
+    background: #FFFFFF;
+  }
+  .m10-rebuttal-canvas {
+    width: 100%;
+    height: 210px;
+    display: block;
+    background: #FFFFFF;
+  }
+  .m10-step-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.55rem 0.85rem;
+    margin-top: 0.7rem;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #374151;
+  }
+  .m10-pill-acc {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.74rem;
+    background: rgba(230, 159, 0, 0.16);
+    color: #9A6700;
+    border: 1px solid rgba(230, 159, 0, 0.45);
+  }
+  .m10-pill-rej {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.74rem;
+    background: rgba(213, 94, 0, 0.12);
+    color: #B44B00;
+    border: 1px solid rgba(213, 94, 0, 0.4);
+  }
+  .m10-trio-metrics {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem;
+    margin-top: 0.45rem;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #374151;
+  }
+  .m10-zone-good { color: #007A59; font-weight: 700; }
+  .m10-zone-warn { color: #D55E00; font-weight: 700; }
+</style>
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track III · Module 10 · Inside MCMC</div>
+  <h1 class="bs-hero-title">Metropolis–Hastings Random Walk: Animated Particles &amp; Proposal Tuning</h1>
+  <p class="bs-hero-lead">
+    When a clinical model has dozens of parameters, grid approximation explodes exponentially. Markov Chain Monte Carlo (MCMC) solves this with a <strong>blindfolded hiker</strong> who explores the posterior landscape one local step at a time—visiting high-probability ridges frequently and low-probability valleys rarely, without ever needing the normalizing constant <em>p</em>(<em>D</em>).
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Target Contours (#56B4E9)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Accepted Proposal (#E69F00)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Current State &amp; Marginals (#0072B2 / #009E73)</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Rejected Proposal &amp; Alerts (#D55E00)</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Deterministic Seed-2026 Dataset (<code>bayes_m10_mh_walk.csv</code>):</strong> Pre-computed <code>1,500</code>-step Metropolis–Hastings random-walk chains starting from <code>(-2.5, 2.0)</code> under <strong>Too Small</strong> (<span class="math inline">\sigma_{\text{prop}} = 0.05</span>), <strong>Goldilocks</strong> (<span class="math inline">\sigma_{\text{prop}} = 1.65</span>), and <strong>Too Large</strong> (<span class="math inline">\sigma_{\text{prop}} = 8.0</span>) proposal scales, plus a <strong>Correlated Valley</strong> (<span class="math inline">\rho = 0.92</span>) chain, a trapped <strong>Twin Peaks</strong> chain, and exact 50% / 80% / 95% target contour rings are packaged in <a href="../../shared/data/bayes_m10_mh_walk.csv"><code>shared/data/bayes_m10_mh_walk.csv</code></a>.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-live-animated-metropolis-particle-canvas" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-live-animated-metropolis-particle-canvas">Stage 1 — Live Animated Metropolis Particle Canvas</h2>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · 60 fps Blindfolded Hiker</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (King Markov's Blindfolded Hiker):</strong> Imagine hiking on a foggy 2D mountain whose height is the posterior density <em>p</em>(θ<sub>1</sub>, θ<sub>2</sub> | <em>D</em>). At each tick, you toss a pebble to a nearby candidate spot θ*. If the candidate spot is <strong>uphill</strong> (higher density), you always step there. If it is <strong>downhill</strong>, you still step there with probability <em>p</em>(θ*) / <em>p</em>(θ<sub><em>t</em></sub>)—otherwise you stay put and count your current spot again. Over thousands of steps, your footprint histogram reconstructs the exact mountain!
+</div>
+
+<section class="bs-widget" aria-label="Live Animated Metropolis-Hastings Particle Canvas">
+  <div class="bs-toolbar">
+    <div class="bs-btn-group" role="group" aria-label="Simulation playback controls">
+      <button type="button" class="bs-btn bs-btn--primary" id="btn-mh-play" aria-pressed="false">▶ Play</button>
+      <button type="button" class="bs-btn" id="btn-mh-step">Step +1</button>
+      <button type="button" class="bs-btn" id="btn-mh-burst">+100 Steps</button>
+      <button type="button" class="bs-btn bs-btn--alert" id="btn-mh-reset">Reset</button>
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Target posterior shape">
+      <button type="button" class="bs-btn" data-target="round_bowl" aria-pressed="true">Round Bowl</button>
+      <button type="button" class="bs-btn" data-target="correlated_valley" aria-pressed="false">Correlated Valley (ρ=0.92)</button>
+      <button type="button" class="bs-btn" data-target="twin_peaks" aria-pressed="false">Twin Peaks</button>
+    </div>
+  </div>
+
+  <div class="bs-slider-strip" style="margin-bottom:0.75rem;">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="slider-sigma">Proposal Step Size (σ<sub>prop</sub>)</label>
+        <span class="bs-control-val" id="val-sigma">1.65</span>
+      </div>
+      <input type="range" id="slider-sigma" min="0.05" max="5.00" step="0.05" value="1.65">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="slider-speed">Animation Speed</label>
+        <span class="bs-control-val" id="val-speed">12 steps/s</span>
+      </div>
+      <input type="range" id="slider-speed" min="1" max="60" step="1" value="12">
+    </div>
+    <div class="bs-btn-group" role="group" aria-label="Step-size presets" style="align-self:flex-end;">
+      <button type="button" class="bs-preset-btn" data-sigma="0.05">Too Small (0.05)</button>
+      <button type="button" class="bs-preset-btn" data-sigma="1.65">Goldilocks (1.65)</button>
+      <button type="button" class="bs-preset-btn bs-preset-btn--alert" data-sigma="5.00">Too Large (5.0)</button>
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-mh-hero" class="m10-hero-canvas" aria-label="Animated 2D Metropolis-Hastings random walk with target contours, proposal arrows, fading trail, and marginal histograms"></canvas>
+  </div>
+
+  <div class="m10-step-strip" aria-live="polite" id="mh-step-readout">
+    <span>Ready at θ<sub>0</sub> = (−2.50, +2.00) · Press <strong>Play</strong> or <strong>Step +1</strong> to watch proposals in action.</span>
+    <span class="m10-pill-acc" style="opacity:0.6;">IDLE</span>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite" style="margin-top:0.75rem;">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Iterations (t)</span>
+      <span class="bs-kpi-value" id="kpi-iter">0</span>
+      <span class="bs-kpi-sub" id="kpi-iter-sub">Start: (−2.5, +2.0)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Acceptance Rate</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-acc">—</span>
+      <span class="bs-kpi-sub" id="kpi-acc-zone">Target zone: 23%–44%</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Lag-1 Autocorrelation</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-acf1">—</span>
+      <span class="bs-kpi-sub">Lower = faster forgetting</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Effective Sample Size (ESS)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-ess">—</span>
+      <span class="bs-kpi-sub" id="kpi-ess-ratio">Independent draw equivalent</span>
+    </div>
+  </div>
+</section>
+<p><strong>Three tactile experiments to try right now:</strong></p>
+<ol type="1">
+<li><strong>The Goldilocks Sweep (Round Bowl):</strong> Click <strong>Too Small (<code>0.05</code>)</strong> and press <strong>Play</strong>—the hiker accepts ~95%+ of steps yet barely crawls across the canvas (<code>Lag-1 r &gt; 0.99</code>, <code>ESS</code> tiny). Now switch to <strong>Too Large (<code>5.0</code>)</strong>—nearly every proposal lands in the barren outer cliff and flashes a vermilion <strong>X</strong>, freezing the hiker in place. Finally click <strong>Goldilocks (<code>1.65</code>)</strong> and watch the marginal histograms along the top and right edges snap rapidly onto the exact dashed target curves!</li>
+<li><strong>Canyon-Wall Slamming (<code>Correlated Valley, ρ = 0.92</code>):</strong> Switch to <strong>Correlated Valley</strong> at <span class="math inline">\sigma_{\text{prop}} = 1.65</span>. Because the isotropic proposal circle is much wider than the narrow diagonal ridge (<span class="math inline">\text{width} \propto \sqrt{1 - 0.92} \approx 0.28</span>), ~85% of proposals slam straight into the canyon walls and reject. Shrinking <span class="math inline">\sigma_{\text{prop}}</span> to <code>0.35</code> restores acceptance—but forces tiny <strong>zig-zagging</strong> shuffles along the ridge.</li>
+<li><strong>The Multimodal Trap (<code>Twin Peaks</code>):</strong> Switch to <strong>Twin Peaks</strong> with <span class="math inline">\sigma_{\text{prop}} = 0.65</span> and click <strong>+100 Steps</strong> five times. The hiker explores the lower-left peak beautifully and reports healthy acceptance (~50%)—while never once discovering the identical second peak at <code>(+2, +2)</code> across the low-density chasm!</li>
+</ol>
+<hr>
+</section>
+<section id="stage-2-trace-plot-autocorrelation-side-by-side-trio" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-trace-plot-autocorrelation-side-by-side-trio">Stage 2 — Trace Plot &amp; Autocorrelation Side-by-Side Trio</h2>
+<span class="bs-stage-label">Stage 2 · Visual Diagnosis · Read Mixing by Eye in 3 Seconds</span>
+<p>Before trusting any posterior mean or credible interval from MCMC, look at two diagnostic plots: the <strong>trace plot</strong> (<span class="math inline">\theta_1^{(t)}</span> vs.&nbsp;iteration <span class="math inline">t</span>) and the <strong>autocorrelation function</strong> (<span class="math inline">\text{ACF}(k)</span> for lags <span class="math inline">k = 1, \dots, 30</span>). Below are the exact seed-2026 <code>1,500</code>-step chains from <code>bayes_m10_mh_walk.csv</code> starting at <span class="math inline">\theta_0 = (-2.5, +2.0)</span> (shaded band = first <code>250</code> warmup/burn-in steps).</p>
+<section class="bs-widget" aria-label="Three-panel Trace Plot and ACF Comparison">
+  <div class="m10-trio-grid">
+    <!-- Panel 1: Too Small -->
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">1. Too Small (σ = 0.05)</span>
+        <span class="bs-panel-tag" style="color:#D55E00;">Snaky Caterpillar</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-trace-small" class="m10-trio-canvas" aria-label="Trace plot for too small step size showing slow snaky drift"></canvas>
+      </div>
+      <div class="bs-canvas-frame" style="margin-top:0.4rem;">
+        <canvas id="canvas-acf-small" class="m10-acf-canvas" aria-label="Autocorrelation bars for too small step size remaining near 1.0"></canvas>
+      </div>
+      <div class="m10-trio-metrics" id="metrics-small">
+        <span>Acc: <strong class="m10-zone-warn">94.5%</strong></span>
+        <span>r<sub>1</sub>: <strong>0.997</strong></span>
+        <span>ESS: <strong class="m10-zone-warn">10</strong></span>
+      </div>
+    </div>
+
+    <!-- Panel 2: Goldilocks -->
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">2. Just Right (σ = 1.65)</span>
+        <span class="bs-panel-tag" style="color:#007A59;">Fuzzy Hairy Caterpillar</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-trace-opt" class="m10-trio-canvas" aria-label="Trace plot for optimal step size showing rapid stationary mixing"></canvas>
+      </div>
+      <div class="bs-canvas-frame" style="margin-top:0.4rem;">
+        <canvas id="canvas-acf-opt" class="m10-acf-canvas" aria-label="Autocorrelation bars for optimal step size decaying quickly to zero"></canvas>
+      </div>
+      <div class="m10-trio-metrics" id="metrics-opt">
+        <span>Acc: <strong class="m10-zone-good">36.1%</strong></span>
+        <span>r<sub>1</sub>: <strong>0.780</strong></span>
+        <span>ESS: <strong class="m10-zone-good">177</strong></span>
+      </div>
+    </div>
+
+    <!-- Panel 3: Too Large -->
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">3. Too Large (σ = 8.0)</span>
+        <span class="bs-panel-tag" style="color:#D55E00;">Flat Horizontal Plateaus</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-trace-large" class="m10-trio-canvas" aria-label="Trace plot for too large step size showing long flat plateaus from rejections"></canvas>
+      </div>
+      <div class="bs-canvas-frame" style="margin-top:0.4rem;">
+        <canvas id="canvas-acf-large" class="m10-acf-canvas" aria-label="Autocorrelation bars for too large step size decaying very slowly"></canvas>
+      </div>
+      <div class="m10-trio-metrics" id="metrics-large">
+        <span>Acc: <strong class="m10-zone-warn">3.4%</strong></span>
+        <span>r<sub>1</sub>: <strong>0.957</strong></span>
+        <span>ESS: <strong class="m10-zone-warn">38</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+<p><strong>How to read the trio in three seconds:</strong></p>
+<ul>
+<li><strong>Too Small (<code>94.5%</code> acceptance):</strong> A high acceptance rate is <strong>not</strong> a sign of health! Because every step is minuscule, the chain takes hundreds of iterations just to finish burn-in and wanders like a slow snake. Its ACF stays glued near <code>1.0</code> even at lag 30, yielding only <strong><code>ESS ≈ 10</code></strong> out of 1,250 post-warmup draws—and a severely biased mean (<code>-1.47</code> vs.&nbsp;true <code>0.00</code>).</li>
+<li><strong>Just Right (<code>36.1%</code> acceptance):</strong> Burn-in completes within ~10 steps; afterward the trace oscillates briskly around <code>0.0</code> like a <strong>fuzzy hairy caterpillar</strong>. Autocorrelation drops rapidly toward zero, giving <strong>18× higher ESS</strong> (<code>177</code>) and recovering the exact target (<span class="math inline">\bar{\theta}_1 = +0.06</span>, <span class="math inline">\text{SD} = 0.99</span>).</li>
+<li><strong>Too Large (<code>3.4%</code> acceptance):</strong> Proposals jump wildly off the cliff into near-zero density, so the chain stays frozen on <strong>flat horizontal plateaus</strong> for 25–40 iterations at a stretch. Those repeated identical values create severe autocorrelation (<code>r_1 = 0.957</code>) and collapse <code>ESS</code> to <code>38</code>.</li>
+</ul>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra-exact-proofs" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-exact-proofs">Stage 3 — Intuition-First Algebra &amp; Exact Proofs</h2>
+<span class="bs-stage-label">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
+<section id="the-markov-property-metropolishastings-acceptance-rule" class="level3">
+<h3 class="anchored" data-anchor-id="the-markov-property-metropolishastings-acceptance-rule">3.1 The Markov Property &amp; Metropolis–Hastings Acceptance Rule</h3>
+<p><em>One-sentence intuition:</em> A Markov chain needs no memory of past steps—only the ratio of target heights at the proposed spot versus the current spot—which miraculously cancels out the impossible normalizing constant <span class="math inline">Z = p(D)</span>.</p>
+<p>Suppose our current position is <span class="math inline">\theta_t</span> and we draw a candidate <span class="math inline">\theta^* \sim q(\theta^* \mid \theta_t)</span> from a proposal density <span class="math inline">q</span>. The <strong>Metropolis–Hastings acceptance probability</strong> is:</p>
+<p><span class="math display">\alpha(\theta_t \to \theta^*) \;=\; \min\!\left(1,\; \frac{p(\theta^* \mid D)\, q(\theta_t \mid \theta^*)}{p(\theta_t \mid D)\, q(\theta^* \mid \theta_t)}\right)</span></p>
+<p>Because Bayes’ rule gives <span class="math inline">p(\theta \mid D) = \dfrac{p(D \mid \theta)\, p(\theta)}{Z}</span> where <span class="math inline">Z = \int p(D \mid \theta)\, p(\theta)\, d\theta</span> does <strong>not</strong> depend on <span class="math inline">\theta</span>, the denominator <span class="math inline">Z</span> cancels identically in the ratio:</p>
+<p><span class="math display">\frac{p(\theta^* \mid D)}{p(\theta_t \mid D)} \;=\; \frac{p(D \mid \theta^*)\, p(\theta^*) / \cancel{Z}}{p(D \mid \theta_t)\, p(\theta_t) / \cancel{Z}} \;=\; \frac{\tilde{p}(\theta^*)}{\tilde{p}(\theta_t)}</span></p>
+<p>When the proposal is <strong>symmetric</strong>—such as a Gaussian random walk <span class="math inline">q(\theta^* \mid \theta_t) = \mathcal{N}(\theta^* \mid \theta_t, \sigma_{\text{prop}}^2 I)</span>—we have <span class="math inline">q(\theta_t \mid \theta^*) = q(\theta^* \mid \theta_t)</span>, so the Hastings ratio cancels too, leaving the classic <strong>Metropolis</strong> rule.</p>
+<p><strong>Always compute in log-space:</strong> Multiplying hundreds of clinical patient likelihoods underflows IEEE-754 floating point to <code>0.0</code> (producing <code>0 / 0 = NaN</code>). Instead, draw <span class="math inline">u \sim \text{Uniform}(0, 1)</span> and accept if and only if:</p>
+<p><span class="math display">\log u \;&lt;\; \bigl[\log \tilde{p}(\theta^*) - \log \tilde{p}(\theta_t)\bigr] + \bigl[\log q(\theta_t \mid \theta^*) - \log q(\theta^* \mid \theta_t)\bigr]</span></p>
+<p>If accepted, set <span class="math inline">\theta_{t+1} = \theta^*</span>; if rejected, <strong>repeat the current state</strong> <span class="math inline">\theta_{t+1} = \theta_t</span> (never discard rejected iterations—repeating <span class="math inline">\theta_t</span> is what preserves the exact posterior weights!).</p>
+</section>
+<section id="exact-proof-of-detailed-balance-reversibility" class="level3">
+<h3 class="anchored" data-anchor-id="exact-proof-of-detailed-balance-reversibility">3.2 Exact Proof of Detailed Balance (Reversibility)</h3>
+<p><em>One-sentence intuition:</em> If the probability flow from state <span class="math inline">a</span> to state <span class="math inline">b</span> equals the reverse flow from <span class="math inline">b</span> to <span class="math inline">a</span> for every pair of states, then the distribution <span class="math inline">\pi(\theta) = p(\theta \mid D)</span> cannot change from one step to the next—it is the chain’s exact stationary distribution.</p>
+<p>Let <span class="math inline">T(a \to b)</span> be the transition kernel from state <span class="math inline">a</span> to state <span class="math inline">b \ne a</span>:</p>
+<p><span class="math display">T(a \to b) \;=\; q(b \mid a)\, \alpha(a \to b) \;=\; q(b \mid a)\, \min\!\left(1,\; \frac{\pi(b)\, q(a \mid b)}{\pi(a)\, q(b \mid a)}\right)</span></p>
+<p>Multiply both sides by <span class="math inline">\pi(a)</span> and bring <span class="math inline">\pi(a)\, q(b \mid a)</span> inside the <span class="math inline">\min(\cdot, \cdot)</span>:</p>
+<p><span class="math display">
+\begin{aligned}
+\pi(a)\, T(a \to b) &amp;= \pi(a)\, q(b \mid a)\, \min\!\left(1,\; \frac{\pi(b)\, q(a \mid b)}{\pi(a)\, q(b \mid a)}\right) \\[6pt]
+&amp;= \min\!\Bigl(\pi(a)\, q(b \mid a),\;\; \pi(b)\, q(a \mid b)\Bigr) \\[6pt]
+&amp;= \pi(b)\, q(a \mid b)\, \min\!\left(\frac{\pi(a)\, q(b \mid a)}{\pi(b)\, q(a \mid b)},\; 1\right) \\[6pt]
+&amp;= \pi(b)\, T(b \to a).
+\end{aligned}
+</span></p>
+<p>For <span class="math inline">a = b</span>, the identity <span class="math inline">\pi(a)\, T(a \to a) = \pi(a)\, T(a \to a)</span> holds trivially. Integrating detailed balance over all starting states <span class="math inline">a</span> proves <strong>stationarity</strong>:</p>
+<p><span class="math display">\int \pi(a)\, T(a \to b)\, da \;=\; \int \pi(b)\, T(b \to a)\, da \;=\; \pi(b) \underbrace{\int T(b \to a)\, da}_{=\,1} \;=\; \pi(b).</span></p>
+<p>Provided the chain is also <strong>irreducible</strong> (can reach any region of positive posterior mass) and <strong>aperiodic</strong> (guaranteed whenever rejection probability <span class="math inline">&gt; 0</span>), the Ergodic Theorem ensures that long-run empirical averages converge to exact posterior expectations.</p>
+</section>
+<section id="why-random-walk-dies-in-correlated-valleys" class="level3">
+<h3 class="anchored" data-anchor-id="why-random-walk-dies-in-correlated-valleys">3.3 Why Random Walk Dies in Correlated Valleys</h3>
+<p><em>One-sentence intuition:</em> In a narrow diagonal canyon (<span class="math inline">\rho = 0.92</span>–<span class="math inline">0.95</span>), an isotropic random-walk circle must shrink to fit the canyon’s narrowest width—forcing the hiker to take hundreds of tiny zig-zag steps to traverse its length.</p>
+<p>For a 2D Normal with correlation <span class="math inline">\rho = 0.95</span>, the eigenvalues of <span class="math inline">\Sigma = \begin{pmatrix} 1 &amp; \rho \\ \rho &amp; 1 \end{pmatrix}</span> are <span class="math inline">\lambda_{\max} = 1 + \rho = 1.95</span> along the <span class="math inline">45^\circ</span> ridge and <span class="math inline">\lambda_{\min} = 1 - \rho = 0.05</span> perpendicular to it. The aspect ratio of the ridge is:</p>
+<p><span class="math display">\frac{\sqrt{\lambda_{\max}}}{\sqrt{\lambda_{\min}}} \;=\; \sqrt{\frac{1 + \rho}{1 - \rho}} \;=\; \sqrt{\frac{1.95}{0.05}} \;\approx\; 6.24</span></p>
+<p>An isotropic proposal tuned to avoid slamming into the canyon walls (<span class="math inline">\sigma_{\text{prop}} \propto \sqrt{1 - \rho}</span>) diffuses along the long axis only by random walk (<span class="math inline">\text{distance} \propto \sqrt{t}</span>), requiring <span class="math inline">O\bigl((1 + \rho)/(1 - \rho)\bigr) \approx 40\times</span> more iterations per independent sample—and exponentially worse in higher dimensions! This geometric bottleneck is precisely what motivates <strong>Hamiltonian Monte Carlo (HMC)</strong> in Module 11.</p>
+</section>
+<section id="advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-fellow-bridge-asymmetric-proposals-gibbs-sampling-optimal-scaling">3.4 Advanced Fellow Bridge: Asymmetric Proposals, Gibbs Sampling &amp; Optimal Scaling</h3>
+<ul>
+<li><strong>Asymmetric Proposals &amp; the Hastings Ratio:</strong> When sampling a strictly positive clinical parameter (e.g., hazard rate <span class="math inline">\lambda &gt; 0</span> or variance <span class="math inline">\sigma^2 &gt; 0</span>), proposing on the multiplicative log-normal scale <span class="math inline">\log \theta^* \sim \mathcal{N}(\log \theta_t, \tau^2)</span> is <strong>asymmetric</strong> because <span class="math inline">q(\theta^* \mid \theta_t) = \dfrac{1}{\theta^*\, \tau\sqrt{2\pi}} \exp\!\left(-\dfrac{(\log \theta^* - \log \theta_t)^2}{2\tau^2}\right)</span>. The Hastings correction simplifies cleanly to the Jacobian ratio: <span class="math display">\frac{q(\theta_t \mid \theta^*)}{q(\theta^* \mid \theta_t)} \;=\; \frac{\theta^*}{\theta_t}.</span> Omitting this factor silently biases the posterior toward smaller values! Alternatively, transform to unconstrained space <span class="math inline">\phi = \log \theta \in \mathbb{R}</span>, include the Jacobian <span class="math inline">|\frac{d\theta}{d\phi}| = e^{\phi}</span> in <span class="math inline">\log \tilde{p}(\phi)</span>, and use a symmetric Gaussian proposal on <span class="math inline">\phi</span>.</li>
+<li><strong>Gibbs Sampling Intuition:</strong> Gibbs sampling is a special case of Metropolis–Hastings where each coordinate <span class="math inline">\theta_j</span> is proposed from its exact <strong>full conditional</strong> <span class="math inline">p(\theta_j \mid \theta_{-j}, D)</span>, which makes the MH acceptance ratio identically <code>1</code> (<code>100%</code> acceptance!). Yet because Gibbs only moves strictly parallel to the coordinate axes (horizontal then vertical), in a <span class="math inline">\rho = 0.95</span> diagonal valley it suffers the exact same narrow-ridge <strong>zig-zagging</strong> slowdown as random-walk Metropolis.</li>
+<li><strong>Roberts–Gelman–Gilks (<code>0.234</code>) Optimal Scaling Theorem:</strong> For a <span class="math inline">d</span>-dimensional smooth target with isotropic Gaussian random-walk proposals, Roberts, Gelman, and Gilks (1997) proved that maximizing sampling efficiency (minimizing asymptotic variance / maximizing ESS per step) occurs at: <span class="math display">\sigma_{\text{opt}} \;\approx\; \frac{2.38}{\sqrt{d}} \cdot \sigma_{\text{target}}</span> which yields an optimal acceptance rate of <strong><code>~44%</code></strong> in 1D (<span class="math inline">d = 1</span>), <strong><code>~35%</code></strong> in 2D (<span class="math inline">d = 2</span>), and converges to <strong><code>23.4%</code></strong> as <span class="math inline">d \to \infty</span>.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="stage-4-dual-language-code-lab-webr-r-pyodide-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-webr-r-pyodide-python">Stage 4 — Dual-Language Code Lab (<code>{webr-r}</code> | <code>{pyodide-python}</code>)</h2>
+<span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+<section id="lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4a-from-scratch-log-space-metropolishastings-sampler-verified-against-analytical-truth">Lab 4A — From-Scratch Log-Space Metropolis–Hastings Sampler (Verified Against Analytical Truth)</h3>
+<p>Suppose a clinical pilot study observes <strong><code>19 / 30</code> responses</strong> under a weakly informative <span class="math inline">\text{Beta}(2, 2)</span> prior. Analytically, the exact conjugate posterior is <span class="math inline">\text{Beta}(21, 13)</span> with exact mean <code>21 / 34 = 0.6176</code> and exact SD <code>0.0821</code>. Below is a clean <strong>25-line log-space Metropolis–Hastings sampler</strong> operating on the unconstrained logit scale <span class="math inline">\phi = \text{logit}(\theta)</span> (including the exact log-Jacobian <span class="math inline">\log \theta + \log(1 - \theta)</span> so symmetric Gaussian proposals require zero boundary reflections!), verified against the analytical truth and against <code>bayes_m10_mh_walk.csv</code>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Exact log-posterior on unconstrained logit scale phi = log(theta / (1 - theta))</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#    Clinical data: k = 19 responders / n = 30, Prior: Beta(2, 2) =&gt; Exact Beta(21, 13)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>log_post_logit <span class="ot">&lt;-</span> <span class="cf">function</span>(phi, <span class="at">k =</span> <span class="dv">19</span>, <span class="at">n =</span> <span class="dv">30</span>, <span class="at">a0 =</span> <span class="dv">2</span>, <span class="at">b0 =</span> <span class="dv">2</span>) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> <span class="fu">plogis</span>(phi)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Beta-Binomial log-kernel + log-Jacobian |d(theta)/d(phi)| = theta * (1 - theta)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  (k <span class="sc">+</span> a0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">log</span>(theta) <span class="sc">+</span> (n <span class="sc">-</span> k <span class="sc">+</span> b0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> theta) <span class="sc">+</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">log</span>(theta) <span class="sc">+</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> theta)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Clean 25-line from-scratch Metropolis-Hastings sampler in log-space</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>run_mh_logit <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n_iter =</span> <span class="dv">6000</span>, <span class="at">warmup =</span> <span class="dv">1000</span>, <span class="at">sigma_prop =</span> <span class="fl">0.85</span>, <span class="at">phi0 =</span> <span class="sc">-</span><span class="fl">2.0</span>) {</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  phi <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_iter)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  acc <span class="ot">&lt;-</span> <span class="fu">integer</span>(n_iter)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  curr <span class="ot">&lt;-</span> phi0</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  lp_curr <span class="ot">&lt;-</span> <span class="fu">log_post_logit</span>(curr)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_len</span>(n_iter)) {</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    prop <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>, <span class="at">mean =</span> curr, <span class="at">sd =</span> sigma_prop)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    lp_prop <span class="ot">&lt;-</span> <span class="fu">log_post_logit</span>(prop)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">log</span>(<span class="fu">runif</span>(<span class="dv">1</span>)) <span class="sc">&lt;</span> (lp_prop <span class="sc">-</span> lp_curr)) {</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      curr <span class="ot">&lt;-</span> prop</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      lp_curr <span class="ot">&lt;-</span> lp_prop</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>      acc[t] <span class="ot">&lt;-</span> <span class="dv">1</span>L</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    phi[t] <span class="ot">&lt;-</span> curr</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  post_theta <span class="ot">&lt;-</span> <span class="fu">plogis</span>(phi[(warmup <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n_iter])</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">theta =</span> post_theta, <span class="at">acc_rate =</span> <span class="fu">mean</span>(acc[(warmup <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n_iter]))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">run_mh_logit</span>()</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>exact_mean <span class="ot">&lt;-</span> <span class="dv">21</span> <span class="sc">/</span> <span class="dv">34</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>exact_sd   <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="dv">21</span> <span class="sc">*</span> <span class="dv">13</span>) <span class="sc">/</span> (<span class="dv">34</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="dv">35</span>))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"MH Acceptance Rate : %.1f%% (1D Goldilocks target ~44%%)</span><span class="sc">\n</span><span class="st">"</span>, <span class="dv">100</span> <span class="sc">*</span> fit<span class="sc">$</span>acc_rate))</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"MH Posterior Mean  : %.4f  (Exact analytical: %.4f)</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">mean</span>(fit<span class="sc">$</span>theta), exact_mean))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"MH Posterior SD    : %.4f  (Exact analytical: %.4f)</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">sd</span>(fit<span class="sc">$</span>theta), exact_sd))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"MH 95%% CrI         : [%.4f, %.4f]  (Exact: [%.4f, %.4f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>            <span class="fu">quantile</span>(fit<span class="sc">$</span>theta, <span class="fl">0.025</span>), <span class="fu">quantile</span>(fit<span class="sc">$</span>theta, <span class="fl">0.975</span>),</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            <span class="fu">qbeta</span>(<span class="fl">0.025</span>, <span class="dv">21</span>, <span class="dv">13</span>), <span class="fu">qbeta</span>(<span class="fl">0.975</span>, <span class="dv">21</span>, <span class="dv">13</span>)))</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Verify pre-computed 2D regimes from shared/data/bayes_m10_mh_walk.csv</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>mh_df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>chains <span class="ot">&lt;-</span> <span class="fu">subset</span>(mh_df, record_type <span class="sc">==</span> <span class="st">"chain"</span> <span class="sc">&amp;</span> target <span class="sc">==</span> <span class="st">"round_bowl"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (reg <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"too_small"</span>, <span class="st">"goldilocks"</span>, <span class="st">"too_large"</span>)) {</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> <span class="fu">subset</span>(chains, regime <span class="sc">==</span> reg)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  post <span class="ot">&lt;-</span> sub<span class="sc">$</span>theta1[sub<span class="sc">$</span>step <span class="sc">&gt;</span> <span class="dv">250</span>]</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"CSV %-10s | acc = %5.1f%% | lag1 = %+.3f | mean(t1) = %+.3f</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>              reg, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(sub<span class="sc">$</span>accepted), <span class="fu">acf</span>(post, <span class="at">lag.max =</span> <span class="dv">1</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>acf[<span class="dv">2</span>], <span class="fu">mean</span>(post)))</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Exact log-posterior on unconstrained logit scale phi = log(theta / (1 - theta))</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#    Clinical data: k = 19 responders / n = 30, Prior: Beta(2, 2) =&gt; Exact Beta(21, 13)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_post_logit(phi, k<span class="op">=</span><span class="dv">19</span>, n<span class="op">=</span><span class="dv">30</span>, a0<span class="op">=</span><span class="dv">2</span>, b0<span class="op">=</span><span class="dv">2</span>):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>phi))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Beta-Binomial log-kernel + log-Jacobian |d(theta)/d(phi)| = theta * (1 - theta)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        (k <span class="op">+</span> a0 <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> np.log(theta)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> (n <span class="op">-</span> k <span class="op">+</span> b0 <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> np.log(<span class="fl">1.0</span> <span class="op">-</span> theta)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> np.log(theta)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> np.log(<span class="fl">1.0</span> <span class="op">-</span> theta)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Clean 25-line from-scratch Metropolis-Hastings sampler in log-space</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_mh_logit(n_iter<span class="op">=</span><span class="dv">6000</span>, warmup<span class="op">=</span><span class="dv">1000</span>, sigma_prop<span class="op">=</span><span class="fl">0.85</span>, phi0<span class="op">=-</span><span class="fl">2.0</span>):</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    phi <span class="op">=</span> np.empty(n_iter)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    acc <span class="op">=</span> np.zeros(n_iter, dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    curr <span class="op">=</span> phi0</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    lp_curr <span class="op">=</span> log_post_logit(curr)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(n_iter):</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        prop <span class="op">=</span> curr <span class="op">+</span> rng.normal(<span class="fl">0.0</span>, sigma_prop)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        lp_prop <span class="op">=</span> log_post_logit(prop)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> np.log(rng.uniform()) <span class="op">&lt;</span> (lp_prop <span class="op">-</span> lp_curr):</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>            curr, lp_curr <span class="op">=</span> prop, lp_prop</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>            acc[t] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        phi[t] <span class="op">=</span> curr</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    post_theta <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>phi[warmup:]))</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> post_theta, acc[warmup:].mean()</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>theta_draws, acc_rate <span class="op">=</span> run_mh_logit()</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>exact_mean <span class="op">=</span> <span class="fl">21.0</span> <span class="op">/</span> <span class="fl">34.0</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>exact_sd <span class="op">=</span> np.sqrt((<span class="dv">21</span> <span class="op">*</span> <span class="dv">13</span>) <span class="op">/</span> (<span class="dv">34</span><span class="op">**</span><span class="dv">2</span> <span class="op">*</span> <span class="dv">35</span>))</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> np.quantile(theta_draws, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"MH Acceptance Rate : </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> acc_rate<span class="sc">:.1f}</span><span class="ss">% (1D Goldilocks target ~44%)"</span>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"MH Posterior Mean  : </span><span class="sc">{</span>theta_draws<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">  (Exact analytical: </span><span class="sc">{</span>exact_mean<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"MH Posterior SD    : </span><span class="sc">{</span>theta_draws<span class="sc">.</span>std(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">  (Exact analytical: </span><span class="sc">{</span>exact_sd<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"MH 95% CrI         : [</span><span class="sc">{</span>lo<span class="sc">:.4f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:.4f}</span><span class="ss">]"</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Verify pre-computed 2D regimes from shared/data/bayes_m10_mh_walk.csv</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>mh_df <span class="op">=</span> pd.read_csv(<span class="st">"shared/data/bayes_m10_mh_walk.csv"</span>)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>chains <span class="op">=</span> mh_df[(mh_df[<span class="st">"record_type"</span>] <span class="op">==</span> <span class="st">"chain"</span>) <span class="op">&amp;</span> (mh_df[<span class="st">"target"</span>] <span class="op">==</span> <span class="st">"round_bowl"</span>)]</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> reg <span class="kw">in</span> [<span class="st">"too_small"</span>, <span class="st">"goldilocks"</span>, <span class="st">"too_large"</span>]:</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> chains[chains[<span class="st">"regime"</span>] <span class="op">==</span> reg]</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    post <span class="op">=</span> sub[sub[<span class="st">"step"</span>] <span class="op">&gt;</span> <span class="dv">250</span>][<span class="st">"theta1"</span>].to_numpy()</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    lag1 <span class="op">=</span> np.corrcoef(post[:<span class="op">-</span><span class="dv">1</span>], post[<span class="dv">1</span>:])[<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"CSV </span><span class="sc">{</span>reg<span class="sc">:10s}</span><span class="ss"> | acc = </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> sub[<span class="st">'accepted'</span>]<span class="sc">.</span>mean()<span class="sc">:5.1f}</span><span class="ss">% | "</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"lag1 = </span><span class="sc">{</span>lag1<span class="sc">:+.3f}</span><span class="ss"> | mean(t1) = </span><span class="sc">{</span>post<span class="sc">.</span>mean()<span class="sc">:+.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps" class="level3">
+<h3 class="anchored" data-anchor-id="lab-4b-break-it-cell-trapped-on-one-peak-of-a-bimodal-posterior-5000-steps">Lab 4B — “Break It” Cell: Trapped on One Peak of a Bimodal Posterior (5,000 Steps)</h3>
+<p>What happens when a single Metropolis chain explores <strong>Twin Peaks</strong> (equal 50/50 modes at <code>(-2, -2)</code> and <code>(+2, +2)</code>, <span class="math inline">\sigma = 0.55</span>, true global mean <code>0.00</code>, true global SD <code>2.07</code>)? Run 5,000 steps below—the chain stays trapped on Peak A for all 5,000 iterations while reporting a <strong>falsely reassuring acceptance rate (~50%) and ESS (~450)</strong>!</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R (<code>{webr-r}</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python (<code>{pyodide-python}</code>)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Single-chain Metropolis on Twin Peaks (5,000 steps)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>log_twin_peaks <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, <span class="at">s =</span> <span class="fl">0.55</span>) {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  lp1 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> ((x <span class="sc">+</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (y <span class="sc">+</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> s<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  lp2 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> ((x <span class="sc">-</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (y <span class="sc">-</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> s<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">max</span>(lp1, lp2)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  m <span class="sc">+</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">exp</span>(lp1 <span class="sc">-</span> m) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">exp</span>(lp2 <span class="sc">-</span> m))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>n_steps <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>t1 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_steps); t2 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_steps); acc <span class="ot">&lt;-</span> <span class="fu">integer</span>(n_steps)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">2.0</span>; y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">2.0</span>; lp <span class="ot">&lt;-</span> <span class="fu">log_twin_peaks</span>(x, y)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n_steps)) {</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  px <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.65</span>); py <span class="ot">&lt;-</span> y <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.65</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  lp_p <span class="ot">&lt;-</span> <span class="fu">log_twin_peaks</span>(px, py)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">log</span>(<span class="fu">runif</span>(<span class="dv">1</span>)) <span class="sc">&lt;</span> (lp_p <span class="sc">-</span> lp)) { x <span class="ot">&lt;-</span> px; y <span class="ot">&lt;-</span> py; lp <span class="ot">&lt;-</span> lp_p; acc[i] <span class="ot">&lt;-</span> <span class="dv">1</span>L }</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  t1[i] <span class="ot">&lt;-</span> x; t2[i] <span class="ot">&lt;-</span> y</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>visits_peak_b <span class="ot">&lt;-</span> <span class="fu">sum</span>(t1 <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> t2 <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Acceptance rate   : %.1f%%  (looks healthy!)</span><span class="sc">\n</span><span class="st">"</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(acc)))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Visits to Peak B  : %d / %d  (0%% — completely missed!)</span><span class="sc">\n</span><span class="st">"</span>, visits_peak_b, n_steps))</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Estimated mean(t1): %+.3f  (TRUE global mean = 0.000!)</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">mean</span>(t1)))</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Estimated sd(t1)  : %.3f   (TRUE global SD   = 2.074!)</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">sd</span>(t1)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "BREAK IT": Single-chain Metropolis on Twin Peaks (5,000 steps)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_twin_peaks(x, y, s<span class="op">=</span><span class="fl">0.55</span>):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    lp1 <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> ((x <span class="op">+</span> <span class="fl">2.0</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> (y <span class="op">+</span> <span class="fl">2.0</span>) <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> (s <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    lp2 <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> ((x <span class="op">-</span> <span class="fl">2.0</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> (y <span class="op">-</span> <span class="fl">2.0</span>) <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> (s <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="bu">max</span>(lp1, lp2)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m <span class="op">+</span> np.log(<span class="fl">0.5</span> <span class="op">*</span> np.exp(lp1 <span class="op">-</span> m) <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> np.exp(lp2 <span class="op">-</span> m))</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>n_steps <span class="op">=</span> <span class="dv">5000</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>t1 <span class="op">=</span> np.empty(n_steps)<span class="op">;</span> t2 <span class="op">=</span> np.empty(n_steps)<span class="op">;</span> acc <span class="op">=</span> np.zeros(n_steps)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> <span class="op">-</span><span class="fl">2.0</span>, <span class="op">-</span><span class="fl">2.0</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>lp <span class="op">=</span> log_twin_peaks(x, y)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    px, py <span class="op">=</span> x <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.65</span>), y <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.65</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    lp_p <span class="op">=</span> log_twin_peaks(px, py)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> np.log(rng.uniform()) <span class="op">&lt;</span> (lp_p <span class="op">-</span> lp):</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        x, y, lp <span class="op">=</span> px, py, lp_p</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        acc[i] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    t1[i], t2[i] <span class="op">=</span> x, y</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>visits_b <span class="op">=</span> <span class="bu">int</span>(np.<span class="bu">sum</span>((t1 <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (t2 <span class="op">&gt;</span> <span class="dv">0</span>)))</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Acceptance rate   : </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> acc<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">%  (looks healthy!)"</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Visits to Peak B  : </span><span class="sc">{</span>visits_b<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span>n_steps<span class="sc">}</span><span class="ss">  (0% — completely missed!)"</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Estimated mean(t1): </span><span class="sc">{</span>t1<span class="sc">.</span>mean()<span class="sc">:+.3f}</span><span class="ss">  (TRUE global mean = 0.000!)"</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Estimated sd(t1)  : </span><span class="sc">{</span>t1<span class="sc">.</span>std(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss">   (TRUE global SD   = 2.074!)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="bs-widget" aria-label="Interactive Break-It Twin Peaks demonstration">
+  <div class="bs-toolbar" style="margin-bottom:0.65rem;">
+    <span style="font-size:0.84rem;font-weight:600;color:#111827;">Live Browser Check — Twin Peaks Single Chain (5,000 steps, σ<sub>prop</sub> = 0.65):</span>
+    <button type="button" class="bs-btn bs-btn--alert" id="btn-run-twin-breakit">Run 5,000-Step Twin Peaks Trap</button>
+  </div>
+  <pre id="twin-breakit-output" style="margin:0;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;font-family:var(--font-mono);font-size:0.8rem;color:#111827;white-space:pre-wrap;">Click "Run 5,000-Step Twin Peaks Trap" to watch a single chain report ~50% acceptance and ESS ~450 while missing 50% of the posterior distribution entirely.</pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="stage-5-mixing-warmup-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-mixing-warmup-checklist">Stage 5 — Mixing &amp; Warmup Checklist</h2>
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
+
+<div class="bs-checklist" aria-label="MCMC mixing and warmup verification checklist">
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>1. Always Discard Warmup / Burn-In Steps:</strong> Starting values (θ<sub>0</sub>) are arbitrary and often lie far in the posterior tails. Discard the initial adaptation/warmup phase (commonly the first 25%–50% of iterations) before computing means, credible intervals, or predictive checks.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>2. Tune Proposal Scale into the 25%–45% Goldilocks Zone:</strong> Never celebrate a 95%+ acceptance rate (timid tiny steps, sky-high autocorrelation) or tolerate &lt;5% acceptance (frozen plateaus). Aim for ~44% in 1D and ~23%–40% in multi-parameter random-walk models.
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>3. Launch Multiple Overdispersed Chains (Never Trust 1 Chain):</strong> A single chain trapped in one mode of a bimodal posterior can report clean trace plots, 50% acceptance, and high within-mode ESS. Always run ≥ 4 chains initialized from dispersed starting points and verify they converge to the same distribution (R̂ ≤ 1.01 in Module 12).
+    </div>
+  </label>
+
+  <label class="bs-check-item">
+    <input type="checkbox">
+    <div>
+      <strong>4. Compare Autocorrelation &amp; ESS Before Believing Raw Iteration Count <em>S</em>:</strong> Ten thousand heavily autocorrelated MCMC draws can carry less information than 20 independent draws. Always inspect lag-1 through lag-30 ACF and verify that <code>ESS</code> meets your target precision (<code>ESS ≥ 400</code> for bulk and tails) before reporting results.
+    </div>
+  </label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+
+<section class="bs-case-box" aria-label="Clinical peer-review mini-case">
+  <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>
+  <p style="margin-bottom:0.5rem;">You are reviewing a Bayesian pharmacokinetic–pharmacodynamic (PK/PD) dosing paper for a novel ICU antimicrobial submitted to a clinical pharmacology journal. The Methods and Results read:</p>
+  <blockquote class="bs-case-excerpt blockquote">
+    "Posterior inference for drug clearance (θ<sub>CL</sub>) and volume of distribution (θ<sub>V</sub>) was performed using a custom random-walk Metropolis sampler run for a single chain of 1,000 iterations. The proposal step size achieved an excellent 97% acceptance rate, confirming smooth convergence. All 1,000 draws were retained to compute the posterior mean clearance and 95% credible interval."
+  </blockquote>
+  <p style="margin-bottom:0;"><strong>Reviewer Task:</strong> Identify the four fatal MCMC flaws in this paragraph and explain why the reported 95% credible interval is almost certainly biased and artificially narrow.</p>
+
+  <details class="bs-rebuttal" id="details-rebuttal">
+    <summary>Reveal Expert Peer-Review Rebuttal &amp; Visual Evidence ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p><strong>Flaw 1 — Misinterpreting a 97% Acceptance Rate as "Convergence":</strong> In random-walk Metropolis, 97% acceptance is a red flag for an <em>ultra-tiny proposal step size</em> (σ<sub>prop</sub> ≪ σ<sub>target</sub>). Instead of exploring the posterior, the chain takes timid micro-steps with lag-1 autocorrelation &gt; 0.99, slashing effective sample size from 1,000 to roughly <code>ESS ≈ 5–15</code>.</p>
+      <p><strong>Flaw 2 — Zero Warmup / Burn-In Discarded:</strong> Retaining all 1,000 draws contaminates the posterior mean and credible interval with the arbitrary starting point θ<sub>0</sub>—especially catastrophic when a tiny step size takes hundreds of iterations just to reach the high-density region.</p>
+      <p><strong>Flaw 3 — Single Chain (Zero Convergence Verification):</strong> With only 1 chain, the authors cannot compute between-chain vs. within-chain variance (R̂) and cannot detect slow drift or multimodality (e.g., bimodal clearance phenotypes in renal impairment).</p>
+      <p><strong>Flaw 4 — Unchecked Autocorrelation &amp; Correlated PK Geometry:</strong> Clearance and volume of distribution are typically strongly correlated in PK/PD models; an untuned isotropic random walk zig-zags slowly along the ridge. Without reporting lag-<em>k</em> ACF or ESS, <code>S = 1,000</code> iterations is meaningless.</p>
+
+      <div class="bs-canvas-frame" style="margin:0.85rem 0;">
+        <canvas id="canvas-rebuttal" class="m10-rebuttal-canvas" aria-label="Visual rebuttal comparing the flawed 97% acceptance single chain against properly tuned multi-chain posterior"></canvas>
+      </div>
+
+      <p style="margin-bottom:0;"><strong>Recommended Revision for Authors:</strong> <em>"Re-run inference with 4 overdispersed chains (e.g., 4,000 iterations each, discarding the first 1,000–2,000 warmup iterations per chain), tune the proposal covariance (or use HMC/NUTS in Stan/PyMC) to target 25%–40% random-walk acceptance (or 80% HMC target acceptance), and report rank-normalized R̂ ≤ 1.01 alongside bulk and tail ESS ≥ 400 for all PK parameters."</em></p>
+    </div>
+  </details>
+</section>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Metropolis N, Rosenbluth AW, Rosenbluth MN, Teller AH, Teller E. Equation of state calculations by fast computing machines. <em>Journal of Chemical Physics</em>. 1953;21(6):1087–1092.</li>
+<li>Hastings WK. Monte Carlo sampling methods using Markov chains and their applications. <em>Biometrika</em>. 1970;57(1):97–109.</li>
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapter 9 (“Markov Chain Monte Carlo” — King Markov).</li>
+<li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013. Chapter 11 (“Basics of Markov Chain Simulation”).</li>
+<li>Roberts GO, Gelman A, Gilks WR. Weak convergence and optimal scaling of random walk Metropolis algorithms. <em>Annals of Applied Probability</em>. 1997;7(1):110–120.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../../index.html">← Back to Bayesian Studio Hub</a>
+  <span style="color:#6B7280;">Track III · Module 10 Complete · Next: Module 11 Hamiltonian Monte Carlo &amp; NUTS</span>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Locked Okabe-Ito Palette */
+  const C = {
+    prior: "#56B4E9",
+    priorFill: "rgba(86, 180, 233, 0.10)",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.24)",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    surface: "#F9FAFB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  /* Deterministic Mulberry32 PRNG + Box-Muller Normal */
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randNormal(rng) {
+    let u = 0, v = 0;
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function setupCanvas(canvas, minH) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(220, Math.round(rect.width));
+    const h = Math.max(minH || 100, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* ========================================================================
+     TARGET DENSITIES & EXACT MARGINALS ([-4, 4] x [-4, 4])
+     ======================================================================== */
+  const RHO = 0.92;
+  const TP_SIGMA = 0.55;
+
+  function logTarget(x, y, target) {
+    if (target === "round_bowl") {
+      return -0.5 * (x * x + y * y) - Math.log(2 * Math.PI);
+    } else if (target === "correlated_valley") {
+      const inv = 1.0 / (1.0 - RHO * RHO);
+      return -0.5 * inv * (x * x - 2 * RHO * x * y + y * y) - Math.log(2 * Math.PI * Math.sqrt(1 - RHO * RHO));
+    } else {
+      const s2 = TP_SIGMA * TP_SIGMA;
+      const c = -Math.log(2 * Math.PI * s2);
+      const lp1 = c - 0.5 * ((x + 2) * (x + 2) + (y + 2) * (y + 2)) / s2;
+      const lp2 = c - 0.5 * ((x - 2) * (x - 2) + (y - 2) * (y - 2)) / s2;
+      const m = Math.max(lp1, lp2);
+      return Math.log(0.5) + m + Math.log(Math.exp(lp1 - m) + Math.exp(lp2 - m));
+    }
+  }
+
+  function marginalPdf(x, target) {
+    if (target === "twin_peaks") {
+      const c = 1 / (TP_SIGMA * Math.sqrt(2 * Math.PI));
+      return 0.5 * c * (
+        Math.exp(-0.5 * Math.pow((x + 2) / TP_SIGMA, 2)) +
+        Math.exp(-0.5 * Math.pow((x - 2) / TP_SIGMA, 2))
+      );
+    }
+    return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+  }
+
+  function computeAcfAndEss(arr, maxLag) {
+    const n = arr.length;
+    if (n < 6) return { acf: [], lag1: NaN, ess: NaN };
+    let mean = 0;
+    for (let i = 0; i < n; i++) mean += arr[i];
+    mean /= n;
+    let v = 0;
+    for (let i = 0; i < n; i++) {
+      const d = arr[i] - mean;
+      v += d * d;
+    }
+    v /= n;
+    if (v < 1e-10) return { acf: new Array(Math.min(maxLag, n - 1)).fill(1), lag1: 1.0, ess: 1.0 };
+
+    const L = Math.min(maxLag, n - 1);
+    const acf = [];
+    for (let k = 1; k <= L; k++) {
+      let cov = 0;
+      for (let i = 0; i < n - k; i++) {
+        cov += (arr[i] - mean) * (arr[i + k] - mean);
+      }
+      acf.push(cov / (n * v));
+    }
+    let tau = 1.0;
+    for (let k = 0; k < acf.length - 1; k += 2) {
+      const pair = acf[k] + acf[k + 1];
+      if (pair <= 0) break;
+      tau += 2.0 * pair;
+    }
+    return { acf, lag1: acf[0], ess: n / Math.max(1.0, tau) };
+  }
+
+  /* ========================================================================
+     STAGE 1 — LIVE ANIMATED 2D METROPOLIS PARTICLE CANVAS (60 fps)
+     ======================================================================== */
+  const mhState = {
+    target: "round_bowl",
+    sigma: 1.65,
+    speed: 12,
+    playing: false,
+    rng: createRng(2026),
+    x: -2.5,
+    y: 2.0,
+    lp: 0,
+    samplesX: [],
+    samplesY: [],
+    trail: [],       // recent accepted/visited positions
+    lastProp: null,  // { fromX, fromY, toX, toY, accepted, alpha, lpCurr, lpProp, u }
+    acceptedCount: 0,
+    totalSteps: 0,
+    lastFrameTime: 0,
+    stepAccumulator: 0,
+    rafId: null
+  };
+
+  function getStartPoint(target) {
+    if (target === "twin_peaks") return { x: -2.0, y: -2.0 };
+    if (target === "correlated_valley") return { x: -2.2, y: -2.0 };
+    return { x: -2.5, y: 2.0 };
+  }
+
+  function resetMh() {
+    mhState.playing = false;
+    updatePlayBtn();
+    const s = getStartPoint(mhState.target);
+    mhState.rng = createRng(2026);
+    mhState.x = s.x;
+    mhState.y = s.y;
+    mhState.lp = logTarget(s.x, s.y, mhState.target);
+    mhState.samplesX = [s.x];
+    mhState.samplesY = [s.y];
+    mhState.trail = [{ x: s.x, y: s.y }];
+    mhState.lastProp = null;
+    mhState.acceptedCount = 0;
+    mhState.totalSteps = 0;
+    mhState.stepAccumulator = 0;
+    updateStage1Telemetry();
+    renderHeroCanvas();
+  }
+
+  function stepMhOnce() {
+    const fromX = mhState.x;
+    const fromY = mhState.y;
+    const lpCurr = mhState.lp;
+    const propX = fromX + randNormal(mhState.rng) * mhState.sigma;
+    const propY = fromY + randNormal(mhState.rng) * mhState.sigma;
+    const lpProp = logTarget(propX, propY, mhState.target);
+    const logRatio = lpProp - lpCurr;
+    const alpha = Math.min(1.0, Math.exp(Math.min(0, logRatio)));
+    const u = Math.max(1e-12, mhState.rng());
+    const accepted = Math.log(u) < logRatio;
+
+    if (accepted) {
+      mhState.x = propX;
+      mhState.y = propY;
+      mhState.lp = lpProp;
+      mhState.acceptedCount += 1;
+    }
+    mhState.totalSteps += 1;
+    mhState.samplesX.push(mhState.x);
+    mhState.samplesY.push(mhState.y);
+    mhState.trail.push({ x: mhState.x, y: mhState.y });
+    if (mhState.trail.length > 260) mhState.trail.shift();
+
+    mhState.lastProp = { fromX, fromY, toX: propX, toY: propY, accepted, alpha, lpCurr, lpProp, u };
+  }
+
+  function updatePlayBtn() {
+    const btn = document.getElementById("btn-mh-play");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", String(mhState.playing));
+    btn.innerHTML = mhState.playing ? "&#10074;&#10074; Pause" : "&#9654; Play";
+  }
+
+  function updateStage1Telemetry() {
+    const iterEl = document.getElementById("kpi-iter");
+    const iterSub = document.getElementById("kpi-iter-sub");
+    const accEl = document.getElementById("kpi-acc");
+    const accZone = document.getElementById("kpi-acc-zone");
+    const acfEl = document.getElementById("kpi-acf1");
+    const essEl = document.getElementById("kpi-ess");
+    const essRatio = document.getElementById("kpi-ess-ratio");
+    const stepBox = document.getElementById("mh-step-readout");
+
+    const t = mhState.totalSteps;
+    iterEl.textContent = t.toLocaleString();
+    const s = getStartPoint(mhState.target);
+    iterSub.textContent = "Current: (" + mhState.x.toFixed(2) + ", " + mhState.y.toFixed(2) + ")";
+
+    if (t === 0) {
+      accEl.textContent = "—";
+      accZone.textContent = "Target zone: 23%–44%";
+      acfEl.textContent = "—";
+      essEl.textContent = "—";
+      essRatio.textContent = "Independent draw equivalent";
+      stepBox.innerHTML =
+        "<span>Ready at &theta;<sub>0</sub> = (" + s.x.toFixed(2) + ", " + s.y.toFixed(2) + ") · Press <strong>Play</strong> or <strong>Step +1</strong> to watch proposals in action.</span>" +
+        '<span class="m10-pill-acc" style="opacity:0.6;">IDLE</span>';
+      return;
+    }
+
+    const accPct = (100 * mhState.acceptedCount) / t;
+    accEl.textContent = accPct.toFixed(1) + "%";
+    if (accPct >= 22 && accPct <= 48) {
+      accEl.className = "bs-kpi-value bs-kpi-value--teal";
+      accZone.textContent = "Goldilocks zone (23%–44%)";
+    } else if (accPct > 70) {
+      accEl.className = "bs-kpi-value bs-kpi-value--alert";
+      accZone.textContent = "Too high — tiny timid steps";
+    } else if (accPct < 15) {
+      accEl.className = "bs-kpi-value bs-kpi-value--alert";
+      accZone.textContent = "Too low — cliff rejections";
+    } else {
+      accEl.className = "bs-kpi-value bs-kpi-value--posterior";
+      accZone.textContent = "Target zone: 23%–44%";
+    }
+
+    if (t >= 12) {
+      const stats = computeAcfAndEss(mhState.samplesX, 50);
+      acfEl.textContent = stats.lag1.toFixed(3);
+      essEl.textContent = Math.round(stats.ess).toLocaleString();
+      const effPct = Math.min(100, (100 * stats.ess) / mhState.samplesX.length);
+      essRatio.textContent = effPct.toFixed(1) + "% sampling efficiency";
+    } else {
+      acfEl.textContent = "…";
+      essEl.textContent = "…";
+      essRatio.textContent = "Need ≥ 12 steps for ACF";
+    }
+
+    if (mhState.lastProp) {
+      const p = mhState.lastProp;
+      const badge = p.accepted
+        ? '<span class="m10-pill-acc">ACCEPTED (&alpha; = ' + p.alpha.toFixed(2) + ")</span>"
+        : '<span class="m10-pill-rej">REJECTED (&alpha; = ' + p.alpha.toFixed(2) + ")</span>";
+      stepBox.innerHTML =
+        "<span>Step " + t + ": &theta;* = (" + p.toX.toFixed(2) + ", " + p.toY.toFixed(2) + ") · " +
+        "&Delta;log p = " + (p.lpProp - p.lpCurr >= 0 ? "+" : "") + (p.lpProp - p.lpCurr).toFixed(2) +
+        " · u = " + p.u.toFixed(2) + "</span>" + badge;
+    }
+  }
+
+  function drawContourRings(ctx, toPx, toPy, target) {
+    const masses = [0.95, 0.80, 0.50];
+    const alphas = [0.06, 0.11, 0.17];
+    const strokeAlphas = [0.55, 0.72, 0.92];
+    const steps = 72;
+
+    if (target === "round_bowl") {
+      masses.forEach(function (m, idx) {
+        const r = Math.sqrt(-2 * Math.log(1 - m));
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const a = (2 * Math.PI * i) / steps;
+          const px = toPx(r * Math.cos(a));
+          const py = toPy(r * Math.sin(a));
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(86, 180, 233, " + alphas[idx] + ")";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0, 114, 178, " + strokeAlphas[idx] + ")";
+        ctx.lineWidth = idx === 2 ? 1.5 : 1.1;
+        ctx.setLineDash(idx === 0 ? [4, 3] : []);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+    } else if (target === "correlated_valley") {
+      const sMaj = Math.sqrt(1 + RHO);
+      const sMin = Math.sqrt(1 - RHO);
+      const invS2 = 1 / Math.sqrt(2);
+      masses.forEach(function (m, idx) {
+        const r = Math.sqrt(-2 * Math.log(1 - m));
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const a = (2 * Math.PI * i) / steps;
+          const u = r * sMaj * Math.cos(a);
+          const v = r * sMin * Math.sin(a);
+          const tx = invS2 * (u - v);
+          const ty = invS2 * (u + v);
+          const px = toPx(tx);
+          const py = toPy(ty);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(86, 180, 233, " + alphas[idx] + ")";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0, 114, 178, " + strokeAlphas[idx] + ")";
+        ctx.lineWidth = idx === 2 ? 1.5 : 1.1;
+        ctx.setLineDash(idx === 0 ? [4, 3] : []);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+    } else {
+      const centers = [[-2, -2], [2, 2]];
+      centers.forEach(function (c) {
+        masses.forEach(function (m, idx) {
+          const r = TP_SIGMA * Math.sqrt(-2 * Math.log(1 - m));
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const a = (2 * Math.PI * i) / steps;
+            const px = toPx(c[0] + r * Math.cos(a));
+            const py = toPy(c[1] + r * Math.sin(a));
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "rgba(86, 180, 233, " + alphas[idx] + ")";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(0, 114, 178, " + strokeAlphas[idx] + ")";
+          ctx.lineWidth = idx === 2 ? 1.5 : 1.1;
+          ctx.setLineDash(idx === 0 ? [4, 3] : []);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+      });
+    }
+  }
+
+  function renderHeroCanvas() {
+    const canvas = document.getElementById("canvas-mh-hero");
+    if (!canvas) return;
+    const { ctx, w, h } = setupCanvas(canvas, 340);
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    /* Layout: Main 2D square plot + Top marginal histogram + Right marginal histogram */
+    const margTopH = Math.min(72, Math.round(h * 0.17));
+    const margRightW = Math.min(82, Math.round(w * 0.15));
+    const padL = 42, padB = 34, padT = 12, padR = 14, gap = 10;
+
+    const plotW = Math.max(160, w - padL - margRightW - gap - padR);
+    const plotH = Math.max(160, h - padT - margTopH - gap - padB);
+    const plotX = padL;
+    const plotY = padT + margTopH + gap;
+
+    const lim = 4.0;
+    const toPx = (x) => plotX + ((x + lim) / (2 * lim)) * plotW;
+    const toPy = (y) => plotY + ((lim - y) / (2 * lim)) * plotH;
+
+    /* 1. Grid lines inside 2D box */
+    ctx.save();
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let v = -3; v <= 3; v++) {
+      const gx = toPx(v);
+      const gy = toPy(v);
+      ctx.beginPath();
+      ctx.moveTo(gx, plotY);
+      ctx.lineTo(gx, plotY + plotH);
+      ctx.moveTo(plotX, gy);
+      ctx.lineTo(plotX + plotW, gy);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "#D1D5DB";
+    ctx.strokeRect(plotX, plotY, plotW, plotH);
+    ctx.restore();
+
+    /* 2. Clip inside 2D plot for contours, trail, proposal arrow, and current dot */
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(plotX, plotY, plotW, plotH);
+    ctx.clip();
+
+    drawContourRings(ctx, toPx, toPy, mhState.target);
+
+    /* Subtle 1-SD proposal circle around current state */
+    const rx = (mhState.sigma / (2 * lim)) * plotW;
+    const ry = (mhState.sigma / (2 * lim)) * plotH;
+    ctx.save();
+    ctx.strokeStyle = "rgba(107, 114, 128, 0.35)";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.ellipse(toPx(mhState.x), toPy(mhState.y), rx, ry, 0, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.restore();
+
+    /* Background visited dots (light scatter) */
+    const nSamp = mhState.samplesX.length;
+    const stride = nSamp > 1500 ? Math.floor(nSamp / 1500) : 1;
+    ctx.fillStyle = "rgba(0, 114, 178, 0.16)";
+    for (let i = 0; i < nSamp; i += stride) {
+      ctx.beginPath();
+      ctx.arc(toPx(mhState.samplesX[i]), toPy(mhState.samplesY[i]), 2.1, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    /* Fading trail of recent positions */
+    const tr = mhState.trail;
+    for (let i = 1; i < tr.length; i++) {
+      const alpha = (i / tr.length) * 0.72;
+      ctx.strokeStyle = "rgba(0, 114, 178, " + alpha.toFixed(3) + ")";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(toPx(tr[i - 1].x), toPy(tr[i - 1].y));
+      ctx.lineTo(toPx(tr[i].x), toPy(tr[i].y));
+      ctx.stroke();
+    }
+
+    /* Last proposal arrow (Amber = Accepted, Vermilion X = Rejected) */
+    if (mhState.lastProp) {
+      const p = mhState.lastProp;
+      const fx = toPx(p.fromX), fy = toPy(p.fromY);
+      const tx = toPx(p.toX), ty = toPy(p.toY);
+      const dx = tx - fx, dy = ty - fy;
+      const len = Math.hypot(dx, dy);
+
+      ctx.save();
+      ctx.strokeStyle = p.accepted ? C.likelihood : C.alert;
+      ctx.fillStyle = p.accepted ? C.likelihood : C.alert;
+      ctx.lineWidth = 2.2;
+      if (!p.accepted) ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (p.accepted) {
+        if (len > 4) {
+          const ang = Math.atan2(dy, dx);
+          const hl = 8;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(tx - hl * Math.cos(ang - 0.42), ty - hl * Math.sin(ang - 0.42));
+          ctx.lineTo(tx - hl * Math.cos(ang + 0.42), ty - hl * Math.sin(ang + 0.42));
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else {
+        /* Crisp Vermilion X at rejected candidate */
+        const xr = 5.5;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(tx - xr, ty - xr);
+        ctx.lineTo(tx + xr, ty + xr);
+        ctx.moveTo(tx + xr, ty - xr);
+        ctx.lineTo(tx - xr, ty + xr);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /* Current hiker state (Deep Blue dot with white halo) */
+    const cx = toPx(mhState.x), cy = toPy(mhState.y);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6.2, 0, 2 * Math.PI);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.8, 0, 2 * Math.PI);
+    ctx.fillStyle = C.posterior;
+    ctx.fill();
+    ctx.restore();
+
+    /* 3. Axis ticks & labels */
+    ctx.fillStyle = C.label;
+    ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    for (let v = -4; v <= 4; v += 2) {
+      ctx.fillText(String(v), toPx(v), plotY + plotH + 14);
+    }
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (let v = -4; v <= 4; v += 2) {
+      ctx.fillText(String(v), plotX - 6, toPy(v));
+    }
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Parameter \u03B8\u2081", plotX + plotW / 2, h - 5);
+    ctx.save();
+    ctx.translate(13, plotY + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("Parameter \u03B8\u2082", 0, 0);
+    ctx.restore();
+
+    /* 4. Top Marginal Histogram (theta_1) + Exact Target Marginal */
+    const nBins = 32;
+    const binW = (2 * lim) / nBins;
+    const binsX = new Array(nBins).fill(0);
+    for (let i = 0; i < mhState.samplesX.length; i++) {
+      const idx = Math.floor((mhState.samplesX[i] + lim) / binW);
+      if (idx >= 0 && idx < nBins) binsX[idx]++;
+    }
+    const totalX = Math.max(1, mhState.samplesX.length);
+    let maxDensX = 0.05;
+    for (let i = 0; i < nBins; i++) {
+      const d = binsX[i] / (totalX * binW);
+      if (d > maxDensX) maxDensX = d;
+    }
+    const peakExact = mhState.target === "twin_peaks" ? 0.37 : 0.42;
+    maxDensX = Math.max(maxDensX, peakExact);
+
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath();
+    ctx.moveTo(plotX, padT + margTopH);
+    ctx.lineTo(plotX + plotW, padT + margTopH);
+    ctx.stroke();
+
+    const barPxW = plotW / nBins;
+    ctx.fillStyle = C.tealFill;
+    ctx.strokeStyle = "rgba(0, 158, 115, 0.55)";
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < nBins; i++) {
+      const dens = binsX[i] / (totalX * binW);
+      const bh = (dens / maxDensX) * (margTopH - 6);
+      if (bh > 0.5) {
+        ctx.fillRect(plotX + i * barPxW + 0.5, padT + margTopH - bh, barPxW - 1, bh);
+        ctx.strokeRect(plotX + i * barPxW + 0.5, padT + margTopH - bh, barPxW - 1, bh);
+      }
+    }
+    /* Exact marginal curve on top */
+    ctx.save();
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const xVal = -lim + (2 * lim * i) / 120;
+      const d = marginalPdf(xVal, mhState.target);
+      const px = toPx(xVal);
+      const py = padT + margTopH - (d / maxDensX) * (margTopH - 6);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    /* 5. Right Marginal Histogram (theta_2) + Exact Target Marginal */
+    const binsY = new Array(nBins).fill(0);
+    for (let i = 0; i < mhState.samplesY.length; i++) {
+      const idx = Math.floor((mhState.samplesY[i] + lim) / binW);
+      if (idx >= 0 && idx < nBins) binsY[idx]++;
+    }
+    let maxDensY = peakExact;
+    for (let i = 0; i < nBins; i++) {
+      const d = binsY[i] / (totalX * binW);
+      if (d > maxDensY) maxDensY = d;
+    }
+
+    const rBaseX = plotX + plotW + gap;
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath();
+    ctx.moveTo(rBaseX, plotY);
+    ctx.lineTo(rBaseX, plotY + plotH);
+    ctx.stroke();
+
+    const barPxH = plotH / nBins;
+    ctx.fillStyle = C.tealFill;
+    ctx.strokeStyle = "rgba(0, 158, 115, 0.55)";
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < nBins; i++) {
+      const dens = binsY[i] / (totalX * binW);
+      const bw = (dens / maxDensY) * (margRightW - 6);
+      if (bw > 0.5) {
+        const yTop = plotY + plotH - (i + 1) * barPxH;
+        ctx.fillRect(rBaseX, yTop + 0.5, bw, barPxH - 1);
+        ctx.strokeRect(rBaseX, yTop + 0.5, bw, barPxH - 1);
+      }
+    }
+    /* Exact marginal curve on right */
+    ctx.save();
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const yVal = -lim + (2 * lim * i) / 120;
+      const d = marginalPdf(yVal, mhState.target);
+      const px = rBaseX + (d / maxDensY) * (margRightW - 6);
+      const py = toPy(yVal);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function animationLoop(ts) {
+    if (!mhState.playing) {
+      mhState.rafId = null;
+      return;
+    }
+    if (!mhState.lastFrameTime) mhState.lastFrameTime = ts;
+    const dt = Math.min(0.1, (ts - mhState.lastFrameTime) / 1000);
+    mhState.lastFrameTime = ts;
+
+    mhState.stepAccumulator += dt * mhState.speed;
+    const stepsToRun = Math.min(25, Math.floor(mhState.stepAccumulator));
+    if (stepsToRun > 0) {
+      mhState.stepAccumulator -= stepsToRun;
+      for (let i = 0; i < stepsToRun; i++) stepMhOnce();
+      updateStage1Telemetry();
+      renderHeroCanvas();
+    }
+    mhState.rafId = requestAnimationFrame(animationLoop);
+  }
+
+  /* Wire Stage 1 controls */
+  document.getElementById("btn-mh-play").addEventListener("click", function () {
+    mhState.playing = !mhState.playing;
+    updatePlayBtn();
+    if (mhState.playing) {
+      mhState.lastFrameTime = 0;
+      mhState.rafId = requestAnimationFrame(animationLoop);
+    }
+  });
+
+  document.getElementById("btn-mh-step").addEventListener("click", function () {
+    mhState.playing = false;
+    updatePlayBtn();
+    stepMhOnce();
+    updateStage1Telemetry();
+    renderHeroCanvas();
+  });
+
+  document.getElementById("btn-mh-burst").addEventListener("click", function () {
+    for (let i = 0; i < 100; i++) stepMhOnce();
+    updateStage1Telemetry();
+    renderHeroCanvas();
+  });
+
+  document.getElementById("btn-mh-reset").addEventListener("click", resetMh);
+
+  document.querySelectorAll("[data-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mhState.target = btn.dataset.target;
+      document.querySelectorAll("[data-target]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      resetMh();
+    });
+  });
+
+  const sigmaSlider = document.getElementById("slider-sigma");
+  const sigmaVal = document.getElementById("val-sigma");
+  sigmaSlider.addEventListener("input", function () {
+    mhState.sigma = Number(sigmaSlider.value);
+    sigmaVal.textContent = mhState.sigma.toFixed(2);
+    renderHeroCanvas();
+  });
+
+  document.querySelectorAll("[data-sigma]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mhState.sigma = Number(btn.dataset.sigma);
+      sigmaSlider.value = mhState.sigma.toFixed(2);
+      sigmaVal.textContent = mhState.sigma.toFixed(2);
+      renderHeroCanvas();
+    });
+  });
+
+  const speedSlider = document.getElementById("slider-speed");
+  const speedVal = document.getElementById("val-speed");
+  speedSlider.addEventListener("input", function () {
+    mhState.speed = Number(speedSlider.value);
+    speedVal.textContent = mhState.speed + " steps/s";
+  });
+
+  /* ========================================================================
+     STAGE 2 — TRACE PLOT & ACF SIDE-BY-SIDE TRIO
+     ======================================================================== */
+  let trioChains = { too_small: null, goldilocks: null, too_large: null };
+
+  function generateFallbackTrio() {
+    const rng = createRng(2026);
+    const specs = [
+      ["too_small", 0.05],
+      ["goldilocks", 1.65],
+      ["too_large", 8.0]
+    ];
+    const out = {};
+    specs.forEach(function (sp) {
+      const name = sp[0], sig = sp[1];
+      let x = -2.5, y = 2.0, lp = logTarget(x, y, "round_bowl");
+      const xs = [];
+      let acc = 0;
+      for (let i = 0; i < 1500; i++) {
+        const px = x + randNormal(rng) * sig;
+        const py = y + randNormal(rng) * sig;
+        const lpP = logTarget(px, py, "round_bowl");
+        if (Math.log(Math.max(1e-12, rng())) < lpP - lp) {
+          x = px; y = py; lp = lpP; acc++;
+        }
+        xs.push(x);
+      }
+      out[name] = { xs, accRate: (100 * acc) / 1500 };
+    });
+    return out;
+  }
+
+  function loadTrioCsv() {
+    return fetch("../../shared/data/bayes_m10_mh_walk.csv")
+      .then(function (r) {
+        if (!r.ok) throw new Error("CSV unavailable");
+        return r.text();
+      })
+      .then(function (text) {
+        const lines = text.trim().split(/\r?\n/);
+        const buckets = {
+          too_small: { xs: [], acc: 0 },
+          goldilocks: { xs: [], acc: 0 },
+          too_large: { xs: [], acc: 0 }
+        };
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",");
+          if (cols[0] !== "chain" || cols[1] !== "round_bowl") continue;
+          const reg = cols[2];
+          if (!buckets[reg]) continue;
+          buckets[reg].xs.push(Number(cols[5]));
+          buckets[reg].acc += Number(cols[10]);
+        }
+        if (buckets.goldilocks.xs.length >= 1000) {
+          trioChains = {
+            too_small: { xs: buckets.too_small.xs, accRate: (100 * buckets.too_small.acc) / buckets.too_small.xs.length },
+            goldilocks: { xs: buckets.goldilocks.xs, accRate: (100 * buckets.goldilocks.acc) / buckets.goldilocks.xs.length },
+            too_large: { xs: buckets.too_large.xs, accRate: (100 * buckets.too_large.acc) / buckets.too_large.xs.length }
+          };
+        } else {
+          trioChains = generateFallbackTrio();
+        }
+      })
+      .catch(function () {
+        trioChains = generateFallbackTrio();
+      });
+  }
+
+  function renderTraceAndAcf(traceId, acfId, metricsId, chain, colorLine, isGood) {
+    const tCanvas = document.getElementById(traceId);
+    const aCanvas = document.getElementById(acfId);
+    if (!tCanvas || !aCanvas || !chain) return;
+
+    const xs = chain.xs;
+    const post = xs.slice(250);
+    const stats = computeAcfAndEss(post, 80);
+    const acfPlot = stats.acf.slice(0, 30);
+
+    /* Trace Plot */
+    {
+      const { ctx, w, h } = setupCanvas(tCanvas, 140);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 28, r: 8, t: 12, b: 20 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const yMin = -3.6, yMax = 3.6;
+      const toX = (i) => pad.l + (i / (xs.length - 1)) * pw;
+      const toY = (v) => pad.t + ((yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin)) * ph;
+
+      /* Shaded warmup region (steps 1..250) */
+      ctx.fillStyle = "rgba(213, 94, 0, 0.08)";
+      ctx.fillRect(pad.l, pad.t, toX(250) - pad.l, ph);
+
+      /* Zero reference line */
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, toY(0));
+      ctx.lineTo(w - pad.r, toY(0));
+      ctx.stroke();
+
+      /* Trace polyline */
+      ctx.strokeStyle = colorLine;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = toX(i), py = toY(xs[i]);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      /* Axis labels */
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("+3", pad.l - 4, toY(3) + 3);
+      ctx.fillText("0", pad.l - 4, toY(0) + 3);
+      ctx.fillText("-3", pad.l - 4, toY(-3) + 3);
+      ctx.textAlign = "left";
+      ctx.fillText("Warmup", pad.l + 3, pad.t + 10);
+      ctx.textAlign = "right";
+      ctx.fillText("Iter 1,500", w - pad.r, h - 4);
+    }
+
+    /* ACF Bar Plot (lags 1..30) */
+    {
+      const { ctx, w, h } = setupCanvas(aCanvas, 95);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 28, r: 8, t: 10, b: 18 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const baseY = pad.t + ph * 0.85;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, baseY);
+      ctx.lineTo(w - pad.r, baseY);
+      ctx.stroke();
+
+      const acf = acfPlot;
+      const bw = pw / acf.length;
+      for (let i = 0; i < acf.length; i++) {
+        const val = acf[i];
+        const bh = val * (baseY - pad.t);
+        ctx.fillStyle = isGood ? C.teal : C.alert;
+        ctx.fillRect(pad.l + i * bw + 1, Math.min(baseY, baseY - bh), Math.max(2, bw - 2), Math.abs(bh));
+      }
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("1.0", pad.l - 4, pad.t + 6);
+      ctx.fillText("0.0", pad.l - 4, baseY + 3);
+      ctx.textAlign = "left";
+      ctx.fillText("ACF Lag 1", pad.l, h - 3);
+      ctx.textAlign = "right";
+      ctx.fillText("Lag 30", w - pad.r, h - 3);
+    }
+
+    const mEl = document.getElementById(metricsId);
+    if (mEl) {
+      const cls = isGood ? "m10-zone-good" : "m10-zone-warn";
+      mEl.innerHTML =
+        '<span>Acc: <strong class="' + cls + '">' + chain.accRate.toFixed(1) + '%</strong></span>' +
+        '<span>r<sub>1</sub>: <strong>' + stats.lag1.toFixed(3) + '</strong></span>' +
+        '<span>ESS: <strong class="' + cls + '">' + Math.round(stats.ess) + '</strong></span>';
+    }
+  }
+
+  function renderAllTrio() {
+    renderTraceAndAcf("canvas-trace-small", "canvas-acf-small", "metrics-small", trioChains.too_small, C.alert, false);
+    renderTraceAndAcf("canvas-trace-opt", "canvas-acf-opt", "metrics-opt", trioChains.goldilocks, C.posterior, true);
+    renderTraceAndAcf("canvas-trace-large", "canvas-acf-large", "metrics-large", trioChains.too_large, C.alert, false);
+  }
+
+  /* ========================================================================
+     STAGE 4B — LIVE BROWSER BREAK-IT TWIN PEAKS TRAP
+     ======================================================================== */
+  let breakItSeed = 2026;
+  document.getElementById("btn-run-twin-breakit").addEventListener("click", function () {
+    const rng = createRng(breakItSeed++);
+    const nSteps = 5000;
+    const t1 = [];
+    let x = -2.0, y = -2.0, lp = logTarget(x, y, "twin_peaks"), acc = 0;
+    let peakBVisits = 0;
+
+    for (let i = 0; i < nSteps; i++) {
+      const px = x + randNormal(rng) * 0.65;
+      const py = y + randNormal(rng) * 0.65;
+      const lpP = logTarget(px, py, "twin_peaks");
+      if (Math.log(Math.max(1e-12, rng())) < lpP - lp) {
+        x = px; y = py; lp = lpP; acc++;
+      }
+      t1.push(x);
+      if (x > 0 && y > 0) peakBVisits++;
+    }
+
+    let mean = 0;
+    for (let i = 0; i < nSteps; i++) mean += t1[i];
+    mean /= nSteps;
+    let v = 0;
+    for (let i = 0; i < nSteps; i++) v += (t1[i] - mean) * (t1[i] - mean);
+    const sd = Math.sqrt(v / (nSteps - 1));
+    const stats = computeAcfAndEss(t1, 60);
+
+    document.getElementById("twin-breakit-output").textContent =
+      "Twin Peaks Single Chain (5,000 steps, sigma_prop = 0.65):\n" +
+      "  Acceptance rate        = " + ((100 * acc) / nSteps).toFixed(1) + "%   (looks healthy!)\n" +
+      "  Within-mode ESS        = " + Math.round(stats.ess) + "      (falsely optimistic!)\n" +
+      "  Visits to Peak B (+2,+2) = " + peakBVisits + " / 5,000  (" + ((100 * peakBVisits) / nSteps).toFixed(1) + "% — trapped on Peak A!)\n" +
+      "  Reported mean(theta_1) = " + (mean >= 0 ? "+" : "") + mean.toFixed(3) + "   (TRUE global mean = 0.000)\n" +
+      "  Reported SD(theta_1)   = " + sd.toFixed(3) + "    (TRUE global SD   = 2.074)";
+  });
+
+  /* ========================================================================
+     STAGE 6 — VISUAL PEER-REVIEW REBUTTAL CANVAS
+     ======================================================================== */
+  function renderRebuttalCanvas() {
+    const canvas = document.getElementById("canvas-rebuttal");
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 40) return;
+
+    const { ctx, w, h } = setupCanvas(canvas, 190);
+    ctx.clearRect(0, 0, w, h);
+
+    /* Simulate flawed 97%-acceptance single chain (1,000 steps) vs true posterior */
+    const rng = createRng(9701);
+    let x = 2.8; // arbitrary starting clearance offset
+    const flawed = [x];
+    let acc = 0;
+    for (let i = 1; i < 1000; i++) {
+      const px = x + randNormal(rng) * 0.04;
+      if (Math.log(Math.max(1e-12, rng())) < (-0.5 * px * px) - (-0.5 * x * x)) {
+        x = px; acc++;
+      }
+      flawed.push(x);
+    }
+
+    const pad = { l: 42, r: 16, t: 24, b: 26 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const yMin = -2.8, yMax = 3.4;
+    const toX = (i) => pad.l + (i / 999) * pw;
+    const toY = (v) => pad.t + ((yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin)) * ph;
+
+    /* True 95% posterior band [-1.96, +1.96] */
+    ctx.fillStyle = "rgba(0, 158, 115, 0.14)";
+    ctx.fillRect(pad.l, toY(1.96), pw, toY(-1.96) - toY(1.96));
+
+    /* True posterior mean line */
+    ctx.strokeStyle = C.teal;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, toY(0));
+    ctx.lineTo(w - pad.r, toY(0));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Flawed 97% acceptance chain */
+    ctx.strokeStyle = C.alert;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let i = 0; i < flawed.length; i++) {
+      const px = toX(i), py = toY(flawed[i]);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11px Inter, -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    const titleText = w < 440
+      ? "Flawed 97% Acc Chain vs. True 95% Band"
+      : "Flawed 1-Chain (97% acc, 1,000 steps, no burn-in) vs. True Posterior 95% Band";
+    ctx.fillText(titleText, pad.l, 14);
+
+    ctx.fillStyle = C.label;
+    ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText("True 0", pad.l - 5, toY(0) + 3);
+    ctx.fillText("+3 SD", pad.l - 5, toY(3) + 3);
+    ctx.fillText("-2 SD", pad.l - 5, toY(-2) + 3);
+    ctx.textAlign = "left";
+    ctx.fillText(w < 380 ? "Iter 1" : "Iter 1 (arbitrary start)", pad.l, h - 6);
+    ctx.textAlign = "right";
+    ctx.fillText(w < 380 ? "Iter 1,000" : "Iter 1,000 (still drifting!)", w - pad.r, h - 6);
+  }
+
+  const rebuttalDetails = document.getElementById("details-rebuttal");
+  if (rebuttalDetails) {
+    rebuttalDetails.addEventListener("toggle", function () {
+      if (rebuttalDetails.open) {
+        requestAnimationFrame(renderRebuttalCanvas);
+      }
+    });
+  }
+
+  /* Initial boot & resize handler */
+  resetMh();
+  loadTrioCsv().then(renderAllTrio);
+
+  window.addEventListener("resize", function () {
+    renderHeroCanvas();
+    renderAllTrio();
+    if (rebuttalDetails && rebuttalDetails.open) renderRebuttalCanvas();
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

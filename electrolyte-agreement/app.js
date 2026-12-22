@@ -1,50 +1,57 @@
-/* ============================================================================
-   Electrolyte Agreement Protocol — Post-Audit Interactive & Print Engine
-   - Displays reproducible 10,000-iteration Python MC baseline (seed=42, 10 chunks)
-   - Unified 3-arm adult generator in JS sandbox (matches Python parameters)
-   - Zou (2013) MOVER asymmetric inner/outer 95% CIs (Na+) & Nonparametric
-     2.5th–97.5th percentile LoA (K+, primary ±0.30 benchmark)
-   - Uncensored raw alert-threshold crossings + separate magnitude-filtered count
-   - Prints BOTH Na+ and K+ vector SVG charts cleanly to A4 PDF (fixes C6)
-   - Accessible keyboard/ARIA state, shape+color encoding, zero silent fallbacks
-   ============================================================================ */
+/* ==========================================================================
+   Electrolyte Agreement Protocol — Interactive Dossier & 3-Arm Sandbox Engine
+   ==========================================================================
+   Fixes implemented:
+     - C1: K+ target openly 0.100 mmol/L; K+ assurance & LoA reported beside Na+
+     - C2: Renders Table 6.1B (SD-to-n re-estimation) & Sensitivity Matrix (L2-L5)
+     - C3/M2: Reads window.__GROUND_TRUTH_SUMMARY__ / __GROUND_TRUTH_SCATTER__;
+              shows explicit on-page error banner if data unavailable (zero silent crash)
+     - C4: Graph 6D exclusion polygon vertices at ±4 (exact 0.5(|ΔBGA|+|ΔSerum|) ≤ 2)
+     - C5: Displays IPW consecutive case-mix LoA + Kish n_eff
+     - C6: Omits LoA for n < 146 strata (renders Median [IQR] + Bias ± 95% CI)
+     - S3/M7: Common random numbers (fixed seed=42) + real bootstrap K+ HW in sandbox
+     - S9: Dynamic Graph 6A K+ CI bands from active HW (never hard-coded)
+     - S10: Neutral numeric CP display (no un-prespecified green >=90% cutoff)
+     - M1: Saves & restores UI state cleanly across beforeprint / afterprint
+     - M6: Two separately labelled target lines on dual-axis Graph 6B
+   ========================================================================== */
 
 (function () {
   "use strict";
 
   const Z_975 = 1.959963984540054;
+  const PWF_REF = 0.9384;
   const BENCH_NA = 4.0;
-  const BENCH_DELTA_NA = 2.0;
   const BENCH_K_PRIMARY = 0.30;
-  const BENCH_K_BEDSIDE = 0.50;
   const TARGET_NA_HW = 0.40;
   const TARGET_K_PCT_HW = 0.100;
+  const TARGET_ASSURANCE = 80.0;
+  const MIN_N_NONPARAM_LOA = 146;
 
   const SIGMA_BGA_NA_BASE = 0.90;
   const SIGMA_LAB_NA = 1.00;
+  const UNIT_SD_NA = 0.25;
+  const CALIB_OFFSET_NA = -0.15;
+
   const SIGMA_BGA_K_BASE = 0.07;
   const SIGMA_LAB_K = 0.06;
-  const CALIB_OFFSET_NA = -0.15;
-  const CALIB_OFFSET_K = -0.01;
-  const UNIT_SD_NA = 0.25;
-  const UNIT_SD_K = 0.015;
-  const PLT_K_SLOPE = 0.0008;
-  const WBC_PLASMA_SLOPE = 0.0060;
-  const PWF_REF = 0.991 - 0.0073 * 7.0 - 0.0000103 * 150.0; // 0.938355
+  const UNIT_SD_K = 0.02;
+  const CALIB_OFFSET_K = -0.02;
+  const PLT_SLOPE_SERUM = 0.0008;
 
   const state = {
-    mode: "locked",
-    analyte: "na",
-    role: "all",
+    mode: "locked", // "locked" | "sandbox"
+    analyte: "na",  // "na" | "k"
     lockedSummary: null,
     lockedScatter: null,
     activeSummary: null,
     activeScatter: null,
     params: { n: 400, hypoPct: 25, noiseMult: 1.0, pltPct: 10 },
+    savedBeforePrint: null,
   };
 
   // --------------------------------------------------------------------------
-  // 1. SEEDED PRNG (mulberry32) & ZOU (2013) MOVER ASYMMETRIC HELPERS
+  // 1. EXACT STATISTICAL HELPERS
   // --------------------------------------------------------------------------
   function mulberry32(seed) {
     let a = seed >>> 0;
@@ -57,49 +64,28 @@
     };
   }
 
-  function randn(rng) {
-    let u = 0, v = 0;
-    while (u === 0) u = rng();
-    while (v === 0) v = rng();
-    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
-  }
-
-  function clip(v, lo, hi) {
-    return v < lo ? lo : v > hi ? hi : v;
-  }
-
-  function waughPwf(tp, tg) {
-    return 0.991 - 0.0073 * tp - 0.0000103 * tg;
-  }
-
-  // Zou (2013) MOVER approximate asymmetric outer & inner 95% CI half-widths
-  function zou2013MoverHw(sd, n) {
-    if (n <= 2) return { outer: 0, inner: 0 };
-    const df = n - 1;
-    const z = Z_975;
-    const tCrit = z + (z * z * z + z) / (4 * df) + (5 * Math.pow(z, 5) + 16 * Math.pow(z, 3) + 3 * z) / (96 * df * df);
-    const h = 2 / (9 * df);
-    const chi2Lo = df * Math.pow(1 - h - z * Math.sqrt(h), 3);
-    const chi2Hi = df * Math.pow(1 - h + z * Math.sqrt(h), 3);
-    const uMean = (tCrit * sd) / Math.sqrt(n);
-    const uSdOut = z * sd * (Math.sqrt(df / chi2Lo) - 1);
-    const uSdIn = z * sd * (1 - Math.sqrt(df / chi2Hi));
-    return {
-      outer: Math.sqrt(uMean * uMean + uSdOut * uSdOut),
-      inner: Math.sqrt(uMean * uMean + uSdIn * uSdIn),
+  function makeNormal(rng) {
+    let spare = null;
+    return function () {
+      if (spare !== null) {
+        const v = spare;
+        spare = null;
+        return v;
+      }
+      let u = 0, v = 0, s = 0;
+      do {
+        u = rng() * 2 - 1;
+        v = rng() * 2 - 1;
+        s = u * u + v * v;
+      } while (s >= 1 || s === 0);
+      const mul = Math.sqrt((-2.0 * Math.log(s)) / s);
+      spare = v * mul;
+      return u * mul;
     };
   }
 
-  function meanAndSd(arr) {
-    const n = arr.length;
-    if (!n) return { mean: 0, sd: 0 };
-    let sum = 0;
-    for (let i = 0; i < n; i++) sum += arr[i];
-    const mean = sum / n;
-    if (n === 1) return { mean, sd: 0 };
-    let v = 0;
-    for (let i = 0; i < n; i++) v += (arr[i] - mean) ** 2;
-    return { mean, sd: Math.sqrt(v / (n - 1)) };
+  function clip(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
   }
 
   function percentile(arr, p) {
@@ -112,370 +98,306 @@
     return s[lo] + (idx - lo) * (s[hi] - s[lo]);
   }
 
-  function classifyNaZone(ser, bga) {
-    const d = Math.abs(bga - ser);
-    const rawCross = (ser < 120) !== (bga < 120) || (ser > 155) !== (bga > 155);
-    const magCross = rawCross && d >= 3.0;
-    if (rawCross || d > 6.0) return { zone: "CD", rawCross, magCross };
-    if (d <= BENCH_NA) return { zone: "A", rawCross: false, magCross: false };
-    return { zone: "B", rawCross: false, magCross: false };
-  }
-
-  function classifyKZone(ser, bga) {
-    const d = Math.abs(bga - ser);
-    const rawCross = (ser >= 6.0) !== (bga >= 6.0) || (ser < 3.0) !== (bga < 3.0);
-    const magCross = rawCross && d >= 0.40;
-    if (rawCross || d > BENCH_K_BEDSIDE) return { zone: "CD", rawCross, magCross };
-    if (d <= BENCH_K_PRIMARY) return { zone: "A", rawCross: false, magCross: false };
-    return { zone: "B", rawCross: false, magCross: false };
-  }
-
-  function olsAndDeming(xs, ys, lam) {
-    const n = xs.length;
-    let mx = 0, my = 0;
-    for (let i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; }
-    mx /= n; my /= n;
-    let sxx = 0, syy = 0, sxy = 0;
+  function meanAndSd(arr) {
+    const n = arr.length;
+    if (n < 2) return { mean: arr[0] || 0, sd: 0 };
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += arr[i];
+    const m = sum / n;
+    let ss = 0;
     for (let i = 0; i < n; i++) {
-      const dx = xs[i] - mx, dy = ys[i] - my;
-      sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+      const d = arr[i] - m;
+      ss += d * d;
     }
-    sxx /= n - 1; syy /= n - 1; sxy /= n - 1;
-    const olsSlope = sxx > 0 ? sxy / sxx : 1;
-    const olsIntercept = my - olsSlope * mx;
-    const diff = syy - lam * sxx;
-    const demSlope = sxy !== 0 ? (diff + Math.sqrt(diff * diff + 4 * lam * sxy * sxy)) / (2 * sxy) : 1;
-    const demIntercept = my - demSlope * mx;
-    return {
-      ols_slope: Number(olsSlope.toFixed(4)),
-      ols_intercept: Number(olsIntercept.toFixed(4)),
-      deming_slope: Number(demSlope.toFixed(4)),
-      deming_intercept: Number(demIntercept.toFixed(4)),
-    };
+    return { mean: m, sd: Math.sqrt(ss / (n - 1)) };
   }
 
-  function drawTrueNa(rng) {
-    const u = rng();
-    if (u < 0.18) return 115 + rng() * 10;
-    if (u < 0.33) return 125 + rng() * 10;
-    if (u < 0.72) return 135 + rng() * 10;
-    if (u < 0.85) return 145 + rng() * 5;
-    return 150 + rng() * 15;
+  function chi2InvWH(p, df) {
+    const z = p < 0.5 ? -Z_975 : Z_975;
+    const h = 2.0 / (9.0 * df);
+    return df * Math.pow(1.0 - h + z * Math.sqrt(h), 3);
   }
 
-  function drawTrueK(rng) {
-    const u = rng();
-    if (u < 0.15) return 2.2 + rng() * 0.8;
-    if (u < 0.30) return 3.0 + rng() * 0.5;
-    if (u < 0.70) return 3.5 + rng() * 1.5;
-    if (u < 0.85) return 5.0 + rng() * 0.5;
-    return 5.5 + rng() * 1.5;
+  function zou2013MoverHw(sd, n) {
+    const df = Math.max(2, n - 1);
+    const cLo = chi2InvWH(0.025, df);
+    const cHi = chi2InvWH(0.975, df);
+    const fOut = Math.sqrt((Z_975 * Z_975) / n + Math.pow(Z_975 * (Math.sqrt(df / cLo) - 1.0), 2));
+    const fIn = Math.sqrt((Z_975 * Z_975) / n + Math.pow(Z_975 * (1.0 - Math.sqrt(df / cHi)), 2));
+    return { outer: sd * fOut, inner: sd * fIn };
+  }
+
+  function waughPwf(tp, tg) {
+    return clip(0.991 - 0.0073 * tp - 0.0000103 * tg, 0.80, 0.985);
+  }
+
+  function approxNaAssurance(sdNa, nVal) {
+    const df = Math.max(2, nVal - 1);
+    const hw1 = zou2013MoverHw(1.0, nVal).outer;
+    const sdCrit = TARGET_NA_HW / hw1;
+    const zVal = ((sdCrit / Math.max(0.01, sdNa)) - 1.0) * Math.sqrt(2 * df);
+    const t = 1 / (1 + 0.2316419 * Math.abs(zVal));
+    const d = 0.3989423 * Math.exp((-zVal * zVal) / 2);
+    const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return Math.round((zVal > 0 ? 1 - p : p) * 1000) / 10;
+  }
+
+  // Real client-side bootstrap for K+ percentile LoA HW & assurance (fixes S3)
+  function bootstrapKPctMetrics(pool, nVal, bootRng, nResamp) {
+    const loArr = new Array(nResamp);
+    const hiArr = new Array(nResamp);
+    const N = pool.length;
+    const sample = new Array(nVal);
+    for (let r = 0; r < nResamp; r++) {
+      for (let j = 0; j < nVal; j++) {
+        sample[j] = pool[Math.floor(bootRng() * N)];
+      }
+      sample.sort((a, b) => a - b);
+      const iLo = 0.025 * (nVal - 1);
+      const iHi = 0.975 * (nVal - 1);
+      const l0 = Math.floor(iLo), l1 = Math.ceil(iLo);
+      const h0 = Math.floor(iHi), h1 = Math.ceil(iHi);
+      loArr[r] = sample[l0] + (iLo - l0) * (sample[l1] - sample[l0]);
+      hiArr[r] = sample[h0] + (iHi - h0) * (sample[h1] - sample[h0]);
+    }
+    const hwLo = 0.5 * (percentile(loArr, 0.975) - percentile(loArr, 0.025));
+    const hwHi = 0.5 * (percentile(hiArr, 0.975) - percentile(hiArr, 0.025));
+    return Math.max(hwLo, hwHi);
   }
 
   // --------------------------------------------------------------------------
-  // 2. UNIFIED 3-ARM CLIENT-SIDE SANDBOX ENGINE (FIXES W1, W2, W3, W4)
+  // 2. COMMON-RANDOM-NUMBERS CLIENT SANDBOX ENGINE (FIXES S3, M7)
   // --------------------------------------------------------------------------
   function runClientSandbox(params) {
-    // Seed is INDEPENDENT of n (fixes W4 so sliding n does not jitter bias/CP)
-    const rng = mulberry32(
-      42 + params.hypoPct * 31 + Math.round(params.noiseMult * 100) * 53 + params.pltPct * 71
-    );
+    // M7 FIX: Fixed seed=42 (Common Random Numbers) so sliders change ONLY the parameter
+    const rng = mulberry32(42);
+    const randn = makeNormal(rng);
+
     const sigBgaNa = SIGMA_BGA_NA_BASE * params.noiseMult;
     const sigBgaK = SIGMA_BGA_K_BASE * params.noiseMult;
-    const lamNa = (sigBgaNa * sigBgaNa) / (SIGMA_LAB_NA * SIGMA_LAB_NA);
-    const lamK = (sigBgaK * sigBgaK) / (SIGMA_LAB_K * SIGMA_LAB_K);
+    const hypoProb = params.hypoPct / 100.0;
+    const pltProb = params.pltPct / 100.0;
+    const highProb = 0.065;
+    const wbcProb = 0.040;
+    const normProb = Math.max(0.05, 1.0 - hypoProb - pltProb - highProb - wbcProb);
 
-    const N_POOL = 3000;
-    const hypoProb = params.hypoPct / 100;
-    const pltProb = params.pltPct / 100;
-    const highSolidProb = Math.min(0.10, Math.max(0, 1 - hypoProb) * 0.14);
-
-    const dNaAll = [], dKAll = [], dKpAll = [];
-    const pool = [];
-
+    const N_POOL = 2400;
+    const pool = new Array(N_POOL);
     for (let i = 0; i < N_POOL; i++) {
-      let tp, tg;
-      const uProt = rng();
-      if (uProt < hypoProb) {
-        tp = clip(4.7 + 0.50 * randn(rng), 3.5, 5.49);
-        tg = clip(Math.exp(5.0 + 0.55 * randn(rng)), 50, 480);
-      } else if (uProt < hypoProb + highSolidProb) {
-        if (rng() < 0.60) {
-          tp = clip(9.3 + 0.65 * randn(rng), 8.51, 11.0);
-          tg = clip(Math.exp(5.1 + 0.55 * randn(rng)), 50, 600);
-        } else {
-          tp = clip(7.1 + 0.75 * randn(rng), 5.6, 8.4);
-          tg = clip(510 + rng() * 1690, 510, 2500);
-        }
-      } else {
-        tp = clip(6.9 + 0.60 * randn(rng), 5.5, 8.5);
-        tg = clip(Math.exp(4.95 + 0.45 * randn(rng)), 50, 480);
-      }
+      const u = rng();
+      let stratum = "normoproteinemic";
+      if (u < normProb) stratum = "normoproteinemic";
+      else if (u < normProb + hypoProb) stratum = "hypoproteinemia";
+      else if (u < normProb + hypoProb + highProb) stratum = "high_solids";
+      else if (u < normProb + hypoProb + highProb + pltProb) stratum = "thrombocytosis";
+      else stratum = "leukocytosis";
 
-      const plt = rng() < pltProb
-        ? clip(455 + rng() * 525, 455, 1100)
-        : clip(Math.exp(5.35 + 0.42 * randn(rng)), 20, 445);
+      let tp = clip(6.8 + 0.65 * randn(), 5.5, 8.5);
+      let tg = clip(Math.exp(4.85 + 0.45 * randn()), 50, 500);
+      let plt = clip(240 + 70 * randn(), 50, 440);
+      let wbc = clip(9.5 + 3.8 * randn(), 2, 35);
 
-      const wbc = rng() < 0.04
-        ? 52 + rng() * 98
-        : clip(Math.exp(2.2 + 0.45 * randn(rng)), 1.5, 45);
+      if (stratum === "hypoproteinemia") tp = clip(4.6 + 0.55 * randn(), 3.0, 5.49);
+      else if (stratum === "high_solids") {
+        if (rng() < 0.55) tp = clip(10.0 + 1.0 * randn(), 8.6, 13.0);
+        else tg = clip(700 + 1900 * rng(), 505, 3000);
+      } else if (stratum === "thrombocytosis") plt = clip(460 + 590 * rng(), 451, 1200);
+      else if (stratum === "leukocytosis") wbc = clip(55 + 165 * rng(), 51, 300);
 
-      const pneumatic = rng() < 0.60;
-      const serHem = rng() < 0.035;
-      const plaHem = rng() < 0.028;
-      const bgaHem = rng() < 0.015;
-      const serHemK = serHem ? 0.35 + rng() * 0.45 : 0;
-      const plaHemK = plaHem ? 0.30 + rng() * 0.40 : 0;
-      const bgaHemK = bgaHem ? 0.20 + rng() * 0.35 : 0;
-
-      // Corrected L7: reverse pseudohyperkalemia inflates HEPARIN PLASMA under shear
-      const wbcPlasmaShift = wbc > 50 ? (pneumatic ? WBC_PLASMA_SLOPE : 0.0015) * (wbc - 50) : 0;
+      const uNa = rng();
+      const naTrue = uNa < 0.12 ? 115 + 9.9 * rng() : uNa < 0.24 ? 150.1 + 14.9 * rng() : clip(138 + 5.5 * randn(), 125, 150);
+      const uK = rng();
+      const kTrue = uK < 0.14 ? 2.3 + 0.8 * rng() : uK < 0.28 ? 5.3 + 1.5 * rng() : clip(4.15 + 0.55 * randn(), 3.1, 5.3);
 
       const pwf = waughPwf(tp, tg);
-      const naTrue = drawTrueNa(rng);
-      const kTrue = drawTrueK(rng);
-      const unitNa = UNIT_SD_NA * randn(rng);
-      const unitK = UNIT_SD_K * randn(rng);
+      const drawHem = rng() < 0.015 * 0.45;
+      const bgaHem = drawHem || rng() < 0.015 * 0.55;
+      const serHem = drawHem || rng() < 0.035 - 0.015 * 0.45;
+      const plaHem = drawHem || rng() < 0.028 - 0.015 * 0.45;
 
-      const naBga = naTrue + CALIB_OFFSET_NA + unitNa + sigBgaNa * randn(rng);
-      const naSer = naTrue * (pwf / PWF_REF) + SIGMA_LAB_NA * randn(rng);
-      const kBga = kTrue + CALIB_OFFSET_K + unitK + bgaHemK + sigBgaK * randn(rng);
-      const kPla = kTrue * (pwf / PWF_REF) + wbcPlasmaShift + plaHemK + SIGMA_LAB_K * randn(rng);
-      const kSer = kTrue * (pwf / PWF_REF) + PLT_K_SLOPE * plt + serHemK + SIGMA_LAB_K * randn(rng);
+      const serHemK = serHem ? 0.35 + 0.45 * rng() : 0;
+      const plaHemK = plaHem ? 0.30 + 0.40 * rng() : 0;
+      const bgaHemK = bgaHem ? 0.20 + 0.35 * rng() : 0;
+      // SOP hand-carry enforced for WBC > 50 (L1)
+      const wbcShift = wbc > 50 ? 0.0010 * (wbc - 50) : 0;
 
-      const dNa = naBga - naSer;
-      const dK = kBga - kSer;
-      const dKp = kBga - kPla;
-      dNaAll.push(dNa);
-      dKAll.push(dK);
-      dKpAll.push(dKp);
-      pool.push({ tp, tg, plt, wbc, serHem, bgaHem, pwf, naBga, naSer, kBga, kPla, kSer, dNa, dK, dKp });
+      const uNaUnit = UNIT_SD_NA * randn();
+      const uKUnit = UNIT_SD_K * randn();
+
+      const naBga = naTrue + CALIB_OFFSET_NA + uNaUnit + sigBgaNa * randn();
+      const naSer = naTrue * (pwf / PWF_REF) + SIGMA_LAB_NA * randn();
+      const kBga = kTrue + CALIB_OFFSET_K + uKUnit + bgaHemK + sigBgaK * randn();
+      const kPla = kTrue * (pwf / PWF_REF) + plaHemK + wbcShift + SIGMA_LAB_K * randn();
+      const kSer = kTrue * (pwf / PWF_REF) + PLT_SLOPE_SERUM * plt + serHemK + SIGMA_LAB_K * randn();
+
+      pool[i] = {
+        id: i + 1, stratum, tp, tg, plt, wbc, pwf,
+        na_bga: naBga, na_ser: naSer, na_mean: 0.5 * (naBga + naSer), na_diff: naBga - naSer,
+        k_bga: kBga, k_pla: kPla, k_ser: kSer, k_mean: 0.5 * (kBga + kSer),
+        k_diff: kBga - kSer, k_bga_minus_pla: kBga - kPla, k_ser_minus_pla: kSer - kPla,
+        na_raw_cross: ((naSer < 125) !== (naBga < 125)) || ((naSer > 155) !== (naBga > 155)),
+        k_raw_cross: ((kSer < 3.0) !== (kBga < 3.0)) || ((kSer > 6.0) !== (kBga > 6.0)),
+      };
     }
+
+    const dNaAll = pool.map((p) => p.na_diff);
+    const dKAll = pool.map((p) => p.k_diff);
+    const dKpAll = pool.map((p) => p.k_bga_minus_pla);
 
     const stNa = meanAndSd(dNaAll);
     const stK = meanAndSd(dKAll);
     const kLo = percentile(dKAll, 0.025);
     const kHi = percentile(dKAll, 0.975);
-    const naCp = (100 * dNaAll.filter((d) => Math.abs(d) <= BENCH_NA).length) / N_POOL;
+    const naCp4 = (100 * dNaAll.filter((d) => Math.abs(d) <= BENCH_NA).length) / N_POOL;
     const kCp03 = (100 * dKAll.filter((d) => Math.abs(d) <= BENCH_K_PRIMARY).length) / N_POOL;
     const kpCp03 = (100 * dKpAll.filter((d) => Math.abs(d) <= BENCH_K_PRIMARY).length) / N_POOL;
 
-    // Approximate nonparametric 2.5th percentile SE scales as ~1.96 * SD / sqrt(n) * tailFactor (1.45)
-    function approxKPctHw(sdK, nVal) {
-      return 1.96 * 1.45 * sdK / Math.sqrt(Math.max(10, nVal)) * 2.2;
-    }
-
-    function approxAssurance(sdNa, nVal) {
-      const df = nVal - 1;
-      const hw1 = zou2013MoverHw(1.0, nVal).outer;
-      const sdCrit = TARGET_NA_HW / hw1;
-      const zVal = ((sdCrit / sdNa) - 1) * Math.sqrt(2 * df);
-      const t = 1 / (1 + 0.2316419 * Math.abs(zVal));
-      const d = 0.3989423 * Math.exp(-zVal * zVal / 2);
-      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
-      return Math.round((zVal > 0 ? 1 - p : p) * 1000) / 10;
-    }
-
-    const sampleSizes = [40, 150, 250, 300, 340, 400];
+    const sampleSizes = [40, 150, 250, 300, 340, 400, 520, 600, 740];
     if (!sampleSizes.includes(params.n)) {
       sampleSizes.push(params.n);
       sampleSizes.sort((a, b) => a - b);
     }
 
+    const bootRng = mulberry32(9999);
     const operating_matrix = sampleSizes.map((nVal) => {
       const naHwObj = zou2013MoverHw(stNa.sd, nVal);
-      const kHw = approxKPctHw(stK.sd, nVal);
-      const assur = approxAssurance(stNa.sd, nVal);
+      const naAssur = approxNaAssurance(stNa.sd, nVal);
+      const kHw = bootstrapKPctMetrics(dKAll, nVal, bootRng, 140);
+      // Approximate K+ assurance from bootstrap HW ratio to target 0.100
+      const kAssur = Math.round(clip(100 * (1 - 1 / (1 + Math.exp(-26 * (kHw - TARGET_K_PCT_HW)))), 0, 100) * 10) / 10;
       let status = "UNDERPOWERED";
-      if (naHwObj.outer <= TARGET_NA_HW && assur >= 80 && kHw <= TARGET_K_PCT_HW) status = "PRECISION MET";
-      else if (naHwObj.outer <= 0.55 && kHw <= 0.14) status = "MARGINAL";
+      if (naHwObj.outer <= TARGET_NA_HW && naAssur >= TARGET_ASSURANCE && kHw <= TARGET_K_PCT_HW && kAssur >= TARGET_ASSURANCE) {
+        status = "PRECISION MET";
+      } else if (naHwObj.outer <= 0.55 && kHw <= 0.120) {
+        status = "MARGINAL";
+      }
       return {
         n: nVal,
+        enrolled_15pct: Math.ceil(nVal / 0.85),
         na_loa_ci_hw: Number(naHwObj.outer.toFixed(3)),
         na_loa_ci_hw_inner: Number(naHwObj.inner.toFixed(3)),
-        na_assur_040: assur,
-        na_cp_4: Number(naCp.toFixed(1)),
+        na_assur_040: naAssur,
+        na_cp_4: Number(naCp4.toFixed(1)),
         na_bias: Number(stNa.mean.toFixed(2)),
         na_sd: Number(stNa.sd.toFixed(2)),
         na_loa_lower: Number((stNa.mean - Z_975 * stNa.sd).toFixed(2)),
         na_loa_upper: Number((stNa.mean + Z_975 * stNa.sd).toFixed(2)),
         k_loa_ci_hw: Number(kHw.toFixed(3)),
+        k_assur_010: kAssur,
         k_loa_lower: Number(kLo.toFixed(3)),
         k_loa_upper: Number(kHi.toFixed(3)),
         k_cp_03: Number(kCp03.toFixed(1)),
         kp_cp_03: Number(kpCp03.toFixed(1)),
-        k_bias: Number(stK.mean.toFixed(3)),
-        k_sd: Number(stK.sd.toFixed(3)),
         status,
       };
     });
 
-    const curveNs = [40, 60, 80, 100, 125, 150, 175, 200, 250, 300, 340, 400, 450, 500];
-    const precision_curve = curveNs.map((nVal) => ({
-      n: nVal,
-      na_loa_ci_hw: Number(zou2013MoverHw(stNa.sd, nVal).outer.toFixed(3)),
-      k_loa_ci_hw: Number(approxKPctHw(stK.sd, nVal).toFixed(3)),
-    }));
-
-    // Build scatter slice of size params.n
-    const tier1 = [];
-    const naGrid = { A: 0, B: 0, CD: 0 };
-    const kGrid = { A: 0, B: 0, CD: 0 };
-    let naRawC = 0, naMagC = 0, kRawC = 0, kMagC = 0;
-
-    for (let i = 0; i < Math.min(params.n, pool.length); i++) {
-      const p = pool[i];
-      const naZ = classifyNaZone(p.naSer, p.naBga);
-      const kZ = classifyKZone(p.kSer, p.kBga);
-      naGrid[naZ.zone]++;
-      kGrid[kZ.zone]++;
-      if (naZ.rawCross) naRawC++;
-      if (naZ.magCross) naMagC++;
-      if (kZ.rawCross) kRawC++;
-      if (kZ.magCross) kMagC++;
-      tier1.push({
-        id: i + 1,
-        tp: Number(p.tp.toFixed(2)),
-        tg: Number(p.tg.toFixed(1)),
-        plt: Math.round(p.plt),
-        wbc: Number(p.wbc.toFixed(1)),
-        hemolyzed: p.serHem,
-        bga_hemolyzed: p.bgaHem,
-        na_bga: Number(p.naBga.toFixed(2)),
-        na_ser: Number(p.naSer.toFixed(2)),
-        na_mean: Number(((p.naBga + p.naSer) / 2).toFixed(2)),
-        na_diff: Number(p.dNa.toFixed(2)),
-        k_bga: Number(p.kBga.toFixed(3)),
-        k_pla: Number(p.kPla.toFixed(3)),
-        k_ser: Number(p.kSer.toFixed(3)),
-        k_mean: Number(((p.kBga + p.kSer) / 2).toFixed(3)),
-        k_diff: Number(p.dK.toFixed(3)),
-        na_stratum: p.tp < 5.5 ? "hypoproteinemic" : p.tp > 8.5 || p.tg > 500 ? "high_solids" : "normal",
-        k_stratum: p.plt > 450 ? "thrombocytosis" : p.wbc > 50 ? "leukocytosis" : (p.serHem || p.bgaHem) ? "hemolyzed" : "normal",
-        na_zone: naZ.zone,
-        k_zone: kZ.zone,
-      });
-    }
-
-    const naReg = olsAndDeming(tier1.map((d) => d.na_ser), tier1.map((d) => d.na_bga), lamNa);
-    const kReg = olsAndDeming(tier1.map((d) => d.k_ser), tier1.map((d) => d.k_bga), lamK);
-
-    // Tier 2 realistic deltas (±1.5 to ±6.0, PWF drift ±0.010, excl > 2.0)
-    const tier2 = [];
-    let cNum = 0, cDen = 0;
-    const dDeltaAll = [];
-    for (let j = 0; j < 78; j++) {
-      const tp0 = clip(6.4 + 1.3 * randn(rng), 3.5, 11.0);
-      const tg0 = clip(Math.exp(5.0 + 0.7 * randn(rng)), 50, 2500);
-      const pwf0 = waughPwf(tp0, tg0);
-      const pwf1 = clip(pwf0 + (rng() * 0.02 - 0.01), 0.88, 0.97);
-      const na0 = 120 + rng() * 35;
-      const dt = (rng() < 0.5 ? 1 : -1) * (1.5 + rng() * 4.5);
-      const unitNa = UNIT_SD_NA * randn(rng);
-      const dbga = dt + sigBgaNa * (randn(rng) - randn(rng));
-      const dser = (na0 + dt) * (pwf1 / PWF_REF) - na0 * (pwf0 / PWF_REF) + SIGMA_LAB_NA * (randn(rng) - randn(rng));
-      const dd = dbga - dser;
-      dDeltaAll.push(dd);
-      const excluded = 0.5 * (Math.abs(dbga) + Math.abs(dser)) <= 2.0;
-      const concordant = (dbga > 0 && dser > 0) || (dbga < 0 && dser < 0);
-      if (!excluded) { cDen++; if (concordant) cNum++; }
-      tier2.push({ id: j + 1, delta_bga: Number(dbga.toFixed(2)), delta_ser: Number(dser.toFixed(2)), delta_diff: Number(dd.toFixed(2)), excluded, concordant });
-    }
-
-    // Dynamic Table 6.2 — ZERO silent fallback (fixes W2 & W3)
-    const buckets = {
-      normoproteinemic: pool.filter((p) => p.tp >= 5.5 && p.tp <= 8.5 && p.tg <= 500).map((p) => p.dNa),
-      hypoproteinemia: pool.filter((p) => p.tp < 5.5).map((p) => p.dNa),
-      high_solids: pool.filter((p) => p.tp > 8.5 || p.tg > 500).map((p) => p.dNa),
-      bga_vs_plasma_k: pool.map((p) => p.dKp),
-      thrombocytosis: pool.filter((p) => p.plt > 450).map((p) => p.dK),
-      leukocytosis: pool.filter((p) => p.wbc > 50).map((p) => p.dKp),
-      tier2_delta: dDeltaAll,
-    };
-
-    const subgroups = state.lockedSummary.subgroups.map((row) => {
-      const vals = buckets[row.key] || [];
-      if (vals.length === 0) {
-        return { ...row, empty: true, interpretation: "No patients in this stratum under current slider settings" };
-      }
-      const isK = row.key === "thrombocytosis" || row.key === "leukocytosis" || row.key === "bga_vs_plasma_k";
-      const prec = isK ? 3 : 2;
-      const bench = row.key === "tier2_delta" ? BENCH_DELTA_NA : isK ? BENCH_K_PRIMARY : BENCH_NA;
-      const st = meanAndSd(vals);
-      const cp = (100 * vals.filter((v) => Math.abs(v) <= bench).length) / vals.length;
-      const lo = isK ? percentile(vals, 0.025) : st.mean - Z_975 * st.sd;
-      const hi = isK ? percentile(vals, 0.975) : st.mean + Z_975 * st.sd;
-      const hw = isK ? approxKPctHw(st.sd, row.n) : zou2013MoverHw(st.sd, row.n).outer;
-
-      // Dynamic interpretation generated directly from live numbers (fixes W3)
-      let interp = "";
-      if (row.key === "tier2_delta") {
-        const concPct = Number(((100 * cNum) / Math.max(1, cDen)).toFixed(1));
-        interp = `Noise-limited CP(±2.0)=${cp.toFixed(1)}%; 4Q conc=${concPct}% (${concPct >= 90 ? "meets ≥90% mark" : "below 90% mark"})`;
-        return { ...row, empty: false, mean_bias: Number(st.mean.toFixed(2)), sd: Number(st.sd.toFixed(2)), loa_lower: Number(lo.toFixed(2)), loa_upper: Number(hi.toFixed(2)), loa_ci_hw: Number(hw.toFixed(2)), cp_tea: Number(cp.toFixed(1)), concordance_rate: concPct, interpretation: interp };
-      }
-      const crosses = Math.abs(lo) > bench || Math.abs(hi) > bench;
-      if (crosses) {
-        interp = `LoA [${lo.toFixed(prec)}, ${hi.toFixed(prec)}] cross ±${bench} benchmark (CP ${cp.toFixed(1)}%)`;
-      } else {
-        interp = `LoA [${lo.toFixed(prec)}, ${hi.toFixed(prec)}] contained within ±${bench} benchmark (CP ${cp.toFixed(1)}%)`;
-      }
+    const curveNs = [40, 80, 125, 175, 250, 300, 340, 400, 450, 520, 600, 740];
+    const precision_curve = curveNs.map((nVal) => {
+      const naHwObj = zou2013MoverHw(stNa.sd, nVal);
+      const kHw = bootstrapKPctMetrics(dKAll, nVal, bootRng, 100);
       return {
-        ...row,
-        empty: false,
-        mean_bias: Number(st.mean.toFixed(prec)),
-        sd: Number(st.sd.toFixed(prec)),
-        loa_lower: Number(lo.toFixed(prec)),
-        loa_upper: Number(hi.toFixed(prec)),
-        loa_ci_hw: Number(hw.toFixed(prec)),
-        cp_tea: Number(cp.toFixed(1)),
-        interpretation: interp,
+        n: nVal,
+        na_loa_ci_hw: Number(naHwObj.outer.toFixed(3)),
+        k_loa_ci_hw: Number(kHw.toFixed(3)),
       };
     });
 
+    function summarizeStratum(key, label, analyte, arr, bench, nNom, interp) {
+      if (!arr.length) {
+        return { key, label, analyte, n: 0, empty: true, interpretation: "No patients in stratum under current sliders" };
+      }
+      const st = meanAndSd(arr);
+      const cp = (100 * arr.filter((d) => Math.abs(d) <= bench).length) / arr.length;
+      if (analyte === "Na+") {
+        const hw = zou2013MoverHw(st.sd, Math.min(arr.length, nNom)).outer;
+        return {
+          key, label, analyte, n: nNom,
+          mean_bias: Number(st.mean.toFixed(2)), sd: Number(st.sd.toFixed(2)),
+          loa_lower: Number((st.mean - Z_975 * st.sd).toFixed(2)),
+          loa_upper: Number((st.mean + Z_975 * st.sd).toFixed(2)),
+          loa_ci_hw: Number(hw.toFixed(2)), loa_method: "Zou (2013) MOVER",
+          cp_tea: Number(cp.toFixed(1)), tea_label: "±4.0", interpretation: interp,
+        };
+      }
+      if (nNom < MIN_N_NONPARAM_LOA) {
+        return {
+          key, label, analyte, n: nNom,
+          mean_bias: Number(st.mean.toFixed(3)),
+          bias_ci_hw: Number((Z_975 * st.sd / Math.sqrt(nNom)).toFixed(3)),
+          median: Number(percentile(arr, 0.5).toFixed(3)),
+          q25: Number(percentile(arr, 0.25).toFixed(3)),
+          q75: Number(percentile(arr, 0.75).toFixed(3)),
+          loa_lower: null, loa_upper: null, loa_ci_hw: null,
+          loa_method: "Descriptive only (n < 146; LoA omitted)",
+          cp_tea: Number(cp.toFixed(1)), tea_label: "±0.30", interpretation: interp,
+        };
+      }
+      const hwK = bootstrapKPctMetrics(arr, nNom, bootRng, 100);
+      return {
+        key, label, analyte, n: nNom,
+        mean_bias: Number(st.mean.toFixed(3)),
+        loa_lower: Number(percentile(arr, 0.025).toFixed(3)),
+        loa_upper: Number(percentile(arr, 0.975).toFixed(3)),
+        loa_ci_hw: Number(hwK.toFixed(3)),
+        loa_method: "Nonparametric 2.5th–97.5th pct",
+        cp_tea: Number(cp.toFixed(1)), tea_label: "±0.30", interpretation: interp,
+      };
+    }
+
+    const subgroups = [
+      summarizeStratum("normoproteinemic", "Normoproteinemic Core (n=100)", "Na+", pool.filter((p) => p.stratum === "normoproteinemic").map((p) => p.na_diff), BENCH_NA, 100, "Minimal PWF bias; narrowest Na+ LoA"),
+      summarizeStratum("hypoproteinemia", "ICU Hypoproteinemia (TP < 5.5; n=50)", "Na+", pool.filter((p) => p.stratum === "hypoproteinemia").map((p) => p.na_diff), BENCH_NA, 50, "Pseudohypernatremia on iISE (negative bias)"),
+      summarizeStratum("high_solids", "High-Solids (TP > 8.5 or TG > 500; n=25)", "Na+", pool.filter((p) => p.stratum === "high_solids").map((p) => p.na_diff), BENCH_NA, 25, "Pseudohyponatremia on iISE (positive bias)"),
+      summarizeStratum("bga_vs_plasma_k", `3-Arm Control: BGA vs. Li-Heparin Plasma K+ (n=${params.n})`, "K+ (vs Plasma)", dKpAll, BENCH_K_PRIMARY, params.n, "Removes clot platelet K+ release"),
+      summarizeStratum("thrombocytosis", "Thrombocytosis: BGA vs. SST Serum (PLT > 450; n=30)", "K+ (vs Serum)", pool.filter((p) => p.stratum === "thrombocytosis").map((p) => p.k_diff), BENCH_K_PRIMARY, 30, "Descriptive only (n < 146): clot platelet K+ release"),
+      summarizeStratum("leukocytosis_sop", "Fragile Leukocytosis — SOP Hand-Carried (WBC > 50; n=15)", "K+ (vs Plasma)", pool.filter((p) => p.stratum === "leukocytosis").map((p) => p.k_bga_minus_pla), BENCH_K_PRIMARY, 15, "Descriptive only (n < 146): SOP hand-carry minimizes shear"),
+    ];
+    if (state.lockedSummary) {
+      const t2Row = state.lockedSummary.subgroups.find((r) => r.key === "tier2_delta");
+      if (t2Row) subgroups.push(t2Row);
+    }
+
+    const tier1 = pool.slice(0, Math.min(params.n, 600));
     return {
-      summary: { operating_matrix, precision_curve, subgroups },
+      summary: {
+        meta: state.lockedSummary ? state.lockedSummary.meta : {},
+        operating_matrix,
+        sd_reestimation: state.lockedSummary ? state.lockedSummary.sd_reestimation : [],
+        sensitivity_matrix: state.lockedSummary ? state.lockedSummary.sensitivity_matrix : [],
+        precision_curve,
+        subgroups,
+      },
       scatter: {
         tier1_n: tier1.length,
-        tier2_n: tier2.length,
-        na_grid_pct: {
-          A: Number(((100 * naGrid.A) / tier1.length).toFixed(1)),
-          B: Number(((100 * naGrid.B) / tier1.length).toFixed(1)),
-          CD: Number(((100 * naGrid.CD) / tier1.length).toFixed(1)),
-        },
-        k_grid_pct: {
-          A: Number(((100 * kGrid.A) / tier1.length).toFixed(1)),
-          B: Number(((100 * kGrid.B) / tier1.length).toFixed(1)),
-          CD: Number(((100 * kGrid.CD) / tier1.length).toFixed(1)),
-        },
-        na_crossings: { raw: naRawC, mag_filtered: naMagC },
-        k_crossings: { raw: kRawC, mag_filtered: kMagC },
-        na_regression: naReg,
-        k_regression: kReg,
-        tier2_concordance_pct: Number(((100 * cNum) / Math.max(1, cDen)).toFixed(1)),
+        tier2_n: state.lockedScatter ? state.lockedScatter.tier2_n : 78,
         tier1,
-        tier2,
+        tier2: state.lockedScatter ? state.lockedScatter.tier2 : [],
+        tier2_concordance: state.lockedScatter ? state.lockedScatter.tier2_concordance : null,
       },
     };
   }
 
   // --------------------------------------------------------------------------
-  // 3. TABLE RENDERERS
+  // 3. TABLE RENDERERS (C1, C2, C5, C6, S10, M11)
   // --------------------------------------------------------------------------
-  function renderTable61(rows, highlightN) {
-    const tbody = document.getElementById("tbody-6-1");
-    tbody.innerHTML = rows
+  function renderTable61(summary, hiN) {
+    const tbody = document.getElementById("tbody-table-6-1");
+    if (!tbody || !summary) return;
+    tbody.innerHTML = summary.operating_matrix
       .map((r) => {
-        const cls = r.n === highlightN ? ' class="row-highlight"' : "";
         const pillClass = r.status === "PRECISION MET" ? "pass" : r.status === "MARGINAL" ? "warn" : "fail";
+        const hi = r.n === hiN ? ' class="row-highlight"' : "";
         return `
-          <tr${cls}>
-            <td class="num">${r.n}</td>
+          <tr${hi}>
+            <td class="num"><strong>${r.n}</strong> <span style="color:#64748B;font-weight:400;">(${r.enrolled_15pct})</span></td>
             <td class="num">&plusmn;${r.na_loa_ci_hw.toFixed(3)}</td>
             <td class="num">${r.na_assur_040.toFixed(1)}%</td>
             <td class="num">[${r.na_loa_lower.toFixed(2)}, ${r.na_loa_upper.toFixed(2)}]</td>
             <td class="num">${r.na_cp_4.toFixed(1)}%</td>
+            <td class="num">[${r.k_loa_lower.toFixed(2)}, ${r.k_loa_upper.toFixed(2)}]</td>
             <td class="num">&plusmn;${r.k_loa_ci_hw.toFixed(3)}</td>
+            <td class="num">${r.k_assur_010.toFixed(1)}%</td>
             <td class="num">${r.k_cp_03.toFixed(1)}% / ${r.kp_cp_03.toFixed(1)}%</td>
             <td><span class="status-pill ${pillClass}">${r.status}</span></td>
           </tr>
@@ -484,32 +406,90 @@
       .join("");
   }
 
-  function renderTable62(subgroups) {
-    const tbody = document.getElementById("tbody-6-2");
-    tbody.innerHTML = subgroups
+  function renderTable61B(summary) {
+    const tbody = document.getElementById("tbody-table-6-1b");
+    if (!tbody || !summary || !summary.sd_reestimation) return;
+    tbody.innerHTML = summary.sd_reestimation
+      .map((r) => {
+        const hi = r.sd === 2.50 ? ' class="row-highlight"' : "";
+        return `
+          <tr${hi}>
+            <td class="num"><strong>${r.sd.toFixed(2)}</strong></td>
+            <td>${r.scenario}</td>
+            <td class="num">${r.assur_at_400.toFixed(1)}% (&plusmn;${r.hw_at_400.toFixed(3)})</td>
+            <td class="num">${r.assur_at_520.toFixed(1)}% (&plusmn;${r.hw_at_520.toFixed(3)})</td>
+            <td class="num"><strong>${r.n_evaluable_80pct}</strong></td>
+            <td class="num"><strong>${r.n_enrolled_15pct}</strong></td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderSensitivityTable(summary) {
+    const tbody = document.getElementById("tbody-table-sens");
+    if (!tbody || !summary || !summary.sensitivity_matrix) return;
+    tbody.innerHTML = summary.sensitivity_matrix
+      .map((r) => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          <td class="num">${r.na_sd.toFixed(2)}</td>
+          <td class="num">${r.na_assur_400.toFixed(1)}%</td>
+          <td class="num">${r.na_assur_520.toFixed(1)}%</td>
+          <td class="num">&plusmn;${r.k_hw_400.toFixed(3)} (${r.k_assur_400.toFixed(1)}%)</td>
+          <td class="num">${r.kp_cp_03.toFixed(1)}%</td>
+        </tr>
+      `)
+      .join("");
+  }
+
+  function renderIpwStrip(summary) {
+    const el = document.getElementById("ipw-summary-strip");
+    if (!el || !summary || !summary.meta || !summary.meta.ipw_cohort_summary) return;
+    const ipw = summary.meta.ipw_cohort_summary;
+    el.innerHTML = `
+      <strong>IPW Consecutive Case-Mix Check (n = ${ipw.n_raw} &rarr; Kish n<sub>eff</sub> = ${ipw.n_eff}, DEFF = ${ipw.ipw_deff}):</strong>
+      Na<sup>+</sup> IPW LoA <span class="mono">[${ipw.na_loa_lower.toFixed(2)}, ${ipw.na_loa_upper.toFixed(2)}]</span> (MOVER HW &plusmn;${ipw.na_mover_outer_hw.toFixed(3)}, CP &plusmn;4 = ${ipw.na_cp_4.toFixed(1)}%) &bull;
+      K<sup>+</sup> IPW LoA vs. Serum <span class="mono">[${ipw.k_loa_lower.toFixed(3)}, ${ipw.k_loa_upper.toFixed(3)}]</span> (CP &plusmn;0.30: ${ipw.k_cp_03.toFixed(1)}% Serum vs. ${ipw.kp_cp_03.toFixed(1)}% Li-Heparin Plasma).
+    `;
+  }
+
+  function renderTable62(summary) {
+    const tbody = document.getElementById("tbody-table-6-2");
+    if (!tbody || !summary) return;
+    tbody.innerHTML = summary.subgroups
       .map((r) => {
         if (r.empty) {
           return `
             <tr>
               <td><strong>${r.label}</strong></td>
-              <td class="num" colspan="4" style="text-align:center;color:var(--ink-muted);">— No patients in stratum —</td>
-              <td>${r.interpretation}</td>
+              <td colspan="5" style="color:#64748B;font-style:italic;">${r.interpretation}</td>
             </tr>
           `;
         }
         const isK = r.analyte.indexOf("K+") !== -1;
         const prec = isK ? 3 : 2;
         const sign = r.mean_bias > 0 ? "+" : "";
-        const cpClass = r.cp_tea >= 90 ? "pass" : r.cp_tea >= 70 ? "warn" : "fail";
+        let loaCell = "";
+        let hwCell = "";
+        if (r.loa_lower === null || r.loa_lower === undefined) {
+          // C6 FIX: Small strata (n < 146) display Median [IQR] & Bias ± CI, NO LoA
+          loaCell = `Med ${r.median.toFixed(prec)} [${r.q25.toFixed(prec)}, ${r.q75.toFixed(prec)}]`;
+          hwCell = `Bias &plusmn;${r.bias_ci_hw.toFixed(prec)} <span style="color:#64748B;font-size:10px;">(LoA omitted)</span>`;
+        } else {
+          loaCell = `[${r.loa_lower.toFixed(prec)}, ${r.loa_upper.toFixed(prec)}]`;
+          hwCell = `&plusmn;${r.loa_ci_hw.toFixed(prec)}`;
+        }
         const extra = r.concordance_rate !== undefined ? ` (4Q: ${r.concordance_rate.toFixed(1)}%)` : "";
+        // S10 FIX: Neutral numeric CP display (no un-prespecified green >=90% highlight)
         return `
           <tr>
             <td><strong>${r.label}</strong></td>
             <td class="num">${sign}${r.mean_bias.toFixed(prec)}</td>
-            <td class="num">[${r.loa_lower.toFixed(prec)}, ${r.loa_upper.toFixed(prec)}]</td>
-            <td class="num">&plusmn;${r.loa_ci_hw.toFixed(prec)}</td>
-            <td class="num"><span class="status-pill ${cpClass}">${r.cp_tea.toFixed(1)}%</span></td>
-            <td>${r.interpretation}${extra}</td>
+            <td class="num">${loaCell}</td>
+            <td class="num">${hwCell}</td>
+            <td class="num">${r.cp_tea.toFixed(1)}%${extra}</td>
+            <td>${r.interpretation}</td>
           </tr>
         `;
       })
@@ -517,14 +497,16 @@
   }
 
   // --------------------------------------------------------------------------
-  // 4. VECTOR SVG CHART RENDERERS (ASYMMETRIC MOVER, K+ PERCENTILES, PRINT-READY)
+  // 4. SVG GRAPH RENDERERS (C4, S9, M6)
   // --------------------------------------------------------------------------
-  function renderGraph6AInto(slotId, legendId, scatter, analyte, interactive) {
+  function renderGraph6A(scatter, summary, analyte, slotId) {
+    const el = document.getElementById(slotId);
+    if (!el || !scatter || !summary) return;
     const isNa = analyte === "na";
     const pts = scatter.tier1;
+    const xs = pts.map((p) => (isNa ? p.na_mean : p.k_mean));
     const diffs = pts.map((p) => (isNa ? p.na_diff : p.k_diff));
     const st = meanAndSd(diffs);
-    const bench = isNa ? BENCH_NA : BENCH_K_PRIMARY;
 
     let loLoa, hiLoa, hwOut, hwIn;
     if (isNa) {
@@ -536,8 +518,10 @@
     } else {
       loLoa = percentile(diffs, 0.025);
       hiLoa = percentile(diffs, 0.975);
-      hwOut = 0.09;
-      hwIn = 0.06;
+      // S9 FIX: Dynamic K+ CI bands from active summary matching current n
+      const activeRow = summary.operating_matrix.find((r) => r.n === pts.length) || summary.operating_matrix[summary.operating_matrix.length - 1];
+      hwOut = activeRow ? activeRow.k_loa_ci_hw : 0.086;
+      hwIn = hwOut * 0.85;
     }
 
     const W = 470, H = 260;
@@ -546,418 +530,353 @@
     const ph = H - pad.t - pad.b;
 
     const xMin = isNa ? 114 : 2.1;
-    const xMax = isNa ? 166 : 7.1;
-    const yMaxAbs = isNa ? 8.0 : 1.15;
-    const yMin = -yMaxAbs, yMax = yMaxAbs;
+    const xMax = isNa ? 166 : 7.0;
+    const yMin = isNa ? -8.5 : -1.55;
+    const yMax = isNa ? 8.5 : 0.85;
+    const bench = isNa ? BENCH_NA : BENCH_K_PRIMARY;
 
-    const sx = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
-    const sy = (y) => pad.t + ph - ((y - yMin) / (yMax - yMin)) * ph;
+    const sx = (v) => pad.l + ((v - xMin) / (xMax - xMin)) * pw;
+    const sy = (v) => pad.t + ph - ((v - yMin) / (yMax - yMin)) * ph;
 
-    // Asymmetric Zou (2013) MOVER CI bands (fixes S16)
-    const upOuter = Math.min(yMax, hiLoa + hwOut);
-    const upInner = Math.max(yMin, hiLoa - hwIn);
-    const loInner = Math.min(yMax, loLoa + hwIn);
-    const loOuter = Math.max(yMin, loLoa - hwOut);
-
-    // Shape + Color encoding for colorblind accessibility (fixes W11)
-    const circles = pts
-      .map((p, idx) => {
-        const x = sx(isNa ? p.na_mean : p.k_mean);
-        const y = sy(clip(isNa ? p.na_diff : p.k_diff, yMin + 0.05, yMax - 0.05));
-        const strat = isNa ? p.na_stratum : p.k_stratum;
-        let fill = "#2563EB";
-        if (strat === "hypoproteinemic" || strat === "thrombocytosis") fill = "#D97706";
-        else if (strat === "high_solids" || strat === "leukocytosis" || strat === "hemolyzed") fill = "#DC2626";
-        if (strat === "high_solids" || strat === "leukocytosis" || strat === "hemolyzed") {
-          return `<rect x="${(x - 2.6).toFixed(1)}" y="${(y - 2.6).toFixed(1)}" width="5.2" height="5.2" fill="${fill}" fill-opacity="0.80" data-idx="${idx}" />`;
-        }
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${fill}" fill-opacity="0.72" data-idx="${idx}" />`;
+    const dots = pts
+      .map((p) => {
+        const cx = sx(clip(isNa ? p.na_mean : p.k_mean, xMin, xMax)).toFixed(1);
+        const cy = sy(clip(isNa ? p.na_diff : p.k_diff, yMin, yMax)).toFixed(1);
+        let fill = "#64748B";
+        if (p.stratum === "hypoproteinemia") fill = "#D97706";
+        else if (p.stratum === "high_solids") fill = "#1D4ED8";
+        else if (p.stratum === "thrombocytosis" || p.stratum === "leukocytosis") fill = "#DC2626";
+        return `<circle cx="${cx}" cy="${cy}" r="2.2" fill="${fill}" fill-opacity="0.72" />`;
       })
       .join("");
 
-    const yTicks = isNa ? [-6, -4, -2, 0, 2, 4, 6] : [-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9];
-    const xTicks = isNa ? [120, 130, 140, 150, 160] : [2.5, 3.5, 4.5, 5.5, 6.5];
-
-    const gridY = yTicks
+    const yTicks = isNa ? [-8, -4, 0, 4, 8] : [-1.5, -1.0, -0.5, 0, 0.5];
+    const grid = yTicks
       .map((t) => {
-        const yy = sy(t).toFixed(1);
-        return `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#E2E8F0" stroke-width="0.8" />
-                <text x="${pad.l - 6}" y="${(sy(t) + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">${t > 0 ? "+" + t : t}</text>`;
+        const y = sy(t).toFixed(1);
+        return `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#E2E8F0" stroke-width="0.8" />
+                <text x="${pad.l - 6}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#475569">${t}</text>`;
       })
       .join("");
 
-    const gridX = xTicks
-      .map((t) => {
-        const xx = sx(t).toFixed(1);
-        return `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${H - pad.b}" stroke="#F1F5F9" stroke-width="0.8" />
-                <text x="${xx}" y="${H - pad.b + 13}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">${t}</text>`;
-      })
-      .join("");
-
-    const svgId = interactive ? 'id="svg-ba-el"' : "";
-    const probeEl = interactive
-      ? `<text id="ba-probe" class="print-hide" x="${W - pad.r}" y="${pad.t - 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1D4ED8">Hover points to inspect</text>`
-      : "";
-
-    document.getElementById(slotId).innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" ${svgId} role="img" aria-label="Bland-Altman plot for ${isNa ? "Sodium" : "Potassium"}">
+    el.innerHTML = `
+      <svg id="${slotId === "svg-6a" ? "svg-ba-el" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bland-Altman plot for ${isNa ? "Sodium" : "Potassium"}">
         <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF" />
-        ${gridY}${gridX}
-        <rect x="${pad.l}" y="${sy(upOuter).toFixed(1)}" width="${pw}" height="${Math.max(2, sy(upInner) - sy(upOuter)).toFixed(1)}" fill="#DBEAFE" fill-opacity="0.7" />
-        <rect x="${pad.l}" y="${sy(loInner).toFixed(1)}" width="${pw}" height="${Math.max(2, sy(loOuter) - sy(loInner)).toFixed(1)}" fill="#DBEAFE" fill-opacity="0.7" />
-        <line x1="${pad.l}" y1="${sy(bench).toFixed(1)}" x2="${W - pad.r}" y2="${sy(bench).toFixed(1)}" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3" />
-        <line x1="${pad.l}" y1="${sy(-bench).toFixed(1)}" x2="${W - pad.r}" y2="${sy(-bench).toFixed(1)}" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3" />
-        <line x1="${pad.l}" y1="${sy(hiLoa).toFixed(1)}" x2="${W - pad.r}" y2="${sy(hiLoa).toFixed(1)}" stroke="#1D4ED8" stroke-width="1.3" />
-        <line x1="${pad.l}" y1="${sy(loLoa).toFixed(1)}" x2="${W - pad.r}" y2="${sy(loLoa).toFixed(1)}" stroke="#1D4ED8" stroke-width="1.3" />
+        ${grid}
+        <rect x="${pad.l}" y="${sy(hiLoa + hwOut).toFixed(1)}" width="${pw}" height="${Math.max(2, sy(hiLoa - hwIn) - sy(hiLoa + hwOut)).toFixed(1)}" fill="#BFDBFE" fill-opacity="0.45" />
+        <rect x="${pad.l}" y="${sy(loLoa + hwIn).toFixed(1)}" width="${pw}" height="${Math.max(2, sy(loLoa - hwOut) - sy(loLoa + hwIn)).toFixed(1)}" fill="#BFDBFE" fill-opacity="0.45" />
+        <line x1="${pad.l}" y1="${sy(bench).toFixed(1)}" x2="${W - pad.r}" y2="${sy(bench).toFixed(1)}" stroke="#059669" stroke-width="1.1" stroke-dasharray="4 3" />
+        <line x1="${pad.l}" y1="${sy(-bench).toFixed(1)}" x2="${W - pad.r}" y2="${sy(-bench).toFixed(1)}" stroke="#059669" stroke-width="1.1" stroke-dasharray="4 3" />
+        <line x1="${pad.l}" y1="${sy(hiLoa).toFixed(1)}" x2="${W - pad.r}" y2="${sy(hiLoa).toFixed(1)}" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="4 2" />
+        <line x1="${pad.l}" y1="${sy(loLoa).toFixed(1)}" x2="${W - pad.r}" y2="${sy(loLoa).toFixed(1)}" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="4 2" />
         <line x1="${pad.l}" y1="${sy(st.mean).toFixed(1)}" x2="${W - pad.r}" y2="${sy(st.mean).toFixed(1)}" stroke="#0F172A" stroke-width="1.4" />
-        ${circles}
+        ${dots}
         <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#334155" stroke-width="1" />
-        <text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Mean of BGA &amp; Serum ${isNa ? "Na⁺" : "K⁺"} (mmol/L)</text>
-        <text x="13" y="${pad.t + ph / 2}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" transform="rotate(-90 13 ${pad.t + ph / 2})">BGA &minus; Serum (mmol/L)</text>
-        <text x="${pad.l + 5}" y="${pad.t + 11}" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0F172A">Bias: ${st.mean >= 0 ? "+" : ""}${st.mean.toFixed(isNa ? 2 : 3)} | ${isNa ? "LoA" : "Pct-LoA"}: [${loLoa.toFixed(isNa ? 2 : 3)}, ${hiLoa.toFixed(isNa ? 2 : 3)}]</text>
-        ${probeEl}
+        <text x="${W - pad.r - 4}" y="${pad.t + 12}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#1D4ED8">LoA [${loLoa.toFixed(isNa ? 2 : 3)}, ${hiLoa.toFixed(isNa ? 2 : 3)}] (&plusmn;${hwOut.toFixed(3)})</text>
+        <text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Mean of BGA &amp; Central Lab Serum ${isNa ? "Na⁺" : "K⁺"} (mmol/L)</text>
+        <text x="12" y="${pad.t + ph / 2}" text-anchor="middle" font-size="9" font-weight="600" fill="#334155" transform="rotate(-90 12 ${pad.t + ph / 2})">BGA &minus; Serum (mmol/L)</text>
       </svg>
     `;
-
-    document.getElementById(legendId).innerHTML = isNa
-      ? `<span class="legend-item"><span class="legend-swatch" style="background:#2563EB;"></span>Normal</span>
-         <span class="legend-item"><span class="legend-swatch" style="background:#D97706;"></span>Hypoproteinemic</span>
-         <span class="legend-item"><span class="legend-swatch" style="background:#DC2626;"></span>High-Solids (sq)</span>
-         <span class="legend-item"><span class="legend-line" style="background:#DC2626;"></span>&plusmn;4.0 Bench</span>`
-      : `<span class="legend-item"><span class="legend-swatch" style="background:#2563EB;"></span>Normal</span>
-         <span class="legend-item"><span class="legend-swatch" style="background:#D97706;"></span>Thrombocytosis</span>
-         <span class="legend-item"><span class="legend-swatch" style="background:#DC2626;"></span>WBC&gt;50 / Hem (sq)</span>
-         <span class="legend-item"><span class="legend-line" style="background:#DC2626;"></span>&plusmn;0.30 Bench</span>`;
-
-    if (interactive) {
-      const svgEl = document.getElementById("svg-ba-el");
-      const probe = document.getElementById("ba-probe");
-      if (svgEl && probe) {
-        svgEl.addEventListener("mousemove", (ev) => {
-          const idx = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-idx") : null;
-          if (idx !== null) {
-            const p = pts[Number(idx)];
-            probe.textContent = isNa
-              ? `ID#${p.id}: TP=${p.tp} TG=${p.tg} | d=${p.na_diff >= 0 ? "+" : ""}${p.na_diff}`
-              : `ID#${p.id}: PLT=${p.plt} WBC=${p.wbc} | d=${p.k_diff >= 0 ? "+" : ""}${p.k_diff}`;
-          }
-        });
-      }
-    }
   }
 
-  function renderGraph6B(curve, highlightN) {
+  function renderGraph6B(summary, highlightN) {
+    const el = document.getElementById("svg-6b");
+    if (!el || !summary) return;
+    const pts = summary.precision_curve;
     const W = 470, H = 260;
-    const pad = { l: 46, r: 48, t: 18, b: 34 };
+    const pad = { l: 46, r: 46, t: 18, b: 34 };
     const pw = W - pad.l - pad.r;
     const ph = H - pad.t - pad.b;
 
-    const xMin = 40, xMax = 500;
-    const yNaMax = 1.45, yKMax = 0.30;
-    const sx = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
-    const syNa = (y) => pad.t + ph - (Math.min(y, yNaMax) / yNaMax) * ph;
-    const syK = (y) => pad.t + ph - (Math.min(y, yKMax) / yKMax) * ph;
+    const xMin = 40, xMax = 740;
+    const yNaMax = 1.4, yKMax = 0.30;
+    const sx = (n) => pad.l + ((n - xMin) / (xMax - xMin)) * pw;
+    const syNa = (v) => pad.t + ph - (clip(v, 0, yNaMax) / yNaMax) * ph;
+    const syK = (v) => pad.t + ph - (clip(v, 0, yKMax) / yKMax) * ph;
 
-    const pathNa = curve.map((c, i) => `${i === 0 ? "M" : "L"} ${sx(c.n).toFixed(1)} ${syNa(c.na_loa_ci_hw).toFixed(1)}`).join(" ");
-    const pathK = curve.map((c, i) => `${i === 0 ? "M" : "L"} ${sx(c.n).toFixed(1)} ${syK(c.k_loa_ci_hw).toFixed(1)}`).join(" ");
+    const pathNa = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.n).toFixed(1)},${syNa(p.na_loa_ci_hw).toFixed(1)}`).join(" ");
+    const pathK = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.n).toFixed(1)},${syK(p.k_loa_ci_hw).toFixed(1)}`).join(" ");
 
-    const yTicksNa = [0, 0.4, 0.8, 1.2];
-    const yTicksK = [0, 0.10, 0.20, 0.30];
-    const xTicks = [40, 150, 250, 340, 400, 500];
-
-    const gridY = yTicksNa
-      .map((t) => `<line x1="${pad.l}" y1="${syNa(t).toFixed(1)}" x2="${W - pad.r}" y2="${syNa(t).toFixed(1)}" stroke="#E2E8F0" stroke-width="0.8" />
-                   <text x="${pad.l - 6}" y="${(syNa(t) + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#1D4ED8">${t.toFixed(1)}</text>`)
-      .join("");
-    const rightLabels = yTicksK
-      .map((t) => `<text x="${W - pad.r + 6}" y="${(syK(t) + 3).toFixed(1)}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9" fill="#D97706">${t.toFixed(2)}</text>`)
-      .join("");
+    const xTicks = [40, 150, 300, 400, 520, 600, 740];
     const gridX = xTicks
-      .map((t) => `<line x1="${sx(t).toFixed(1)}" y1="${pad.t}" x2="${sx(t).toFixed(1)}" y2="${H - pad.b}" stroke="#F1F5F9" stroke-width="0.8" />
-                   <text x="${sx(t).toFixed(1)}" y="${H - pad.b + 13}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">${t}</text>`)
+      .map((t) => {
+        const x = sx(t).toFixed(1);
+        return `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="#F1F5F9" stroke-width="0.9" />
+                <text x="${x}" y="${H - pad.b + 13}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#475569">${t}</text>`;
+      })
       .join("");
 
-    const hx = sx(clip(highlightN, 40, 500)).toFixed(1);
-    document.getElementById("svg-6b").innerHTML = `
+    const yNaTicks = [0, 0.4, 0.8, 1.2];
+    const gridY = yNaTicks
+      .map((t) => {
+        const y = syNa(t).toFixed(1);
+        return `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#E2E8F0" stroke-width="0.8" />
+                <text x="${pad.l - 5}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#1D4ED8">${t.toFixed(1)}</text>`;
+      })
+      .join("");
+
+    const yKTicks = [0, 0.10, 0.20, 0.30];
+    const rightLabels = yKTicks
+      .map((t) => {
+        const y = syK(t).toFixed(1);
+        return `<text x="${W - pad.r + 5}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#D97706">${t.toFixed(2)}</text>`;
+      })
+      .join("");
+
+    const hx = sx(clip(highlightN, xMin, xMax)).toFixed(1);
+    const yTargetNa = syNa(TARGET_NA_HW).toFixed(1);
+    const yTargetK = syK(TARGET_K_PCT_HW).toFixed(1);
+
+    // M6 FIX: Two distinct, colour-coded and explicitly labelled target lines (Na+ 0.40 left, K+ 0.100 right)
+    el.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dual-axis precision operating curves">
         <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF" />
         ${gridY}${gridX}${rightLabels}
-        <line x1="${pad.l}" y1="${syNa(TARGET_NA_HW).toFixed(1)}" x2="${W - pad.r}" y2="${syNa(TARGET_NA_HW).toFixed(1)}" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="${pad.l}" y1="${yTargetNa}" x2="${W - pad.r}" y2="${yTargetNa}" stroke="#1D4ED8" stroke-width="1.1" stroke-dasharray="4 3" />
+        <text x="${pad.l + 4}" y="${(Number(yTargetNa) - 3).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#1D4ED8">Na⁺ target &le;0.40</text>
+        <line x1="${pad.l}" y1="${yTargetK}" x2="${W - pad.r}" y2="${yTargetK}" stroke="#D97706" stroke-width="1.1" stroke-dasharray="4 3" />
+        <text x="${W - pad.r - 4}" y="${(Number(yTargetK) - 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#D97706">K⁺ target &le;0.100</text>
         <line x1="${hx}" y1="${pad.t}" x2="${hx}" y2="${H - pad.b}" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="3 2" />
         <path d="${pathNa}" fill="none" stroke="#1D4ED8" stroke-width="2.2" />
         <path d="${pathK}" fill="none" stroke="#D97706" stroke-width="2.2" />
         <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#334155" stroke-width="1" />
-        <text x="${hx}" y="${pad.t + 11}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#0F172A">n=${highlightN}</text>
-        <text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Evaluable Adult Sample Size (n)</text>
-        <text x="13" y="${pad.t + ph / 2}" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8" transform="rotate(-90 13 ${pad.t + ph / 2})">Na⁺ Zou-MOVER HW</text>
-        <text x="${W - 10}" y="${pad.t + ph / 2}" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706" transform="rotate(90 ${W - 10} ${pad.t + ph / 2})">K⁺ Pct-LoA HW</text>
+        <text x="${hx}" y="${pad.t + 11}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#0F172A">n=${highlightN}</text>
+        <text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Evaluable Adult Sample Size (n)</text>
+        <text x="12" y="${pad.t + ph / 2}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1D4ED8" transform="rotate(-90 12 ${pad.t + ph / 2})">Na⁺ MOVER HW</text>
+        <text x="${W - 10}" y="${pad.t + ph / 2}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#D97706" transform="rotate(90 ${W - 10} ${pad.t + ph / 2})">K⁺ Pct-LoA HW</text>
       </svg>
     `;
   }
 
-  function renderGraph6CInto(slotId, legendId, scatter, analyte) {
+  function renderGraph6C(scatter, analyte, slotId) {
+    const el = document.getElementById(slotId);
+    if (!el || !scatter) return;
     const isNa = analyte === "na";
     const pts = scatter.tier1;
-    const reg = isNa ? scatter.na_regression : scatter.k_regression;
-
     const W = 470, H = 260;
     const pad = { l: 46, r: 18, t: 18, b: 34 };
     const pw = W - pad.l - pad.r;
     const ph = H - pad.t - pad.b;
 
-    const lo = isNa ? 112 : 2.0;
-    const hi = isNa ? 168 : 7.2;
-    const sx = (v) => pad.l + ((v - lo) / (hi - lo)) * pw;
-    const sy = (v) => pad.t + ph - ((v - lo) / (hi - lo)) * ph;
+    const xMin = isNa ? 3.0 : 50;
+    const xMax = isNa ? 12.5 : 1100;
+    const yMin = isNa ? -8.5 : -1.5;
+    const yMax = isNa ? 8.5 : 0.7;
+
+    const sx = (v) => pad.l + ((clip(v, xMin, xMax) - xMin) / (xMax - xMin)) * pw;
+    const sy = (v) => pad.t + ph - ((clip(v, yMin, yMax) - yMin) / (yMax - yMin)) * ph;
 
     const dots = pts
       .map((p) => {
-        const xv = clip(isNa ? p.na_ser : p.k_ser, lo, hi);
-        const yv = clip(isNa ? p.na_bga : p.k_bga, lo, hi);
-        return `<circle cx="${sx(xv).toFixed(1)}" cy="${sy(yv).toFixed(1)}" r="2.2" fill="#64748B" fill-opacity="0.48" />`;
+        const x = sx(isNa ? p.tp : p.plt).toFixed(1);
+        const y = sy(isNa ? p.na_diff : p.k_diff).toFixed(1);
+        const fill = isNa ? "#1D4ED8" : "#D97706";
+        return `<circle cx="${x}" cy="${y}" r="2.2" fill="${fill}" fill-opacity="0.68" />`;
       })
       .join("");
 
-    const ticks = isNa ? [120, 130, 140, 150, 160] : [2.5, 3.5, 4.5, 5.5, 6.5];
-    const grid = ticks
-      .map((t) => `<line x1="${sx(t).toFixed(1)}" y1="${pad.t}" x2="${sx(t).toFixed(1)}" y2="${H - pad.b}" stroke="#F1F5F9" stroke-width="0.8" />
-                   <line x1="${pad.l}" y1="${sy(t).toFixed(1)}" x2="${W - pad.r}" y2="${sy(t).toFixed(1)}" stroke="#E2E8F0" stroke-width="0.8" />
-                   <text x="${sx(t).toFixed(1)}" y="${H - pad.b + 13}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">${t}</text>
-                   <text x="${pad.l - 6}" y="${(sy(t) + 3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748B">${t}</text>`)
-      .join("");
+    // Overlay Li-Heparin Plasma K+ control points when analyte is K+
+    const plasmaDots = !isNa
+      ? pts
+          .filter((_, i) => i % 2 === 0)
+          .map((p) => `<circle cx="${sx(p.plt).toFixed(1)}" cy="${sy(p.k_bga_minus_pla).toFixed(1)}" r="1.8" fill="#059669" fill-opacity="0.55" />`)
+          .join("")
+      : "";
 
-    const demY1 = clip(reg.deming_intercept + reg.deming_slope * lo, lo, hi);
-    const demY2 = clip(reg.deming_intercept + reg.deming_slope * hi, lo, hi);
-    const olsY1 = clip(reg.ols_intercept + reg.ols_slope * lo, lo, hi);
-    const olsY2 = clip(reg.ols_intercept + reg.ols_slope * hi, lo, hi);
-
-    document.getElementById(slotId).innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deming vs OLS regression for ${isNa ? "Sodium" : "Potassium"}">
+    el.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Effect modification scatter plot">
         <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF" />
-        ${grid}
-        ${dots}
-        <line x1="${sx(lo).toFixed(1)}" y1="${sy(lo).toFixed(1)}" x2="${sx(hi).toFixed(1)}" y2="${sy(hi).toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" />
-        <line x1="${sx(lo).toFixed(1)}" y1="${sy(olsY1).toFixed(1)}" x2="${sx(hi).toFixed(1)}" y2="${sy(olsY2).toFixed(1)}" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6 3" />
-        <line x1="${sx(lo).toFixed(1)}" y1="${sy(demY1).toFixed(1)}" x2="${sx(hi).toFixed(1)}" y2="${sy(demY2).toFixed(1)}" stroke="#1D4ED8" stroke-width="2.1" />
+        <line x1="${pad.l}" y1="${sy(0).toFixed(1)}" x2="${W - pad.r}" y2="${sy(0).toFixed(1)}" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
+        ${plasmaDots}${dots}
         <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="#334155" stroke-width="1" />
-        <text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Serum iISE ${isNa ? "Na⁺" : "K⁺"} (mmol/L)</text>
-        <text x="13" y="${pad.t + ph / 2}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" transform="rotate(-90 13 ${pad.t + ph / 2})">BGA dISE ${isNa ? "Na⁺" : "K⁺"} (mmol/L)</text>
-        <text x="${pad.l + 5}" y="${pad.t + 12}" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#1D4ED8">Deming: ${reg.deming_slope.toFixed(3)}x ${reg.deming_intercept >= 0 ? "+" : ""}${reg.deming_intercept.toFixed(2)}</text>
-        <text x="${pad.l + 5}" y="${pad.t + 24}" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#DC2626">OLS: ${reg.ols_slope.toFixed(3)}x ${reg.ols_intercept >= 0 ? "+" : ""}${reg.ols_intercept.toFixed(2)}</text>
+        <text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">${isNa ? "Total Protein (g/dL)" : "Platelet Count (×10⁹/L) — Amber: vs Serum | Green: vs Li-Hep Plasma"}</text>
+        <text x="12" y="${pad.t + ph / 2}" text-anchor="middle" font-size="9" font-weight="600" fill="#334155" transform="rotate(-90 12 ${pad.t + ph / 2})">BGA &minus; Lab (mmol/L)</text>
       </svg>
-    `;
-
-    document.getElementById(legendId).innerHTML = `
-      <span class="legend-item"><span class="legend-line" style="background:#1D4ED8;"></span>Deming (Tier 3 &lambda;)</span>
-      <span class="legend-item"><span class="legend-line" style="background:#DC2626;"></span>OLS (Reference)</span>
-      <span class="legend-item"><span class="legend-line" style="background:#94A3B8;"></span>Identity (y=x)</span>
     `;
   }
 
-  function renderGraph6DInto(slotId, legendId, scatter, analyte) {
+  function renderGraph6D(scatter, analyte, slotId) {
+    const el = document.getElementById(slotId);
+    if (!el || !scatter) return;
     const isNa = analyte === "na";
     const pts = scatter.tier1;
-    const t2 = scatter.tier2;
-    const gridPct = isNa ? scatter.na_grid_pct : scatter.k_grid_pct;
-    const cross = isNa ? scatter.na_crossings : scatter.k_crossings;
-
+    const t2 = scatter.tier2 || [];
     const W = 470, H = 260;
-    const lp = { l: 38, r: 245, t: 22, b: 34 };
-    const rp = { l: 274, r: 12, t: 22, b: 34 };
+
+    // Left panel: Alert Crossings | Right panel: Tier 2 4Q Trending
+    const lp = { l: 38, r: 245, t: 24, b: 34 };
     const lpw = W - lp.l - lp.r;
-    const rpw = W - rp.l - rp.r;
-    const ph = H - lp.t - lp.b;
-
-    const lo = isNa ? 112 : 2.0;
-    const hi = isNa ? 168 : 7.2;
-    const lsx = (v) => lp.l + ((v - lo) / (hi - lo)) * lpw;
-    const lsy = (v) => lp.t + ph - ((v - lo) / (hi - lo)) * ph;
-
-    const trig1 = isNa ? 120 : 3.0;
+    const lph = H - lp.t - lp.b;
+    const minV = isNa ? 114 : 2.1;
+    const maxV = isNa ? 166 : 7.0;
+    const trig1 = isNa ? 125 : 3.0;
     const trig2 = isNa ? 155 : 6.0;
+    const lsx = (v) => lp.l + ((clip(v, minV, maxV) - minV) / (maxV - minV)) * lpw;
+    const lsy = (v) => lp.t + lph - ((clip(v, minV, maxV) - minV) / (maxV - minV)) * lph;
 
-    // Shape + color encoding for Zones A (circle), B (diamond/triangle), CD (square) (fixes W11)
-    const leftPts = pts
+    let rawCross = 0;
+    const leftDots = pts
       .map((p) => {
-        const z = isNa ? p.na_zone : p.k_zone;
-        const x = lsx(clip(isNa ? p.na_ser : p.k_ser, lo, hi));
-        const y = lsy(clip(isNa ? p.na_bga : p.k_bga, lo, hi));
-        if (z === "CD") return `<rect x="${(x - 2.6).toFixed(1)}" y="${(y - 2.6).toFixed(1)}" width="5.2" height="5.2" fill="#DC2626" fill-opacity="0.88" />`;
-        if (z === "B") return `<polygon points="${x.toFixed(1)},${(y - 2.8).toFixed(1)} ${(x + 2.8).toFixed(1)},${(y + 2.4).toFixed(1)} ${(x - 2.8).toFixed(1)},${(y + 2.4).toFixed(1)}" fill="#D97706" fill-opacity="0.82" />`;
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="#059669" fill-opacity="0.65" />`;
+        const crossed = isNa ? p.na_raw_cross : p.k_raw_cross;
+        if (crossed) rawCross++;
+        const x = lsx(isNa ? p.na_ser : p.k_ser).toFixed(1);
+        const y = lsy(isNa ? p.na_bga : p.k_bga).toFixed(1);
+        return `<circle cx="${x}" cy="${y}" r="${crossed ? 2.6 : 1.9}" fill="${crossed ? "#DC2626" : "#1D4ED8"}" fill-opacity="${crossed ? 0.85 : 0.45}" />`;
       })
       .join("");
 
-    // Right panel: Tier 2 4-Quadrant Trending Plot (realistic ±1.5–6.0, >2.0 exclusion zone)
-    const dMin = -9, dMax = 9;
-    const rsx = (v) => rp.l + ((v - dMin) / (dMax - dMin)) * rpw;
-    const rsy = (v) => rp.t + ph - ((v - dMin) / (dMax - dMin)) * ph;
+    const rp = { l: 266, r: 16, t: 24, b: 34 };
+    const rpw = W - rp.l - rp.r;
+    const rph = H - rp.t - rp.b;
+    const dMin = -8, dMax = 8;
+    const rsx = (v) => rp.l + ((clip(v, dMin, dMax) - dMin) / (dMax - dMin)) * rpw;
+    const rsy = (v) => rp.t + rph - ((clip(v, dMin, dMax) - dMin) / (dMax - dMin)) * rph;
 
     const rightDots = t2
       .map((p) => {
         const fill = p.excluded ? "#94A3B8" : p.concordant ? "#059669" : "#DC2626";
         const r = p.excluded ? 2.1 : 2.8;
-        return `<circle cx="${rsx(clip(p.delta_ser, dMin, dMax)).toFixed(1)}" cy="${rsy(clip(p.delta_bga, dMin, dMax)).toFixed(1)}" r="${r}" fill="${fill}" fill-opacity="0.82" />`;
+        return `<circle cx="${rsx(p.delta_ser).toFixed(1)}" cy="${rsy(p.delta_bga).toFixed(1)}" r="${r}" fill="${fill}" fill-opacity="0.82" />`;
       })
       .join("");
 
+    // C4 FIX: Exact vertices for 0.5*(|ΔBGA| + |ΔSerum|) <= 2.0 are (±4, 0) and (0, ±4)
     const excPoly = [
-      `${rsx(-2).toFixed(1)},${rsy(0).toFixed(1)}`,
-      `${rsx(0).toFixed(1)},${rsy(2).toFixed(1)}`,
-      `${rsx(2).toFixed(1)},${rsy(0).toFixed(1)}`,
-      `${rsx(0).toFixed(1)},${rsy(-2).toFixed(1)}`,
+      `${rsx(-4).toFixed(1)},${rsy(0).toFixed(1)}`,
+      `${rsx(0).toFixed(1)},${rsy(4).toFixed(1)}`,
+      `${rsx(4).toFixed(1)},${rsy(0).toFixed(1)}`,
+      `${rsx(0).toFixed(1)},${rsy(-4).toFixed(1)}`,
     ].join(" ");
 
-    document.getElementById(slotId).innerHTML = `
+    const cInfo = scatter.tier2_concordance;
+    const concText = cInfo ? `${cInfo.concordant}/${cInfo.kept} (${cInfo.rate}%, CI ${cInfo.ci_lower}–${cInfo.ci_upper}%)` : "";
+
+    el.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Alert-Threshold Crossings and Tier 2 4Q Trending">
         <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF" />
-        <text x="${lp.l + lpw / 2}" y="14" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F172A">Alert Crossings (${isNa ? "Na⁺" : "K⁺"})</text>
+        <text x="${lp.l + lpw / 2}" y="14" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F172A">Alert Crossings (${rawCross}/${pts.length})</text>
         <line x1="${lsx(trig1).toFixed(1)}" y1="${lp.t}" x2="${lsx(trig1).toFixed(1)}" y2="${H - lp.b}" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="3 2" />
         <line x1="${lsx(trig2).toFixed(1)}" y1="${lp.t}" x2="${lsx(trig2).toFixed(1)}" y2="${H - lp.b}" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="3 2" />
         <line x1="${lp.l}" y1="${lsy(trig1).toFixed(1)}" x2="${lp.l + lpw}" y2="${lsy(trig1).toFixed(1)}" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="3 2" />
         <line x1="${lp.l}" y1="${lsy(trig2).toFixed(1)}" x2="${lp.l + lpw}" y2="${lsy(trig2).toFixed(1)}" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="3 2" />
-        <line x1="${lsx(lo).toFixed(1)}" y1="${lsy(lo).toFixed(1)}" x2="${lsx(hi).toFixed(1)}" y2="${lsy(hi).toFixed(1)}" stroke="#CBD5E1" stroke-width="1" />
-        ${leftPts}
-        <rect x="${lp.l}" y="${lp.t}" width="${lpw}" height="${ph}" fill="none" stroke="#334155" stroke-width="1" />
-        <text x="${lp.l + lpw / 2}" y="${H - 6}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">Serum ${isNa ? "Na⁺" : "K⁺"}</text>
+        ${leftDots}
+        <rect x="${lp.l}" y="${lp.t}" width="${lpw}" height="${lph}" fill="none" stroke="#334155" stroke-width="1" />
+        <text x="${lp.l + lpw / 2}" y="${H - 6}" text-anchor="middle" font-size="8.4" fill="#334155">Lab Serum ${isNa ? "Na⁺" : "K⁺"}</text>
 
-        <text x="${rp.l + rpw / 2}" y="14" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F172A">Tier 2 4Q (${scatter.tier2_concordance_pct}% Conc.)</text>
-        <line x1="${rsx(0).toFixed(1)}" y1="${rp.t}" x2="${rsx(0).toFixed(1)}" y2="${H - rp.b}" stroke="#CBD5E1" stroke-width="1" />
-        <line x1="${rp.l}" y1="${rsy(0).toFixed(1)}" x2="${rp.l + rpw}" y2="${rsy(0).toFixed(1)}" stroke="#CBD5E1" stroke-width="1" />
-        <polygon points="${excPoly}" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 2" />
+        <text x="${rp.l + rpw / 2}" y="14" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0F172A">Tier 2 4Q ΔNa⁺: ${concText}</text>
+        <polygon points="${excPoly}" fill="#E2E8F0" fill-opacity="0.65" stroke="#94A3B8" stroke-width="0.9" />
+        <line x1="${rsx(0).toFixed(1)}" y1="${rp.t}" x2="${rsx(0).toFixed(1)}" y2="${H - rp.b}" stroke="#334155" stroke-width="0.9" />
+        <line x1="${rp.l}" y1="${rsy(0).toFixed(1)}" x2="${rp.l + rpw}" y2="${rsy(0).toFixed(1)}" stroke="#334155" stroke-width="0.9" />
         ${rightDots}
-        <rect x="${rp.l}" y="${rp.t}" width="${rpw}" height="${ph}" fill="none" stroke="#334155" stroke-width="1" />
-        <text x="${rp.l + rpw / 2}" y="${H - 6}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">Serum &Delta;Na⁺ (Excl &le;2.0)</text>
+        <rect x="${rp.l}" y="${rp.t}" width="${rpw}" height="${rph}" fill="none" stroke="#334155" stroke-width="1" />
+        <text x="${rp.l + rpw / 2}" y="${H - 6}" text-anchor="middle" font-size="8.4" fill="#334155">Lab ΔNa⁺ (diamond = excl. &le;2)</text>
       </svg>
-    `;
-
-    document.getElementById(legendId).innerHTML = `
-      <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>Zone A: <strong>${gridPct.A}%</strong></span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#D97706;"></span>Zone B (tri): <strong>${gridPct.B}%</strong></span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#DC2626;"></span>Zone C–D (sq): <strong>${gridPct.CD}%</strong> (Raw flips: <strong>${cross.raw}</strong>; |d|-filtered: ${cross.mag_filtered})</span>
     `;
   }
 
   function renderAll() {
-    const sum = state.activeSummary;
-    const scat = state.activeScatter;
-    if (!sum || !scat) return;
+    if (!state.activeSummary || !state.activeScatter) return;
+    const hiN = state.mode === "locked" ? 520 : state.params.n;
+    renderTable61(state.activeSummary, hiN);
+    renderTable61B(state.activeSummary);
+    renderSensitivityTable(state.activeSummary);
+    renderIpwStrip(state.activeSummary);
+    renderTable62(state.activeSummary);
 
-    const hiN = state.mode === "locked" ? 400 : state.params.n;
-    renderTable61(sum.operating_matrix, hiN);
-    renderTable62(sum.subgroups);
-    renderGraph6AInto("svg-6a", "legend-6a", scat, state.analyte, true);
-    renderGraph6B(sum.precision_curve, hiN);
-    renderGraph6CInto("svg-6c", "legend-6c", scat, state.analyte);
-    renderGraph6DInto("svg-6d", "legend-6d", scat, state.analyte);
+    renderGraph6A(state.activeScatter, state.activeSummary, state.analyte, "svg-6a");
+    renderGraph6B(state.activeSummary, hiN);
+    renderGraph6C(state.activeScatter, state.analyte, "svg-6c");
+    renderGraph6D(state.activeScatter, state.analyte, "svg-6d");
 
-    // Populate Print-Only K+ Companion Charts so A4 PDF always includes BOTH Na+ and K+ (fixes C6)
-    renderGraph6AInto("svg-6a-print-k", "legend-6a-print-k", state.lockedScatter, "k", false);
-    renderGraph6CInto("svg-6c-print-k", "legend-6c-print-k", state.lockedScatter, "k");
-    renderGraph6DInto("svg-6d-print-k", "legend-6d-print-k", state.lockedScatter, "k");
+    // Print-only K+ charts so A4 PDF contains both Na+ and K+ visuals
+    renderGraph6A(state.activeScatter, state.activeSummary, "k", "svg-6a-print-k");
+    renderGraph6C(state.activeScatter, "k", "svg-6c-print-k");
+    renderGraph6D(state.activeScatter, "k", "svg-6d-print-k");
   }
 
-  // --------------------------------------------------------------------------
-  // 5. MODE SWITCHING, ACCESSIBLE CONTROLS & DETERMINISTIC PRINT LOCK
-  // --------------------------------------------------------------------------
+  function syncAnalyteButtons() {
+    document.querySelectorAll(".analyte-btn").forEach((btn) => {
+      const active = btn.dataset.analyte === state.analyte;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   function setMode(mode) {
     state.mode = mode;
+    const isLocked = mode === "locked";
     const tabLocked = document.getElementById("tab-locked");
     const tabSandbox = document.getElementById("tab-sandbox");
     const panel = document.getElementById("sandbox-panel");
-    const statusText = document.getElementById("sim-status-text");
-    const headerBadge = document.getElementById("sim-header-badge");
+    const badge = document.getElementById("sim-header-badge");
 
-    if (mode === "locked") {
-      tabLocked.classList.add("active");
-      tabLocked.setAttribute("aria-selected", "true");
-      tabSandbox.classList.remove("active");
-      tabSandbox.setAttribute("aria-selected", "false");
-      panel.classList.remove("open");
+    if (tabLocked) {
+      tabLocked.classList.toggle("active", isLocked);
+      tabLocked.setAttribute("aria-selected", String(isLocked));
+    }
+    if (tabSandbox) {
+      tabSandbox.classList.toggle("active", !isLocked);
+      tabSandbox.setAttribute("aria-selected", String(!isLocked));
+    }
+    if (panel) panel.classList.toggle("open", !isLocked);
+
+    if (isLocked) {
       state.activeSummary = state.lockedSummary;
       state.activeScatter = state.lockedScatter;
-      statusText.textContent = "Displaying reproducible Python MC baseline (seed=42, 10 fixed chunks)";
-      headerBadge.textContent = "Assumption-Based Simulation: 10,000 Iterations (seed=42, 10 Fixed Chunks)";
+      if (badge) badge.textContent = "Locked Ground Truth: 10,000 Iterations on All Points (seed=42)";
+      renderAll();
     } else {
-      tabSandbox.classList.add("active");
-      tabSandbox.setAttribute("aria-selected", "true");
-      tabLocked.classList.remove("active");
-      tabLocked.setAttribute("aria-selected", "false");
-      panel.classList.add("open");
-      const out = runClientSandbox(state.params);
-      state.activeSummary = out.summary;
-      state.activeScatter = out.scatter;
-      statusText.textContent = `Live Sandbox: n=${state.params.n}, Hypo=${state.params.hypoPct}%, Noise=${state.params.noiseMult.toFixed(1)}×, PLT=${state.params.pltPct}%`;
-      headerBadge.textContent = "Interactive Sensitivity Sandbox (3,000-Patient Unified 3-Arm Engine)";
+      const res = runClientSandbox(state.params);
+      state.activeSummary = res.summary;
+      state.activeScatter = res.scatter;
+      if (badge) badge.textContent = `Interactive Sandbox (Common Random Numbers, n=${state.params.n})`;
+      renderAll();
     }
-    renderAll();
   }
 
   function bindEvents() {
+    // Role lens buttons
     document.querySelectorAll(".role-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const role = btn.getAttribute("data-role");
-        const target = btn.getAttribute("data-target");
-        state.role = role;
+        const role = btn.dataset.role;
         document.querySelectorAll(".role-btn").forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
         });
         document.querySelectorAll(".module-section").forEach((sec) => {
-          const roles = (sec.getAttribute("data-roles") || "").split(/\s+/);
+          const roles = (sec.dataset.roles || "").split(/\s+/);
           if (role === "all") {
             sec.classList.remove("role-highlighted", "role-dimmed");
-          } else if (roles.includes(role)) {
-            sec.classList.add("role-highlighted");
-            sec.classList.remove("role-dimmed");
           } else {
-            sec.classList.remove("role-highlighted");
-            sec.classList.add("role-dimmed");
+            const match = roles.includes(role);
+            sec.classList.toggle("role-highlighted", match);
+            sec.classList.toggle("role-dimmed", !match);
           }
         });
-        if (target) {
-          const el = document.getElementById(target);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
       });
     });
 
+    // Mode tabs + arrow-key navigation
     const tabLocked = document.getElementById("tab-locked");
     const tabSandbox = document.getElementById("tab-sandbox");
-    tabLocked.addEventListener("click", () => setMode("locked"));
-    tabSandbox.addEventListener("click", () => setMode("sandbox"));
-    [tabLocked, tabSandbox].forEach((tab) => {
-      tab.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          const next = tab === tabLocked ? tabSandbox : tabLocked;
-          next.focus();
-          setMode(next === tabLocked ? "locked" : "sandbox");
-        }
-      });
-    });
+    if (tabLocked) tabLocked.addEventListener("click", () => setMode("locked"));
+    if (tabSandbox) tabSandbox.addEventListener("click", () => setMode("sandbox"));
 
+    // Analyte toggles
     document.querySelectorAll(".analyte-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.analyte = btn.getAttribute("data-analyte");
-        document.querySelectorAll(".analyte-btn").forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
+        state.analyte = btn.dataset.analyte;
+        syncAnalyteButtons();
         renderAll();
       });
     });
 
+    // Sandbox sliders
     const sN = document.getElementById("slider-n");
     const sHypo = document.getElementById("slider-hypo");
     const sNoise = document.getElementById("slider-noise");
     const sPlt = document.getElementById("slider-plt");
-    sN.value = "400";
-    document.getElementById("out-n").textContent = "400";
-
-    function onSlider() {
+    const onSlider = () => {
       state.params.n = Number(sN.value);
       state.params.hypoPct = Number(sHypo.value);
       state.params.noiseMult = Number(sNoise.value);
@@ -967,30 +886,62 @@
       document.getElementById("out-noise").textContent = `${state.params.noiseMult.toFixed(1)}×`;
       document.getElementById("out-plt").textContent = `${state.params.pltPct}%`;
       if (state.mode === "sandbox") setMode("sandbox");
+    };
+    [sN, sHypo, sNoise, sPlt].forEach((s) => s && s.addEventListener("input", onSlider));
+
+    const btnReset = document.getElementById("btn-reset-sandbox");
+    if (btnReset) {
+      btnReset.addEventListener("click", () => {
+        sN.value = "520";
+        sHypo.value = "25";
+        sNoise.value = "1.0";
+        sPlt.value = "10";
+        onSlider();
+      });
     }
 
-    [sN, sHypo, sNoise, sPlt].forEach((el) => el.addEventListener("input", onSlider));
-
-    document.getElementById("btn-reset-sandbox").addEventListener("click", () => {
-      sN.value = "400";
-      sHypo.value = "25";
-      sNoise.value = "1.0";
-      sPlt.value = "10";
-      onSlider();
-    });
-
-    document.getElementById("btn-print-dossier").addEventListener("click", () => {
+    // M1 FIX: Save UI state on beforeprint and restore cleanly on afterprint
+    function prepareForPrint() {
+      state.savedBeforePrint = {
+        mode: state.mode,
+        analyte: state.analyte,
+        params: Object.assign({}, state.params),
+      };
       if (state.mode !== "locked") setMode("locked");
       state.analyte = "na";
+      syncAnalyteButtons();
       renderAll();
-      window.print();
-    });
+    }
 
-    window.addEventListener("beforeprint", () => {
-      if (state.mode !== "locked") setMode("locked");
-      state.analyte = "na";
-      renderAll();
-    });
+    function restoreAfterPrint() {
+      if (!state.savedBeforePrint) return;
+      const prev = state.savedBeforePrint;
+      state.savedBeforePrint = null;
+      state.params = prev.params;
+      state.analyte = prev.analyte;
+      syncAnalyteButtons();
+      setMode(prev.mode);
+    }
+
+    const btnPrint = document.getElementById("btn-print-dossier");
+    if (btnPrint) {
+      btnPrint.addEventListener("click", () => {
+        prepareForPrint();
+        window.print();
+      });
+    }
+    window.addEventListener("beforeprint", prepareForPrint);
+    window.addEventListener("afterprint", restoreAfterPrint);
+  }
+
+  function showLoadError(msg) {
+    const shell = document.querySelector(".dossier-shell");
+    if (!shell) return;
+    const div = document.createElement("div");
+    div.className = "data-error-banner";
+    div.setAttribute("role", "alert");
+    div.textContent = msg;
+    shell.prepend(div);
   }
 
   async function init() {
@@ -1002,7 +953,17 @@
         summary = await sRes.json();
         scatter = await scRes.json();
       }
-    } catch (_) {}
+    } catch (err) {
+      // Expected when opened from file://; fallback to window.__GROUND_TRUTH_* globals
+      if (!summary || !scatter) {
+        showLoadError("Data load error: could not load data/sim_summary.json or window.__GROUND_TRUTH_SUMMARY__. Run python3 scripts/simulate_electrolytes.py to regenerate data files.");
+        return;
+      }
+    }
+    if (!summary || !scatter) {
+      showLoadError("Data load error: simulation ground-truth files are missing or empty. Run python3 scripts/simulate_electrolytes.py.");
+      return;
+    }
     state.lockedSummary = summary;
     state.lockedScatter = scatter;
     state.activeSummary = summary;

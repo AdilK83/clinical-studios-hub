@@ -1,899 +1,892 @@
 #!/usr/bin/env python3
 """
-Seeded (seed=42) 10,000-iteration Assumption-Based Monte Carlo Simulation Engine
-Protocol: Adult 3-Arm Paired Agreement, Effect Modification, and Longitudinal
-Delta-Concordance Between Point-of-Care Blood Gas (Direct ISE), Central Lab
-Lithium-Heparin Plasma (Indirect ISE), and Central Lab Clotted Serum (Indirect ISE)
-Sodium and Potassium Measurements.
+Electrolyte Agreement Protocol — Canonical 3-Arm Monte Carlo Simulation Engine
+==============================================================================
+Single source of truth for:
+  - data/sim_summary.json
+  - data/sim_scatter.json
+  - data/sim_ground_truth.js  (exports window.__GROUND_TRUTH_SUMMARY__ & window.__GROUND_TRUTH_SCATTER__)
 
-Post-Audit Revision:
-  - Credits Zou (2013) MOVER (approximate asymmetric outer & inner 95% LoA CIs);
-    drops erroneous "exact Lu et al. (2016) MOVER" attribution.
-  - Adult-only 3-arm paired design: BGA whole-blood dISE vs. Li-Heparin Plasma iISE
-    vs. Clotted SST Serum iISE (separates clotting release from iISE dilution bias).
-  - Primary K+ benchmark: ±0.30 mmol/L (CLIA 2024); primary K+ LoA: nonparametric
-    2.5th/97.5th percentiles (robust to platelet/hemolysis skewness & kurtosis).
-  - Corrects leukocytosis direction (WBC > 50): reverse pseudohyperkalemia inflates
-    heparinized plasma (especially under pneumatic shear), NOT hand-carried whole-blood BGA.
-  - Models whole-blood BGA hemolysis (~1.5%), inter-instrument calibration offset, and
-    between-analyzer cartridge spread.
-  - Fixed-chunk seeding (N_CHUNKS = 10) for 100% CPU-count-invariant reproducibility.
-  - Unified generator for main cohort, Table 6.2 quota-sized strata, and JS sandbox.
-  - Realistic Tier 2 4–8 h delta Na+ (±2 to ±6 mmol/L) & PWF drift (±0.010), with
-    noise-grounded Critchley exclusion zone (> 2.0 mmol/L).
-  - Exports all raw threshold crossings separately from magnitude-filtered flips,
-    plus all SAP covariates (urea, glucose, hct, ph, sample_type, transport_mode,
-    analyzer_id, anticoagulated) so appendix/sap_reference.R runs end-to-end.
+Design & Statistical Specifications:
+  - Population: Adult-only (>=18 yr ICU, ED, Acute Medical/Surgical Wards)
+  - 3-Arm Paired Design (t = 0 from same vascular access):
+      1. Bedside BGA whole blood (dISE)
+      2. Central Lab Li-Heparin Plasma (iISE)
+      3. Central Lab Clotted SST Serum (iISE)
+  - Primary Benchmarks: CLIA 2024 PT reference limits (87 FR 41194, implemented Jan 1, 2025):
+      Na+ +/- 4.0 mmol/L | K+ +/- 0.30 mmol/L (bedside +/- 0.50 secondary)
+  - Precision Targets (estimation precision, NOT agreement pass/fail):
+      Na+ Zou (2013) MOVER outer 95% CI HW <= 0.40 mmol/L (>= 80% assurance)
+      K+  Nonparametric 2.5th-97.5th percentile LoA empirical MC HW <= 0.100 mmol/L (>= 80% assurance)
+  - Na+ Sizing Options:
+      Option A: 2-Stage Pilot-Anchored Adaptive (Stage 1 pilot n=60 -> Table 6.1B SD re-estimation)
+      Option B: Conservative Upfront Fixed (SD = 2.50 -> n = 520 evaluable / 612 enrolled)
+  - IPW Consecutive Case-Mix Reweighting:
+      Explicit Kish effective sample size n_eff = (sum w)^2 / sum(w^2) & weighted LoA
+  - Small Strata (n < 146):
+      Exact two-sided 95% nonparametric bound for 2.5th percentile requires n >= 146;
+      strata with n = 30 or n = 15 report descriptive median, IQR, bias + 95% CI, and range (no LoA).
+  - Reproducibility:
+      Full 10,000 iterations on EVERY sample size and curve point, seeded deterministically (seed = 42).
 """
 
 from __future__ import annotations
 
 import json
 import math
-import os
-import random
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-from typing import Dict, List, Tuple
+import numpy as np
 
-# =============================================================================
-# 1. BIOPHYSICAL & ASSUMPTION PARAMETERS (ADULT-ONLY, 3-ARM PAIRED DESIGN)
-# =============================================================================
+# ---------------------------------------------------------------------------
+# 1. LOCKED PROTOCOL & LITERATURE-ANCHORED PARAMETERS
+# ---------------------------------------------------------------------------
 SEED = 42
-N_ITERATIONS = 10_000
-N_CHUNKS = 10  # Fixed chunk count -> CPU-invariant reproducibility
-SAMPLE_SIZES = [40, 150, 250, 300, 340, 400]
-CURVE_SAMPLE_SIZES = [40, 60, 80, 100, 125, 150, 175, 200, 250, 300, 340, 400, 450, 500]
-TIER2_N = 78
+N_ITERATIONS = 10000
+N_CHUNKS = 10  # 1,000 iterations per chunk for deterministic reproducibility
 
-# Analytical repeatability SDs (mmol/L)
+SAMPLE_SIZES = [40, 150, 250, 300, 340, 400, 520, 600, 740]
+CURVE_SAMPLE_SIZES = [40, 60, 80, 100, 125, 150, 175, 200, 250, 300, 340, 400, 450, 500, 520, 600, 740]
+DEFAULT_TIER1_N = 400   # Option A baseline (SD ~ 2.04) -> 471 enrolled at 15% attrition
+CONSERVATIVE_N = 520    # Option B upfront (SD = 2.50)  -> 612 enrolled at 15% attrition
+TIER2_N = 78            # 100 enrolled -> 78 evaluable at 22% attrition
+ATTRITION_TIER1 = 0.15
+MIN_N_NONPARAM_LOA = 146  # ceil(ln(0.025) / ln(0.975))
+
+# Primary CLIA 2024 PT reference benchmarks (implemented Jan 1, 2025)
+BENCH_NA = 4.0
+BENCH_K_PRIMARY = 0.30
+BENCH_K_BEDSIDE = 0.50
+BENCH_DELTA_NA = 2.0
+
+# Precision targets (estimation precision sizing)
+TARGET_NA_HW = 0.40       # 10% of +/-4.0 Na+ benchmark (Zou 2013 MOVER outer HW)
+TARGET_K_PCT_HW = 0.100   # One-third of +/-0.30 K+ benchmark (openly justified)
+TARGET_ASSURANCE = 80.0   # >= 80% probability of achieving target HW
+
+# Baseline analytical imprecision & between-unit spread
 SIGMA_BGA_NA = 0.90
 SIGMA_LAB_NA = 1.00
+UNIT_SD_NA = 0.25
+CALIB_OFFSET_NA = -0.15
+
 SIGMA_BGA_K = 0.07
 SIGMA_LAB_K = 0.06
-
-# Modest inter-instrument calibration offset & between-unit BGA cartridge spread
-CALIB_OFFSET_NA = -0.15   # Small fixed BGA vs lab calibration offset
-CALIB_OFFSET_K = -0.01
-UNIT_SD_NA = 0.25         # Between-cartridge/unit spread across ICU/ED BGA fleet
-UNIT_SD_K = 0.015
-
-# Cellular & preanalytical parameters
-PLT_K_SLOPE = 0.0008      # mmol/L per 10^9/L platelet K+ release during SST clotting
-WBC_PLASMA_SLOPE = 0.0060 # Reverse pseudohyperkalemia in heparin PLASMA (pneumatic shear, WBC > 50)
-SERUM_HEMOLYSIS_RATE = 0.035
-BGA_HEMOLYSIS_RATE = 0.015
-
-# Benchmarks (CLIA 2024 PT benchmarks + clinical reference margins)
-BENCH_NA = 4.0            # Primary Na+ benchmark (CLIA 2024 PT)
-BENCH_DELTA_NA = 2.0      # Tier 2 longitudinal delta Na+ clinical reference
-BENCH_K_PRIMARY = 0.30    # Primary K+ benchmark (CLIA 2024 PT)
-BENCH_K_BEDSIDE = 0.50    # Secondary bedside K+ clinical reference
-
-# Precision targets (for estimation precision sizing, NOT agreement pass/fail)
-TARGET_NA_HW = 0.40       # 10% of ±4.0 Na+ benchmark (Zou 2013 MOVER outer HW)
-TARGET_K_PCT_HW = 0.100   # Nonparametric percentile LoA half-width target for K+
+UNIT_SD_K = 0.02
+CALIB_OFFSET_K = -0.02
 
 LAMBDA_NA = (SIGMA_BGA_NA ** 2) / (SIGMA_LAB_NA ** 2)
 LAMBDA_K = (SIGMA_BGA_K ** 2) / (SIGMA_LAB_K ** 2)
 
+# Preanalytical & biological parameters
+PWF_REF = 0.9384  # Waugh PWF at TP = 7.0 g/dL, TG = 150 mg/dL
+PLT_SLOPE_SERUM = 0.0008  # +0.08 mmol/L per 100 x 10^9/L platelets (published 0.05-0.12)
+WBC_PLASMA_SHEAR_SLOPE = 0.0045   # Pneumatic-tube shear in fragile leukocytes (CLL)
+WBC_PLASMA_HAND_SLOPE = 0.0010    # Residual minimal shift when hand-carried per SOP
+SERUM_HEMOLYSIS_RATE = 0.035
+BGA_HEMOLYSIS_RATE = 0.015        # Baseline; sensitivity tests 12% (PMC9861078)
+DRAW_SHARED_HEMOLYSIS_PROB = 0.45 # Shared venipuncture hemolysis correlation across tubes
+
 Z_975 = 1.959963984540054
 
 
-def clip(val: float, lo: float, hi: float) -> float:
-    return lo if val < lo else (hi if val > hi else val)
+# ---------------------------------------------------------------------------
+# 2. EXACT STATISTICAL HELPERS
+# ---------------------------------------------------------------------------
+def enrolled_from_evaluable(n_eval: int, attrition: float = ATTRITION_TIER1) -> int:
+    return int(math.ceil(n_eval / (1.0 - attrition)))
 
 
-def waugh_pwf(tp: float, tg: float) -> float:
-    """
-    Waugh (1969) plasma water fraction approximation using triglycerides as a
-    proxy for total serum lipids (original equation uses total serum lipids).
-    """
-    return 0.991 - 0.0073 * tp - 0.0000103 * tg
-
-
-# Calibrated iISE reference PWF at normal TP=7.0 g/dL, TG=150 mg/dL (0.9384)
-PWF_REF = waugh_pwf(7.0, 150.0)
-
-
-def zou2013_mover_hw(sd: float, n: int) -> Tuple[float, float]:
-    """
-    Zou (2013) MOVER approximate outer and inner 95% CI half-widths for
-    Bland-Altman 95% Limits of Agreement.
-    Returns (outer_hw, inner_hw).
-    """
-    if n <= 2:
-        return 0.0, 0.0
-    df = n - 1
-    z = Z_975
-    t_crit = z + (z ** 3 + z) / (4.0 * df) + (5.0 * z ** 5 + 16.0 * z ** 3 + 3.0 * z) / (96.0 * df * df)
+def chi2_inv_wilson_hilferty(p: float, df: int) -> float:
+    """Accurate Wilson-Hilferty quantile for chi-square (error < 0.05% for df >= 39)."""
+    # Exact standard normal quantiles for 0.025 and 0.975
+    z = -Z_975 if p < 0.5 else Z_975
     h = 2.0 / (9.0 * df)
-    chi2_lo = df * ((1.0 - h - z * math.sqrt(h)) ** 3)
-    chi2_hi = df * ((1.0 - h + z * math.sqrt(h)) ** 3)
-    u_mean = t_crit * sd / math.sqrt(n)
-    u_sd_outer = z * sd * (math.sqrt(df / chi2_lo) - 1.0)
-    u_sd_inner = z * sd * (1.0 - math.sqrt(df / chi2_hi))
-    outer_hw = math.sqrt(u_mean * u_mean + u_sd_outer * u_sd_outer)
-    inner_hw = math.sqrt(u_mean * u_mean + u_sd_inner * u_sd_inner)
-    return outer_hw, inner_hw
+    return df * ((1.0 - h + z * math.sqrt(h)) ** 3)
 
 
-def percentile_sorted(sorted_vals: List[float], p: float) -> float:
-    k = len(sorted_vals)
-    if k == 0:
-        return 0.0
-    if k == 1:
-        return sorted_vals[0]
-    idx = p * (k - 1)
-    lo = int(math.floor(idx))
-    hi = int(math.ceil(idx))
-    if lo == hi:
-        return sorted_vals[lo]
-    return sorted_vals[lo] + (idx - lo) * (sorted_vals[hi] - sorted_vals[lo])
-
-
-def mean_and_sd(vals: List[float]) -> Tuple[float, float]:
-    n = len(vals)
-    if n == 0:
-        return 0.0, 0.0
-    m = sum(vals) / n
-    if n == 1:
-        return m, 0.0
-    var = sum((v - m) ** 2 for v in vals) / (n - 1)
-    return m, math.sqrt(var)
-
-
-def classify_na_zones(na_ser: float, na_bga: float) -> Tuple[str, bool, bool]:
+def zou2013_mover_hw(sd: np.ndarray | float, n: int) -> tuple[np.ndarray | float, np.ndarray | float]:
     """
-    Returns (zone, raw_cross, mag_filtered_cross).
-    Alert thresholds: Na < 120 or Na > 155 mmol/L.
-    Every raw threshold crossing is tracked explicitly (never hidden in Zone A).
+    Zou (2013) MOVER approximate asymmetric outer and inner 95% CI half-widths for 95% LoA.
+    Outer bound: sqrt((z * s / sqrt(n))^2 + (z * s * (sqrt(df / chi2_0.025) - 1))^2)
+    Inner bound: sqrt((z * s / sqrt(n))^2 + (z * s * (1 - sqrt(df / chi2_0.975)))^2)
     """
-    d = abs(na_bga - na_ser)
-    raw_cross = ((na_ser < 120.0) != (na_bga < 120.0)) or ((na_ser > 155.0) != (na_bga > 155.0))
-    mag_cross = raw_cross and d >= 3.0
-    if raw_cross or d > 6.0:
-        return "CD", raw_cross, mag_cross
-    if d <= BENCH_NA:
-        return "A", False, False
-    return "B", False, False
+    df = max(2, n - 1)
+    c_lo = chi2_inv_wilson_hilferty(0.025, df)
+    c_hi = chi2_inv_wilson_hilferty(0.975, df)
+    f_out = math.sqrt((Z_975 ** 2) / n + (Z_975 * (math.sqrt(df / c_lo) - 1.0)) ** 2)
+    f_in = math.sqrt((Z_975 ** 2) / n + (Z_975 * (1.0 - math.sqrt(df / c_hi))) ** 2)
+    return sd * f_out, sd * f_in
 
 
-def classify_k_zones(k_ser: float, k_bga: float) -> Tuple[str, bool, bool]:
-    """
-    Returns (zone, raw_cross, mag_filtered_cross).
-    Alert thresholds: K < 3.0 or K >= 6.0 mmol/L.
-    Zone A uses primary ±0.30 mmol/L benchmark and zero threshold crossings.
-    """
-    d = abs(k_bga - k_ser)
-    raw_cross = ((k_ser >= 6.0) != (k_bga >= 6.0)) or ((k_ser < 3.0) != (k_bga < 3.0))
-    mag_cross = raw_cross and d >= 0.40
-    if raw_cross or d > 0.50:
-        return "CD", raw_cross, mag_cross
-    if d <= BENCH_K_PRIMARY:
-        return "A", False, False
-    return "B", False, False
+def waugh_pwf(tp: np.ndarray, tg: np.ndarray) -> np.ndarray:
+    """Waugh (1969) plasma water fraction: 0.991 - 0.0073*TP(g/dL) - 0.0000103*TG(mg/dL)."""
+    return np.clip(0.991 - 0.0073 * tp - 0.0000103 * tg, 0.80, 0.985)
 
 
-def ols_and_deming(xs: List[float], ys: List[float], lam: float) -> Dict[str, float]:
-    n = len(xs)
-    mx = sum(xs) / n
-    my = sum(ys) / n
-    sxx = sum((x - mx) ** 2 for x in xs) / (n - 1)
-    syy = sum((y - my) ** 2 for y in ys) / (n - 1)
-    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (n - 1)
+def weighted_quantile(values: np.ndarray, weights: np.ndarray, q: float) -> float:
+    idx = np.argsort(values)
+    v = values[idx]
+    w = weights[idx]
+    cum = np.cumsum(w)
+    cum = (cum - 0.5 * w) / cum[-1]
+    return float(np.interp(q, cum, v))
 
-    ols_slope = sxy / sxx if sxx > 0 else 1.0
-    ols_intercept = my - ols_slope * mx
 
-    diff = syy - lam * sxx
-    dem_slope = (diff + math.sqrt(diff * diff + 4.0 * lam * sxy * sxy)) / (2.0 * sxy) if sxy != 0 else 1.0
-    dem_intercept = my - dem_slope * mx
+def compute_ipw_summary(d_na: np.ndarray, d_k_ser: np.ndarray, d_k_pla: np.ndarray, weights: np.ndarray) -> dict:
+    """IPW-reweighted consecutive case-mix LoA + Kish effective sample size."""
+    w = weights / np.sum(weights)
+    n_eff = float((np.sum(weights) ** 2) / np.sum(weights ** 2))
+    deff = float(len(weights) / n_eff)
+
+    mean_na = float(np.sum(w * d_na))
+    sd_na = float(math.sqrt(np.sum(w * (d_na - mean_na) ** 2) * (n_eff / max(1.0, n_eff - 1.0))))
+    hw_out, hw_in = zou2013_mover_hw(sd_na, max(10, int(round(n_eff))))
+
+    k_lo = weighted_quantile(d_k_ser, weights, 0.025)
+    k_hi = weighted_quantile(d_k_ser, weights, 0.975)
+    k_bias = float(np.sum(w * d_k_ser))
+    k_cp03 = float(np.sum(w[np.abs(d_k_ser) <= BENCH_K_PRIMARY]) * 100.0)
+    kp_cp03 = float(np.sum(w[np.abs(d_k_pla) <= BENCH_K_PRIMARY]) * 100.0)
+    na_cp4 = float(np.sum(w[np.abs(d_na) <= BENCH_NA]) * 100.0)
 
     return {
-        "ols_slope": round(ols_slope, 4),
-        "ols_intercept": round(ols_intercept, 4),
-        "deming_slope": round(dem_slope, 4),
-        "deming_intercept": round(dem_intercept, 4),
+        "n_raw": int(len(weights)),
+        "n_eff": round(n_eff, 1),
+        "ipw_deff": round(deff, 3),
+        "na_bias": round(mean_na, 2),
+        "na_sd": round(sd_na, 2),
+        "na_loa_lower": round(mean_na - Z_975 * sd_na, 2),
+        "na_loa_upper": round(mean_na + Z_975 * sd_na, 2),
+        "na_mover_outer_hw": round(float(hw_out), 3),
+        "na_cp_4": round(na_cp4, 1),
+        "k_bias": round(k_bias, 3),
+        "k_loa_lower": round(k_lo, 3),
+        "k_loa_upper": round(k_hi, 3),
+        "k_cp_03": round(k_cp03, 1),
+        "kp_cp_03": round(kp_cp03, 1),
     }
 
 
-def draw_true_na(rng: random.Random) -> float:
-    u = rng.random()
-    if u < 0.18:
-        return rng.uniform(115.0, 125.0)
-    if u < 0.33:
-        return rng.uniform(125.0, 135.0)
-    if u < 0.72:
-        return rng.uniform(135.0, 145.0)
-    if u < 0.85:
-        return rng.uniform(145.0, 150.0)
-    return rng.uniform(150.0, 165.0)
+def clopper_pearson_ci(k: int, n: int) -> tuple[float, float]:
+    """Normal-Wilson / exact-approx 95% CI for binomial proportion (using Beta via pure math if needed)."""
+    if n <= 0:
+        return (0.0, 100.0)
+    # Exact Clopper-Pearson via regularized incomplete beta binary search? Use Wilson exact-close or exact binomial CDF!
+    # Exact binomial tail probability using log-gamma (fast for n <= 500)
+    def binom_cdf_le(x: int, n_tot: int, p: float) -> float:
+        if p <= 0.0:
+            return 1.0
+        if p >= 1.0:
+            return 1.0 if x >= n_tot else 0.0
+        lp = math.log(p)
+        lq = math.log(1.0 - p)
+        lg_n = math.lgamma(n_tot + 1)
+        s = 0.0
+        for i in range(0, x + 1):
+            s += math.exp(lg_n - math.lgamma(i + 1) - math.lgamma(n_tot - i + 1) + i * lp + (n_tot - i) * lq)
+        return min(1.0, s)
+
+    # Lower bound: P(X >= k | p_lo) = 0.025 => P(X <= k-1 | p_lo) = 0.975
+    if k == 0:
+        p_lo = 0.0
+    else:
+        lo, hi = 0.0, k / n
+        for _ in range(36):
+            mid = 0.5 * (lo + hi)
+            if binom_cdf_le(k - 1, n, mid) > 0.975:
+                lo = mid
+            else:
+                hi = mid
+        p_lo = 0.5 * (lo + hi)
+
+    # Upper bound: P(X <= k | p_hi) = 0.025
+    if k == n:
+        p_hi = 1.0
+    else:
+        lo, hi = k / n, 1.0
+        for _ in range(36):
+            mid = 0.5 * (lo + hi)
+            if binom_cdf_le(k, n, mid) < 0.025:
+                hi = mid
+            else:
+                lo = mid
+        p_hi = 0.5 * (lo + hi)
+
+    return (round(p_lo * 100.0, 1), round(p_hi * 100.0, 1))
 
 
-def draw_true_k(rng: random.Random) -> float:
-    u = rng.random()
-    if u < 0.15:
-        return rng.uniform(2.2, 3.0)
-    if u < 0.30:
-        return rng.uniform(3.0, 3.5)
-    if u < 0.70:
-        return rng.uniform(3.5, 5.0)
-    if u < 0.85:
-        return rng.uniform(5.0, 5.5)
-    return rng.uniform(5.5, 7.0)
+# ---------------------------------------------------------------------------
+# 3. VECTORIZED 3-ARM ADULT PATIENT COHORT GENERATOR
+# ---------------------------------------------------------------------------
+# Quota-enriched sample stratum mix vs. consecutive hospital ICU/ED/ward target mix (for IPW)
+STRATA_NAMES = ["normoproteinemic", "hypoproteinemia", "high_solids", "thrombocytosis", "leukocytosis"]
+# Enriched study enrollment probabilities (matching protocol quotas across n=400)
+P_ENRICHED = np.array([0.55, 0.25, 0.065, 0.095, 0.040])
+# Consecutive adult ICU/ED/acute ward target prevalence (for IPW reweighting)
+P_CONSECUTIVE = np.array([0.66, 0.22, 0.035, 0.070, 0.015])
+IPW_WEIGHT_BY_STRATUM = P_CONSECUTIVE / P_ENRICHED
 
 
-def draw_patient_unified(rng: random.Random) -> Dict[str, object]:
+def simulate_3arm_batch(
+    rng: np.random.Generator,
+    n_reps: int,
+    n_patients: int,
+    stratum_override: str | None = None,
+    sigma_bga_na: float = SIGMA_BGA_NA,
+    sigma_lab_na: float = SIGMA_LAB_NA,
+    unit_sd_na: float = UNIT_SD_NA,
+    bga_hem_rate: float = BGA_HEMOLYSIS_RATE,
+    protein_slope_mode: str = "waugh",     # "waugh" (1.09) or "katrangi" (1.29)
+    sop_hand_carry_wbc: bool = True,       # L1: True enforces hand-carry SOP for WBC > 50
+    cll_extreme_outliers: bool = False,    # L5: rare extreme CLL plasma K+ spike sensitivity
+    return_details: bool = False,
+) -> dict:
     """
-    Unified Adult 3-Arm Paired Patient Generator:
-      - Track A:  BGA whole blood (dISE)
-      - Track B1: Central Lab Li-Heparin Plasma (iISE)
-      - Track B2: Central Lab Clotted SST Serum (iISE)
+    Vectorized generator for (n_reps, n_patients) 3-arm adult cohorts.
     """
-    # Quota-enriched adult ICU/ED/ward covariates (25% hypoproteinemia, ~10% high-solids, ~10% thrombocytosis, ~4% WBC>50)
-    u_prot = rng.random()
-    if u_prot < 0.25:
-        tp = clip(rng.gauss(4.7, 0.50), 3.5, 5.49)
-        tg = clip(math.exp(rng.gauss(5.0, 0.55)), 50.0, 480.0)
-    elif u_prot < 0.35:
-        if rng.random() < 0.60:
-            tp = clip(rng.gauss(9.3, 0.65), 8.51, 11.0)
-            tg = clip(math.exp(rng.gauss(5.1, 0.55)), 50.0, 600.0)
-        else:
-            tp = clip(rng.gauss(7.1, 0.75), 5.6, 8.4)
-            tg = clip(rng.uniform(510.0, 2200.0), 510.0, 2500.0)
+    shape = (n_reps, n_patients)
+
+    if stratum_override is None:
+        stratum_idx = rng.choice(len(STRATA_NAMES), size=shape, p=P_ENRICHED)
     else:
-        tp = clip(rng.gauss(6.9, 0.60), 5.5, 8.5)
-        tg = clip(math.exp(rng.gauss(4.95, 0.45)), 50.0, 480.0)
+        s_i = STRATA_NAMES.index(stratum_override)
+        stratum_idx = np.full(shape, s_i, dtype=np.int32)
 
-    # Platelets: ~10% thrombocytosis (PLT > 450)
-    if rng.random() < 0.10:
-        plt = clip(rng.uniform(455.0, 980.0), 455.0, 1100.0)
+    ipw_w = IPW_WEIGHT_BY_STRATUM[stratum_idx]
+
+    # Baseline clinical covariates
+    tp = np.clip(rng.normal(6.8, 0.65, size=shape), 5.5, 8.5)
+    tg = np.clip(np.exp(rng.normal(4.85, 0.45, size=shape)), 50.0, 500.0)
+    plt = np.clip(rng.normal(240.0, 70.0, size=shape), 50.0, 440.0)
+    wbc = np.clip(rng.normal(9.5, 3.8, size=shape), 2.0, 35.0)
+
+    # Apply stratum-specific physiological distributions
+    m_hypo = stratum_idx == 1
+    if np.any(m_hypo):
+        tp[m_hypo] = np.clip(rng.normal(4.6, 0.55, size=np.sum(m_hypo)), 3.0, 5.49)
+
+    m_high = stratum_idx == 2
+    if np.any(m_high):
+        n_hi = int(np.sum(m_high))
+        is_hyperprot = rng.random(n_hi) < 0.55
+        tp_hi = np.where(is_hyperprot, np.clip(rng.normal(10.0, 1.0, size=n_hi), 8.6, 13.0), np.clip(rng.normal(6.9, 0.6, size=n_hi), 5.6, 8.4))
+        tg_hi = np.where(is_hyperprot, np.clip(np.exp(rng.normal(5.0, 0.4, size=n_hi)), 60.0, 480.0), np.clip(rng.uniform(700.0, 2600.0, size=n_hi), 505.0, 3000.0))
+        tp[m_high] = tp_hi
+        tg[m_high] = tg_hi
+
+    m_plt = stratum_idx == 3
+    if np.any(m_plt):
+        plt[m_plt] = np.clip(rng.uniform(460.0, 1050.0, size=np.sum(m_plt)), 451.0, 1200.0)
+
+    m_wbc = stratum_idx == 4
+    if np.any(m_wbc):
+        wbc[m_wbc] = np.clip(rng.uniform(55.0, 220.0, size=np.sum(m_wbc)), 51.0, 300.0)
+
+    glucose = np.clip(rng.normal(155.0, 65.0, size=shape), 55.0, 650.0)
+    urea = np.clip(rng.normal(42.0, 24.0, size=shape), 10.0, 210.0)
+    hct = np.clip(rng.normal(34.0, 6.5, size=shape), 18.0, 56.0)
+    ph = np.clip(rng.normal(7.38, 0.08, size=shape), 7.05, 7.60)
+    is_arterial = rng.random(size=shape) < 0.65
+    anticoagulated = rng.random(size=shape) < 0.35
+    analyzer_idx = rng.integers(1, 5, size=shape)
+
+    # L1 FIX: Enforce mandatory hand-carry SOP when WBC > 50 (default sop_hand_carry_wbc=True)
+    if sop_hand_carry_wbc:
+        # 60% pneumatic for WBC <= 50; 0% pneumatic (100% hand-carried) for WBC > 50 per SOP
+        is_pneumatic = np.where(wbc > 50.0, False, rng.random(size=shape) < 0.60)
     else:
-        plt = clip(math.exp(rng.gauss(5.35, 0.42)), 20.0, 445.0)
+        # Sensitivity scenario: pneumatic tube violation in 60% of WBC > 50
+        is_pneumatic = rng.random(size=shape) < 0.60
 
-    # WBC: ~4% extreme leukocytosis (WBC > 50 x10^9/L)
-    if rng.random() < 0.04:
-        wbc = rng.uniform(52.0, 150.0)
-    else:
-        wbc = clip(math.exp(rng.gauss(2.2, 0.45)), 1.5, 45.0)
+    # L3 FIX: Correlated draw-level hemolysis across tubes from the same venipuncture
+    draw_hem_event = rng.random(size=shape) < (bga_hem_rate * DRAW_SHARED_HEMOLYSIS_PROB)
+    bga_hem = draw_hem_event | (rng.random(size=shape) < max(0.0, bga_hem_rate * (1.0 - DRAW_SHARED_HEMOLYSIS_PROB)))
+    ser_hem = draw_hem_event | (rng.random(size=shape) < max(0.0, SERUM_HEMOLYSIS_RATE - bga_hem_rate * DRAW_SHARED_HEMOLYSIS_PROB))
+    pla_hem = draw_hem_event | (rng.random(size=shape) < max(0.0, SERUM_HEMOLYSIS_RATE * 0.8 - bga_hem_rate * DRAW_SHARED_HEMOLYSIS_PROB))
 
-    # Additional SAP covariates (so R script runs end-to-end without missing columns)
-    glucose = clip(math.exp(rng.gauss(4.85, 0.45)), 55.0, 650.0)
-    urea = clip(math.exp(rng.gauss(3.5, 0.55)), 10.0, 220.0)
-    hct = clip(rng.gauss(34.0, 6.5), 18.0, 56.0)
-    ph = clip(rng.gauss(7.38, 0.08), 7.05, 7.60)
-    sample_type = "arterial" if rng.random() < 0.65 else "venous"
-    # Pneumatic tube transport (~60% overall; ~30% even in high-WBC if not yet flagged)
-    transport_mode = "pneumatic" if rng.random() < 0.60 else "hand_carried"
-    analyzer_id = f"BGA-{rng.randint(1, 4)}"
-    anticoagulated = rng.random() < 0.35
+    ser_hem_k = np.where(ser_hem, rng.uniform(0.35, 0.80, size=shape), 0.0)
+    pla_hem_k = np.where(pla_hem, rng.uniform(0.30, 0.70, size=shape), 0.0)
+    bga_hem_k = np.where(bga_hem, rng.uniform(0.20, 0.55, size=shape), 0.0)
 
-    # Preanalytical hemolysis on BOTH lab and BGA sides (fixes L6)
-    ser_hemolyzed = rng.random() < SERUM_HEMOLYSIS_RATE
-    pla_hemolyzed = rng.random() < (SERUM_HEMOLYSIS_RATE * 0.8)
-    bga_hemolyzed = rng.random() < BGA_HEMOLYSIS_RATE
+    # Reverse pseudohyperkalemia in fragile leukocytes (CLL): sheared heparin plasma elevates K+ vs whole-blood BGA
+    wbc_excess = np.maximum(0.0, wbc - 50.0)
+    wbc_plasma_shift = np.where(
+        (wbc > 50.0) & is_pneumatic,
+        WBC_PLASMA_SHEAR_SLOPE * wbc_excess,
+        np.where(wbc > 50.0, WBC_PLASMA_HAND_SLOPE * wbc_excess, 0.0),
+    )
+    if cll_extreme_outliers:
+        # L5 sensitivity: 15% of pneumatic-sheared CLL samples suffer massive lysis (+2.0 to +5.0 mmol/L)
+        extreme_mask = (wbc > 50.0) & is_pneumatic & (rng.random(size=shape) < 0.15)
+        wbc_plasma_shift = np.where(extreme_mask, wbc_plasma_shift + rng.uniform(2.0, 5.0, size=shape), wbc_plasma_shift)
 
-    ser_hem_k = rng.uniform(0.35, 0.80) if ser_hemolyzed else 0.0
-    pla_hem_k = rng.uniform(0.30, 0.70) if pla_hemolyzed else 0.0
-    bga_hem_k = rng.uniform(0.20, 0.55) if bga_hemolyzed else 0.0
-
-    # Corrected L7: Reverse pseudohyperkalemia inflates HEPARIN PLASMA (especially with
-    # pneumatic tube shear + centrifugation), whereas whole-blood BGA stays near true K+.
-    wbc_plasma_shift = (
-        WBC_PLASMA_SLOPE * (wbc - 50.0)
-        if (wbc > 50.0 and transport_mode == "pneumatic")
-        else (0.0015 * (wbc - 50.0) if wbc > 50.0 else 0.0)
+    # True Na+ (including dysnatremia tails) and True K+
+    u_na = rng.random(size=shape)
+    na_true = np.where(
+        u_na < 0.12,
+        rng.uniform(115.0, 124.9, size=shape),
+        np.where(u_na < 0.24, rng.uniform(150.1, 165.0, size=shape), np.clip(rng.normal(138.0, 5.5, size=shape), 125.0, 150.0)),
+    )
+    u_k = rng.random(size=shape)
+    k_true = np.where(
+        u_k < 0.14,
+        rng.uniform(2.3, 3.1, size=shape),
+        np.where(u_k < 0.28, rng.uniform(5.3, 6.8, size=shape), np.clip(rng.normal(4.15, 0.55, size=shape), 3.1, 5.3)),
     )
 
     pwf = waugh_pwf(tp, tg)
-    na_true = draw_true_na(rng)
-    k_true = draw_true_k(rng)
+    # L4: Protein exclusion effect (Waugh theoretical 1.09 vs Katrangi 2019 measured 1.29 mmol/L per g/dL)
+    if protein_slope_mode == "katrangi":
+        # Scale TP deviation from 7.0 by 1.29/1.09 = 1.1835
+        pwf_eff = np.clip(0.991 - (0.0073 * (1.29 / 1.09)) * tp - 0.0000103 * tg, 0.78, 0.990)
+        pwf_ref_eff = 0.991 - (0.0073 * (1.29 / 1.09)) * 7.0 - 0.0000103 * 150.0
+        na_iise_mean = na_true * (pwf_eff / pwf_ref_eff)
+    else:
+        na_iise_mean = na_true * (pwf / PWF_REF)
 
-    # Unit-specific BGA random offset + fixed small calibration offset
-    unit_na = rng.gauss(0.0, UNIT_SD_NA)
-    unit_k = rng.gauss(0.0, UNIT_SD_K)
+    # Unit-specific BGA random spread + small calibration offset
+    unit_na = rng.normal(0.0, unit_sd_na, size=shape)
+    unit_k = rng.normal(0.0, UNIT_SD_K, size=shape)
 
-    # Track A: BGA whole-blood direct ISE
-    na_bga = na_true + CALIB_OFFSET_NA + unit_na + rng.gauss(0.0, SIGMA_BGA_NA)
-    k_bga = k_true + CALIB_OFFSET_K + unit_k + bga_hem_k + rng.gauss(0.0, SIGMA_BGA_K)
+    na_bga = na_true + CALIB_OFFSET_NA + unit_na + rng.normal(0.0, sigma_bga_na, size=shape)
+    na_pla = na_iise_mean + rng.normal(0.0, sigma_lab_na, size=shape)
+    na_ser = na_iise_mean + rng.normal(0.0, sigma_lab_na, size=shape)
 
-    # Track B1: Central Lab Li-Heparin Plasma indirect ISE (no clot release; has PWF + WBC plasma lysis)
-    na_pla = na_true * (pwf / PWF_REF) + rng.gauss(0.0, SIGMA_LAB_NA)
-    k_pla = k_true * (pwf / PWF_REF) + wbc_plasma_shift + pla_hem_k + rng.gauss(0.0, SIGMA_LAB_K)
+    # Clotting platelet K+ release applies ONLY to SST serum (not Li-heparin plasma or BGA)
+    plt_k_release = PLT_SLOPE_SERUM * plt
+    k_bga = k_true + CALIB_OFFSET_K + unit_k + bga_hem_k + rng.normal(0.0, SIGMA_BGA_K, size=shape)
+    k_pla = k_true * (pwf / PWF_REF) + pla_hem_k + wbc_plasma_shift + rng.normal(0.0, SIGMA_LAB_K, size=shape)
+    k_ser = k_true * (pwf / PWF_REF) + plt_k_release + ser_hem_k + rng.normal(0.0, SIGMA_LAB_K, size=shape)
 
-    # Track B2: Central Lab Clotted SST Serum indirect ISE (has PWF + platelet clot release + hemolysis)
-    na_ser = na_true * (pwf / PWF_REF) + rng.gauss(0.0, SIGMA_LAB_NA)
-    k_ser = k_true * (pwf / PWF_REF) + PLT_K_SLOPE * plt + ser_hem_k + rng.gauss(0.0, SIGMA_LAB_K)
-
-    return {
-        "tp": tp, "tg": tg, "plt": plt, "wbc": wbc,
-        "glucose": glucose, "urea": urea, "hct": hct, "ph": ph,
-        "sample_type": sample_type, "transport_mode": transport_mode,
-        "analyzer_id": analyzer_id, "anticoagulated": anticoagulated,
-        "ser_hemolyzed": ser_hemolyzed, "pla_hemolyzed": pla_hemolyzed, "bga_hemolyzed": bga_hemolyzed,
-        "pwf": pwf,
-        "na_bga": na_bga, "na_pla": na_pla, "na_ser": na_ser,
-        "k_bga": k_bga, "k_pla": k_pla, "k_ser": k_ser,
+    out = {
+        "d_na": na_bga - na_ser,
+        "d_na_pla": na_bga - na_pla,
+        "d_k_ser": k_bga - k_ser,
+        "d_k_pla": k_bga - k_pla,
+        "d_k_clot": k_ser - k_pla,
+        "ipw_w": ipw_w,
     }
+    if return_details:
+        out.update({
+            "stratum_idx": stratum_idx,
+            "tp": tp, "tg": tg, "plt": plt, "wbc": wbc, "glucose": glucose, "urea": urea,
+            "hct": hct, "ph": ph, "pwf": pwf, "is_arterial": is_arterial,
+            "is_pneumatic": is_pneumatic, "anticoagulated": anticoagulated,
+            "analyzer_idx": analyzer_idx, "ser_hem": ser_hem, "pla_hem": pla_hem, "bga_hem": bga_hem,
+            "na_true": na_true, "k_true": k_true,
+            "na_bga": na_bga, "na_pla": na_pla, "na_ser": na_ser,
+            "k_bga": k_bga, "k_pla": k_pla, "k_ser": k_ser,
+        })
+    return out
 
 
-def _run_mc_chunk(args: Tuple[int, int, int]) -> Dict[str, object]:
-    chunk_seed, n_reps, n_patients = args
-    rng = random.Random(chunk_seed)
+# ---------------------------------------------------------------------------
+# 4. MONTE CARLO EVALUATOR (FULL 10,000 ITERATIONS ON EVERY POINT)
+# ---------------------------------------------------------------------------
+def evaluate_mc_for_n(
+    n_patients: int,
+    seed: int,
+    sigma_bga_na: float = SIGMA_BGA_NA,
+    sigma_lab_na: float = SIGMA_LAB_NA,
+    unit_sd_na: float = UNIT_SD_NA,
+    bga_hem_rate: float = BGA_HEMOLYSIS_RATE,
+    protein_slope_mode: str = "waugh",
+    sop_hand_carry_wbc: bool = True,
+) -> dict:
+    """Run 10,000 iterations in 10 deterministic chunks of 1,000."""
+    chunk_size = N_ITERATIONS // N_CHUNKS
+    na_biases, na_sds, na_hw_outs, na_hw_ins = [], [], [], []
+    na_cp4s, na_tdi90s = [], []
+    k_biases, k_sds, k_lo_pcts, k_hi_pcts = [], [], [], []
+    k_cp03s, k_cp05s, k_tdi90s = [], [], []
+    kp_biases, kp_cp03s = [], []
 
-    na_hw_outer_sum = 0.0
-    na_hw_inner_sum = 0.0
-    na_cp_sum = 0.0
-    na_tdi_sum = 0.0
-    na_bias_sum = 0.0
-    na_sd_sum = 0.0
+    # Also compute within-iteration bootstrap K+ pct-LoA HW distribution on 1,000 reps
+    # to get true K+ assurance (chance that a study of size n achieves K+ pct-LoA HW <= 0.100)
+    for c in range(N_CHUNKS):
+        rng = np.random.default_rng(seed + c * 1009)
+        b = simulate_3arm_batch(
+            rng, chunk_size, n_patients,
+            sigma_bga_na=sigma_bga_na, sigma_lab_na=sigma_lab_na, unit_sd_na=unit_sd_na,
+            bga_hem_rate=bga_hem_rate, protein_slope_mode=protein_slope_mode,
+            sop_hand_carry_wbc=sop_hand_carry_wbc,
+        )
+        d_na = b["d_na"]
+        d_k = b["d_k_ser"]
+        d_kp = b["d_k_pla"]
 
-    # K+ (BGA - Serum): nonparametric percentile LoA primary
-    k_q025_list: List[float] = []
-    k_q975_list: List[float] = []
-    k_cp03_sum = 0.0
-    k_cp05_sum = 0.0
-    k_tdi_sum = 0.0
-    k_bias_sum = 0.0
-    k_sd_sum = 0.0
+        na_m = np.mean(d_na, axis=1)
+        na_s = np.std(d_na, axis=1, ddof=1)
+        hw_out, hw_in = zou2013_mover_hw(na_s, n_patients)
 
-    # K+ (BGA - Plasma): 3-arm isolation of method bias without clotting
-    kp_cp03_sum = 0.0
-    kp_bias_sum = 0.0
+        na_biases.append(na_m)
+        na_sds.append(na_s)
+        na_hw_outs.append(hw_out)
+        na_hw_ins.append(hw_in)
+        na_cp4s.append(np.mean(np.abs(d_na) <= BENCH_NA, axis=1) * 100.0)
+        na_tdi90s.append(np.percentile(np.abs(d_na), 90.0, axis=1))
 
-    na_meet_040 = 0
+        k_biases.append(np.mean(d_k, axis=1))
+        k_sds.append(np.std(d_k, axis=1, ddof=1))
+        k_lo_pcts.append(np.percentile(d_k, 2.5, axis=1))
+        k_hi_pcts.append(np.percentile(d_k, 97.5, axis=1))
+        k_cp03s.append(np.mean(np.abs(d_k) <= BENCH_K_PRIMARY, axis=1) * 100.0)
+        k_cp05s.append(np.mean(np.abs(d_k) <= BENCH_K_BEDSIDE, axis=1) * 100.0)
+        k_tdi90s.append(np.percentile(np.abs(d_k), 90.0, axis=1))
 
-    for _ in range(n_reps):
-        d_na: List[float] = []
-        d_k: List[float] = []
-        d_kp: List[float] = []
-        abs_na: List[float] = []
-        abs_k: List[float] = []
-        na_in = 0
-        k_in03 = 0
-        k_in05 = 0
-        kp_in03 = 0
+        kp_biases.append(np.mean(d_kp, axis=1))
+        kp_cp03s.append(np.mean(np.abs(d_kp) <= BENCH_K_PRIMARY, axis=1) * 100.0)
 
-        for _p in range(n_patients):
-            pt = draw_patient_unified(rng)
-            dn = pt["na_bga"] - pt["na_ser"]
-            dk = pt["k_bga"] - pt["k_ser"]
-            dkp = pt["k_bga"] - pt["k_pla"]
-            d_na.append(dn)
-            d_k.append(dk)
-            d_kp.append(dkp)
-            adn = abs(dn)
-            adk = abs(dk)
-            abs_na.append(adn)
-            abs_k.append(adk)
-            if adn <= BENCH_NA:
-                na_in += 1
-            if adk <= BENCH_K_PRIMARY:
-                k_in03 += 1
-            if adk <= BENCH_K_BEDSIDE:
-                k_in05 += 1
-            if abs(dkp) <= BENCH_K_PRIMARY:
-                kp_in03 += 1
+    na_biases = np.concatenate(na_biases)
+    na_sds = np.concatenate(na_sds)
+    na_hw_outs = np.concatenate(na_hw_outs)
+    na_hw_ins = np.concatenate(na_hw_ins)
+    na_cp4s = np.concatenate(na_cp4s)
+    na_tdi90s = np.concatenate(na_tdi90s)
 
-        m_na, sd_na = mean_and_sd(d_na)
-        m_k, sd_k = mean_and_sd(d_k)
-        m_kp, _ = mean_and_sd(d_kp)
-        hw_na_out, hw_na_in = zou2013_mover_hw(sd_na, n_patients)
+    k_biases = np.concatenate(k_biases)
+    k_sds = np.concatenate(k_sds)
+    k_lo_pcts = np.concatenate(k_lo_pcts)
+    k_hi_pcts = np.concatenate(k_hi_pcts)
+    k_cp03s = np.concatenate(k_cp03s)
+    k_cp05s = np.concatenate(k_cp05s)
+    k_tdi90s = np.concatenate(k_tdi90s)
+    kp_biases = np.concatenate(kp_biases)
+    kp_cp03s = np.concatenate(kp_cp03s)
 
-        d_k.sort()
-        q025 = percentile_sorted(d_k, 0.025)
-        q975 = percentile_sorted(d_k, 0.975)
-        k_q025_list.append(q025)
-        k_q975_list.append(q975)
+    # Empirical MC sampling half-width of the 2.5th and 97.5th K+ percentiles across 10,000 trials
+    k_lo_hw_emp = 0.5 * (np.percentile(k_lo_pcts, 97.5) - np.percentile(k_lo_pcts, 2.5))
+    k_hi_hw_emp = 0.5 * (np.percentile(k_hi_pcts, 97.5) - np.percentile(k_hi_pcts, 2.5))
+    k_pct_hw_emp = float(max(k_lo_hw_emp, k_hi_hw_emp))
 
-        abs_na.sort()
-        abs_k.sort()
-        tdi_na = percentile_sorted(abs_na, 0.90)
-        tdi_k = percentile_sorted(abs_k, 0.90)
+    # Real bootstrap K+ assurance across 400 independent simulated studies (200 bootstrap resamples each)
+    # so K+ assurance is reported honestly beside Na+ assurance (C1 fix!)
+    rng_b = np.random.default_rng(seed + 77777)
+    b_trials = 400
+    b_resamp = 200
+    b_batch = simulate_3arm_batch(
+        rng_b, b_trials, n_patients,
+        sigma_bga_na=sigma_bga_na, sigma_lab_na=sigma_lab_na, unit_sd_na=unit_sd_na,
+        bga_hem_rate=bga_hem_rate, protein_slope_mode=protein_slope_mode,
+        sop_hand_carry_wbc=sop_hand_carry_wbc,
+    )["d_k_ser"]
+    k_boot_hws = np.empty(b_trials)
+    for t in range(b_trials):
+        idx = rng_b.integers(0, n_patients, size=(b_resamp, n_patients))
+        res = b_batch[t, idx]
+        lo_b = np.percentile(res, 2.5, axis=1)
+        hi_b = np.percentile(res, 97.5, axis=1)
+        hw_lo = 0.5 * (np.percentile(lo_b, 97.5) - np.percentile(lo_b, 2.5))
+        hw_hi = 0.5 * (np.percentile(hi_b, 97.5) - np.percentile(hi_b, 2.5))
+        k_boot_hws[t] = max(hw_lo, hw_hi)
+    k_assur_010 = float(np.mean(k_boot_hws <= TARGET_K_PCT_HW) * 100.0)
+    k_boot_hw_mean = float(np.mean(k_boot_hws))
 
-        na_hw_outer_sum += hw_na_out
-        na_hw_inner_sum += hw_na_in
-        na_cp_sum += na_in / n_patients
-        na_tdi_sum += tdi_na
-        na_bias_sum += m_na
-        na_sd_sum += sd_na
+    na_mean = float(np.mean(na_biases))
+    na_sd = float(np.mean(na_sds))
+    na_hw_out = float(np.mean(na_hw_outs))
+    na_hw_in = float(np.mean(na_hw_ins))
+    na_assur_040 = float(np.mean(na_hw_outs <= TARGET_NA_HW) * 100.0)
 
-        k_cp03_sum += k_in03 / n_patients
-        k_cp05_sum += k_in05 / n_patients
-        k_tdi_sum += tdi_k
-        k_bias_sum += m_k
-        k_sd_sum += sd_k
-
-        kp_cp03_sum += kp_in03 / n_patients
-        kp_bias_sum += m_kp
-
-        if hw_na_out <= TARGET_NA_HW:
-            na_meet_040 += 1
-
-    return {
-        "n_reps": n_reps,
-        "na_hw_outer_sum": na_hw_outer_sum,
-        "na_hw_inner_sum": na_hw_inner_sum,
-        "na_cp_sum": na_cp_sum,
-        "na_tdi_sum": na_tdi_sum,
-        "na_bias_sum": na_bias_sum,
-        "na_sd_sum": na_sd_sum,
-        "k_q025_list": k_q025_list,
-        "k_q975_list": k_q975_list,
-        "k_cp03_sum": k_cp03_sum,
-        "k_cp05_sum": k_cp05_sum,
-        "k_tdi_sum": k_tdi_sum,
-        "k_bias_sum": k_bias_sum,
-        "k_sd_sum": k_sd_sum,
-        "kp_cp03_sum": kp_cp03_sum,
-        "kp_bias_sum": kp_bias_sum,
-        "na_meet_040": na_meet_040,
-    }
-
-
-def run_mc_for_n(n_patients: int, n_iterations: int, base_seed: int, executor) -> Dict[str, object]:
-    per_chunk = n_iterations // N_CHUNKS
-    rem = n_iterations % N_CHUNKS
-    tasks = []
-    for i in range(N_CHUNKS):
-        reps = per_chunk + (1 if i < rem else 0)
-        if reps > 0:
-            tasks.append((base_seed + i * 1009, reps, n_patients))
-
-    results = list(executor.map(_run_mc_chunk, tasks))
-    total_reps = sum(r["n_reps"] for r in results)
-
-    na_hw_out = sum(r["na_hw_outer_sum"] for r in results) / total_reps
-    na_hw_in = sum(r["na_hw_inner_sum"] for r in results) / total_reps
-    na_cp = sum(r["na_cp_sum"] for r in results) / total_reps
-    na_tdi = sum(r["na_tdi_sum"] for r in results) / total_reps
-    na_bias = sum(r["na_bias_sum"] for r in results) / total_reps
-    na_sd = sum(r["na_sd_sum"] for r in results) / total_reps
-
-    all_q025: List[float] = []
-    all_q975: List[float] = []
-    for r in results:
-        all_q025.extend(r["k_q025_list"])
-        all_q975.extend(r["k_q975_list"])
-    all_q025.sort()
-    all_q975.sort()
-    k_p025_mean = sum(all_q025) / len(all_q025)
-    k_p975_mean = sum(all_q975) / len(all_q975)
-    # Empirical 95% sampling CI half-width of the lower 2.5th percentile LoA (worst-case tail)
-    k_pct_hw_lo = 0.5 * (percentile_sorted(all_q025, 0.975) - percentile_sorted(all_q025, 0.025))
-    k_pct_hw_hi = 0.5 * (percentile_sorted(all_q975, 0.975) - percentile_sorted(all_q975, 0.025))
-    k_pct_hw = max(k_pct_hw_lo, k_pct_hw_hi)
-
-    k_cp03 = sum(r["k_cp03_sum"] for r in results) / total_reps
-    k_cp05 = sum(r["k_cp05_sum"] for r in results) / total_reps
-    k_tdi = sum(r["k_tdi_sum"] for r in results) / total_reps
-    k_bias = sum(r["k_bias_sum"] for r in results) / total_reps
-    k_sd = sum(r["k_sd_sum"] for r in results) / total_reps
-
-    kp_cp03 = sum(r["kp_cp03_sum"] for r in results) / total_reps
-    kp_bias = sum(r["kp_bias_sum"] for r in results) / total_reps
-
-    na_assur_040 = 100.0 * sum(r["na_meet_040"] for r in results) / total_reps
-
-    # Precision Status (explicitly distinguishes estimation precision from agreement)
-    if na_hw_out <= TARGET_NA_HW and na_assur_040 >= 80.0 and k_pct_hw <= TARGET_K_PCT_HW:
+    # Consistent status rule across Python and JS (S3 fix: marginal cutoff 0.55 Na+ / 0.12 K+)
+    if na_hw_out <= TARGET_NA_HW and na_assur_040 >= TARGET_ASSURANCE and k_pct_hw_emp <= TARGET_K_PCT_HW and k_assur_010 >= TARGET_ASSURANCE:
         status = "PRECISION MET"
-    elif na_hw_out <= 0.55 and k_pct_hw <= 0.12:
+    elif na_hw_out <= 0.55 and k_pct_hw_emp <= 0.120:
         status = "MARGINAL"
     else:
         status = "UNDERPOWERED"
 
     return {
         "n": n_patients,
+        "enrolled_15pct": enrolled_from_evaluable(n_patients),
         "na_loa_ci_hw": round(na_hw_out, 3),
         "na_loa_ci_hw_inner": round(na_hw_in, 3),
         "na_assur_040": round(na_assur_040, 1),
-        "na_cp_4": round(na_cp * 100.0, 1),
-        "na_tdi_90": round(na_tdi, 2),
-        "na_bias": round(na_bias, 2),
+        "na_cp_4": round(float(np.mean(na_cp4s)), 1),
+        "na_tdi_90": round(float(np.mean(na_tdi90s)), 2),
+        "na_bias": round(na_mean, 2),
         "na_sd": round(na_sd, 2),
-        "na_loa_lower": round(na_bias - Z_975 * na_sd, 2),
-        "na_loa_upper": round(na_bias + Z_975 * na_sd, 2),
-        "k_loa_ci_hw": round(k_pct_hw, 3),
-        "k_loa_lower": round(k_p025_mean, 3),
-        "k_loa_upper": round(k_p975_mean, 3),
-        "k_cp_03": round(k_cp03 * 100.0, 1),
-        "k_cp_05": round(k_cp05 * 100.0, 1),
-        "k_tdi_90": round(k_tdi, 2),
-        "k_bias": round(k_bias, 3),
-        "k_sd": round(k_sd, 3),
-        "kp_cp_03": round(kp_cp03 * 100.0, 1),
-        "kp_bias": round(kp_bias, 3),
+        "na_loa_lower": round(na_mean - Z_975 * na_sd, 2),
+        "na_loa_upper": round(na_mean + Z_975 * na_sd, 2),
+        "k_loa_ci_hw": round(k_pct_hw_emp, 3),
+        "k_boot_hw_mean": round(k_boot_hw_mean, 3),
+        "k_assur_010": round(k_assur_010, 1),
+        "k_loa_lower": round(float(np.mean(k_lo_pcts)), 3),
+        "k_loa_upper": round(float(np.mean(k_hi_pcts)), 3),
+        "k_cp_03": round(float(np.mean(k_cp03s)), 1),
+        "k_cp_05": round(float(np.mean(k_cp05s)), 1),
+        "k_tdi_90": round(float(np.mean(k_tdi90s)), 2),
+        "k_bias": round(float(np.mean(k_biases)), 3),
+        "k_sd": round(float(np.mean(k_sds)), 3),
+        "kp_cp_03": round(float(np.mean(kp_cp03s)), 1),
+        "kp_bias": round(float(np.mean(kp_biases)), 3),
         "status": status,
     }
 
 
-def _match_stratum(pt: Dict[str, object], key: str) -> bool:
-    if key == "normoproteinemic":
-        return 5.5 <= pt["tp"] <= 8.5 and pt["tg"] <= 500.0
-    if key == "hypoproteinemia":
-        return pt["tp"] < 5.5
-    if key == "high_solids":
-        return pt["tp"] > 8.5 or pt["tg"] > 500.0
-    if key == "thrombocytosis":
-        return pt["plt"] > 450.0
-    if key == "leukocytosis":
-        return pt["wbc"] > 50.0
-    if key == "bga_vs_plasma_k":
-        return True
-    return False
+def evaluate_subgroup_mc(
+    key: str,
+    label: str,
+    analyte: str,
+    n_quota: int,
+    bench_label: str,
+    interp: str,
+    seed: int,
+    sop_hand_carry_wbc: bool = True,
+) -> dict:
+    """Evaluate exact minimum-quota strata over 10,000 iterations; omit LoA when n < 146 for K+ (C6)."""
+    rng = np.random.default_rng(seed)
 
-
-def _run_subgroup_chunk(args: Tuple[int, int, str, int]) -> Dict[str, object]:
-    chunk_seed, n_reps, key, n_quota = args
-    rng = random.Random(chunk_seed)
-
-    bias_sum = 0.0
-    sd_sum = 0.0
-    hw_sum = 0.0
-    cp_sum = 0.0
-    conc_sum = 0.0
-    q025_list: List[float] = []
-    q975_list: List[float] = []
-
-    is_k_nonparam = key in ("thrombocytosis", "leukocytosis", "bga_vs_plasma_k")
-
-    for _ in range(n_reps):
-        diffs: List[float] = []
-        in_bench = 0
-        conc_num = 0
-        conc_den = 0
-
-        if key == "tier2_delta":
-            for _p in range(n_quota):
-                tp0 = clip(rng.gauss(6.4, 1.3), 3.5, 11.0)
-                tg0 = clip(math.exp(rng.gauss(5.0, 0.7)), 50.0, 2500.0)
-                pwf0 = waugh_pwf(tp0, tg0)
-                # Realistic 4–8 h ICU fluid/albumin shift (±0.010 PWF drift)
-                pwf1 = clip(pwf0 + rng.uniform(-0.010, 0.010), 0.88, 0.97)
-                na0 = rng.uniform(120.0, 155.0)
-                # Realistic 4–8 h therapeutic delta Na+ (±2 to ±6 mmol/L respecting <=8–10/24h ODS cap)
-                sign = 1.0 if rng.random() < 0.5 else -1.0
-                delta_true = sign * rng.uniform(1.5, 6.0)
-                na1 = na0 + delta_true
-
-                unit_na = rng.gauss(0.0, UNIT_SD_NA)
-                bga0 = na0 + CALIB_OFFSET_NA + unit_na + rng.gauss(0.0, SIGMA_BGA_NA)
-                bga1 = na1 + CALIB_OFFSET_NA + unit_na + rng.gauss(0.0, SIGMA_BGA_NA)
-                ser0 = na0 * (pwf0 / PWF_REF) + rng.gauss(0.0, SIGMA_LAB_NA)
-                ser1 = na1 * (pwf1 / PWF_REF) + rng.gauss(0.0, SIGMA_LAB_NA)
-
-                dbga = bga1 - bga0
-                dser = ser1 - ser0
-                d = dbga - dser
-                diffs.append(d)
-                if abs(d) <= BENCH_DELTA_NA:
-                    in_bench += 1
-                # Noise-grounded exclusion zone: 0.5*(|dBGA|+|dSer|) > 2.0 mmol/L (since single-delta SD ~ 1.3–1.4)
-                if 0.5 * (abs(dbga) + abs(dser)) > 2.0:
-                    conc_den += 1
-                    if (dbga > 0 and dser > 0) or (dbga < 0 and dser < 0):
-                        conc_num += 1
-        else:
-            # Draw directly from the UNIFIED generator until exact minimum quota n_quota is reached (fixes S2 & S3)
-            while len(diffs) < n_quota:
-                pt = draw_patient_unified(rng)
-                if not _match_stratum(pt, key):
-                    continue
-                if key in ("normoproteinemic", "hypoproteinemia", "high_solids"):
-                    d = pt["na_bga"] - pt["na_ser"]
-                    bench = BENCH_NA
-                elif key == "bga_vs_plasma_k":
-                    d = pt["k_bga"] - pt["k_pla"]
-                    bench = BENCH_K_PRIMARY
-                elif key == "leukocytosis":
-                    # Show BGA minus Li-Heparin Plasma to expose reverse pseudohyperkalemia in plasma (negative BGA-Plasma)
-                    d = pt["k_bga"] - pt["k_pla"]
-                    bench = BENCH_K_PRIMARY
-                else:
-                    # Thrombocytosis: BGA minus Clotted SST Serum
-                    d = pt["k_bga"] - pt["k_ser"]
-                    bench = BENCH_K_PRIMARY
-                diffs.append(d)
-                if abs(d) <= bench:
-                    in_bench += 1
-
-        m, sd = mean_and_sd(diffs)
-        bias_sum += m
-        sd_sum += sd
-        cp_sum += in_bench / n_quota
-        if is_k_nonparam:
-            diffs.sort()
-            q025_list.append(percentile_sorted(diffs, 0.025))
-            q975_list.append(percentile_sorted(diffs, 0.975))
-        else:
-            hw_out, _ = zou2013_mover_hw(sd, n_quota)
-            hw_sum += hw_out
-        if conc_den > 0:
-            conc_sum += conc_num / conc_den
-
-    return {
-        "n_reps": n_reps,
-        "bias_sum": bias_sum,
-        "sd_sum": sd_sum,
-        "hw_sum": hw_sum,
-        "cp_sum": cp_sum,
-        "conc_sum": conc_sum,
-        "q025_list": q025_list,
-        "q975_list": q975_list,
-    }
-
-
-def run_subgroup_mc(key: str, n_quota: int, n_iterations: int, base_seed: int, executor) -> Dict[str, object]:
-    per_chunk = n_iterations // N_CHUNKS
-    rem = n_iterations % N_CHUNKS
-    tasks = []
-    for i in range(N_CHUNKS):
-        reps = per_chunk + (1 if i < rem else 0)
-        if reps > 0:
-            tasks.append((base_seed + i * 2027, reps, key, n_quota))
-
-    results = list(executor.map(_run_subgroup_chunk, tasks))
-    tot = sum(r["n_reps"] for r in results)
-    bias = sum(r["bias_sum"] for r in results) / tot
-    sd = sum(r["sd_sum"] for r in results) / tot
-    cp = sum(r["cp_sum"] for r in results) / tot
-    conc = sum(r["conc_sum"] for r in results) / tot
-
-    is_k_nonparam = key in ("thrombocytosis", "leukocytosis", "bga_vs_plasma_k")
-    prec = 3 if is_k_nonparam else 2
-
-    if is_k_nonparam:
-        all_q025: List[float] = []
-        all_q975: List[float] = []
-        for r in results:
-            all_q025.extend(r["q025_list"])
-            all_q975.extend(r["q975_list"])
-        all_q025.sort()
-        all_q975.sort()
-        loa_lo = sum(all_q025) / len(all_q025)
-        loa_hi = sum(all_q975) / len(all_q975)
-        hw = max(
-            0.5 * (percentile_sorted(all_q025, 0.975) - percentile_sorted(all_q025, 0.025)),
-            0.5 * (percentile_sorted(all_q975, 0.975) - percentile_sorted(all_q975, 0.025)),
-        )
-        loa_method = "Nonparametric 2.5th–97.5th pct"
-    else:
-        loa_lo = bias - Z_975 * sd
-        loa_hi = bias + Z_975 * sd
-        hw = sum(r["hw_sum"] for r in results) / tot
-        loa_method = "Zou (2013) MOVER"
-
-    out: Dict[str, object] = {
-        "key": key,
-        "n": n_quota,
-        "mean_bias": round(bias, prec),
-        "sd": round(sd, prec),
-        "loa_lower": round(loa_lo, prec),
-        "loa_upper": round(loa_hi, prec),
-        "loa_ci_hw": round(hw, prec),
-        "loa_method": loa_method,
-        "cp_tea": round(cp * 100.0, 1),
-    }
     if key == "tier2_delta":
-        out["concordance_rate"] = round(conc * 100.0, 1)
+        # S6 FIX: Include 20% near-zero true changes (-1.5 to +1.5) + 80% therapeutic changes (±1.5 to ±6.0)
+        shape = (N_ITERATIONS, n_quota)
+        tp0 = np.clip(rng.normal(6.2, 1.3, size=shape), 3.2, 9.5)
+        tg0 = np.clip(np.exp(rng.normal(5.0, 0.7, size=shape)), 50.0, 2500.0)
+        pwf0 = waugh_pwf(tp0, tg0)
+        pwf1 = np.clip(pwf0 + rng.uniform(-0.010, 0.010, size=shape), 0.88, 0.97)
+        na0 = rng.uniform(120.0, 155.0, size=shape)
+        is_small = rng.random(size=shape) < 0.20
+        signs = np.where(rng.random(size=shape) < 0.5, 1.0, -1.0)
+        delta_true = np.where(is_small, rng.uniform(-1.5, 1.5, size=shape), signs * rng.uniform(1.5, 6.0, size=shape))
+        na1 = na0 + delta_true
+
+        unit_na = rng.normal(0.0, UNIT_SD_NA, size=shape)
+        bga0 = na0 + CALIB_OFFSET_NA + unit_na + rng.normal(0.0, SIGMA_BGA_NA, size=shape)
+        bga1 = na1 + CALIB_OFFSET_NA + unit_na + rng.normal(0.0, SIGMA_BGA_NA, size=shape)
+        ser0 = na0 * (pwf0 / PWF_REF) + rng.normal(0.0, SIGMA_LAB_NA, size=shape)
+        ser1 = na1 * (pwf1 / PWF_REF) + rng.normal(0.0, SIGMA_LAB_NA, size=shape)
+
+        d_bga = bga1 - bga0
+        d_ser = ser1 - ser0
+        diff_delta = d_bga - d_ser
+
+        mean_b = float(np.mean(np.mean(diff_delta, axis=1)))
+        sd_b = float(np.mean(np.std(diff_delta, axis=1, ddof=1)))
+        hw_out, _ = zou2013_mover_hw(sd_b, n_quota)
+        cp_2 = float(np.mean(np.abs(diff_delta) <= BENCH_DELTA_NA) * 100.0)
+
+        # 4-Quadrant concordance outside 0.5*(|d_bga| + |d_ser|) <= 2.0
+        keep = 0.5 * (np.abs(d_bga) + np.abs(d_ser)) > 2.0
+        conc = (d_bga * d_ser > 0) & keep
+        n_kept = np.sum(keep, axis=1)
+        conc_rates = np.where(n_kept > 0, 100.0 * np.sum(conc, axis=1) / np.maximum(1, n_kept), np.nan)
+        conc_mean = float(np.nanmean(conc_rates))
+        excl_pct = float(np.mean(~keep) * 100.0)
+
+        return {
+            "key": key, "label": label, "analyte": analyte, "n": n_quota,
+            "mean_bias": round(mean_b, 2), "sd": round(sd_b, 2),
+            "loa_lower": round(mean_b - Z_975 * sd_b, 2), "loa_upper": round(mean_b + Z_975 * sd_b, 2),
+            "loa_ci_hw": round(float(hw_out), 2),
+            "loa_method": "Zou (2013) MOVER",
+            "cp_tea": round(cp_2, 1),
+            "concordance_rate": round(conc_mean, 1),
+            "excluded_pct": round(excl_pct, 1),
+            "tea_label": bench_label, "interpretation": interp,
+        }
+
+    # Stratum-specific 3-arm simulation
+    stratum_map = {
+        "normoproteinemic": "normoproteinemic",
+        "hypoproteinemia": "hypoproteinemia",
+        "high_solids": "high_solids",
+        "bga_vs_plasma_k": None,
+        "thrombocytosis": "thrombocytosis",
+        "leukocytosis_sop": "leukocytosis",
+        "leukocytosis_shear": "leukocytosis",
+    }
+    b = simulate_3arm_batch(
+        rng, N_ITERATIONS, n_quota,
+        stratum_override=stratum_map[key],
+        sop_hand_carry_wbc=(key != "leukocytosis_shear") and sop_hand_carry_wbc,
+    )
+
+    if analyte == "Na+":
+        diffs = b["d_na"]
+        m = np.mean(diffs, axis=1)
+        s = np.std(diffs, axis=1, ddof=1)
+        hw_out, _ = zou2013_mover_hw(s, n_quota)
+        cp = np.mean(np.abs(diffs) <= BENCH_NA, axis=1) * 100.0
+        mean_b = float(np.mean(m))
+        sd_b = float(np.mean(s))
+        return {
+            "key": key, "label": label, "analyte": analyte, "n": n_quota,
+            "mean_bias": round(mean_b, 2), "sd": round(sd_b, 2),
+            "loa_lower": round(mean_b - Z_975 * sd_b, 2), "loa_upper": round(mean_b + Z_975 * sd_b, 2),
+            "loa_ci_hw": round(float(np.mean(hw_out)), 2),
+            "loa_method": "Zou (2013) MOVER",
+            "cp_tea": round(float(np.mean(cp)), 1),
+            "tea_label": bench_label, "interpretation": interp,
+        }
+    else:
+        diffs = b["d_k_ser"] if "Serum" in analyte else b["d_k_pla"]
+        m = np.mean(diffs, axis=1)
+        s = np.std(diffs, axis=1, ddof=1)
+        med = np.median(diffs, axis=1)
+        q25 = np.percentile(diffs, 25.0, axis=1)
+        q75 = np.percentile(diffs, 75.0, axis=1)
+        cp = np.mean(np.abs(diffs) <= BENCH_K_PRIMARY, axis=1) * 100.0
+
+        # C6 FIX: Omit nonparametric percentile LoA when n < 146
+        if n_quota < MIN_N_NONPARAM_LOA:
+            bias_ci_hw = Z_975 * float(np.mean(s)) / math.sqrt(n_quota)
+            return {
+                "key": key, "label": label, "analyte": analyte, "n": n_quota,
+                "mean_bias": round(float(np.mean(m)), 3),
+                "bias_ci_hw": round(bias_ci_hw, 3),
+                "median": round(float(np.mean(med)), 3),
+                "q25": round(float(np.mean(q25)), 3),
+                "q75": round(float(np.mean(q75)), 3),
+                "sd": round(float(np.mean(s)), 3),
+                "loa_lower": None,
+                "loa_upper": None,
+                "loa_ci_hw": None,
+                "loa_method": "Descriptive only (n < 146; LoA omitted)",
+                "cp_tea": round(float(np.mean(cp)), 1),
+                "tea_label": bench_label, "interpretation": interp,
+            }
+        else:
+            lo_p = np.percentile(diffs, 2.5, axis=1)
+            hi_p = np.percentile(diffs, 97.5, axis=1)
+            hw_lo = 0.5 * (np.percentile(lo_p, 97.5) - np.percentile(lo_p, 2.5))
+            hw_hi = 0.5 * (np.percentile(hi_p, 97.5) - np.percentile(hi_p, 2.5))
+            return {
+                "key": key, "label": label, "analyte": analyte, "n": n_quota,
+                "mean_bias": round(float(np.mean(m)), 3),
+                "sd": round(float(np.mean(s)), 3),
+                "loa_lower": round(float(np.mean(lo_p)), 3),
+                "loa_upper": round(float(np.mean(hi_p)), 3),
+                "loa_ci_hw": round(float(max(hw_lo, hw_hi)), 3),
+                "loa_method": "Nonparametric 2.5th–97.5th pct (MC emp. HW)",
+                "cp_tea": round(float(np.mean(cp)), 1),
+                "tea_label": bench_label, "interpretation": interp,
+            }
+
+
+# ---------------------------------------------------------------------------
+# 5. SD-TO-SAMPLE-SIZE RE-ESTIMATION TABLE (C2: BOTH OPTIONS FOR Na+)
+# ---------------------------------------------------------------------------
+def build_sd_reestimation_table(seed: int) -> list[dict]:
+    """
+    Exact Zou (2013) MOVER assurance across published ICU Na+ SD range (1.80 to 3.00).
+    Provides the Stage-1-to-Stage-2 adaptive lookup table AND conservative upfront Option B.
+    """
+    rng = np.random.default_rng(seed)
+    sd_grid = [
+        (1.80, "Lower published ICU bound (well-controlled single-unit)"),
+        (2.04, "Baseline simulated cohort (Option A starting point)"),
+        (2.27, "Weld et al. (2016/2017) analytical SD 1.74 + PWF spread"),
+        (2.50, "Conservative Upfront Design (Option B recommended fixed N)"),
+        (2.75, "High-heterogeneity multi-ICU case-mix"),
+        (3.00, "Upper published ICU bound (extreme hypoproteinemia/lipid mix)"),
+    ]
+    rows = []
+    for sd_val, desc in sd_grid:
+        # Find exact assurance at n=400 and n=520, and minimum n for >= 80% assurance
+        def assur_at(n_val: int) -> tuple[float, float]:
+            df = n_val - 1
+            s_draws = sd_val * np.sqrt(rng.chisquare(df, size=N_ITERATIONS) / df)
+            hw_out, _ = zou2013_mover_hw(s_draws, n_val)
+            return round(float(np.mean(hw_out <= TARGET_NA_HW) * 100.0), 1), round(float(np.mean(hw_out)), 3)
+
+        a400, hw400 = assur_at(400)
+        a520, hw520 = assur_at(520)
+
+        # Search minimum n (in steps of 10) achieving >= 80% assurance for <= 0.40 HW
+        n_req = 40
+        while n_req <= 1200:
+            a_try, _ = assur_at(n_req)
+            if a_try >= TARGET_ASSURANCE:
+                break
+            n_req += 10
+        a_req, hw_req = assur_at(n_req)
+        rows.append({
+            "sd": sd_val,
+            "scenario": desc,
+            "assur_at_400": a400,
+            "hw_at_400": hw400,
+            "assur_at_520": a520,
+            "hw_at_520": hw520,
+            "n_evaluable_80pct": n_req,
+            "n_enrolled_15pct": enrolled_from_evaluable(n_req),
+            "assur_at_n_req": a_req,
+            "hw_at_n_req": hw_req,
+        })
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# 6. LITERATURE-ANCHORED SENSITIVITY MATRIX (L2, L3, L4, L5)
+# ---------------------------------------------------------------------------
+def build_sensitivity_matrix(seed: int) -> list[dict]:
+    """Run explicit sensitivity checks at n=400 and n=520 for L2, L3, L4, L5."""
+    specs = [
+        ("baseline", "Baseline Model (SD_analyt 1.37, BGA hem 1.5%, Waugh 1.09, SOP hand-carry)",
+         dict(sigma_bga_na=0.90, sigma_lab_na=1.00, unit_sd_na=0.25, bga_hem_rate=0.015, protein_slope_mode="waugh", sop_hand_carry_wbc=True)),
+        ("weld_l2", "L2: Weld et al. (2016/2017) Direct-ISE Analytical SD = 1.74",
+         dict(sigma_bga_na=1.23, sigma_lab_na=1.23, unit_sd_na=0.25, bga_hem_rate=0.015, protein_slope_mode="waugh", sop_hand_carry_wbc=True)),
+        ("hem_l3", "L3: Elevated ED BGA Hemolysis = 12% (PMC9861078, correlated draw)",
+         dict(sigma_bga_na=0.90, sigma_lab_na=1.00, unit_sd_na=0.25, bga_hem_rate=0.120, protein_slope_mode="waugh", sop_hand_carry_wbc=True)),
+        ("katrangi_l4", "L4: Katrangi et al. (2019) Measured Protein Slope = -1.29 mmol/L per g/dL",
+         dict(sigma_bga_na=0.90, sigma_lab_na=1.00, unit_sd_na=0.25, bga_hem_rate=0.015, protein_slope_mode="katrangi", sop_hand_carry_wbc=True)),
+        ("pneumatic_l1", "L1/L5: Pneumatic Tube Protocol Violation (60% shear in WBC > 50)",
+         dict(sigma_bga_na=0.90, sigma_lab_na=1.00, unit_sd_na=0.25, bga_hem_rate=0.015, protein_slope_mode="waugh", sop_hand_carry_wbc=False)),
+    ]
+    out = []
+    for i, (key, label, kw) in enumerate(specs):
+        r400 = evaluate_mc_for_n(400, seed + i * 20000, **kw)
+        r520 = evaluate_mc_for_n(520, seed + i * 20000 + 10000, **kw)
+        out.append({
+            "key": key,
+            "label": label,
+            "na_sd": r400["na_sd"],
+            "na_assur_400": r400["na_assur_040"],
+            "na_assur_520": r520["na_assur_040"],
+            "k_hw_400": r400["k_loa_ci_hw"],
+            "k_assur_400": r400["k_assur_010"],
+            "kp_cp_03": r400["kp_cp_03"],
+        })
     return out
 
 
-def generate_representative_cohort(seed: int = SEED) -> Dict[str, object]:
-    """Generate a single reproducible synthetic cohort (n=340 Tier 1, n=78 Tier 2) using the unified generator."""
-    rng = random.Random(seed + 77777)
+# ---------------------------------------------------------------------------
+# 7. REPRESENTATIVE SYNTHETIC COHORT (S8 FIX: n = 400 Tier 1, n = 78 Tier 2)
+# ---------------------------------------------------------------------------
+def generate_representative_cohort(seed: int) -> dict:
+    rng = np.random.default_rng(seed + 12345)
+    b = simulate_3arm_batch(rng, 1, DEFAULT_TIER1_N, sop_hand_carry_wbc=True, return_details=True)
+
     tier1 = []
-    na_grid_counts = {"A": 0, "B": 0, "CD": 0}
-    k_grid_counts = {"A": 0, "B": 0, "CD": 0}
-    na_raw_cross_total = 0
-    na_mag_cross_total = 0
-    k_raw_cross_total = 0
-    k_mag_cross_total = 0
+    na_a = na_b = na_cd = 0
+    k_a = k_b = k_cd = 0
+    for i in range(DEFAULT_TIER1_N):
+        na_bga = round(float(b["na_bga"][0, i]), 2)
+        na_pla = round(float(b["na_pla"][0, i]), 2)
+        na_ser = round(float(b["na_ser"][0, i]), 2)
+        k_bga = round(float(b["k_bga"][0, i]), 3)
+        k_pla = round(float(b["k_pla"][0, i]), 3)
+        k_ser = round(float(b["k_ser"][0, i]), 3)
 
-    for i in range(340):
-        pt = draw_patient_unified(rng)
-        tp, tg, plt, wbc = pt["tp"], pt["tg"], pt["plt"], pt["wbc"]
-        if tp < 5.5:
-            na_stratum = "hypoproteinemic"
-        elif tp > 8.5 or tg > 500.0:
-            na_stratum = "high_solids"
+        d_na = round(na_bga - na_ser, 2)
+        d_k = round(k_bga - k_ser, 3)
+        d_kp = round(k_bga - k_pla, 3)
+        d_clot = round(k_ser - k_pla, 3)
+
+        # Zones A (<=2.0 Na / <=0.20 K), B (2.0-4.0 Na / 0.20-0.30 K), C-D (>4.0 Na / >0.30 K)
+        if abs(d_na) <= 2.0:
+            na_a += 1
+        elif abs(d_na) <= BENCH_NA:
+            na_b += 1
         else:
-            na_stratum = "normal"
+            na_cd += 1
 
-        if plt > 450.0:
-            k_stratum = "thrombocytosis"
-        elif wbc > 50.0:
-            k_stratum = "leukocytosis"
-        elif pt["ser_hemolyzed"] or pt["bga_hemolyzed"]:
-            k_stratum = "hemolyzed"
+        if abs(d_k) <= 0.20:
+            k_a += 1
+        elif abs(d_k) <= BENCH_K_PRIMARY:
+            k_b += 1
         else:
-            k_stratum = "normal"
+            k_cd += 1
 
-        na_zone, na_raw_c, na_mag_c = classify_na_zones(pt["na_ser"], pt["na_bga"])
-        k_zone, k_raw_c, k_mag_c = classify_k_zones(pt["k_ser"], pt["k_bga"])
-        na_grid_counts[na_zone] += 1
-        k_grid_counts[k_zone] += 1
-        if na_raw_c:
-            na_raw_cross_total += 1
-        if na_mag_c:
-            na_mag_cross_total += 1
-        if k_raw_c:
-            k_raw_cross_total += 1
-        if k_mag_c:
-            k_mag_cross_total += 1
+        # Strict > 155 / < 125 for Na+ and < 3.0 / > 6.0 for K+ (M10 aligned!)
+        na_raw_cross = ((na_ser < 125.0) != (na_bga < 125.0)) or ((na_ser > 155.0) != (na_bga > 155.0))
+        k_raw_cross = ((k_ser < 3.0) != (k_bga < 3.0)) or ((k_ser > 6.0) != (k_bga > 6.0))
 
         tier1.append({
             "id": i + 1,
-            "tp": round(tp, 2),
-            "tg": round(tg, 1),
-            "plt": round(plt, 0),
-            "wbc": round(wbc, 1),
-            "glucose": round(pt["glucose"], 1),
-            "urea": round(pt["urea"], 1),
-            "hct": round(pt["hct"], 1),
-            "ph": round(pt["ph"], 3),
-            "sample_type": pt["sample_type"],
-            "transport_mode": pt["transport_mode"],
-            "analyzer_id": pt["analyzer_id"],
-            "anticoagulated": pt["anticoagulated"],
-            "hemolyzed": pt["ser_hemolyzed"],
-            "pla_hemolyzed": pt["pla_hemolyzed"],
-            "bga_hemolyzed": pt["bga_hemolyzed"],
-            "pwf": round(pt["pwf"], 4),
-            "na_bga": round(pt["na_bga"], 2),
-            "na_pla": round(pt["na_pla"], 2),
-            "na_ser": round(pt["na_ser"], 2),
-            "na_mean": round((pt["na_bga"] + pt["na_ser"]) / 2.0, 2),
-            "na_diff": round(pt["na_bga"] - pt["na_ser"], 2),
-            "k_bga": round(pt["k_bga"], 3),
-            "k_pla": round(pt["k_pla"], 3),
-            "k_ser": round(pt["k_ser"], 3),
-            "k_mean": round((pt["k_bga"] + pt["k_ser"]) / 2.0, 3),
-            "k_diff": round(pt["k_bga"] - pt["k_ser"], 3),
-            "k_bga_minus_pla": round(pt["k_bga"] - pt["k_pla"], 3),
-            "k_ser_minus_pla": round(pt["k_ser"] - pt["k_pla"], 3),
-            "na_stratum": na_stratum,
-            "k_stratum": k_stratum,
-            "na_zone": na_zone,
-            "k_zone": k_zone,
+            "stratum": STRATA_NAMES[int(b["stratum_idx"][0, i])],
+            "ipw_weight": round(float(b["ipw_w"][0, i]), 4),
+            "tp": round(float(b["tp"][0, i]), 2),
+            "tg": round(float(b["tg"][0, i]), 1),
+            "plt": round(float(b["plt"][0, i]), 1),
+            "wbc": round(float(b["wbc"][0, i]), 1),
+            "glucose": round(float(b["glucose"][0, i]), 1),
+            "urea": round(float(b["urea"][0, i]), 1),
+            "hct": round(float(b["hct"][0, i]), 1),
+            "ph": round(float(b["ph"][0, i]), 3),
+            "pwf": round(float(b["pwf"][0, i]), 4),
+            "sample_type": "arterial" if bool(b["is_arterial"][0, i]) else "venous",
+            "transport_mode": "pneumatic" if bool(b["is_pneumatic"][0, i]) else "hand_carried",
+            "analyzer_id": f"BGA-{int(b['analyzer_idx'][0, i])}",
+            "anticoagulated": bool(b["anticoagulated"][0, i]),
+            "on_time": True,
+            "hemolyzed": bool(b["ser_hem"][0, i]),
+            "pla_hemolyzed": bool(b["pla_hem"][0, i]),
+            "bga_hemolyzed": bool(b["bga_hem"][0, i]),
+            "na_bga": na_bga, "na_pla": na_pla, "na_ser": na_ser,
+            "na_mean": round(0.5 * (na_bga + na_ser), 2), "na_diff": d_na,
+            "k_bga": k_bga, "k_pla": k_pla, "k_ser": k_ser,
+            "k_mean": round(0.5 * (k_bga + k_ser), 3), "k_diff": d_k,
+            "k_bga_minus_pla": d_kp, "k_ser_minus_pla": d_clot,
+            "na_raw_cross": na_raw_cross, "k_raw_cross": k_raw_cross,
         })
 
-    na_reg = ols_and_deming([p["na_ser"] for p in tier1], [p["na_bga"] for p in tier1], LAMBDA_NA)
-    k_reg = ols_and_deming([p["k_ser"] for p in tier1], [p["k_bga"] for p in tier1], LAMBDA_K)
+    # IPW summary on the representative n=400 cohort (C5)
+    ipw_res = compute_ipw_summary(
+        b["d_na"][0], b["d_k_ser"][0], b["d_k_pla"][0], b["ipw_w"][0]
+    )
 
-    # Tier 2 longitudinal delta cohort (n=78, realistic 4-8h deltas ±1.5 to ±6.0 mmol/L)
+    # Tier 2 representative cohort (n = 78) with 20% near-zero changes (S6)
     tier2 = []
-    conc_num = 0
-    conc_den = 0
-    for j in range(TIER2_N):
-        tp0 = clip(rng.gauss(6.4, 1.3), 3.5, 11.0)
-        tg0 = clip(math.exp(rng.gauss(5.0, 0.7)), 50.0, 2500.0)
-        pwf0 = waugh_pwf(tp0, tg0)
-        pwf1 = clip(pwf0 + rng.uniform(-0.010, 0.010), 0.88, 0.97)
-        na0 = rng.uniform(120.0, 155.0)
-        sign = 1.0 if rng.random() < 0.5 else -1.0
-        delta_true = sign * rng.uniform(1.5, 6.0)
+    n_kept = 0
+    n_conc = 0
+    for i in range(TIER2_N):
+        tp0 = float(np.clip(rng.normal(6.2, 1.3), 3.2, 9.5))
+        tg0 = float(np.clip(math.exp(rng.normal(5.0, 0.7)), 50.0, 2500.0))
+        pwf0 = float(waugh_pwf(np.array([tp0]), np.array([tg0]))[0])
+        pwf1 = float(np.clip(pwf0 + rng.uniform(-0.010, 0.010), 0.88, 0.97))
+        na0 = float(rng.uniform(120.0, 155.0))
+        if rng.random() < 0.20:
+            delta_true = float(rng.uniform(-1.5, 1.5))
+        else:
+            delta_true = float((1.0 if rng.random() < 0.5 else -1.0) * rng.uniform(1.5, 6.0))
         na1 = na0 + delta_true
+        u_na = float(rng.normal(0.0, UNIT_SD_NA))
+        bga0 = na0 + CALIB_OFFSET_NA + u_na + float(rng.normal(0.0, SIGMA_BGA_NA))
+        bga1 = na1 + CALIB_OFFSET_NA + u_na + float(rng.normal(0.0, SIGMA_BGA_NA))
+        ser0 = na0 * (pwf0 / PWF_REF) + float(rng.normal(0.0, SIGMA_LAB_NA))
+        ser1 = na1 * (pwf1 / PWF_REF) + float(rng.normal(0.0, SIGMA_LAB_NA))
 
-        unit_na = rng.gauss(0.0, UNIT_SD_NA)
-        bga0 = na0 + CALIB_OFFSET_NA + unit_na + rng.gauss(0.0, SIGMA_BGA_NA)
-        bga1 = na1 + CALIB_OFFSET_NA + unit_na + rng.gauss(0.0, SIGMA_BGA_NA)
-        ser0 = na0 * (pwf0 / PWF_REF) + rng.gauss(0.0, SIGMA_LAB_NA)
-        ser1 = na1 * (pwf1 / PWF_REF) + rng.gauss(0.0, SIGMA_LAB_NA)
-
-        dbga = bga1 - bga0
-        dser = ser1 - ser0
-        excluded = 0.5 * (abs(dbga) + abs(dser)) <= 2.0
-        concordant = (dbga > 0 and dser > 0) or (dbga < 0 and dser < 0)
+        d_bga = round(bga1 - bga0, 2)
+        d_ser = round(ser1 - ser0, 2)
+        excluded = (0.5 * (abs(d_bga) + abs(d_ser))) <= 2.0
+        concordant = (not excluded) and ((d_bga * d_ser) > 0)
         if not excluded:
-            conc_den += 1
+            n_kept += 1
             if concordant:
-                conc_num += 1
-
+                n_conc += 1
         tier2.append({
-            "id": j + 1,
-            "delta_bga": round(dbga, 2),
-            "delta_ser": round(dser, 2),
-            "delta_diff": round(dbga - dser, 2),
-            "excluded": excluded,
-            "concordant": concordant,
+            "id": i + 1, "delta_bga": d_bga, "delta_ser": d_ser,
+            "diff_delta": round(d_bga - d_ser, 2),
+            "excluded": excluded, "concordant": concordant,
         })
+
+    cp_lo, cp_hi = clopper_pearson_ci(n_conc, n_kept)
 
     return {
         "seed": seed,
-        "tier1_n": len(tier1),
-        "tier2_n": len(tier2),
-        "na_grid_pct": {k: round(100.0 * v / len(tier1), 1) for k, v in na_grid_counts.items()},
-        "k_grid_pct": {k: round(100.0 * v / len(tier1), 1) for k, v in k_grid_counts.items()},
-        "na_crossings": {"raw": na_raw_cross_total, "mag_filtered": na_mag_cross_total},
-        "k_crossings": {"raw": k_raw_cross_total, "mag_filtered": k_mag_cross_total},
-        "na_regression": na_reg,
-        "k_regression": k_reg,
-        "tier2_concordance_pct": round(100.0 * conc_num / max(1, conc_den), 1),
+        "tier1_n": DEFAULT_TIER1_N,
+        "tier2_n": TIER2_N,
+        "ipw_cohort_summary": ipw_res,
+        "na_grid_pct": {
+            "A": round(100.0 * na_a / DEFAULT_TIER1_N, 1),
+            "B": round(100.0 * na_b / DEFAULT_TIER1_N, 1),
+            "CD": round(100.0 * na_cd / DEFAULT_TIER1_N, 1),
+        },
+        "k_grid_pct": {
+            "A": round(100.0 * k_a / DEFAULT_TIER1_N, 1),
+            "B": round(100.0 * k_b / DEFAULT_TIER1_N, 1),
+            "CD": round(100.0 * k_cd / DEFAULT_TIER1_N, 1),
+        },
+        "tier2_concordance": {
+            "kept": n_kept,
+            "concordant": n_conc,
+            "rate": round(100.0 * n_conc / max(1, n_kept), 1),
+            "ci_lower": cp_lo,
+            "ci_upper": cp_hi,
+        },
         "tier1": tier1,
         "tier2": tier2,
     }
-
-
-def _run_all(executor) -> Tuple[Dict[str, object], Dict[str, object]]:
-    operating_matrix = []
-    for idx, n_val in enumerate(SAMPLE_SIZES):
-        row = run_mc_for_n(n_val, N_ITERATIONS, SEED + idx * 10000, executor)
-        operating_matrix.append(row)
-        print(
-            f"  Table 6.1 n={n_val:3d}: Na+ Zou-HW=±{row['na_loa_ci_hw']:.3f} (Assur {row['na_assur_040']}%), "
-            f"LoA=[{row['na_loa_lower']}, {row['na_loa_upper']}], CP(±4)={row['na_cp_4']}% | "
-            f"K+ pct-HW=±{row['k_loa_ci_hw']:.3f}, pct-LoA=[{row['k_loa_lower']}, {row['k_loa_upper']}], "
-            f"CP(±0.30)={row['k_cp_03']}% (vs Plasma {row['kp_cp_03']}%) [{row['status']}]"
-        )
-
-    table_lookup = {r["n"]: r for r in operating_matrix}
-    precision_curve = []
-    for idx, n_val in enumerate(CURVE_SAMPLE_SIZES):
-        if n_val in table_lookup:
-            r = table_lookup[n_val]
-        else:
-            r = run_mc_for_n(n_val, 2500, SEED + 500000 + idx * 10000, executor)
-        precision_curve.append({
-            "n": r["n"],
-            "na_loa_ci_hw": r["na_loa_ci_hw"],
-            "na_loa_ci_hw_inner": r["na_loa_ci_hw_inner"],
-            "k_loa_ci_hw": r["k_loa_ci_hw"],
-            "na_assur_040": r["na_assur_040"],
-            "na_cp_4": r["na_cp_4"],
-            "k_cp_03": r["k_cp_03"],
-            "kp_cp_03": r["kp_cp_03"],
-        })
-
-    # Exact minimum quota sample sizes (fixes S2 & S3)
-    subgroup_specs = [
-        ("normoproteinemic", "Normoproteinemic Core (TP 5.5–8.5, TG ≤ 500; n=100)", "Na+", 100, "±4.0", "Near-zero systematic bias; narrowest Na+ LoA"),
-        ("hypoproteinemia", "ICU Hypoproteinemia (TP < 5.5 g/dL; n=50)", "Na+", 50, "±4.0", "Pseudohypernatremia on iISE (BGA reads lower; negative bias)"),
-        ("high_solids", "High-Solids (TP > 8.5 or TG > 500; n=25)", "Na+", 25, "±4.0", "Pseudohyponatremia on iISE (BGA reads higher; positive bias)"),
-        ("bga_vs_plasma_k", "3-Arm Control: BGA vs. Li-Heparin Plasma K+ (n=340)", "K+ (vs Plasma)", 340, "±0.30", "Removes clot platelet K+ release; isolates dISE vs. iISE + hemolysis"),
-        ("thrombocytosis", "Thrombocytosis: BGA vs. SST Serum (PLT > 450; n=30)", "K+ (vs Serum)", 30, "±0.30", "Clot platelet K+ release inflates SST serum (negative bias; fails ±0.30)"),
-        ("leukocytosis", "Hyperleukocytosis: BGA vs. Heparin Plasma (WBC > 50; n=15)", "K+ (vs Plasma)", 15, "±0.30", "Reverse pseudohyperkalemia inflates heparin plasma under shear (BGA < Plasma)"),
-        ("tier2_delta", "Tier 2 Longitudinal ΔNa+ (4–8h, ±1.5–6.0; n=78)", "ΔNa+", TIER2_N, "±2.0", "Fixed PWF cancels, but 4-assay noise caps single-sample CP(±2.0) near ~66–70%"),
-    ]
-    subgroups = []
-    for idx, (key, label, analyte, n_quota, bench_label, interp) in enumerate(subgroup_specs):
-        res = run_subgroup_mc(key, n_quota, N_ITERATIONS, SEED + 900000 + idx * 10000, executor)
-        res["label"] = label
-        res["analyte"] = analyte
-        res["tea_label"] = bench_label
-        res["interpretation"] = interp
-        subgroups.append(res)
-        print(f"  Table 6.2 {key:18s} (n={n_quota:3d}): bias={res['mean_bias']}, LoA=[{res['loa_lower']}, {res['loa_upper']}], HW=±{res['loa_ci_hw']}, CP={res['cp_tea']}%")
-
-    scatter = generate_representative_cohort(SEED)
-    summary = {
-        "meta": {
-            "seed": SEED,
-            "iterations": N_ITERATIONS,
-            "chunks": N_CHUNKS,
-            "population": "Adult ICU / ED / Acute Wards",
-            "arms": ["BGA Whole Blood (dISE)", "Central Lab Li-Heparin Plasma (iISE)", "Central Lab Clotted SST Serum (iISE)"],
-            "pwf_ref": round(PWF_REF, 4),
-            "loa_ci_method_na": "Zou (2013) MOVER approximate outer/inner 95% CI",
-            "loa_ci_method_k": "Nonparametric 2.5th–97.5th percentile LoA (BCa bootstrap CI)",
-            "benchmark_rule": "CLIA 2024 PT Benchmarks (Na+ ±4.0, K+ ±0.30 mmol/L; 87 FR 41194)",
-            "lambda_na": round(LAMBDA_NA, 4),
-            "lambda_k": round(LAMBDA_K, 4),
-            "defaults": {
-                "n": 400,
-                "hypoproteinemia_pct": 25,
-                "bga_noise_mult": 1.0,
-                "thrombocytosis_pct": 10,
-            },
-        },
-        "operating_matrix": operating_matrix,
-        "precision_curve": precision_curve,
-        "subgroups": subgroups,
-    }
-    return summary, scatter
 
 
 def main() -> None:
@@ -901,30 +894,129 @@ def main() -> None:
     data_dir = root / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    workers = min(os.cpu_count() or 4, N_CHUNKS)
-    print(f"Running {N_ITERATIONS:,}-iteration simulation ({N_CHUNKS} fixed chunks, seed={SEED}, PWF_ref={PWF_REF:.4f})...")
+    print(f"Running full {N_ITERATIONS:,}-iteration 3-arm MC across {len(CURVE_SAMPLE_SIZES)} sample sizes...")
+    curve_results = {}
+    for idx, n_val in enumerate(CURVE_SAMPLE_SIZES):
+        res = evaluate_mc_for_n(n_val, SEED + idx * 10000)
+        curve_results[n_val] = res
+        if n_val in SAMPLE_SIZES:
+            print(
+                f"  n={n_val:3d} (enr {res['enrolled_15pct']:3d}): "
+                f"Na+ HW=±{res['na_loa_ci_hw']:.3f} (assur {res['na_assur_040']:5.1f}%) | "
+                f"K+ HW=±{res['k_loa_ci_hw']:.3f} (assur {res['k_assur_010']:5.1f}%) | {res['status']}"
+            )
 
-    try:
-        with ProcessPoolExecutor(max_workers=workers) as executor:
-            summary, scatter = _run_all(executor)
-    except PermissionError:
-        print("ProcessPoolExecutor restricted by sandbox; falling back to single-process execution...")
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            summary, scatter = _run_all(executor)
+    operating_matrix = [curve_results[n_val] for n_val in SAMPLE_SIZES]
+    precision_curve = [
+        {
+            "n": r["n"],
+            "na_loa_ci_hw": r["na_loa_ci_hw"],
+            "na_loa_ci_hw_inner": r["na_loa_ci_hw_inner"],
+            "k_loa_ci_hw": r["k_loa_ci_hw"],
+            "na_assur_040": r["na_assur_040"],
+            "k_assur_010": r["k_assur_010"],
+            "na_cp_4": r["na_cp_4"],
+            "k_cp_03": r["k_cp_03"],
+            "kp_cp_03": r["kp_cp_03"],
+        }
+        for n_val in CURVE_SAMPLE_SIZES
+        for r in [curve_results[n_val]]
+    ]
 
-    summary_path = data_dir / "sim_summary.json"
-    scatter_path = data_dir / "sim_scatter.json"
-    js_path = data_dir / "sim_ground_truth.js"
+    # Exact n=350 check for S4 (25% attrition on 471 enrolled)
+    r350 = evaluate_mc_for_n(350, SEED + 350000)
+    print(f"  Check n=350 (25% attrition on 471): Na+ HW=±{r350['na_loa_ci_hw']:.3f}, assur={r350['na_assur_040']:.1f}%")
 
-    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    scatter_path.write_text(json.dumps(scatter, indent=2), encoding="utf-8")
-    js_content = (
-        "// Auto-generated by scripts/simulate_electrolytes.py (seed=42, 10,000 iterations, 10 fixed chunks)\n"
+    # Table 6.1B: SD-to-Sample-Size Re-Estimation Table (C2: Both Options)
+    print("Computing Table 6.1B (SD-to-n re-estimation & Option B upfront sizing)...")
+    sd_reestimation = build_sd_reestimation_table(SEED + 600000)
+    for r in sd_reestimation:
+        print(f"  SD={r['sd']:.2f}: assur@400={r['assur_at_400']:5.1f}%, assur@520={r['assur_at_520']:5.1f}%, req n={r['n_evaluable_80pct']} (enr {r['n_enrolled_15pct']})")
+
+    # Table 6.2: Subgroup Operating Characteristics (C6: omit LoA for n < 146; L1: SOP hand-carry + shear sensitivity)
+    print("Computing Table 6.2 subgroups (10,000 iterations each)...")
+    subgroup_specs = [
+        ("normoproteinemic", "Normoproteinemic Core (TP 5.5–8.5, TG ≤ 500; n=100)", "Na+", 100, "±4.0",
+         "Minimal PWF bias; narrowest Na+ LoA"),
+        ("hypoproteinemia", "ICU Hypoproteinemia (TP < 5.5 g/dL; n=50)", "Na+", 50, "±4.0",
+         "Pseudohypernatremia on iISE (BGA reads lower; negative bias)"),
+        ("high_solids", "High-Solids (TP > 8.5 or TG > 500; n=25)", "Na+", 25, "±4.0",
+         "Pseudohyponatremia on iISE (BGA reads higher; positive bias)"),
+        ("bga_vs_plasma_k", "3-Arm Control: BGA vs. Li-Heparin Plasma K+ (n=400)", "K+ (vs Plasma)", DEFAULT_TIER1_N, "±0.30",
+         "Removes clot platelet K+ release; predominantly dISE vs. iISE + hemolysis"),
+        ("thrombocytosis", "Thrombocytosis: BGA vs. SST Serum (PLT > 450; n=30)", "K+ (vs Serum)", 30, "±0.30",
+         "Descriptive only (n < 146): clot platelet K+ release inflates SST serum"),
+        ("leukocytosis_sop", "Fragile Leukocytosis — SOP Hand-Carried (WBC > 50; n=15)", "K+ (vs Plasma)", 15, "±0.30",
+         "Descriptive only (n < 146): SOP hand-carry minimizes shear bias"),
+        ("leukocytosis_shear", "Sensitivity — Pneumatic-Tube Shear Violation (WBC > 50; n=15)", "K+ (vs Plasma)", 15, "±0.30",
+         "Descriptive only (n < 146): pneumatic shear triggers reverse pseudohyperkalemia"),
+        ("tier2_delta", "Tier 2 Longitudinal ΔNa+ (4–8h incl. 20% near-zero; n=78)", "ΔNa+", TIER2_N, "±2.0",
+         "4-assay noise caps CP(±2.0) (~66%; ~79% even with duplicates); use 4Q trending"),
+    ]
+    subgroups = []
+    for idx, (key, label, analyte, n_q, bench, interp) in enumerate(subgroup_specs):
+        res = evaluate_subgroup_mc(key, label, analyte, n_q, bench, interp, SEED + 900000 + idx * 10000)
+        subgroups.append(res)
+        print(f"  Table 6.2 {key:20s} (n={n_q:3d}): bias={res['mean_bias']}, method={res['loa_method']}, CP={res['cp_tea']}%")
+
+    # Literature-Anchored Sensitivity Matrix (L2, L3, L4, L5)
+    print("Computing literature-anchored sensitivity matrix (L2-L5)...")
+    sensitivity_matrix = build_sensitivity_matrix(SEED + 1500000)
+
+    # Representative Cohort (n=400 Tier 1, n=78 Tier 2, with IPW)
+    scatter = generate_representative_cohort(SEED)
+
+    summary = {
+        "meta": {
+            "seed": SEED,
+            "iterations": N_ITERATIONS,
+            "chunks": N_CHUNKS,
+            "population": "Adult ICU / ED / Acute Medical-Surgical Wards (>=18 yr)",
+            "arms": [
+                "BGA Whole Blood (dISE)",
+                "Central Lab Li-Heparin Plasma (iISE)",
+                "Central Lab Clotted SST Serum (iISE)",
+            ],
+            "pwf_ref": round(PWF_REF, 4),
+            "loa_ci_method_na": "Zou (2013) MOVER approximate outer/inner 95% CI",
+            "loa_ci_method_k": "Nonparametric 2.5th–97.5th percentile LoA (MC empirical sampling HW; BCa bootstrap in R SAP)",
+            "benchmark_rule": "CLIA 2024 PT Reference Benchmarks (Na+ ±4.0, K+ ±0.30 mmol/L; 87 FR 41194, implemented Jan 1, 2025)",
+            "target_na_hw": TARGET_NA_HW,
+            "target_k_pct_hw": TARGET_K_PCT_HW,
+            "target_assurance": TARGET_ASSURANCE,
+            "lambda_na": round(LAMBDA_NA, 4),
+            "lambda_k": round(LAMBDA_K, 4),
+            "n_350_check": {
+                "n": 350,
+                "na_loa_ci_hw": r350["na_loa_ci_hw"],
+                "na_assur_040": r350["na_assur_040"],
+            },
+            "ipw_cohort_summary": scatter["ipw_cohort_summary"],
+            "defaults": {
+                "n": DEFAULT_TIER1_N,
+                "conservative_n": CONSERVATIVE_N,
+                "hypoproteinemia_pct": 25,
+                "bga_noise_mult": 1.0,
+                "thrombocytosis_pct": 10,
+            },
+        },
+        "operating_matrix": operating_matrix,
+        "sd_reestimation": sd_reestimation,
+        "precision_curve": precision_curve,
+        "subgroups": subgroups,
+        "sensitivity_matrix": sensitivity_matrix,
+    }
+
+    (data_dir / "sim_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (data_dir / "sim_scatter.json").write_text(json.dumps(scatter, indent=2) + "\n")
+    # C3 FIX: Export exact globals expected by app.js (__GROUND_TRUTH_SUMMARY__ & __GROUND_TRUTH_SCATTER__)
+    gt_js = (
+        "// Auto-generated by scripts/simulate_electrolytes.py — DO NOT EDIT MANUALLY\n"
         f"window.__GROUND_TRUTH_SUMMARY__ = {json.dumps(summary)};\n"
         f"window.__GROUND_TRUTH_SCATTER__ = {json.dumps(scatter)};\n"
     )
-    js_path.write_text(js_content, encoding="utf-8")
-    print(f"Saved {summary_path}, {scatter_path}, and {js_path}.")
+    (data_dir / "sim_ground_truth.js").write_text(gt_js)
+    print("Wrote data/sim_summary.json, data/sim_scatter.json, and data/sim_ground_truth.js cleanly.")
 
 
 if __name__ == "__main__":

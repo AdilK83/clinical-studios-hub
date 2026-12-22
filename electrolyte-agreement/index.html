@@ -45,7 +45,7 @@
           <span class="meta-pill blue">IEC / IRB &amp; SCIENTIFIC COMMITTEE DOSSIER</span>
           <span class="meta-pill">ADULT-ONLY &bull; 3-ARM PAIRED DESIGN</span>
           <span class="meta-pill">CLSI EP09c &bull; CLSI EP07 &bull; GRRAS &bull; ICMR 2017</span>
-          <span class="meta-pill">ZOU (2013) MOVER &amp; BCa BOOTSTRAP &bull; 10,000-ITER MC (SEED=42)</span>
+          <span class="meta-pill">ZOU (2013) MOVER &amp; NONPARAMETRIC PCT-LoA &bull; 10,000-ITER MC (SEED=42)</span>
         </div>
         <h1 class="protocol-h1">
           Agreement, Effect Modification, and Longitudinal Delta-Concordance Between Point-of-Care Blood Gas (Direct ISE), Central Laboratory Lithium-Heparin Plasma (Indirect ISE), and Clotted Serum (Indirect ISE) Sodium and Potassium Measurements in Adults
@@ -57,9 +57,9 @@
 
       <div class="metric-grid">
         <div class="metric-card">
-          <div class="metric-label">Tier 1 Enrollment</div>
-          <div class="metric-value">470 adults</div>
-          <div class="metric-sub"><strong class="mono">400</strong> evaluable 3-arm sets (BGA + Li-Hep Plasma + SST Serum) after <strong class="mono">15%</strong> attrition buffer</div>
+          <div class="metric-label">Tier 1 Enrollment (2 Options)</div>
+          <div class="metric-value">471 &ndash; 612 adults</div>
+          <div class="metric-sub"><strong>Opt A (Pilot-Adaptive):</strong> <span class="mono">n=60</span> pilot &rarr; Table 6.1B (<span class="mono">400</span> eval / <span class="mono">471</span> enr at SD 2.04) &bull; <strong>Opt B (Upfront SD 2.50):</strong> <span class="mono">520</span> eval / <span class="mono">612</span> enr</div>
         </div>
         <div class="metric-card">
           <div class="metric-label">Tier 2 Longitudinal</div>
@@ -74,14 +74,14 @@
         <div class="metric-card">
           <div class="metric-label">Primary Benchmarks</div>
           <div class="metric-value">Na<sup>+</sup> &plusmn;4.0 | K<sup>+</sup> &plusmn;0.30</div>
-          <div class="metric-sub">CLIA 2024 PT benchmarks (87 FR 41194) &bull; Bedside <span class="mono">K<sup>+</sup> &plusmn;0.50</span> secondary &bull; <span class="mono">&Delta;Na<sup>+</sup> &plusmn;2.0</span> ref</div>
+          <div class="metric-sub">CLIA PT reference (87 FR 41194; impl. Jan 1, 2025 &mdash; PT scoring ref, not method-verification limit) &bull; Bedside <span class="mono">K<sup>+</sup> &plusmn;0.50</span> sec.</div>
         </div>
       </div>
 
       <div class="callout-box">
         <div class="callout-title">Core Hypothesis, Decision Rule &amp; Why Central Lab Serum Is Not an Error-Free Gold Standard</div>
         <ul>
-          <li><strong>Precision-Driven Hypothesis (Not Universal Interchangeability):</strong> Because pooled adult ICU/ED Limits of Agreement (LoA) are expected to cross &plusmn;4.0 mmol/L (Na<sup>+</sup>) and &plusmn;0.30 mmol/L (K<sup>+</sup>), this study is <strong>sized for estimation precision</strong> (Na<sup>+</sup> Zou 2013 MOVER outer 95% CI half-width &le; 0.40 mmol/L [10% of the &plusmn;4.0 benchmark] with &ge;80% assurance; K<sup>+</sup> nonparametric 2.5th–97.5th percentile LoA BCa CI half-width &le; 0.080 mmol/L) to identify <em>which strata</em> are interchangeable and which require method-specific interpretation.</li>
+          <li><strong>Precision-Driven Hypothesis &amp; Dual Sizing Options:</strong> Because pooled adult ICU/ED LoA are expected to cross &plusmn;4.0 mmol/L (Na<sup>+</sup>) and &plusmn;0.30 mmol/L (K<sup>+</sup>), this study is <strong>sized for estimation precision</strong> (&ge;80% assurance for Na<sup>+</sup> Zou 2013 MOVER outer HW &le; 0.40 mmol/L and K<sup>+</sup> nonparametric 2.5th–97.5th percentile LoA HW &le; <strong>0.100 mmol/L</strong> [one-third of &plusmn;0.30; empirical MC sampling HW in simulation, BCa bootstrap in R SAP]). Two Na<sup>+</sup> sizing pathways are provided: <strong>Option A</strong> (2-stage internal pilot <span class="mono">n=60</span> &rarr; Table 6.1B SD re-estimation) and <strong>Option B</strong> (conservative upfront <span class="mono">n=520</span> evaluable / <span class="mono">612</span> enrolled, achieving 92.2% Na<sup>+</sup> assurance at SD 2.50 and 88.2% K<sup>+</sup> assurance).</li>
           <li><strong>3-Arm Separation of Matrix vs. ISE Bias:</strong> Adding a paired <strong>central-lab lithium-heparin plasma tube (iISE)</strong> alongside bedside whole-blood BGA (dISE) and clotted SST serum (iISE) separates <strong>clot-induced platelet K<sup>+</sup> release</strong> (<span class="mono">Serum &minus; Plasma</span>: ~+0.20 mmol/L at normal PLT 250, rising to +0.52 mmol/L at PLT 650) from <strong>dISE vs. iISE plasma-water exclusion</strong> (<span class="mono">BGA &minus; Plasma</span>).</li>
           <li><strong>Corrected Leukocytosis &amp; Hemolysis Mechanisms:</strong> In extreme leukocytosis (<span class="mono">WBC &gt; 50&times;10⁹/L</span>), <em>reverse pseudohyperkalemia</em> falsely elevates K<sup>+</sup> in <strong>heparinized plasma</strong> (especially after pneumatic tube shear/centrifugation), whereas hand-carried whole-blood BGA reads closer to true physiological K<sup>+</sup>. Both central-lab and whole-blood BGA hemolysis are explicitly accounted for.</li>
         </ul>
@@ -100,7 +100,7 @@
         <span class="module-tag">Waugh PWF Approx = 0.991 &minus; 0.0073&middot;TP &minus; 0.0000103&middot;TG (Ref 0.9384)</span>
       </div>
 
-      <div class="two-col-grid">
+      <div class="two-col-grid print-stack-grid">
         <!-- SVG 2A -->
         <div class="card">
           <div class="card-title">
@@ -202,8 +202,8 @@
               <text x="22" y="76" font-size="8.8" font-weight="700" fill="#059669">&bull; Zero clot platelet K⁺</text>
               <text x="22" y="92" font-size="8.8" font-weight="700" fill="#059669">&bull; Best specimen in</text>
               <text x="28" y="104" font-size="8.5" fill="#475569">WBC &gt; 50 (no spin/shear)</text>
-              <text x="22" y="120" font-size="8.5" fill="#B45309">&bull; Watch: rare whole-blood</text>
-              <text x="28" y="132" font-size="8.5" fill="#B45309">hemolysis (~1.5%)</text>
+              <text x="22" y="120" font-size="8.5" fill="#B45309">&bull; Watch: whole-blood</text>
+              <text x="28" y="132" font-size="8.5" fill="#B45309">hemolysis (1.5&ndash;12% ED)</text>
               <rect x="16" y="154" width="132" height="86" rx="5" fill="#FFFFFF" stroke="#BFDBFE" />
               <text x="82" y="172" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1D4ED8">Hemolysis Check:</text>
               <text x="22" y="188" font-size="8.2" fill="#475569">Use integrated BGA H-index</text>
@@ -222,7 +222,7 @@
               <text x="180" y="120" font-size="8.5" fill="#475569">&bull; Optical HIL scan</text>
               <rect x="174" y="154" width="132" height="86" rx="5" fill="#FEF2F2" stroke="#FECACA" />
               <text x="240" y="170" text-anchor="middle" font-size="8.5" font-weight="700" fill="#DC2626">Reverse PseudohyperK⁺</text>
-              <text x="180" y="185" font-size="8.2" fill="#7F1D1D">&bull; WBC &gt; 50&times;10⁹/L blasts</text>
+              <text x="180" y="185" font-size="8.2" fill="#7F1D1D">&bull; WBC &gt; 50 (esp. CLL)</text>
               <text x="180" y="198" font-size="8.2" fill="#7F1D1D">&bull; Pneumatic shear + spin</text>
               <text x="180" y="211" font-size="8.2" fill="#7F1D1D">lyses WBC in plasma</text>
               <text x="180" y="226" font-size="8.2" font-weight="700" fill="#DC2626">&rarr; Plasma K⁺ &gt;&gt; BGA K⁺</text>
@@ -236,7 +236,7 @@
               <text x="338" y="92" font-size="8.4" fill="#475569">Normal PLT 250: +0.20</text>
               <text x="338" y="106" font-size="8.4" fill="#DC2626">PLT 650: +0.52 mmol/L</text>
               <text x="338" y="122" font-size="8.4" fill="#475569">&bull; Serum &minus; Plasma isolates</text>
-              <text x="344" y="134" font-size="8.4" fill="#475569">pure clotting artifact</text>
+              <text x="344" y="134" font-size="8.4" fill="#475569">predom. clotting artifact</text>
               <rect x="332" y="154" width="132" height="86" rx="5" fill="#FFFFFF" stroke="#FDE68A" />
               <text x="398" y="172" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">Primary Skew Driver:</text>
               <text x="338" y="188" font-size="8.2" fill="#475569">Platelet tail + hemolysis</text>
@@ -291,7 +291,7 @@
           <!-- TIER 1 -->
           <rect x="12" y="140" width="476" height="168" rx="8" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5" />
           <rect x="12" y="140" width="476" height="28" rx="7" fill="#1D4ED8" />
-          <text x="250" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">TIER 1: Cross-Sectional 3-Arm (N = 470 &rarr; 400; 15% Buffer)</text>
+          <text x="250" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">TIER 1: 3-Arm (Opt A: 471&rarr;400 | Opt B: 612&rarr;520)</text>
 
           <rect x="24" y="178" width="220" height="36" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
           <text x="32" y="192" font-size="9.5" font-weight="700" fill="#0F172A">Dysnatremia Extremes + Borderline</text>
@@ -311,7 +311,7 @@
 
           <rect x="24" y="262" width="220" height="36" rx="5" fill="#FEF2F2" stroke="#FECACA" />
           <text x="32" y="276" font-size="9.5" font-weight="700" fill="#DC2626">Cellular Interference (Separate Quotas)</text>
-          <text x="32" y="290" font-size="8.6" fill="#991B1B">PLT &gt; 450 (min n=30) | WBC &gt; 50 (min n=15)</text>
+          <text x="32" y="290" font-size="8.6" fill="#991B1B">PLT &gt; 450 (n=30) | WBC &gt; 50 (n=15) [Descr. only]</text>
 
           <rect x="256" y="262" width="220" height="36" rx="5" fill="#ECFDF5" stroke="#A7F3D0" />
           <text x="264" y="276" font-size="9.5" font-weight="700" fill="#059669">Normo-Electrolyte Core + Consecutive Log</text>
@@ -327,7 +327,7 @@
           <text x="516" y="240" font-size="9.5" font-weight="700" fill="#0F172A">Trending &amp; Noise Floor:</text>
           <text x="516" y="256" font-size="8.8" fill="#475569">&bull; Excl. zone &gt;2.0 mmol/L; pass &ge;90%</text>
           <text x="516" y="270" font-size="8.8" fill="#475569">&bull; 4-assay noise caps single &Delta; CP(&plusmn;2)</text>
-          <text x="516" y="292" font-size="8.5" font-weight="600" fill="#059669">Duplicate t₀/t₁ needed for &plusmn;2.0 rule</text>
+          <text x="516" y="292" font-size="8.5" font-weight="600" fill="#059669">&plusmn;2.0 unattainable even w/ dupes (~79%); use 4Q</text>
 
           <!-- TIER 3 -->
           <rect x="752" y="140" width="216" height="168" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-width="1.5" />
@@ -497,7 +497,7 @@
             <tr>
               <td><strong>1. Agreement Benchmarks</strong></td>
               <td class="mono">Na⁺: &plusmn;4.0 (&Delta; ref: &plusmn;2.0)<br />K⁺: &plusmn;0.30 primary (&plusmn;0.50 sec.)</td>
-              <td>CLIA 2024 PT limits (87 FR 41194) used strictly as <em>analytical benchmarks</em> (not inter-method compliance)</td>
+              <td>CLIA PT limits (87 FR 41194; impl. Jan 1, 2025) are CMS PT grading references (not method-verification criteria); paired with clinical decision margins</td>
               <td class="mono">Na⁺: &plusmn;3.0 to &plusmn;5.0<br />K⁺: &plusmn;0.30 / &plusmn;0.50</td>
               <td>Both primary (&plusmn;0.30) and bedside (&plusmn;0.50) K⁺ coverage probabilities are reported alongside raw alert-threshold cross-tables.</td>
             </tr>
@@ -510,17 +510,17 @@
             </tr>
             <tr>
               <td><strong>3. Cellular &amp; Hemolysis K<sup>+</sup></strong></td>
-              <td class="mono">PLT: +0.0008/10⁹/L (Serum)<br />WBC&gt;50: +0.006 (Hep Plasma)<br />Hemolysis: 3.5% Lab, 1.5% BGA</td>
+              <td class="mono">PLT: +0.0008/10⁹/L (Serum)<br />WBC&gt;50 (CLL): SOP hand-carry<br />Hemolysis: 3.5% Lab, 1.5% BGA</td>
               <td>Clot platelet degranulation (Serum &minus; Plasma); reverse pseudohyperkalemia in sheared heparin plasma; dual-side hemolysis</td>
-              <td class="mono">PLT 0.0005–0.0012<br />H-index 0–8%</td>
+              <td class="mono">PLT 0.0005–0.0012<br />BGA hem. 1.5–12% (PMC9861078)</td>
               <td>Skewness/kurtosis invalidates parametric K⁺ LoA; protocol uses <strong>nonparametric percentile LoA (BCa CI)</strong> as sole K⁺ primary.</td>
             </tr>
             <tr>
               <td><strong>4. Imprecision, Calibration &amp; &lambda;</strong></td>
               <td class="mono">&sigma;<sub>BGA,Na</sub>=0.9, &sigma;<sub>Lab,Na</sub>=1.0<br />Unit SD=0.25, offset=&minus;0.15</td>
-              <td>Published ICU Na⁺ diff SDs span 1.8–3.0 mmol/L (baseline sim ~2.0); Tier 3 (n=40) yields &lambda; + 95% F-CI</td>
+              <td>Published ICU Na⁺ diff SDs span 1.8–3.0 mmol/L (Weld 2016/2017 direct-ISE SD 1.74; Morimatsu 2003; Katrangi 2019 TP slope &minus;1.29)</td>
               <td class="mono">Diff SD 1.8 to 3.0<br />(Pilot AIIMS calib.)</td>
-              <td>At SD &gt; 2.04, n=340 drops below 80% assurance (71.5%), so Tier 1 targets n=400 (99.9% assurance); run Deming across &lambda; 95% CI + Passing-Bablok CUSUM.</td>
+              <td>At SD=2.50, n=400 assurance collapses to 0.4%; Option A uses n=60 pilot &rarr; Table 6.1B re-estimation, while Option B sizes upfront at n=520 (92.2% assurance at SD 2.50).</td>
             </tr>
             <tr>
               <td><strong>5. LoA CIs &amp; Precision Sizing</strong></td>
@@ -531,10 +531,10 @@
             </tr>
             <tr>
               <td><strong>6. Preanalytical Attrition</strong></td>
-              <td class="mono">15% Tier 1 (470 &rarr; 400)<br />22% Tier 2 (100 &rarr; 78)</td>
+              <td class="mono">15% Tier 1 (Opt A: 471&rarr;400; Opt B: 612&rarr;520)<br />22% Tier 2 (100 &rarr; 78)</td>
               <td>Clotted syringes, delayed runs, missed t₁ draws, or unlogged transport/anticoagulation status</td>
               <td class="mono">10% to 25% attrition</td>
-              <td>If attrition reaches 25% (n=350), Na⁺ precision assurance falls near ~75%; enrollment continues until 400 evaluable sets accrue.</td>
+              <td>If attrition reaches 25% on 471 enrolled (n=350), baseline Na⁺ assurance is 77.5% (83% at exact SD 2.04); enrollment continues until target evaluable sets accrue.</td>
             </tr>
           </tbody>
         </table>
@@ -566,8 +566,8 @@
       <div class="sandbox-panel no-print" id="sandbox-panel" role="tabpanel" aria-labelledby="tab-sandbox">
         <div class="slider-grid">
           <div class="slider-control">
-            <label for="slider-n">Evaluable Sample Size (n) <output id="out-n">400</output></label>
-            <input type="range" id="slider-n" min="40" max="500" step="10" value="400" />
+            <label for="slider-n">Evaluable Sample Size (n) <output id="out-n">520</output></label>
+            <input type="range" id="slider-n" min="40" max="740" step="10" value="520" />
           </div>
           <div class="slider-control">
             <label for="slider-hypo">ICU Hypoproteinemia % <output id="out-hypo">25%</output></label>
@@ -583,47 +583,86 @@
           </div>
         </div>
         <div class="sandbox-footer">
-          <span>Client-side seeded PRNG (<span class="mono">mulberry32</span>, 3,000-patient unified 3-arm generator; seed independent of <em>n</em>). Print/PDF automatically resets to the 10,000-iteration Python baseline.</span>
+          <span>Common Random Numbers (<span class="mono">mulberry32</span>, fixed seed=42) + client-side K<sup>+</sup> bootstrap resamples. Print/PDF saves and restores your interactive session cleanly.</span>
           <button type="button" class="reset-btn" id="btn-reset-sandbox">Reset to Protocol Defaults</button>
         </div>
       </div>
 
       <div id="panel-sim-results">
         <!-- Table 6.1 -->
-        <h3>Table 6.1 — Sample Size, Zou (2013) MOVER Precision (Na<sup>+</sup>) &amp; Nonparametric Percentile Precision (K<sup>+</sup>)</h3>
+        <h3>Table 6.1 &mdash; Sample Size, Na<sup>+</sup> Zou-MOVER (&le;0.40) &amp; K<sup>+</sup> Percentile LoA Precision (&le;0.100; 10,000 Iterations on All Points)</h3>
         <div class="table-wrap">
           <table id="table-6-1">
             <thead>
               <tr>
-                <th class="num">n</th>
-                <th class="num">Na<sup>+</sup> Zou-MOVER HW</th>
-                <th class="num">Assur (&le;0.40)</th>
+                <th class="num">n (Enr.)</th>
+                <th class="num">Na<sup>+</sup> MOVER HW</th>
+                <th class="num">Na<sup>+</sup> Assur</th>
                 <th class="num">Na<sup>+</sup> 95% LoA</th>
                 <th class="num">Na<sup>+</sup> CP (&plusmn;4)</th>
-                <th class="num">K<sup>+</sup> Pct-LoA HW</th>
-                <th class="num">K<sup>+</sup> CP (&plusmn;0.30 Ser / Pla)</th>
-                <th>Precision Status</th>
+                <th class="num">K<sup>+</sup> Pct-LoA</th>
+                <th class="num">K<sup>+</sup> HW</th>
+                <th class="num">K<sup>+</sup> Assur (&le;0.10)</th>
+                <th class="num">K<sup>+</sup> CP (Ser/Pla)</th>
+                <th>Status</th>
               </tr>
             </thead>
-            <tbody id="tbody-6-1"></tbody>
+            <tbody id="tbody-table-6-1"></tbody>
+          </table>
+        </div>
+        <div class="callout-box" id="ipw-summary-strip" style="margin-top:8px;margin-bottom:14px;font-size:12px;"></div>
+
+        <!-- Table 6.1B: Dual Na+ Sizing Options -->
+        <h3>Table 6.1B &mdash; Na<sup>+</sup> SD-to-Sample-Size Re-Estimation Table (Option A Pilot-Adaptive Lookup &amp; Option B Upfront SD = 2.50)</h3>
+        <div class="table-wrap">
+          <table id="table-6-1b">
+            <thead>
+              <tr>
+                <th class="num">Pilot Na<sup>+</sup> SD</th>
+                <th>Clinical / Literature Regime</th>
+                <th class="num">Assur @ n=400 (HW)</th>
+                <th class="num">Assur @ n=520 (HW)</th>
+                <th class="num">Req. n (&ge;80% Assur)</th>
+                <th class="num">Enrolled (15% Buf.)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-table-6-1b"></tbody>
+          </table>
+        </div>
+
+        <!-- Table 6.1C: Literature-Anchored Sensitivity Matrix -->
+        <h3>Table 6.1C &mdash; Literature-Anchored Sensitivity Matrix (Analytical Noise, ED BGA Hemolysis, Protein Slope &amp; Transport Shear)</h3>
+        <div class="table-wrap">
+          <table id="table-sens">
+            <thead>
+              <tr>
+                <th>Sensitivity Scenario</th>
+                <th class="num">Na<sup>+</sup> SD</th>
+                <th class="num">Na<sup>+</sup> Assur @400</th>
+                <th class="num">Na<sup>+</sup> Assur @520</th>
+                <th class="num">K<sup>+</sup> HW @400 (Assur)</th>
+                <th class="num">K<sup>+</sup> Pla CP (&plusmn;0.30)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-table-sens"></tbody>
           </table>
         </div>
 
         <!-- Table 6.2 -->
-        <h3>Table 6.2 — Unified-Generator Quota-Sized Strata, 3-Arm Plasma Control &amp; Tier 2 Longitudinal Delta</h3>
+        <h3>Table 6.2 &mdash; Quota-Sized Strata, 3-Arm Plasma Control &amp; Tier 2 Longitudinal Delta (LoA Omitted When n &lt; 146)</h3>
         <div class="table-wrap">
           <table id="table-6-2">
             <thead>
               <tr>
                 <th>Cohort / Quota Stratum</th>
                 <th class="num">Mean Bias</th>
-                <th class="num">95% LoA</th>
-                <th class="num">CI HW</th>
+                <th class="num">95% LoA / Median [IQR]</th>
+                <th class="num">CI HW / Bias CI</th>
                 <th class="num">CP (Bench)</th>
                 <th>Clinical Interpretation</th>
               </tr>
             </thead>
-            <tbody id="tbody-6-2"></tbody>
+            <tbody id="tbody-table-6-2"></tbody>
           </table>
         </div>
 
@@ -646,14 +685,13 @@
           <!-- Graph 6B -->
           <div class="chart-container" id="card-graph-6b">
             <div class="chart-header">
-              <h4 class="chart-title">Graph 6B — Dual-Axis Precision Curves (n = 40 &rarr; 500)</h4>
+              <h4 class="chart-title">Graph 6B &mdash; Dual-Axis Precision Curves (n = 40 &rarr; 740)</h4>
             </div>
-            <p class="chart-sub">Left: Na<sup>+</sup> Zou-MOVER outer HW (&le;0.40) | Right: K<sup>+</sup> Nonparametric Pct-LoA HW (&le;0.080)</p>
+            <p class="chart-sub">Left: Na<sup>+</sup> Zou-MOVER outer HW (&le;0.40) | Right: K<sup>+</sup> Nonparametric Pct-LoA HW (&le;0.100)</p>
             <div class="chart-svg-slot" id="svg-6b"></div>
             <div class="chart-legend">
-              <span class="legend-item"><span class="legend-line" style="background:#1D4ED8;"></span>Na<sup>+</sup> Zou-MOVER HW (Left)</span>
-              <span class="legend-item"><span class="legend-line" style="background:#D97706;"></span>K<sup>+</sup> Pct-LoA HW (Right)</span>
-              <span class="legend-item"><span class="legend-line" style="background:#059669;"></span>Precision Target</span>
+              <span class="legend-item"><span class="legend-line" style="background:#1D4ED8;"></span>Na<sup>+</sup> HW &amp; &le;0.40 Target (Left)</span>
+              <span class="legend-item"><span class="legend-line" style="background:#D97706;"></span>K<sup>+</sup> HW &amp; &le;0.100 Target (Right)</span>
             </div>
           </div>
 
@@ -672,7 +710,7 @@
             <div class="chart-header">
               <h4 class="chart-title">Graph 6D — Raw Alert-Threshold Crossings &amp; Tier 2 4Q Trending</h4>
             </div>
-            <p class="chart-sub" id="sub-6d">Left: All raw threshold crossings (Na &lt;120/&gt;155, K &lt;3.0/&ge;6.0) &bull; Right: Tier 2 4Q (&gt;2.0 excl.)</p>
+            <p class="chart-sub" id="sub-6d">Left: All raw threshold crossings (Na &lt;125/&gt;155, K &lt;3.0/&gt;6.0) &bull; Right: Tier 2 4Q (excl. diamond &plusmn;4 vertices)</p>
             <div class="chart-svg-slot" id="svg-6d"></div>
             <div class="chart-legend" id="legend-6d"></div>
           </div>
@@ -727,15 +765,15 @@
           <tbody>
             <tr>
               <td><span class="status-pill pass">CO-PRIMARY</span></td>
-              <td>Cross-sectional paired agreement (1 pair/adult patient, <span class="mono">n=400</span>)</td>
-              <td><strong>Na<sup>+</sup>:</strong> Parametric Bland-Altman 95% LoA with <strong>Zou (2013) MOVER</strong> asymmetric outer &amp; inner 95% CIs.<br /><strong>K<sup>+</sup>:</strong> <strong>Nonparametric 2.5th &amp; 97.5th percentile LoA</strong> with BCa bootstrap 95% CIs (<span class="mono">boot::boot.ci, R=2,000</span>). Reported stratum-specific + IPW consecutive case-mix.</td>
-              <td>LoA &plusmn; CI, <span class="mono">CP(&plusmn;4.0 / &plusmn;0.30)</span>, <span class="mono">TDI<sub>0.90</sub></span>; both ions reported independently (no pooled pass/fail); complete-case primary + missingness audit.</td>
+              <td>Cross-sectional paired agreement (Opt A: pilot-adaptive; Opt B: upfront <span class="mono">n=520</span>)</td>
+              <td><strong>Na<sup>+</sup>:</strong> Parametric Bland-Altman 95% LoA with <strong>Zou (2013) MOVER</strong> asymmetric outer &amp; inner 95% CIs.<br /><strong>K<sup>+</sup>:</strong> <strong>Nonparametric 2.5th &amp; 97.5th percentile LoA</strong> with BCa bootstrap 95% CIs (<span class="mono">R=2,000</span>; omitted for strata with <span class="mono">n&lt;146</span>, reporting median, IQR &amp; bias CI). Reported stratum-specific + <strong>IPW consecutive case-mix</strong> (Kish <span class="mono">n<sub>eff</sub></span>).</td>
+              <td>LoA &plusmn; CI, <span class="mono">CP(&plusmn;4.0 / &plusmn;0.30)</span>, <span class="mono">TDI<sub>0.90</sub></span>, and Error Zones (<strong>Zone A</strong>: |&Delta;Na|&le;2.0 / |&Delta;K|&le;0.20; <strong>Zone B</strong>: 2.0&ndash;4.0 / 0.20&ndash;0.30; <strong>Zones C&ndash;D</strong>: &gt;4.0 / &gt;0.30).</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 1</span></td>
               <td>3-Arm matrix decomposition (<span class="mono">BGA&minus;Plasma</span> vs. <span class="mono">Serum&minus;Plasma</span>)</td>
-              <td>Apply Co-Primary LoA, <span class="mono">CP(&plusmn;0.30)</span>, and <span class="mono">TDI<sub>0.90</sub></span> separately to <strong>BGA vs. Li-Heparin Plasma</strong> (pure ISE/PWF bias) and <strong>SST Serum vs. Li-Heparin Plasma</strong> (pure clot platelet release)</td>
-              <td>Quantifies exact % of K<sup>+</sup> discordance attributable to clotting vs. ISE method</td>
+              <td>Apply Co-Primary LoA, <span class="mono">CP(&plusmn;0.30)</span>, and <span class="mono">TDI<sub>0.90</sub></span> to <strong>BGA vs. Li-Heparin Plasma</strong> (predominantly ISE/PWF + preanalytical bias) and <strong>SST Serum vs. Li-Heparin Plasma</strong> (predominantly clot platelet release), plus a 3-arm <span class="mono">lme4</span> variance-component model</td>
+              <td>Additive mean-bias partition + 3-arm random-effects variance components</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 2</span></td>
@@ -752,19 +790,19 @@
             <tr>
               <td><span class="meta-pill blue">SECONDARY 4</span></td>
               <td>Longitudinal &Delta;Na<sup>+</sup> trending (Tier 2, <span class="mono">n=78</span>)</td>
-              <td><strong>Critchley (2010) 4-Quadrant Concordance</strong> with noise-grounded exclusion zone (<span class="mono">0.5&middot;(|&Delta;BGA|+|&Delta;Ser|) &gt; 2.0</span>; pre-specified <strong>&ge;90%</strong> pass mark) + <span class="mono">&Delta;Na<sup>+</sup></span> LoA &amp; Clopper-Pearson 95% CI</td>
+              <td><strong>Critchley (2010) 4-Quadrant Concordance</strong> with noise-grounded exclusion zone (<span class="mono">0.5&middot;(|&Delta;BGA|+|&Delta;Ser|) &gt; 2.0</span>; pre-specified pass rule: <strong>lower 95% Clopper-Pearson bound &ge; 90%</strong>) + <span class="mono">&Delta;Na<sup>+</sup></span> LoA</td>
               <td>Concordance % (95% CI); notes 4-assay noise floor for single-sample &plusmn;2.0 decisions</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 5</span></td>
               <td>Bedside alert-threshold reclassification</td>
-              <td><strong>Uncensored 3&times;3 Cross-Table</strong> at alert thresholds (<span class="mono">Na &lt;120 / &gt;155</span>, <span class="mono">K &lt;3.0 / &ge;6.0</span>) with exact <strong>Clopper-Pearson 95% CIs</strong> (<span class="mono">binom.test</span>); magnitude-filtered flips reported separately</td>
+              <td><strong>Uncensored 3&times;3 Cross-Table</strong> at alert thresholds (<span class="mono">Na &lt;125 / &gt;155</span>, <span class="mono">K &lt;3.0 / &gt;6.0</span>) with exact <strong>Clopper-Pearson 95% CIs</strong> (<span class="mono">binom.test</span>); magnitude-filtered flips reported separately</td>
               <td>Total raw crossings % (95% CI) + separate magnitude-filtered count</td>
             </tr>
             <tr>
               <td><span class="meta-pill">SENSITIVITY 1–3</span></td>
               <td>Hemolysis, repeated draws &amp; analyzer heterogeneity</td>
-              <td><strong>Sens 1:</strong> Analytically Clean (H-index&minus; on Lab &amp; BGA, on-time) vs. ITC. <strong>Sens 2:</strong> Repeated draws (<span class="mono">lme4</span> + ICC + DEFF + Zou 2013 cluster CI; Carstensen 2008 linked replicates). <strong>Sens 3:</strong> Arterial vs. venous &amp; random-intercept <span class="mono">analyzer_id</span>.</td>
+              <td><strong>Sens 1:</strong> Analytically Clean (H-index&minus; on all 3 tubes: Serum, Plasma, BGA + on-time) vs. ITC. <strong>Sens 2:</strong> Repeated draws (<span class="mono">lme4</span> + ICC + DEFF + Zou 2013 cluster CI; Carstensen 2008 linked replicates). <strong>Sens 3:</strong> Arterial vs. venous &amp; random-intercept <span class="mono">analyzer_id</span>.</td>
               <td>Impact of hemolysis, clustering (DEFF), vascular site, and BGA unit spread</td>
             </tr>
           </tbody>
@@ -785,7 +823,7 @@
     <!-- ======================================================================
          MODULE 8: GOVERNANCE, ETHICS, FEASIBILITY & RISK REGISTER
          ====================================================================== -->
-    <section id="module-8" class="module-section" data-roles="ethics all">
+    <section id="module-8" class="module-section page-break-before" data-roles="ethics all">
       <div class="module-header">
         <div>
           <div class="module-kicker">Module 8 &bull; Governance, Ethics &amp; Risk Mitigation</div>
@@ -797,7 +835,7 @@
       <div class="callout-box emerald" style="margin-top:0;margin-bottom:14px;">
         <div class="callout-title">IEC / IRB Review &amp; Informed Consent Pathway (ICMR 2017 National Ethical Guidelines)</div>
         <p style="margin:0;font-size:12.5px;">
-          <strong>Review Category (ICMR 2017 Section 4.8.3):</strong> The Institutional Ethics Committee determines the final review category (expedited vs. full board). Because the 3-arm design adds a research <strong>lithium-heparin plasma tube</strong> (~2–3 mL drawn from the same clinically indicated vascular access with zero extra venipuncture), reflex serum osmolality when <span class="mono">|&Delta;Na<sup>+</sup>| &gt; 4.0</span>, and protocolized hand-carrying for WBC &gt; 50, the investigator requests <strong>expedited review</strong> with <strong>prospective written informed consent</strong> (or Legally Acceptable Representative [LAR] consent for incapacitated ICU adults, with mandatory <strong>Section 5.8 re-consent</strong> upon recovery of decision-making capacity).<br />
+          <strong>Review Category (ICMR 2017 Section 4.8.3):</strong> The Institutional Ethics Committee determines the final review category (expedited vs. full board). Because the 3-arm design adds a research <strong>lithium-heparin plasma tube</strong> (~2–3 mL drawn from the same clinically indicated vascular access with zero extra venipuncture), reflex serum osmolality when <span class="mono">|&Delta;Na<sup>+</sup>| &gt; 4.0</span>, and protocolized hand-carrying for WBC &gt; 50, the protocol is prepared for <strong>full-committee IEC review</strong> (subject to IEC final determination) with <strong>prospective written informed consent</strong> (or Legally Acceptable Representative [LAR] consent for incapacitated ICU adults, with mandatory <strong>Section 5.8 re-consent</strong> upon recovery of decision-making capacity).<br />
           <strong>Waiver Option (ICMR 2017 Section 5.7 &amp; Box 5.2):</strong> A waiver of written consent is requested <em>only</em> if a site runs purely routine two-tube piggyback draws with zero extra blood volume, zero additional research assays, and de-identified linkage qualifying as <strong>"less than minimal risk"</strong> under Box 5.2—subject strictly to IEC approval.
         </p>
       </div>
@@ -846,12 +884,17 @@
       <div class="card" style="padding:14px 18px;">
         <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--ink-secondary);">
           <li style="margin-bottom:5px;">Waugh WH. Utility of expressing serum sodium per unit of water in assessing hyponatremia. <em>Metabolism</em>. 1969;18:706&ndash;712. doi:10.1016/0026-0495(69)90085-7.</li>
-          <li style="margin-bottom:5px;">Centers for Medicare &amp; Medicaid Services (CMS), HHS. Clinical Laboratory Improvement Amendments of 1988 (CLIA) Proficiency Testing Regulations Related to Analytes and Acceptable Performance. Final Rule. <em>Federal Register</em>. 2022 Jul 11;87 FR 41194&ndash;41242 (42 CFR Part 493; analyte amendments effective July 11, 2024).</li>
+          <li style="margin-bottom:5px;">Centers for Medicare &amp; Medicaid Services (CMS), HHS. Clinical Laboratory Improvement Amendments of 1988 (CLIA) Proficiency Testing Regulations Related to Analytes and Acceptable Performance. Final Rule. <em>Federal Register</em>. 2022 Jul 11;87 FR 41194&ndash;41242 (42 CFR Part 493; effective July 11, 2024; implemented January 1, 2025 per CMS Admin Info 23-07-CLIA).</li>
           <li style="margin-bottom:5px;">Clinical and Laboratory Standards Institute (CLSI). <em>Measurement Procedure Comparison and Bias Estimation Using Patient Samples</em>. 3rd ed. CLSI guideline EP09c. Wayne, PA: Clinical and Laboratory Standards Institute; 2018. ISBN 978-1-68440-006-5.</li>
           <li style="margin-bottom:5px;">Clinical and Laboratory Standards Institute (CLSI). <em>Interference Testing in Clinical Chemistry</em>. 3rd ed. CLSI guideline EP07. Wayne, PA: Clinical and Laboratory Standards Institute; 2018.</li>
           <li style="margin-bottom:5px;">Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. <em>The Lancet</em>. 1986;i:307&ndash;310.</li>
           <li style="margin-bottom:5px;">Zou GY. Confidence interval estimation for the Bland&ndash;Altman limits of agreement with multiple observations per individual. <em>Statistical Methods in Medical Research</em>. 2013;22(6):630&ndash;642. doi:10.1177/0962280211402548.</li>
-          <li style="margin-bottom:5px;">Lu MJ, Zhong WH, Liu YX, Miao HZ, Li YC, Ji MH. Sample size for assessing agreement between two methods of measurement by Bland&ndash;Altman method. <em>The International Journal of Biostatistics</em>. 2016;12(2):1&ndash;8. doi:10.1515/ijb-2015-0039.</li>
+          <li style="margin-bottom:5px;">Kottner J, Audig&eacute; L, Brorson S, et al. Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed. <em>Journal of Clinical Epidemiology</em>. 2011;64(1):96&ndash;106. doi:10.1016/j.jclinepi.2010.03.002.</li>
+          <li style="margin-bottom:5px;">Passing H, Bablok W. A new biometrical procedure for testing the equality of measurements from two different analytical methods. <em>Journal of Clinical Chemistry and Clinical Biochemistry</em>. 1983;21(11):709&ndash;720. doi:10.1515/cclm.1983.21.11.709.</li>
+          <li style="margin-bottom:5px;">Weld BA, Morgan TJ, Presneill JJ, Cowley DM. Plasma sodium measurements by direct ion selective methods in laboratory and point of care may not be clinically interchangeable. <em>Journal of Clinical Monitoring and Computing</em>. 2017;31(5):1103&ndash;1109. doi:10.1007/s10877-016-9938-1.</li>
+          <li style="margin-bottom:5px;">Katrangi W, Baumann NA, Nett RC, Karon BS, Block DR. Prevalence of clinically significant differences in sodium measurements due to abnormal protein concentrations using an indirect ion-selective electrode method. <em>Journal of Applied Laboratory Medicine</em>. 2019;4(3):427&ndash;432. doi:10.1373/jalm.2018.028720.</li>
+          <li style="margin-bottom:5px;">Morimatsu H, Rockt&auml;schel J, Bellomo R, Uchino S, Goldsmith D, Gutteridge G. Comparison of point-of-care versus central laboratory measurement of electrolyte concentrations on calculations of the anion gap and the strong ion difference. <em>Anesthesiology</em>. 2003;98(5):1077&ndash;1084.</li>
+          <li style="margin-bottom:5px;">Is there a risk of misinterpretation of potassium concentration from hemolysis using a POCT blood gas analyzer in the emergency department? <em>Medicina (Kaunas)</em>. 2022;59(1):66. doi:10.3390/medicina59010066 (PMCID: PMC9861078).</li>
           <li style="margin-bottom:5px;">Carstensen B, Simpson J, Gurrin LC. Statistical models for assessing agreement in method comparison studies with replicate measurements. <em>The International Journal of Biostatistics</em>. 2008;4(1):Article 16.</li>
           <li style="margin-bottom:5px;">Lin LI-K. Total deviation index for measuring individual agreement with applications in laboratory performance and bioequivalence. <em>Statistics in Medicine</em>. 2000;19(2):255&ndash;270.</li>
           <li style="margin-bottom:5px;">Critchley LA, Lee A, Ho AM-H. A critical review of the ability of continuous cardiac output monitors to measure trends in cardiac output. <em>Anesthesia &amp; Analgesia</em>. 2010;111(5):1180&ndash;1192. doi:10.1213/ANE.0b013e3181f08a5b.</li>

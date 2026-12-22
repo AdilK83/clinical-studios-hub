@@ -17,13 +17,13 @@
   <nav class="nav-strip no-print" aria-label="Committee Stakeholder Navigation">
     <div class="nav-inner">
       <div class="nav-roles" role="group" aria-label="Role-based views">
-        <button type="button" class="role-btn active" data-role="all">All Modules</button>
-        <button type="button" class="role-btn" data-role="ethics" data-target="module-1">Ethics &amp; Admin (1, 8)</button>
-        <button type="button" class="role-btn" data-role="bedside" data-target="module-2">Bedside Physicians (2, 6D)</button>
-        <button type="button" class="role-btn" data-role="lab" data-target="module-3">Lab Medicine (3, 4)</button>
-        <button type="button" class="role-btn" data-role="biostat" data-target="module-5">Biostatisticians (5, 6, 7)</button>
+        <button type="button" class="role-btn active" data-role="all" aria-pressed="true">All Modules</button>
+        <button type="button" class="role-btn" data-role="ethics" data-target="module-1" aria-pressed="false">Ethics &amp; Admin (1, 8)</button>
+        <button type="button" class="role-btn" data-role="bedside" data-target="card-graph-6d" aria-pressed="false">Bedside Physicians (2, 6)</button>
+        <button type="button" class="role-btn" data-role="lab" data-target="module-3" aria-pressed="false">Lab Medicine (2, 3, 4, 5)</button>
+        <button type="button" class="role-btn" data-role="biostat" data-target="module-5" aria-pressed="false">Biostatisticians (5, 6, 7)</button>
       </div>
-      <button type="button" class="print-btn" id="btn-print-dossier" title="Lock to 10,000-iteration ground truth and export A4 PDF">
+      <button type="button" class="print-btn" id="btn-print-dossier" title="Reset to 10,000-iteration baseline simulation and export A4 PDF (both Na+ and K+ graphs)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <polyline points="6 9 6 2 18 2 18 9"></polyline>
           <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
@@ -43,46 +43,47 @@
       <div class="protocol-banner">
         <div class="protocol-meta-row">
           <span class="meta-pill blue">IEC / IRB &amp; SCIENTIFIC COMMITTEE DOSSIER</span>
-          <span class="meta-pill">CLSI EP09c &bull; STARD 2015 &bull; GRRAS &bull; ICMR 2017</span>
-          <span class="meta-pill">LU ET AL. (2016) MOVER &bull; 10,000-ITER MC (SEED=42)</span>
+          <span class="meta-pill">ADULT-ONLY &bull; 3-ARM PAIRED DESIGN</span>
+          <span class="meta-pill">CLSI EP09c &bull; CLSI EP07 &bull; GRRAS &bull; ICMR 2017</span>
+          <span class="meta-pill">ZOU (2013) MOVER &amp; BCa BOOTSTRAP &bull; 10,000-ITER MC (SEED=42)</span>
         </div>
         <h1 class="protocol-h1">
-          Agreement, Effect Modification, and Longitudinal Delta-Concordance Between Point-of-Care Blood Gas (Direct ISE) and Central Laboratory Serum (Indirect ISE) Sodium and Potassium Measurements
+          Agreement, Effect Modification, and Longitudinal Delta-Concordance Between Point-of-Care Blood Gas (Direct ISE), Central Laboratory Lithium-Heparin Plasma (Indirect ISE), and Clotted Serum (Indirect ISE) Sodium and Potassium Measurements in Adults
         </h1>
         <p class="protocol-sub">
-          Prospective, Paired-Sample, Quota-Stratified Method-Comparison &amp; Longitudinal Agreement Study across ICU, Emergency Department, and Acute Medical/Surgical Wards
+          Prospective, Adult-Only, 3-Arm Paired-Sample, Quota-Stratified Method-Comparison &amp; Longitudinal Agreement Study across ICU, Emergency Department, and Acute Medical/Surgical Wards
         </p>
       </div>
 
       <div class="metric-grid">
         <div class="metric-card">
           <div class="metric-label">Tier 1 Enrollment</div>
-          <div class="metric-value">400 patients</div>
-          <div class="metric-sub"><strong class="mono">340</strong> evaluable pairs after <strong class="mono">15%</strong> preanalytical attrition buffer</div>
+          <div class="metric-value">470 adults</div>
+          <div class="metric-sub"><strong class="mono">400</strong> evaluable 3-arm sets (BGA + Li-Hep Plasma + SST Serum) after <strong class="mono">15%</strong> attrition buffer</div>
         </div>
         <div class="metric-card">
           <div class="metric-label">Tier 2 Longitudinal</div>
-          <div class="metric-value">100 patients</div>
+          <div class="metric-value">100 adults</div>
           <div class="metric-sub"><strong class="mono">78</strong> evaluable paired <span class="mono">t₀ / t₁</span> (4–8h) after <strong class="mono">22%</strong> attrition/missed-t₁ buffer</div>
         </div>
         <div class="metric-card">
           <div class="metric-label">Tier 3 Replicates</div>
           <div class="metric-value">40 duplicate pairs</div>
-          <div class="metric-sub">Empirical variance ratio <span class="mono">&lambda; = &sigma;²<sub>BGA</sub> / &sigma;²<sub>Serum</sub></span> for Deming regression</div>
+          <div class="metric-sub">Empirical <span class="mono">&lambda; = &sigma;²<sub>BGA</sub> / &sigma;²<sub>Lab</sub></span> with 95% F-CI for Deming sensitivity</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">CLIA 2024 TE<sub>a</sub></div>
-          <div class="metric-value">Na<sup>+</sup> &plusmn;4.0 | K<sup>+</sup> &plusmn;0.3</div>
-          <div class="metric-sub">Eff. Jul 11, 2024 (87 FR 41194) &bull; <span class="mono">&Delta;Na<sup>+</sup> &plusmn;2.0</span> &bull; Bedside <span class="mono">K<sup>+</sup> &plusmn;0.5</span></div>
+          <div class="metric-label">Primary Benchmarks</div>
+          <div class="metric-value">Na<sup>+</sup> &plusmn;4.0 | K<sup>+</sup> &plusmn;0.30</div>
+          <div class="metric-sub">CLIA 2024 PT benchmarks (87 FR 41194) &bull; Bedside <span class="mono">K<sup>+</sup> &plusmn;0.50</span> secondary &bull; <span class="mono">&Delta;Na<sup>+</sup> &plusmn;2.0</span> ref</div>
         </div>
       </div>
 
       <div class="callout-box">
-        <div class="callout-title">Core Clinical &amp; Metrological Question — Why Central Lab Serum Is Not an Error-Free Gold Standard</div>
+        <div class="callout-title">Core Hypothesis, Decision Rule &amp; Why Central Lab Serum Is Not an Error-Free Gold Standard</div>
         <ul>
-          <li><strong>Biophysical Divergence, Not Mere Instrument Noise:</strong> Point-of-care blood gas analyzers (<strong>dISE</strong>) measure ion activity directly in undiluted whole-blood plasma water, whereas central chemistry analyzers (<strong>iISE</strong>) perform a fixed dilution calibrated to normal plasma water (~93.8% at TP 7.0 g/dL, TG 150 mg/dL)—systematically misclassifying dysnatremia in ICU hypoproteinemia and hyperproteinemia/lipemia.</li>
-          <li><strong>Bidirectional Cellular &amp; Preanalytical Confounding in Potassium:</strong> Clotted serum releases intracellular potassium from platelets during coagulation (+0.20 to +0.52+ mmol/L in thrombocytosis) and suffers optical hemolysis, while heparinized whole blood is vulnerable to reverse pseudohyperkalemia in extreme leukocytosis (WBC &gt; 50&times;10⁹/L).</li>
-          <li><strong>Actionable Bedside Goal:</strong> Quantify exact clinical agreement (<span class="mono">95% LoA</span> with Lu et al. 2016 MOVER CIs, <span class="mono">CP(TE<sub>a</sub>)</span> for both CLIA 2024 and bedside limits, <span class="mono">TDI<sub>0.90</sub></span>), model continuous effect modification by total protein, triglycerides, glucose, platelets, and WBC, and verify whether <em>within-patient longitudinal deltas</em> (<span class="mono">&Delta;Na<sup>+</sup></span>) safely cancel baseline plasma-water bias during active dysnatremia correction.</li>
+          <li><strong>Precision-Driven Hypothesis (Not Universal Interchangeability):</strong> Because pooled adult ICU/ED Limits of Agreement (LoA) are expected to cross &plusmn;4.0 mmol/L (Na<sup>+</sup>) and &plusmn;0.30 mmol/L (K<sup>+</sup>), this study is <strong>sized for estimation precision</strong> (Na<sup>+</sup> Zou 2013 MOVER outer 95% CI half-width &le; 0.40 mmol/L [10% of the &plusmn;4.0 benchmark] with &ge;80% assurance; K<sup>+</sup> nonparametric 2.5th–97.5th percentile LoA BCa CI half-width &le; 0.080 mmol/L) to identify <em>which strata</em> are interchangeable and which require method-specific interpretation.</li>
+          <li><strong>3-Arm Separation of Matrix vs. ISE Bias:</strong> Adding a paired <strong>central-lab lithium-heparin plasma tube (iISE)</strong> alongside bedside whole-blood BGA (dISE) and clotted SST serum (iISE) separates <strong>clot-induced platelet K<sup>+</sup> release</strong> (<span class="mono">Serum &minus; Plasma</span>: ~+0.20 mmol/L at normal PLT 250, rising to +0.52 mmol/L at PLT 650) from <strong>dISE vs. iISE plasma-water exclusion</strong> (<span class="mono">BGA &minus; Plasma</span>).</li>
+          <li><strong>Corrected Leukocytosis &amp; Hemolysis Mechanisms:</strong> In extreme leukocytosis (<span class="mono">WBC &gt; 50&times;10⁹/L</span>), <em>reverse pseudohyperkalemia</em> falsely elevates K<sup>+</sup> in <strong>heparinized plasma</strong> (especially after pneumatic tube shear/centrifugation), whereas hand-carried whole-blood BGA reads closer to true physiological K<sup>+</sup>. Both central-lab and whole-blood BGA hemolysis are explicitly accounted for.</li>
         </ul>
       </div>
     </section>
@@ -94,9 +95,9 @@
       <div class="module-header">
         <div>
           <div class="module-kicker">Module 2 &bull; Biophysical Premise</div>
-          <h2 class="module-title">Mechanistic Sources of dISE vs. iISE Discordance</h2>
+          <h2 class="module-title">Mechanistic Sources of dISE, Li-Heparin Plasma iISE &amp; Serum iISE Discordance</h2>
         </div>
-        <span class="module-tag">Waugh PWF = 0.991 &minus; 0.0073&middot;TP &minus; 0.0000103&middot;TG (Ref 0.9384)</span>
+        <span class="module-tag">Waugh PWF Approx = 0.991 &minus; 0.0073&middot;TP &minus; 0.0000103&middot;TG (Ref 0.9384)</span>
       </div>
 
       <div class="two-col-grid">
@@ -120,13 +121,13 @@
               </defs>
               <rect x="0" y="0" width="480" height="265" fill="#FFFFFF" />
               <text x="80" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">1. Normal Plasma</text>
-              <text x="80" y="31" text-anchor="middle" font-size="9" fill="#475569">93.8% Water &bull; 6.2% Solids</text>
+              <text x="80" y="31" text-anchor="middle" font-size="8.8" fill="#475569">TP 7.0 &bull; 93.8% Water</text>
 
-              <text x="240" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">2. High Protein / Lipemia</text>
-              <text x="240" y="31" text-anchor="middle" font-size="9" fill="#475569">84% Water &bull; 16% Solids</text>
+              <text x="240" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">2. High Solids (Extreme)</text>
+              <text x="240" y="31" text-anchor="middle" font-size="8.8" fill="#475569">TP 11 / TG 2000 &bull; 89% Water</text>
 
               <text x="400" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">3. ICU Hypoproteinemia</text>
-              <text x="400" y="31" text-anchor="middle" font-size="9" fill="#475569">97% Water &bull; 3% Solids</text>
+              <text x="400" y="31" text-anchor="middle" font-size="8.8" fill="#475569">TP 4.5 &bull; 95.7% Water</text>
 
               <!-- Pipette 1 -->
               <rect x="48" y="42" width="64" height="110" rx="6" fill="none" stroke="#334155" stroke-width="1.5" />
@@ -137,105 +138,115 @@
 
               <!-- Pipette 2 -->
               <rect x="208" y="42" width="64" height="110" rx="6" fill="none" stroke="#334155" stroke-width="1.5" />
-              <rect x="209.5" y="43.5" width="61" height="22" rx="3" fill="url(#solidGrad)" />
-              <rect x="209.5" y="65.5" width="61" height="85" rx="3" fill="url(#waterGrad)" />
-              <text x="240" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E">16% Solids</text>
-              <text x="240" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">PWF 0.84</text>
+              <rect x="209.5" y="43.5" width="61" height="16" rx="3" fill="url(#solidGrad)" />
+              <rect x="209.5" y="59.5" width="61" height="91" rx="3" fill="url(#waterGrad)" />
+              <text x="240" y="55" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E">11% Solids</text>
+              <text x="240" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">PWF 0.890</text>
               <text x="240" y="120" text-anchor="middle" font-size="8.5" fill="#1E40AF">True Na⁺ = 140</text>
 
               <!-- Pipette 3 -->
               <rect x="368" y="42" width="64" height="110" rx="6" fill="none" stroke="#334155" stroke-width="1.5" />
-              <rect x="369.5" y="43.5" width="61" height="4" rx="2" fill="url(#solidGrad)" />
-              <rect x="369.5" y="47.5" width="61" height="103" rx="3" fill="url(#waterGrad)" />
-              <text x="400" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">PWF 0.97</text>
+              <rect x="369.5" y="43.5" width="61" height="4.5" rx="2" fill="url(#solidGrad)" />
+              <rect x="369.5" y="48" width="61" height="102.5" rx="3" fill="url(#waterGrad)" />
+              <text x="400" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">PWF 0.957</text>
               <text x="400" y="114" text-anchor="middle" font-size="8.5" fill="#1E40AF">True Na⁺ = 140</text>
 
               <!-- Readout Boxes -->
               <rect x="16" y="164" width="128" height="58" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
               <text x="26" y="182" font-size="9.5" font-weight="700" fill="#1D4ED8">dISE (BGA):</text>
-              <text x="134" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">140</text>
-              <text x="26" y="200" font-size="9.5" font-weight="700" fill="#D97706">iISE (Serum):</text>
-              <text x="134" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#D97706">140</text>
+              <text x="134" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">140.0</text>
+              <text x="26" y="200" font-size="9.5" font-weight="700" fill="#D97706">iISE (Lab):</text>
+              <text x="134" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#D97706">140.0</text>
               <text x="80" y="215" text-anchor="middle" font-size="8.5" fill="#64748B">Ratio 0.938 / 0.938 = 1.00</text>
               <rect x="26" y="230" width="108" height="22" rx="11" fill="#ECFDF5" stroke="#059669" />
               <text x="80" y="244.5" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">CONCORDANT (0)</text>
 
               <rect x="176" y="164" width="128" height="58" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
               <text x="186" y="182" font-size="9.5" font-weight="700" fill="#1D4ED8">dISE (BGA):</text>
-              <text x="294" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">140</text>
-              <text x="186" y="200" font-size="9.5" font-weight="700" fill="#D97706">iISE (Serum):</text>
-              <text x="294" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#DC2626">125</text>
-              <text x="240" y="215" text-anchor="middle" font-size="8.5" fill="#64748B">140 &times; (0.84 / 0.938)</text>
+              <text x="294" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">140.0</text>
+              <text x="186" y="200" font-size="9.5" font-weight="700" fill="#D97706">iISE (Lab):</text>
+              <text x="294" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#DC2626">132.8</text>
+              <text x="240" y="215" text-anchor="middle" font-size="8.5" fill="#64748B">140 &times; (0.890 / 0.938)</text>
               <rect x="176" y="230" width="128" height="22" rx="11" fill="#FEF2F2" stroke="#DC2626" />
               <text x="240" y="244.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#DC2626">PSEUDOHYPONATREMIA</text>
 
               <rect x="336" y="164" width="128" height="58" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
               <text x="346" y="182" font-size="9.5" font-weight="700" fill="#1D4ED8">dISE (BGA):</text>
-              <text x="454" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">140</text>
-              <text x="346" y="200" font-size="9.5" font-weight="700" fill="#D97706">iISE (Serum):</text>
-              <text x="454" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#D97706">145</text>
-              <text x="400" y="215" text-anchor="middle" font-size="8.5" fill="#64748B">140 &times; (0.97 / 0.938)</text>
+              <text x="454" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">140.0</text>
+              <text x="346" y="200" font-size="9.5" font-weight="700" fill="#D97706">iISE (Lab):</text>
+              <text x="454" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#D97706">142.8</text>
+              <text x="400" y="215" text-anchor="middle" font-size="8.5" fill="#64748B">140 &times; (0.957 / 0.938)</text>
               <rect x="336" y="230" width="128" height="22" rx="11" fill="#FFFBEB" stroke="#D97706" />
               <text x="400" y="244.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#D97706">PSEUDOHYPERNATREMIA</text>
             </svg>
           </div>
           <p style="margin-top:8px;font-size:12px;">
-            Indirect ISE dilutes a fixed aliquot calibrated to normal plasma water (~93.8%). In ICU hypoproteinemia (TP &lt; 5.5 g/dL), expanded aqueous volume inflates iISE Na<sup>+</sup> (+2 to +5 mmol/L); in paraproteinemia or severe lipemia, excluded volume depresses iISE Na<sup>+</sup>.
+            Indirect ISE dilutes a fixed aliquot calibrated to normal plasma water (~93.8%). Under the Waugh approximation (using TG as a proxy for total serum lipids; cholesterol/lipids measured in GAM), ICU hypoproteinemia (TP 3.5–5.5 g/dL) yields PWF 0.949–0.964 and inflates iISE Na<sup>+</sup> by <strong>+1.6 to +3.8 mmol/L</strong> at Na<sup>+</sup> 140 (published ICU cohorts report shifts up to +2 to +5 mmol/L).
           </p>
         </div>
 
         <!-- SVG 2B -->
         <div class="card">
           <div class="card-title">
-            <span>Figure 2B: Matrix &amp; Cellular K<sup>+</sup> Artifacts</span>
+            <span>Figure 2B: 3-Arm K<sup>+</sup> Separation (Whole Blood vs. Plasma vs. Serum)</span>
             <span class="meta-pill">K<sup>+</sup> Mechanism</span>
           </div>
           <div class="svg-frame">
-            <svg viewBox="0 0 480 265" role="img" aria-label="Heparinized Whole Blood vs Clotted Serum Potassium Artifacts">
+            <svg viewBox="0 0 480 265" role="img" aria-label="3-Arm Whole Blood vs Heparin Plasma vs Clotted Serum Potassium Artifacts">
               <rect x="0" y="0" width="480" height="265" fill="#FFFFFF" />
-              <rect x="12" y="14" width="218" height="238" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
-              <text x="121" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">Heparinized Whole Blood (BGA)</text>
-              <text x="121" y="48" text-anchor="middle" font-size="9" fill="#475569">No Clotting &bull; Undiluted Direct ISE</text>
+              <!-- Arm 1: BGA Whole Blood -->
+              <rect x="8" y="14" width="148" height="238" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+              <text x="82" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">1. BGA Whole Blood</text>
+              <text x="82" y="47" text-anchor="middle" font-size="8.5" fill="#475569">Dry Li-Hep &bull; dISE</text>
+              <rect x="16" y="60" width="132" height="84" rx="5" fill="#FFFFFF" stroke="#93C5FD" />
+              <text x="22" y="76" font-size="8.8" font-weight="700" fill="#059669">&bull; Zero clot platelet K⁺</text>
+              <text x="22" y="92" font-size="8.8" font-weight="700" fill="#059669">&bull; Best specimen in</text>
+              <text x="28" y="104" font-size="8.5" fill="#475569">WBC &gt; 50 (no spin/shear)</text>
+              <text x="22" y="120" font-size="8.5" fill="#B45309">&bull; Watch: rare whole-blood</text>
+              <text x="28" y="132" font-size="8.5" fill="#B45309">hemolysis (~1.5%)</text>
+              <rect x="16" y="154" width="132" height="86" rx="5" fill="#FFFFFF" stroke="#BFDBFE" />
+              <text x="82" y="172" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1D4ED8">Hemolysis Check:</text>
+              <text x="22" y="188" font-size="8.2" fill="#475569">Use integrated BGA H-index</text>
+              <text x="22" y="201" font-size="8.2" fill="#475569">(e.g. GEM 7000) or spin</text>
+              <text x="22" y="214" font-size="8.2" fill="#475569">residual syringe plasma</text>
+              <text x="22" y="227" font-size="8.2" fill="#475569">for central H-index check.</text>
 
-              <rect x="44" y="64" width="154" height="44" rx="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
-              <rect x="46" y="66" width="110" height="40" rx="3" fill="#FEE2E2" />
-              <circle cx="72" cy="80" r="4" fill="#1D4ED8" />
-              <circle cx="92" cy="92" r="4" fill="#1D4ED8" />
-              <circle cx="114" cy="78" r="4" fill="#1D4ED8" />
-              <text x="102" y="122" text-anchor="middle" font-size="9" font-weight="600" fill="#059669">Platelets remain intact (zero clot K⁺)</text>
+              <!-- Arm 2: Li-Heparin Plasma -->
+              <rect x="166" y="14" width="148" height="238" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+              <text x="240" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">2. Li-Heparin Plasma</text>
+              <text x="240" y="47" text-anchor="middle" font-size="8.5" fill="#475569">Central Lab &bull; iISE</text>
+              <rect x="174" y="60" width="132" height="84" rx="5" fill="#FFFFFF" stroke="#6EE7B7" />
+              <text x="180" y="76" font-size="8.8" font-weight="700" fill="#047857">&bull; Zero clot platelet K⁺</text>
+              <text x="180" y="92" font-size="8.5" fill="#475569">&bull; Isolates dISE vs iISE</text>
+              <text x="186" y="104" font-size="8.5" fill="#475569">(BGA &minus; Plasma)</text>
+              <text x="180" y="120" font-size="8.5" fill="#475569">&bull; Optical HIL scan</text>
+              <rect x="174" y="154" width="132" height="86" rx="5" fill="#FEF2F2" stroke="#FECACA" />
+              <text x="240" y="170" text-anchor="middle" font-size="8.5" font-weight="700" fill="#DC2626">Reverse PseudohyperK⁺</text>
+              <text x="180" y="185" font-size="8.2" fill="#7F1D1D">&bull; WBC &gt; 50&times;10⁹/L blasts</text>
+              <text x="180" y="198" font-size="8.2" fill="#7F1D1D">&bull; Pneumatic shear + spin</text>
+              <text x="180" y="211" font-size="8.2" fill="#7F1D1D">lyses WBC in plasma</text>
+              <text x="180" y="226" font-size="8.2" font-weight="700" fill="#DC2626">&rarr; Plasma K⁺ &gt;&gt; BGA K⁺</text>
 
-              <rect x="24" y="136" width="194" height="104" rx="6" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.2" />
-              <text x="34" y="154" font-size="9.5" font-weight="700" fill="#DC2626">Watch-Out: Reverse Pseudohyperkalemia</text>
-              <text x="34" y="170" font-size="8.8" fill="#475569">&bull; Fragile leukemic blasts (WBC &gt; 50&times;10⁹/L)</text>
-              <text x="34" y="184" font-size="8.8" fill="#475569">&bull; Heparin-induced membrane lysis + shear</text>
-              <text x="34" y="198" font-size="8.8" fill="#475569">&bull; Modeled directly in MC (+0.006/unit &gt;50)</text>
-              <rect x="34" y="210" width="174" height="20" rx="4" fill="#FEF2F2" />
-              <text x="121" y="223.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#DC2626">Protocol Rule: Log WBC + Hand-Carry</text>
-
-              <rect x="250" y="14" width="218" height="238" rx="8" fill="#FFFBEB" stroke="#FDE68A" />
-              <text x="359" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">Clotted Serum Tube (SST / iISE)</text>
-              <text x="359" y="48" text-anchor="middle" font-size="9" fill="#475569">30 min Clot &bull; Centrifugation &bull; Diluted iISE</text>
-
-              <rect x="282" y="64" width="154" height="44" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" />
-              <rect x="284" y="66" width="76" height="40" rx="3" fill="#FEF3C7" />
-              <rect x="360" y="66" width="74" height="40" rx="3" fill="#FCA5A5" />
-              <text x="302" y="83" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#DC2626">K⁺</text>
-              <text x="326" y="96" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#DC2626">K⁺</text>
-              <text x="344" y="80" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#DC2626">K⁺</text>
-              <text x="397" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7F1D1D">Fibrin Clot</text>
-              <text x="359" y="122" text-anchor="middle" font-size="9" font-weight="600" fill="#B45309">Platelet degranulation + H-index hemolysis</text>
-
-              <rect x="262" y="136" width="194" height="104" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2" />
-              <text x="272" y="154" font-size="9.5" font-weight="700" fill="#B45309">Platelet-Scaled Pseudohyperkalemia</text>
-              <text x="272" y="170" font-size="8.8" fill="#475569">&bull; Slope: +0.0008 mmol/L per 10⁹/L PLT</text>
-              <text x="272" y="184" font-size="8.8" fill="#475569">&bull; Normal PLT (250): +0.20 mmol/L shift</text>
-              <text x="272" y="198" font-size="8.8" fill="#475569">&bull; PLT 650: +0.52 mmol/L (exceeds TEa)</text>
-              <rect x="272" y="210" width="174" height="20" rx="4" fill="#FFFBEB" />
-              <text x="359" y="223.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">Cannot Be Fixed by Constant Offset</text>
+              <!-- Arm 3: Clotted SST Serum -->
+              <rect x="324" y="14" width="148" height="238" rx="8" fill="#FFFBEB" stroke="#FDE68A" />
+              <text x="398" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">3. Clotted SST Serum</text>
+              <text x="398" y="47" text-anchor="middle" font-size="8.5" fill="#475569">Central Lab &bull; iISE</text>
+              <rect x="332" y="60" width="132" height="84" rx="5" fill="#FFFFFF" stroke="#FCD34D" />
+              <text x="338" y="76" font-size="8.8" font-weight="700" fill="#B45309">&bull; Clot platelet K⁺ release</text>
+              <text x="338" y="92" font-size="8.4" fill="#475569">Normal PLT 250: +0.20</text>
+              <text x="338" y="106" font-size="8.4" fill="#DC2626">PLT 650: +0.52 mmol/L</text>
+              <text x="338" y="122" font-size="8.4" fill="#475569">&bull; Serum &minus; Plasma isolates</text>
+              <text x="344" y="134" font-size="8.4" fill="#475569">pure clotting artifact</text>
+              <rect x="332" y="154" width="132" height="86" rx="5" fill="#FFFFFF" stroke="#FDE68A" />
+              <text x="398" y="172" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">Primary Skew Driver:</text>
+              <text x="338" y="188" font-size="8.2" fill="#475569">Platelet tail + hemolysis</text>
+              <text x="338" y="201" font-size="8.2" fill="#475569">create heavy left skew</text>
+              <text x="338" y="214" font-size="8.2" fill="#475569">in (BGA &minus; Serum) &rarr;</text>
+              <text x="338" y="227" font-size="8.2" font-weight="700" fill="#0F172A">Percentile LoA primary.</text>
             </svg>
           </div>
           <p style="margin-top:8px;font-size:12px;">
-            Clotting releases intracellular platelet K<sup>+</sup> proportionally to platelet count (+0.20 to +0.52+ mmol/L), while extreme leukocytosis causes heparin-syringe lysis and pneumatic transport induces hemolysis—creating bidirectional bias that invalidates fixed bedside offsets.
+            Comparing BGA whole blood solely against clotted SST serum confounds specimen matrix with ISE method. The 3-arm Li-heparin plasma comparator cleanly partitions <strong>method bias</strong> (<span class="mono">BGA &minus; Plasma</span>) from <strong>clot platelet release</strong> (<span class="mono">Serum &minus; Plasma</span>) and directly exposes reverse pseudohyperkalemia in hyperleukocytosis (<span class="mono">Plasma &gt;&gt; BGA</span>).
           </p>
         </div>
       </div>
@@ -244,98 +255,99 @@
     <!-- ======================================================================
          MODULE 3: VERTICAL STUDY ARCHITECTURE & STRATIFIED ENROLLMENT WORKFLOW
          ====================================================================== -->
-    <section id="module-3" class="module-section page-break-before" data-roles="lab biostat all">
+    <section id="module-3" class="module-section page-break-before" data-roles="lab all">
       <div class="module-header">
         <div>
-          <div class="module-kicker">Module 3 &bull; Study Architecture &amp; Quota Design</div>
-          <h2 class="module-title">Three-Tier Stratified Enrollment &amp; Specimen Routing Workflow</h2>
+          <div class="module-kicker">Module 3 &bull; Study Architecture &amp; Explicit Quotas</div>
+          <h2 class="module-title">Adult 3-Arm Paired Enrollment &amp; Quota-Stratified Design</h2>
         </div>
-        <span class="module-tag">Continuous Coverage Across Borderline &amp; Extreme Limits</span>
+        <span class="module-tag">Explicit Minimum Quotas &bull; Stratum-Specific + Case-Mix Reweighted LoA</span>
       </div>
 
       <div class="svg-frame">
-        <svg viewBox="0 0 980 315" role="img" aria-label="Three-Tier Study Architecture Flowchart">
+        <svg viewBox="0 0 980 320" role="img" aria-label="Adult Three-Tier 3-Arm Study Architecture Flowchart">
           <defs>
             <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
             </marker>
           </defs>
-          <rect x="0" y="0" width="980" height="315" fill="#FFFFFF" />
+          <rect x="0" y="0" width="980" height="320" fill="#FFFFFF" />
 
-          <rect x="255" y="10" width="470" height="40" rx="6" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5" />
-          <text x="490" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Eligible Adult ICU / ED / Ward Patient</text>
-          <text x="490" y="42" text-anchor="middle" font-size="9.5" fill="#475569">Clinically ordered simultaneous BGA + Central Lab Chemistry (Zero extra venipuncture in Tier 1)</text>
+          <rect x="215" y="10" width="550" height="40" rx="6" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5" />
+          <text x="490" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Eligible Adult (&ge;18 yr) ICU / ED / Acute Ward Patient</text>
+          <text x="490" y="42" text-anchor="middle" font-size="9.5" fill="#475569">Clinically ordered simultaneous BGA + Central Chemistry (1 pair/patient in primary analysis)</text>
 
-          <line x1="490" y1="50" x2="490" y2="72" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
+          <line x1="490" y1="50" x2="490" y2="70" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
 
-          <rect x="245" y="74" width="490" height="34" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2" />
-          <text x="490" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">Single Simultaneous Draw (t = 0 min): Dry Li-Heparin Syringe + SST Tube</text>
+          <rect x="175" y="72" width="630" height="34" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2" />
+          <text x="490" y="93" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">Single Simultaneous Draw (t = 0): Dry Li-Heparin BGA Syringe + Li-Heparin Plasma Tube + SST Serum Tube</text>
 
-          <line x1="490" y1="108" x2="490" y2="124" stroke="#64748B" stroke-width="1.5" />
-          <line x1="250" y1="124" x2="840" y2="124" stroke="#64748B" stroke-width="1.5" />
-          <line x1="250" y1="124" x2="250" y2="140" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
-          <line x1="620" y1="124" x2="620" y2="140" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
-          <line x1="840" y1="124" x2="840" y2="140" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
+          <line x1="490" y1="106" x2="490" y2="122" stroke="#64748B" stroke-width="1.5" />
+          <line x1="250" y1="122" x2="840" y2="122" stroke="#64748B" stroke-width="1.5" />
+          <line x1="250" y1="122" x2="250" y2="138" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
+          <line x1="620" y1="122" x2="620" y2="138" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
+          <line x1="840" y1="122" x2="840" y2="138" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)" />
 
           <!-- TIER 1 -->
-          <rect x="12" y="142" width="476" height="162" rx="8" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5" />
-          <rect x="12" y="142" width="476" height="28" rx="7" fill="#1D4ED8" />
-          <text x="250" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">TIER 1: Cross-Sectional Agreement (N = 400 &rarr; 340; 15% Buffer)</text>
+          <rect x="12" y="140" width="476" height="168" rx="8" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5" />
+          <rect x="12" y="140" width="476" height="28" rx="7" fill="#1D4ED8" />
+          <text x="250" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">TIER 1: Cross-Sectional 3-Arm (N = 470 &rarr; 400; 15% Buffer)</text>
 
-          <rect x="24" y="180" width="220" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
-          <text x="32" y="194" font-size="9.5" font-weight="700" fill="#0F172A">Dysnatremia Extremes + Borderline</text>
-          <text x="32" y="207" font-size="8.8" fill="#475569">Na⁺ &lt;125, 125–135, 145–150, &gt;150</text>
+          <rect x="24" y="178" width="220" height="36" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="32" y="192" font-size="9.5" font-weight="700" fill="#0F172A">Dysnatremia Extremes + Borderline</text>
+          <text x="32" y="206" font-size="8.6" fill="#475569">&lt;125 (n&ge;40), 125–135, 145–150, &gt;150 (n&ge;40)</text>
 
-          <rect x="256" y="180" width="220" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
-          <text x="264" y="194" font-size="9.5" font-weight="700" fill="#0F172A">Dyskalemia Extremes + Borderline</text>
-          <text x="264" y="207" font-size="8.8" fill="#475569">K⁺ &lt;3.0, 3.0–3.5, 5.0–5.5, &gt;5.5</text>
+          <rect x="256" y="178" width="220" height="36" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="264" y="192" font-size="9.5" font-weight="700" fill="#0F172A">Dyskalemia Extremes + Borderline</text>
+          <text x="264" y="206" font-size="8.6" fill="#475569">&lt;3.0 (n&ge;35), 3.0–3.5, 5.0–5.5, &gt;5.5 (n&ge;35)</text>
 
-          <rect x="24" y="220" width="220" height="34" rx="5" fill="#FFFBEB" stroke="#FDE68A" />
+          <rect x="24" y="220" width="220" height="36" rx="5" fill="#FFFBEB" stroke="#FDE68A" />
           <text x="32" y="234" font-size="9.5" font-weight="700" fill="#B45309">ICU Hypoproteinemia</text>
-          <text x="32" y="247" font-size="8.8" fill="#92400E">TP &lt; 5.5 g/dL or Alb &lt; 2.5 (n &ge; 50)</text>
+          <text x="32" y="248" font-size="8.6" fill="#92400E">TP &lt; 5.5 g/dL or Alb &lt; 2.5 (min n = 50)</text>
 
-          <rect x="256" y="220" width="220" height="34" rx="5" fill="#FEF2F2" stroke="#FECACA" />
+          <rect x="256" y="220" width="220" height="36" rx="5" fill="#FEF2F2" stroke="#FECACA" />
           <text x="264" y="234" font-size="9.5" font-weight="700" fill="#DC2626">High-Solids Interference</text>
-          <text x="264" y="247" font-size="8.8" fill="#991B1B">TP &gt; 8.5 g/dL or TG &gt; 500 (n &ge; 25)</text>
+          <text x="264" y="248" font-size="8.6" fill="#991B1B">TP &gt; 8.5 g/dL or TG &gt; 500 (min n = 25)</text>
 
-          <rect x="24" y="260" width="220" height="34" rx="5" fill="#FEF2F2" stroke="#FECACA" />
-          <text x="32" y="274" font-size="9.5" font-weight="700" fill="#DC2626">Cellular Interference</text>
-          <text x="32" y="287" font-size="8.8" fill="#991B1B">PLT &gt; 450 or WBC &gt; 50&times;10⁹/L (n &ge; 30)</text>
+          <rect x="24" y="262" width="220" height="36" rx="5" fill="#FEF2F2" stroke="#FECACA" />
+          <text x="32" y="276" font-size="9.5" font-weight="700" fill="#DC2626">Cellular Interference (Separate Quotas)</text>
+          <text x="32" y="290" font-size="8.6" fill="#991B1B">PLT &gt; 450 (min n=30) | WBC &gt; 50 (min n=15)</text>
 
-          <rect x="256" y="260" width="220" height="34" rx="5" fill="#ECFDF5" stroke="#A7F3D0" />
-          <text x="264" y="274" font-size="9.5" font-weight="700" fill="#059669">Normo-Electrolyte Core</text>
-          <text x="264" y="287" font-size="8.8" fill="#065F46">Normal protein &amp; cells baseline (n &ge; 100)</text>
+          <rect x="256" y="262" width="220" height="36" rx="5" fill="#ECFDF5" stroke="#A7F3D0" />
+          <text x="264" y="276" font-size="9.5" font-weight="700" fill="#059669">Normo-Electrolyte Core + Consecutive Log</text>
+          <text x="264" y="290" font-size="8.6" fill="#065F46">TP 5.5–8.5 (min n=100) + IPW case-mix weights</text>
 
           <!-- TIER 2 -->
-          <rect x="504" y="142" width="232" height="162" rx="8" fill="#F8FAFC" stroke="#059669" stroke-width="1.5" />
-          <rect x="504" y="142" width="232" height="28" rx="7" fill="#059669" />
-          <text x="620" y="160" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">TIER 2: Longitudinal (100 &rarr; 78; 22%)</text>
-          <text x="516" y="190" font-size="9.5" font-weight="700" fill="#0F172A">Active Electrolyte Correction:</text>
-          <text x="516" y="206" font-size="9" fill="#475569">&bull; 3% Hypertonic Saline / DDAVP</text>
-          <text x="516" y="220" font-size="9" fill="#475569">&bull; Insulin-Dextrose / Dialysis / IV K⁺</text>
-          <text x="516" y="242" font-size="9.5" font-weight="700" fill="#0F172A">Paired Sampling Window:</text>
-          <text x="516" y="258" font-size="9" fill="#475569">&bull; Baseline t₀ and Follow-up t₁ (4–8h)</text>
-          <text x="516" y="272" font-size="9" fill="#475569">&bull; Critchley 4Q Conc. &amp; &Delta;Na⁺ LoA</text>
-          <text x="516" y="292" font-size="8.5" font-weight="600" fill="#059669">Tests whether fixed PWF cancels in &Delta;</text>
+          <rect x="504" y="140" width="232" height="168" rx="8" fill="#F8FAFC" stroke="#059669" stroke-width="1.5" />
+          <rect x="504" y="140" width="232" height="28" rx="7" fill="#059669" />
+          <text x="620" y="158" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFFFFF">TIER 2: Longitudinal (100 &rarr; 78; 22%)</text>
+          <text x="516" y="188" font-size="9.5" font-weight="700" fill="#0F172A">Active Dysnatremia / K⁺ Correction:</text>
+          <text x="516" y="204" font-size="8.8" fill="#475569">&bull; Realistic 4–8h &Delta;Na⁺ (&plusmn;1.5 to &plusmn;6.0)</text>
+          <text x="516" y="218" font-size="8.8" fill="#475569">&bull; Alert if &Delta;Na⁺ &gt; 6 in 6h or &gt; 8–10/24h</text>
+          <text x="516" y="240" font-size="9.5" font-weight="700" fill="#0F172A">Trending &amp; Noise Floor:</text>
+          <text x="516" y="256" font-size="8.8" fill="#475569">&bull; Excl. zone &gt;2.0 mmol/L; pass &ge;90%</text>
+          <text x="516" y="270" font-size="8.8" fill="#475569">&bull; 4-assay noise caps single &Delta; CP(&plusmn;2)</text>
+          <text x="516" y="292" font-size="8.5" font-weight="600" fill="#059669">Duplicate t₀/t₁ needed for &plusmn;2.0 rule</text>
 
           <!-- TIER 3 -->
-          <rect x="752" y="142" width="216" height="162" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-width="1.5" />
-          <rect x="752" y="142" width="216" height="28" rx="7" fill="#D97706" />
-          <text x="860" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">TIER 3: Imprecision (40 Pairs)</text>
-          <text x="764" y="190" font-size="9.5" font-weight="700" fill="#0F172A">Duplicate Assay Protocol:</text>
-          <text x="764" y="206" font-size="9" fill="#475569">&bull; 40 specimens run in duplicate on</text>
-          <text x="764" y="220" font-size="9" fill="#475569">  both BGA (dISE) &amp; Serum (iISE)</text>
-          <text x="764" y="242" font-size="9.5" font-weight="700" fill="#0F172A">Metrological Output:</text>
-          <text x="764" y="258" font-size="9" fill="#475569">&bull; Empirical &sigma;<tspan baseline-shift="sub" font-size="7">BGA</tspan> and &sigma;<tspan baseline-shift="sub" font-size="7">Serum</tspan></text>
-          <text x="764" y="272" font-size="9" fill="#475569">&bull; Empirical &lambda; + variance constancy test</text>
-          <text x="764" y="292" font-size="8.5" font-weight="600" fill="#B45309">Guides Deming vs. Weighted Deming</text>
+          <rect x="752" y="140" width="216" height="168" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-width="1.5" />
+          <rect x="752" y="140" width="216" height="28" rx="7" fill="#D97706" />
+          <text x="860" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">TIER 3: Imprecision (40 Pairs)</text>
+          <text x="764" y="188" font-size="9.5" font-weight="700" fill="#0F172A">Duplicate Assay Protocol:</text>
+          <text x="764" y="204" font-size="8.8" fill="#475569">&bull; 40 specimens run in duplicate on</text>
+          <text x="764" y="218" font-size="8.8" fill="#475569">  BGA (dISE) &amp; Central Lab (iISE)</text>
+          <text x="764" y="240" font-size="9.5" font-weight="700" fill="#0F172A">Metrological Output:</text>
+          <text x="764" y="256" font-size="8.8" fill="#475569">&bull; Empirical &lambda; + exact 95% F-CI</text>
+          <text x="764" y="270" font-size="8.8" fill="#475569">&bull; Note: captures instrument noise only;</text>
+          <text x="764" y="292" font-size="8.5" font-weight="600" fill="#B45309">Run Deming across &lambda; CI + PaBa</text>
         </svg>
       </div>
 
       <div class="callout-box amber">
-        <div class="callout-title">Explicit Hemolysis &amp; Outlier Routing Policy (Preventing Selection Bias)</div>
+        <div class="callout-title">Hemolysis Policy (Both Lab &amp; BGA Sides) &amp; Case-Mix Reweighting</div>
         <p style="margin:0;font-size:12.5px;">
-          Because bedside blood gas analyzers lack optical hemolysis indices (H-index), excluding hemolyzed central-lab serum samples from the primary dataset artificially inflates apparent agreement. Therefore, <strong>H-index positive specimens are RETAINED in the primary real-world Intention-to-Compare analysis</strong> (and explicitly modeled in the MC engine) and excluded only in the pre-specified <em>Analytically Clean</em> sensitivity analysis.
+          <strong>Dual-Side Hemolysis Tracking:</strong> Central-lab plasma and serum undergo optical H-index scanning. On the BGA side, analyzers with integrated whole-blood hemolysis detection (e.g., Werfen GEM Premier 7000) log H-index directly; if the local BGA lacks optical hemolysis detection, residual heparinized syringe blood is centrifuged post-run and checked on the central analyzer's H-index. All hemolyzed pairs are <strong>retained in the primary Intention-to-Compare analysis</strong> and excluded only in Sensitivity 1.<br />
+          <strong>Quota Enrichment vs. Pooled LoA:</strong> Because quota enrichment distorts unweighted pooled LoA relative to consecutive ICU/ED/ward admissions, primary reporting presents <strong>stratum-specific LoA</strong> alongside a <strong>consecutive-case-mix reweighted pooled LoA</strong> (using 2-week consecutive LIS prevalence weights).
         </p>
       </div>
     </section>
@@ -347,84 +359,88 @@
       <div class="module-header">
         <div>
           <div class="module-kicker">Module 4 &bull; Laboratory Standard Operating Procedure</div>
-          <h2 class="module-title">Time-Locked Preanalytical Swimlane, Biomarker Panel &amp; Adjudication Lock</h2>
+          <h2 class="module-title">3-Arm Preanalytical Swimlane, Biomarker Panel &amp; Adjudication Lock</h2>
         </div>
-        <span class="module-tag">Zero Liquid Heparin &bull; Arterial/Venous &amp; Tourniquet Log</span>
+        <span class="module-tag">Zero Liquid Heparin &bull; Anticoagulation &amp; Tube-Insert Spin Rules</span>
       </div>
 
       <div class="svg-frame">
-        <svg viewBox="0 0 980 205" role="img" aria-label="Time-Locked Preanalytical Swimlane SOP">
+        <svg viewBox="0 0 980 230" role="img" aria-label="Three-Arm Time-Locked Preanalytical Swimlane SOP">
           <defs>
             <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+            <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
             </marker>
             <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
             </marker>
           </defs>
-          <rect x="0" y="0" width="980" height="205" fill="#FFFFFF" />
+          <rect x="0" y="0" width="980" height="230" fill="#FFFFFF" />
 
-          <line x1="150" y1="24" x2="950" y2="24" stroke="#CBD5E1" stroke-width="1.5" />
-          <circle cx="160" cy="24" r="5" fill="#0F172A" />
-          <text x="160" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0F172A">t = 0 min</text>
-          <circle cx="430" cy="24" r="4" fill="#1D4ED8" />
-          <text x="430" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">t &le; 10 min</text>
-          <circle cx="670" cy="24" r="4" fill="#D97706" />
-          <text x="670" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#D97706">t = 30 min</text>
-          <circle cx="810" cy="24" r="4" fill="#D97706" />
-          <text x="810" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#D97706">t = 40 min</text>
-          <circle cx="940" cy="24" r="4" fill="#D97706" />
-          <text x="940" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#D97706">t &le; 45 min</text>
+          <!-- Track A -->
+          <rect x="10" y="12" width="136" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" />
+          <text x="78" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">TRACK A (BGA)</text>
+          <text x="78" y="48" text-anchor="middle" font-size="8.8" fill="#1E40AF">Whole Blood dISE</text>
+          <text x="78" y="61" text-anchor="middle" font-size="8" fill="#475569">Dry Li-Hep Syringe</text>
 
-          <rect x="10" y="42" width="130" height="66" rx="6" fill="#EFF6FF" stroke="#1D4ED8" />
-          <text x="75" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">TRACK A</text>
-          <text x="75" y="82" text-anchor="middle" font-size="9" font-weight="600" fill="#1E40AF">Bedside Blood Gas</text>
-          <text x="75" y="96" text-anchor="middle" font-size="8.5" fill="#475569">(Direct ISE)</text>
+          <rect x="160" y="12" width="265" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD" />
+          <text x="170" y="29" font-size="9.2" font-weight="700" fill="#0F172A">Dry, Electrolyte-Balanced Li-Heparin</text>
+          <text x="170" y="43" font-size="8.5" fill="#475569">&bull; &ge;1.0 mL fill, expel air; liquid heparin BANNED</text>
+          <text x="170" y="57" font-size="8.5" fill="#64748B">&bull; Log arterial/venous, tourniquet &gt;60s, analyzer ID</text>
+          <line x1="425" y1="41" x2="455" y2="41" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrowBlue)" />
 
-          <rect x="155" y="42" width="235" height="66" rx="6" fill="#FFFFFF" stroke="#93C5FD" />
-          <text x="165" y="60" font-size="9.5" font-weight="700" fill="#0F172A">Dry, Electrolyte-Balanced Li-Heparin</text>
-          <text x="165" y="74" font-size="8.8" fill="#475569">&bull; &ge; 1.0 mL fill, expel air, gentle 15s roll</text>
-          <text x="165" y="88" font-size="8.8" font-weight="700" fill="#DC2626">&bull; Liquid heparin syringes EXPLICITLY BANNED</text>
-          <text x="165" y="101" font-size="8.5" fill="#64748B">(Log arterial vs venous &amp; tourniquet &gt;60s)</text>
+          <rect x="460" y="12" width="250" height="58" rx="6" fill="#EFF6FF" stroke="#1D4ED8" />
+          <text x="470" y="30" font-size="9.2" font-weight="700" fill="#1D4ED8">BGA dISE Run (&le; 10 min)</text>
+          <text x="470" y="44" font-size="8.5" fill="#475569">&bull; Record exact draw-to-run timestamp</text>
+          <text x="470" y="58" font-size="8.5" fill="#475569">&bull; Log BGA H-index (or spin residual aliquot)</text>
 
-          <line x1="390" y1="75" x2="424" y2="75" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+          <!-- Track B1 -->
+          <rect x="10" y="84" width="136" height="60" rx="6" fill="#ECFDF5" stroke="#059669" />
+          <text x="78" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">TRACK B1 (PLASMA)</text>
+          <text x="78" y="120" text-anchor="middle" font-size="8.8" fill="#065F46">Li-Heparin Plasma iISE</text>
+          <text x="78" y="133" text-anchor="middle" font-size="8" fill="#475569">No Clotting Wait</text>
 
-          <rect x="428" y="42" width="220" height="66" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5" />
-          <text x="438" y="62" font-size="9.5" font-weight="700" fill="#1D4ED8">BGA dISE Analysis (&le; 10 min)</text>
-          <text x="438" y="78" font-size="8.8" fill="#475569">&bull; Record exact draw-to-run timestamp</text>
-          <text x="438" y="92" font-size="8.8" fill="#475569">&bull; Log analyzer serial ID &amp; arterial vs venous</text>
+          <rect x="160" y="84" width="265" height="60" rx="6" fill="#FFFFFF" stroke="#6EE7B7" />
+          <text x="170" y="101" font-size="9.2" font-weight="700" fill="#0F172A">Li-Heparin PST Tube (Same Access)</text>
+          <text x="170" y="115" font-size="8.5" fill="#475569">&bull; Hand-carry MANDATORY if WBC &gt; 50&times;10⁹/L</text>
+          <text x="170" y="129" font-size="8.5" fill="#047857">&bull; Log transport mode (pneumatic vs hand)</text>
+          <line x1="425" y1="114" x2="455" y2="114" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
 
-          <rect x="10" y="124" width="130" height="68" rx="6" fill="#FFFBEB" stroke="#D97706" />
-          <text x="75" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">TRACK B</text>
-          <text x="75" y="164" text-anchor="middle" font-size="9" font-weight="600" fill="#92400E">Central Lab Serum</text>
-          <text x="75" y="178" text-anchor="middle" font-size="8.5" fill="#475569">(Indirect ISE)</text>
+          <rect x="460" y="84" width="250" height="60" rx="6" fill="#FFFFFF" stroke="#6EE7B7" />
+          <text x="470" y="102" font-size="9.2" font-weight="700" fill="#0F172A">Immediate Spin (Per Tube Insert)</text>
+          <text x="470" y="116" font-size="8.5" fill="#475569">&bull; 10 min @ 1300–2000 g (per local BD/Greiner IFU)</text>
+          <text x="470" y="130" font-size="8.5" fill="#475569">&bull; Separates method/PWF bias from clotting</text>
+          <line x1="710" y1="114" x2="740" y2="114" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
 
-          <rect x="155" y="124" width="235" height="68" rx="6" fill="#FFFFFF" stroke="#FCD34D" />
-          <text x="165" y="142" font-size="9.5" font-weight="700" fill="#0F172A">Paired SST Clot-Activator Tube</text>
-          <text x="165" y="157" font-size="8.8" fill="#475569">&bull; Drawn from same vascular access at t = 0</text>
-          <text x="165" y="171" font-size="8.8" fill="#475569">&bull; Avoid fist-clenching; log pneumatic vs hand</text>
-          <text x="165" y="184" font-size="8.5" fill="#B45309">(Hand-carry mandatory if WBC &gt; 50&times;10⁹/L)</text>
+          <rect x="745" y="84" width="222" height="60" rx="6" fill="#ECFDF5" stroke="#059669" />
+          <text x="856" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Central Lab iISE + HIL Scan</text>
+          <text x="856" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#047857">Target &le; 30 min</text>
+          <text x="856" y="134" text-anchor="middle" font-size="8.2" fill="#475569">(Verified via 20-sample TAT pilot)</text>
 
-          <line x1="390" y1="158" x2="424" y2="158" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+          <!-- Track B2 -->
+          <rect x="10" y="158" width="136" height="60" rx="6" fill="#FFFBEB" stroke="#D97706" />
+          <text x="78" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">TRACK B2 (SERUM)</text>
+          <text x="78" y="194" text-anchor="middle" font-size="8.8" fill="#92400E">Clotted SST iISE</text>
+          <text x="78" y="207" text-anchor="middle" font-size="8" fill="#475569">Standard Clinical Tube</text>
 
-          <rect x="428" y="124" width="220" height="68" rx="6" fill="#FFFFFF" stroke="#FCD34D" />
-          <text x="438" y="142" font-size="9.5" font-weight="700" fill="#0F172A">Vertical Clotting (30 min)</text>
-          <text x="438" y="158" font-size="8.8" fill="#475569">&bull; Ambient upright clot formation</text>
-          <text x="438" y="172" font-size="8.8" fill="#475569">&bull; Avoids incomplete fibrin strands</text>
+          <rect x="160" y="158" width="265" height="60" rx="6" fill="#FFFFFF" stroke="#FCD34D" />
+          <text x="170" y="175" font-size="9.2" font-weight="700" fill="#0F172A">Upright Clotting (&ge;30 min; Extend if Heparin)</text>
+          <text x="170" y="189" font-size="8.5" fill="#475569">&bull; Log systemic anticoagulation (ICU/dialysis)</text>
+          <text x="170" y="203" font-size="8.5" fill="#B45309">&bull; Confirm full clot before spin (or rapid-clot tube)</text>
+          <line x1="425" y1="188" x2="455" y2="188" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)" />
 
-          <line x1="648" y1="158" x2="674" y2="158" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+          <rect x="460" y="158" width="250" height="60" rx="6" fill="#FFFFFF" stroke="#FCD34D" />
+          <text x="470" y="176" font-size="9.2" font-weight="700" fill="#0F172A">Centrifuge (Per Local Tube IFU)</text>
+          <text x="470" y="190" font-size="8.5" fill="#475569">&bull; 10 min @ 1000–1300 g (SST) or 1300–2000 g</text>
+          <text x="470" y="204" font-size="8.5" fill="#475569">&bull; Transport overlaps upright clotting window</text>
+          <line x1="710" y1="188" x2="740" y2="188" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)" />
 
-          <rect x="678" y="124" width="122" height="68" rx="6" fill="#FFFFFF" stroke="#FCD34D" />
-          <text x="739" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">Centrifuge</text>
-          <text x="739" y="162" text-anchor="middle" font-size="9" fill="#475569">10 min @ 2000 g</text>
-          <text x="739" y="177" text-anchor="middle" font-size="8.5" fill="#64748B">Gel barrier lock</text>
-
-          <line x1="800" y1="158" x2="824" y2="158" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)" />
-
-          <rect x="828" y="124" width="140" height="68" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-          <text x="898" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">iISE Analysis</text>
-          <text x="898" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#B45309">&le; 45 min</text>
-          <text x="898" y="178" text-anchor="middle" font-size="8.5" fill="#475569">+ HIL Optical Scan</text>
+          <rect x="745" y="158" width="222" height="60" rx="6" fill="#FFFBEB" stroke="#D97706" />
+          <text x="856" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">Central Lab iISE + HIL Scan</text>
+          <text x="856" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#B45309">Target &le; 60 min</text>
+          <text x="856" y="208" text-anchor="middle" font-size="8.2" fill="#475569">(Calibrated on 20 routine draws)</text>
         </svg>
       </div>
 
@@ -434,21 +450,21 @@
           <div class="chip-strip">
             <span class="chip">Total Protein</span>
             <span class="chip">Albumin</span>
-            <span class="chip">Triglycerides</span>
-            <span class="chip">Glucose (Katz/Hillier Na⁺)</span>
-            <span class="chip">pH</span>
-            <span class="chip">Hematocrit</span>
+            <span class="chip">Triglycerides &amp; Total Lipids</span>
+            <span class="chip">Glucose (raw GAM covariate)</span>
+            <span class="chip">Urea (for Osmolal Gap)</span>
+            <span class="chip">pH &amp; Hct</span>
             <span class="chip">Platelets (PLT)</span>
             <span class="chip">WBC</span>
-            <span class="chip">HIL Indices (H/I/L)</span>
-            <span class="chip">Arterial vs Venous</span>
+            <span class="chip">HIL Indices (Lab + BGA)</span>
+            <span class="chip">Anticoagulation Status</span>
           </div>
         </div>
         <div class="card" style="border-left:4px solid var(--clinical-emerald);">
           <div class="card-title">Quality Lock &amp; Independent Tonicity Adjudication</div>
           <p style="margin:0;font-size:12.5px;">
-            <strong>QC Lock:</strong> Daily 2-level Westgard (<span class="mono">1<sub>3s</sub> / 2<sub>2s</sub></span>) verification across all ICU/ED BGA cartridges and central iISE modules.<br />
-            <strong>Reflex Panel:</strong> <strong>Measured Serum Osmolality (Freezing-Point Depression)</strong> + Lipemia (L-index) / Paraprotein flag triggered whenever <span class="mono">|Na<sup>+</sup><sub>BGA</sub> &minus; Na<sup>+</sup><sub>Serum</sub>| &gt; 5.0 mmol/L</span>; glucose-corrected Na<sup>+</sup> (Katz 1.6 / Hillier 2.4 per 100 mg/dL &gt; 100) logged in hyperglycemia.
+            <strong>QC Lock:</strong> Daily 2-level Westgard (<span class="mono">1<sub>3s</sub> / 2<sub>2s</sub></span>) verification across all named ICU/ED BGA cartridges and central iISE modules.<br />
+            <strong>Reflex Panel:</strong> <strong>Measured Serum Osmolality (Freezing-Point Depression)</strong> + Osmolal Gap (using Na<sup>+</sup>, Glucose, and <strong>Urea</strong>) triggered whenever <span class="mono">|Na<sup>+</sup><sub>BGA</sub> &minus; Na<sup>+</sup><sub>Lab</sub>| &gt; 4.0 mmol/L</span>. Katz (1973)/Hillier (1999) glucose-corrected Na<sup>+</sup> is logged strictly for bedside tonicity assessment (not for dISE&minus;iISE difference sensitivity, where identical corrections cancel).
           </p>
         </div>
       </div>
@@ -463,7 +479,7 @@
           <div class="module-kicker">Module 5 &bull; Committee Audit Ledger</div>
           <h2 class="module-title">Explicit Biophysical, Statistical &amp; Operational Assumptions</h2>
         </div>
-        <span class="module-tag">Pre-Registered &amp; Stress-Tested</span>
+        <span class="module-tag">Pre-Specified (CTRI Registration Prior to Enrollment)</span>
       </div>
 
       <div class="table-wrap">
@@ -471,54 +487,54 @@
           <thead>
             <tr>
               <th style="width:17%;">Decision / Parameter</th>
-              <th style="width:20%;">Protocol Assumption</th>
+              <th style="width:21%;">Protocol Assumption</th>
               <th style="width:23%;">Biophysical / Regulatory Basis</th>
-              <th style="width:17%;">Sensitivity Range</th>
+              <th style="width:16%;">Sensitivity Range</th>
               <th style="width:23%;">Consequence if Violated</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Total Allowable Error (TE<sub>a</sub>)</strong></td>
-              <td class="mono">Na⁺: &plusmn;4.0 (&Delta;: &plusmn;2.0)<br />K⁺: &plusmn;0.30 CLIA / &plusmn;0.50 bedside</td>
-              <td>CLIA 2024 Final Rule (87 FR 41194, eff. Jul 11, 2024) + ICU dysnatremia correction safety limits</td>
-              <td class="mono">Na⁺: &plusmn;3.0 to &plusmn;5.0<br />K⁺: &plusmn;0.30 to &plusmn;0.50</td>
-              <td>Reporting only &plusmn;0.50 masks CLIA K⁺ non-equivalence; both CLIA &plusmn;0.30 and bedside &plusmn;0.50 are reported side by side.</td>
+              <td><strong>1. Agreement Benchmarks</strong></td>
+              <td class="mono">Na⁺: &plusmn;4.0 (&Delta; ref: &plusmn;2.0)<br />K⁺: &plusmn;0.30 primary (&plusmn;0.50 sec.)</td>
+              <td>CLIA 2024 PT limits (87 FR 41194) used strictly as <em>analytical benchmarks</em> (not inter-method compliance)</td>
+              <td class="mono">Na⁺: &plusmn;3.0 to &plusmn;5.0<br />K⁺: &plusmn;0.30 / &plusmn;0.50</td>
+              <td>Both primary (&plusmn;0.30) and bedside (&plusmn;0.50) K⁺ coverage probabilities are reported alongside raw alert-threshold cross-tables.</td>
             </tr>
             <tr>
               <td><strong>2. Plasma Water Fraction (PWF)</strong></td>
-              <td class="mono">0.991 &minus; 0.0073&middot;TP &minus; 0.0000103&middot;TG<br />Calibrated ref = 0.9384</td>
-              <td>Waugh (1969) displacement model calibrated to normal TP 7.0 g/dL, TG 150 mg/dL (zero normo bias)</td>
-              <td class="mono">PWF 0.84 to 0.97<br />(TP 3.5–11.0 g/dL)</td>
-              <td>Unmeasured paraproteins or chylomicronemia introduce non-linear bias; adjudicated via Osmolality reflex &amp; GAM splines.</td>
+              <td class="mono">0.991 &minus; 0.0073&middot;TP &minus; 0.0000103&middot;TG<br />Range: 0.909–0.964 (TP 3.5–11)</td>
+              <td>Waugh (1969) approximation using TG as proxy for total serum lipids (ref 0.9384 at TP 7.0, TG 150)</td>
+              <td class="mono">PWF 0.89 to 0.965<br />(TP 3.5–11.0 g/dL)</td>
+              <td>Cholesterol/phospholipids &amp; paraproteins alter true PWF; adjudicated via Osmolality reflex (&gt;4.0 mmol/L) &amp; GAM splines.</td>
             </tr>
             <tr>
-              <td><strong>3. Cellular K<sup>+</sup> Interference</strong></td>
-              <td class="mono">PLT: +0.0008/10⁹/L (Serum)<br />WBC&gt;50: +0.006/10⁹/L (BGA)</td>
-              <td>Clot platelet degranulation + heparin-syringe leukemic blast lysis + 3.5% H-index hemolysis</td>
-              <td class="mono">PLT slope 0.0005–0.0012<br />H-index 0–8%</td>
-              <td>Bidirectional bias invalidates constant offsets; modeled explicitly in MC and GAM splines.</td>
+              <td><strong>3. Cellular &amp; Hemolysis K<sup>+</sup></strong></td>
+              <td class="mono">PLT: +0.0008/10⁹/L (Serum)<br />WBC&gt;50: +0.006 (Hep Plasma)<br />Hemolysis: 3.5% Lab, 1.5% BGA</td>
+              <td>Clot platelet degranulation (Serum &minus; Plasma); reverse pseudohyperkalemia in sheared heparin plasma; dual-side hemolysis</td>
+              <td class="mono">PLT 0.0005–0.0012<br />H-index 0–8%</td>
+              <td>Skewness/kurtosis invalidates parametric K⁺ LoA; protocol uses <strong>nonparametric percentile LoA (BCa CI)</strong> as sole K⁺ primary.</td>
             </tr>
             <tr>
-              <td><strong>4. Analytical Imprecision &amp; &lambda;</strong></td>
-              <td class="mono">&sigma;<sub>BGA,Na</sub>=0.9, &sigma;<sub>Ser,Na</sub>=1.0<br />&sigma;<sub>BGA,K</sub>=0.07, &sigma;<sub>Ser,K</sub>=0.06</td>
-              <td>Homoscedastic repeatability; Tier 3 (40 duplicate pairs) estimates empirical &lambda; &amp; tests variance constancy</td>
-              <td class="mono">Noise multiplier 0.5&times; to 2.0&times;</td>
-              <td>Uses homoscedastic Deming by default; switches to constant-CV Weighted Deming only if Tier 3 confirms proportional SD.</td>
+              <td><strong>4. Imprecision, Calibration &amp; &lambda;</strong></td>
+              <td class="mono">&sigma;<sub>BGA,Na</sub>=0.9, &sigma;<sub>Lab,Na</sub>=1.0<br />Unit SD=0.25, offset=&minus;0.15</td>
+              <td>Published ICU Na⁺ diff SDs span 1.8–3.0 mmol/L (baseline sim ~2.0); Tier 3 (n=40) yields &lambda; + 95% F-CI</td>
+              <td class="mono">Diff SD 1.8 to 3.0<br />(Pilot AIIMS calib.)</td>
+              <td>At SD &gt; 2.04, n=340 drops below 80% assurance (71.5%), so Tier 1 targets n=400 (99.9% assurance); run Deming across &lambda; 95% CI + Passing-Bablok CUSUM.</td>
             </tr>
             <tr>
-              <td><strong>5. Exact LoA CIs &amp; Clustering</strong></td>
-              <td class="mono">Lu (2016) MOVER outer CI<br />DEFF = 1.0 (up to 1.30 rare)</td>
-              <td>MOVER avoids 6–19% underestimation of asymptotic z=1.96; repeated-measures sensitivity via <span class="mono">lme4</span></td>
-              <td class="mono">DEFF 1.00 to 1.35<br />Assurance &ge; 80%</td>
-              <td>Naive z=1.96 CIs falsely qualify n=300; exact MOVER confirms n=340 is required for &le;0.40 mmol/L precision.</td>
+              <td><strong>5. LoA CIs &amp; Precision Sizing</strong></td>
+              <td class="mono">Zou (2013) MOVER (Na⁺)<br />BCa Percentile (K⁺)</td>
+              <td>MOVER is an approximate asymmetric CI (~5.0% wider than naive z=1.96 at n=400); <strong>assurance (&ge;80%)</strong> drives n</td>
+              <td class="mono">1 pair/patient primary<br />DEFF sens. 1.0–1.35</td>
+              <td>Precision target (&le;0.40 = 10% of &plusmn;4.0) does NOT imply interchangeability; pooled LoA are expected to exceed &plusmn;4.0 / &plusmn;0.30.</td>
             </tr>
             <tr>
-              <td><strong>6. Preanalytical Attrition Buffer</strong></td>
-              <td class="mono">15% Tier 1 (400 &rarr; 340)<br />22% Tier 2 (100 &rarr; 78)</td>
-              <td>Clotted syringes, &gt;10 min BGA delay, missed <span class="mono">t₁</span> draws, or unlogged transport times in ICU/ED</td>
+              <td><strong>6. Preanalytical Attrition</strong></td>
+              <td class="mono">15% Tier 1 (470 &rarr; 400)<br />22% Tier 2 (100 &rarr; 78)</td>
+              <td>Clotted syringes, delayed runs, missed t₁ draws, or unlogged transport/anticoagulation status</td>
               <td class="mono">10% to 25% attrition</td>
-              <td>Evaluable <span class="mono">n &lt; 320</span> drops Na<sup>+</sup> precision assurance below 80% under exact Lu (2016) MOVER bounds.</td>
+              <td>If attrition reaches 25% (n=350), Na⁺ precision assurance falls near ~75%; enrollment continues until 400 evaluable sets accrue.</td>
             </tr>
           </tbody>
         </table>
@@ -526,32 +542,32 @@
     </section>
 
     <!-- ======================================================================
-         MODULE 6: IN-BUILT SIMULATION ENGINE (VERIFIED TABLES + 4 GRAPHS + SANDBOX)
+         MODULE 6: ASSUMPTION-BASED SIMULATION ENGINE (TABLES + GRAPHS + SANDBOX)
          ====================================================================== -->
     <section id="module-6" class="module-section page-break-before" data-roles="biostat bedside all">
       <div class="module-header">
         <div>
-          <div class="module-kicker">Module 6 &bull; Mechanistic Monte Carlo Engine</div>
-          <h2 class="module-title">Operating Characteristics, Subgroup Stress-Tests &amp; Interactive Q&amp;A Sandbox</h2>
+          <div class="module-kicker">Module 6 &bull; Assumption-Based Monte Carlo Engine</div>
+          <h2 class="module-title">Operating Characteristics, 3-Arm Subgroup Stress-Tests &amp; Sensitivity Sandbox</h2>
         </div>
-        <span class="module-tag" id="sim-header-badge">Locked Ground Truth: 10,000 Iterations (seed=42, Lu 2016 MOVER)</span>
+        <span class="module-tag" id="sim-header-badge">Assumption-Based Simulation: 10,000 Iterations (seed=42, 10 Fixed Chunks)</span>
       </div>
 
       <!-- Mode Toggle Toolbar (.no-print) -->
       <div class="sim-toolbar no-print">
-        <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-tab active" id="tab-locked" role="tab" aria-selected="true">Locked Ground Truth: 10,000 Iterations (Print Default)</button>
-          <button type="button" class="mode-tab" id="tab-sandbox" role="tab" aria-selected="false">Interactive Committee Q&amp;A Sandbox</button>
+        <div class="mode-tabs" role="tablist" aria-label="Simulation display mode">
+          <button type="button" class="mode-tab active" id="tab-locked" role="tab" aria-selected="true" aria-controls="panel-sim-results">Baseline 10,000-Iter Simulation (Print Default)</button>
+          <button type="button" class="mode-tab" id="tab-sandbox" role="tab" aria-selected="false" aria-controls="sandbox-panel">Interactive Sensitivity Sandbox</button>
         </div>
-        <div class="sim-status-badge" id="sim-status-text">Displaying verified Python MC output (seed=42, Lu 2016 MOVER)</div>
+        <div class="sim-status-badge" id="sim-status-text">Displaying reproducible Python MC output (seed=42, Zou 2013 MOVER + K⁺ Percentile)</div>
       </div>
 
       <!-- Interactive Sandbox Sliders (.no-print) -->
-      <div class="sandbox-panel no-print" id="sandbox-panel">
+      <div class="sandbox-panel no-print" id="sandbox-panel" role="tabpanel" aria-labelledby="tab-sandbox">
         <div class="slider-grid">
           <div class="slider-control">
-            <label for="slider-n">Evaluable Sample Size (n) <output id="out-n">340</output></label>
-            <input type="range" id="slider-n" min="40" max="500" step="10" value="340" />
+            <label for="slider-n">Evaluable Sample Size (n) <output id="out-n">400</output></label>
+            <input type="range" id="slider-n" min="40" max="500" step="10" value="400" />
           </div>
           <div class="slider-control">
             <label for="slider-hypo">ICU Hypoproteinemia % <output id="out-hypo">25%</output></label>
@@ -562,102 +578,126 @@
             <input type="range" id="slider-noise" min="0.5" max="2.0" step="0.1" value="1.0" />
           </div>
           <div class="slider-control">
-            <label for="slider-plt">Thrombocytosis Burden % <output id="out-plt">15%</output></label>
-            <input type="range" id="slider-plt" min="0" max="40" step="5" value="15" />
+            <label for="slider-plt">Thrombocytosis Burden % <output id="out-plt">10%</output></label>
+            <input type="range" id="slider-plt" min="0" max="40" step="5" value="10" />
           </div>
         </div>
         <div class="sandbox-footer">
-          <span>Client-side seeded PRNG (<span class="mono">mulberry32</span>, 3,000-patient live cohort engine + Lu 2016 MOVER) using exact post-audit biophysical equations. Print/PDF automatically locks back to 10,000-iteration Python ground truth.</span>
+          <span>Client-side seeded PRNG (<span class="mono">mulberry32</span>, 3,000-patient unified 3-arm generator; seed independent of <em>n</em>). Print/PDF automatically resets to the 10,000-iteration Python baseline.</span>
           <button type="button" class="reset-btn" id="btn-reset-sandbox">Reset to Protocol Defaults</button>
         </div>
       </div>
 
-      <!-- Table 6.1 -->
-      <h3>Table 6.1 — Sample Size, Exact Lu et al. (2016) MOVER Precision &amp; Assurance Matrix</h3>
-      <div class="table-wrap">
-        <table id="table-6-1">
-          <thead>
-            <tr>
-              <th class="num">n (Evaluable)</th>
-              <th class="num">Na<sup>+</sup> Lu-MOVER HW</th>
-              <th class="num">Assurance (&le;0.40)</th>
-              <th class="num">Na<sup>+</sup> CP (&plusmn;4.0)</th>
-              <th class="num">Na<sup>+</sup> TDI<sub>90</sub></th>
-              <th class="num">K<sup>+</sup> Lu-MOVER HW</th>
-              <th class="num">K<sup>+</sup> CP (&plusmn;0.30 / &plusmn;0.50)</th>
-              <th>Committee Status</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-6-1"></tbody>
-        </table>
-      </div>
+      <div id="panel-sim-results">
+        <!-- Table 6.1 -->
+        <h3>Table 6.1 — Sample Size, Zou (2013) MOVER Precision (Na<sup>+</sup>) &amp; Nonparametric Percentile Precision (K<sup>+</sup>)</h3>
+        <div class="table-wrap">
+          <table id="table-6-1">
+            <thead>
+              <tr>
+                <th class="num">n</th>
+                <th class="num">Na<sup>+</sup> Zou-MOVER HW</th>
+                <th class="num">Assur (&le;0.40)</th>
+                <th class="num">Na<sup>+</sup> 95% LoA</th>
+                <th class="num">Na<sup>+</sup> CP (&plusmn;4)</th>
+                <th class="num">K<sup>+</sup> Pct-LoA HW</th>
+                <th class="num">K<sup>+</sup> CP (&plusmn;0.30 Ser / Pla)</th>
+                <th>Precision Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-6-1"></tbody>
+          </table>
+        </div>
 
-      <!-- Table 6.2 -->
-      <h3>Table 6.2 — Subgroup Effect-Modification &amp; Tier 2 Longitudinal Stress-Test Matrix</h3>
-      <div class="table-wrap">
-        <table id="table-6-2">
-          <thead>
-            <tr>
-              <th>Cohort / Clinical Stratum</th>
-              <th class="num">Mean Bias</th>
-              <th class="num">95% LoA</th>
-              <th class="num">Lu-MOVER HW</th>
-              <th class="num">CP (TE<sub>a</sub>)</th>
-              <th>Clinical Interpretation</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-6-2"></tbody>
-        </table>
-      </div>
+        <!-- Table 6.2 -->
+        <h3>Table 6.2 — Unified-Generator Quota-Sized Strata, 3-Arm Plasma Control &amp; Tier 2 Longitudinal Delta</h3>
+        <div class="table-wrap">
+          <table id="table-6-2">
+            <thead>
+              <tr>
+                <th>Cohort / Quota Stratum</th>
+                <th class="num">Mean Bias</th>
+                <th class="num">95% LoA</th>
+                <th class="num">CI HW</th>
+                <th class="num">CP (Bench)</th>
+                <th>Clinical Interpretation</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-6-2"></tbody>
+          </table>
+        </div>
 
-      <!-- 4 Color-Coded Vector SVG Graphs (2x2 Grid) -->
-      <div class="chart-grid page-break-before">
-        <!-- Graph 6A -->
-        <div class="chart-container" id="card-graph-6a">
-          <div class="chart-header">
-            <h4 class="chart-title">Graph 6A — Bland-Altman Plot with Lu (2016) MOVER CI Bands</h4>
-            <div class="analyte-toggle no-print" role="group" aria-label="Analyte toggle">
-              <button type="button" class="analyte-btn active" data-analyte="na">Na<sup>+</sup></button>
-              <button type="button" class="analyte-btn" data-analyte="k">K<sup>+</sup></button>
+        <!-- 4 Color-Coded Vector SVG Graphs (2x2 Grid — Interactive on Screen, Na+ in Print) -->
+        <div class="chart-grid page-break-before">
+          <!-- Graph 6A -->
+          <div class="chart-container" id="card-graph-6a">
+            <div class="chart-header">
+              <h4 class="chart-title">Graph 6A — Bland-Altman (Asymmetric Zou MOVER / K<sup>+</sup> Percentiles)</h4>
+              <div class="analyte-toggle no-print" role="group" aria-label="Analyte toggle">
+                <button type="button" class="analyte-btn active" data-analyte="na" aria-pressed="true">Na<sup>+</sup></button>
+                <button type="button" class="analyte-btn" data-analyte="k" aria-pressed="false">K<sup>+</sup></button>
+              </div>
+            </div>
+            <p class="chart-sub" id="sub-6a">Difference (BGA &minus; Serum) vs. Pair Mean &bull; Dashed red = CLIA 2024 Benchmark</p>
+            <div class="chart-svg-slot" id="svg-6a"></div>
+            <div class="chart-legend" id="legend-6a"></div>
+          </div>
+
+          <!-- Graph 6B -->
+          <div class="chart-container" id="card-graph-6b">
+            <div class="chart-header">
+              <h4 class="chart-title">Graph 6B — Dual-Axis Precision Curves (n = 40 &rarr; 500)</h4>
+            </div>
+            <p class="chart-sub">Left: Na<sup>+</sup> Zou-MOVER outer HW (&le;0.40) | Right: K<sup>+</sup> Nonparametric Pct-LoA HW (&le;0.080)</p>
+            <div class="chart-svg-slot" id="svg-6b"></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-line" style="background:#1D4ED8;"></span>Na<sup>+</sup> Zou-MOVER HW (Left)</span>
+              <span class="legend-item"><span class="legend-line" style="background:#D97706;"></span>K<sup>+</sup> Pct-LoA HW (Right)</span>
+              <span class="legend-item"><span class="legend-line" style="background:#059669;"></span>Precision Target</span>
             </div>
           </div>
-          <p class="chart-sub" id="sub-6a">Difference (BGA &minus; Serum) vs. Pair Mean &bull; Dashed red = CLIA 2024 TE<sub>a</sub></p>
-          <div class="chart-svg-slot" id="svg-6a"></div>
-          <div class="chart-legend" id="legend-6a"></div>
+
+          <!-- Graph 6C -->
+          <div class="chart-container" id="card-graph-6c">
+            <div class="chart-header">
+              <h4 class="chart-title">Graph 6C — Deming (Tier 3 &lambda;) vs. OLS Regression</h4>
+            </div>
+            <p class="chart-sub" id="sub-6c">BGA (dISE) vs. Serum (iISE) across decision range (OLS attenuation is small when range is wide)</p>
+            <div class="chart-svg-slot" id="svg-6c"></div>
+            <div class="chart-legend" id="legend-6c"></div>
+          </div>
+
+          <!-- Graph 6D -->
+          <div class="chart-container" id="card-graph-6d">
+            <div class="chart-header">
+              <h4 class="chart-title">Graph 6D — Raw Alert-Threshold Crossings &amp; Tier 2 4Q Trending</h4>
+            </div>
+            <p class="chart-sub" id="sub-6d">Left: All raw threshold crossings (Na &lt;120/&gt;155, K &lt;3.0/&ge;6.0) &bull; Right: Tier 2 4Q (&gt;2.0 excl.)</p>
+            <div class="chart-svg-slot" id="svg-6d"></div>
+            <div class="chart-legend" id="legend-6d"></div>
+          </div>
         </div>
 
-        <!-- Graph 6B -->
-        <div class="chart-container" id="card-graph-6b">
-          <div class="chart-header">
-            <h4 class="chart-title">Graph 6B — Dual-Axis Precision Operating Curves (n = 40 &rarr; 500)</h4>
+        <!-- Print-Only Co-Primary K+ Figures (Fixes C6 so K+ never drops from A4 PDF) -->
+        <div class="print-only page-break-before" id="print-k-charts">
+          <h3 style="margin-top:0;">Co-Primary Potassium (K<sup>+</sup>) Visual Dossier — BGA Whole Blood vs. SST Serum (&plusmn;0.30 Benchmark)</h3>
+          <div class="chart-grid">
+            <div class="chart-container">
+              <div class="chart-header"><h4 class="chart-title">Graph 6A (K<sup>+</sup>) — Bland-Altman with Nonparametric 2.5th–97.5th Percentiles</h4></div>
+              <div class="chart-svg-slot" id="svg-6a-print-k"></div>
+              <div class="chart-legend" id="legend-6a-print-k"></div>
+            </div>
+            <div class="chart-container">
+              <div class="chart-header"><h4 class="chart-title">Graph 6C (K<sup>+</sup>) — Deming vs. OLS Regression</h4></div>
+              <div class="chart-svg-slot" id="svg-6c-print-k"></div>
+              <div class="chart-legend" id="legend-6c-print-k"></div>
+            </div>
+            <div class="chart-container" style="grid-column: span 2;">
+              <div class="chart-header"><h4 class="chart-title">Graph 6D (K<sup>+</sup>) — Raw Alert-Threshold Crossings (K<sup>+</sup> &lt;3.0 / &ge;6.0) &amp; Tier 2 4Q Trending</h4></div>
+              <div class="chart-svg-slot" id="svg-6d-print-k"></div>
+              <div class="chart-legend" id="legend-6d-print-k"></div>
+            </div>
           </div>
-          <p class="chart-sub">Lu et al. (2016) MOVER outer 95% LoA CI half-width &bull; Left axis Na<sup>+</sup> (&le;0.40) | Right axis K<sup>+</sup> (&le;0.050)</p>
-          <div class="chart-svg-slot" id="svg-6b"></div>
-          <div class="chart-legend">
-            <span class="legend-item"><span class="legend-line" style="background:#1D4ED8;"></span>Na<sup>+</sup> Lu-MOVER HW (Left Axis)</span>
-            <span class="legend-item"><span class="legend-line" style="background:#D97706;"></span>K<sup>+</sup> Lu-MOVER HW (Right Axis)</span>
-            <span class="legend-item"><span class="legend-line" style="background:#059669;"></span>Precision Target</span>
-          </div>
-        </div>
-
-        <!-- Graph 6C -->
-        <div class="chart-container" id="card-graph-6c">
-          <div class="chart-header">
-            <h4 class="chart-title">Graph 6C — Deming (Tier 3 &lambda;) vs. OLS Attenuation Bias</h4>
-          </div>
-          <p class="chart-sub" id="sub-6c">BGA (dISE) vs. Serum (iISE) across decision limits &bull; OLS flattens slope due to X-error</p>
-          <div class="chart-svg-slot" id="svg-6c"></div>
-          <div class="chart-legend" id="legend-6c"></div>
-        </div>
-
-        <!-- Graph 6D -->
-        <div class="chart-container" id="card-graph-6d">
-          <div class="chart-header">
-            <h4 class="chart-title">Graph 6D — ICU Action-Threshold Matrix &amp; Critchley 4Q Trending</h4>
-          </div>
-          <p class="chart-sub" id="sub-6d">Left: Action-Threshold Misclassification (Na &lt;120/&gt;155, K &lt;3.0/&ge;6.0) &bull; Right: Tier 2 Critchley 4Q</p>
-          <div class="chart-svg-slot" id="svg-6d"></div>
-          <div class="chart-legend" id="legend-6d"></div>
         </div>
       </div>
     </section>
@@ -669,7 +709,7 @@
       <div class="module-header">
         <div>
           <div class="module-kicker">Module 7 &bull; Statistical Analysis Plan (SAP)</div>
-          <h2 class="module-title">Formal Estimand Hierarchy &amp; Companion R Pipeline (<span class="mono">mcr</span> / <span class="mono">lme4</span> / <span class="mono">mgcv</span>)</h2>
+          <h2 class="module-title">Formal Estimand Hierarchy &amp; Complete Companion R Pipeline (<span class="mono">mcr</span> / <span class="mono">lme4</span> / <span class="mono">mgcv</span> / <span class="mono">boot</span>)</h2>
         </div>
         <span class="module-tag">Companion Script: appendix/sap_reference.R</span>
       </div>
@@ -679,59 +719,53 @@
           <thead>
             <tr>
               <th style="width:16%;">Hierarchy</th>
-              <th style="width:26%;">Clinical Estimand</th>
-              <th style="width:36%;">Pre-Specified Statistical Estimator</th>
+              <th style="width:25%;">Clinical Estimand</th>
+              <th style="width:37%;">Pre-Specified Statistical Estimator</th>
               <th style="width:22%;">Decision / Reporting Output</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><span class="status-pill pass">CO-PRIMARY</span></td>
-              <td>Cross-sectional paired agreement for Na<sup>+</sup> and K<sup>+</sup> (Tier 1, <span class="mono">n=340</span>)</td>
-              <td>Parametric Bland-Altman 95% LoA (exact <strong>Lu et al. 2016 MOVER</strong> outer/inner CIs) + Nonparametric BCa Bootstrap 2.5th/97.5th percentiles (<span class="mono">R=2,000</span>); <span class="mono">CP<sub>&delta;</sub></span> &amp; <span class="mono">TDI<sub>0.90</sub></span></td>
-              <td>Mean bias, LoA &plusmn; MOVER CI, % within CLIA 2024 TE<sub>a</sub> (&plusmn;4.0 / &plusmn;0.30) &amp; bedside K<sup>+</sup> (&plusmn;0.50)</td>
+              <td>Cross-sectional paired agreement (1 pair/adult patient, <span class="mono">n=400</span>)</td>
+              <td><strong>Na<sup>+</sup>:</strong> Parametric Bland-Altman 95% LoA with <strong>Zou (2013) MOVER</strong> asymmetric outer &amp; inner 95% CIs.<br /><strong>K<sup>+</sup>:</strong> <strong>Nonparametric 2.5th &amp; 97.5th percentile LoA</strong> with BCa bootstrap 95% CIs (<span class="mono">boot::boot.ci, R=2,000</span>). Reported stratum-specific + IPW consecutive case-mix.</td>
+              <td>LoA &plusmn; CI, <span class="mono">CP(&plusmn;4.0 / &plusmn;0.30)</span>, <span class="mono">TDI<sub>0.90</sub></span>; both ions reported independently (no pooled pass/fail); complete-case primary + missingness audit.</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 1</span></td>
-              <td>Constant &amp; proportional bias across extreme clinical decision limits</td>
-              <td><strong>Homoscedastic Deming Regression</strong> (<span class="mono">mcr::mcreg(method.reg="Deming")</span>) using Tier 3 empirical <span class="mono">1/&lambda;</span> (switching to <span class="mono">WDeming</span> only if Tier 3 confirms constant CV) + <strong>Passing-Bablok</strong> with CUSUM linearity test</td>
-              <td>Slope &amp; intercept 95% CI; predicted bias at Na<sup>+</sup> 120/155 &amp; K<sup>+</sup> 3.0/6.0</td>
+              <td>3-Arm matrix decomposition (<span class="mono">BGA&minus;Plasma</span> vs. <span class="mono">Serum&minus;Plasma</span>)</td>
+              <td>Apply Co-Primary LoA, <span class="mono">CP(&plusmn;0.30)</span>, and <span class="mono">TDI<sub>0.90</sub></span> separately to <strong>BGA vs. Li-Heparin Plasma</strong> (pure ISE/PWF bias) and <strong>SST Serum vs. Li-Heparin Plasma</strong> (pure clot platelet release)</td>
+              <td>Quantifies exact % of K<sup>+</sup> discordance attributable to clotting vs. ISE method</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 2</span></td>
-              <td>Continuous biophysical effect modification of <span class="mono">d<sub>i</sub> = BGA &minus; Serum</span></td>
-              <td><strong>Generalized Additive Model (GAM)</strong> with REML restricted cubic splines (<span class="mono">mgcv::gam</span>) for TP, log(TG), glucose (Katz/Hillier sensitivity), PLT, WBC, pH, Hct + sample type &amp; transport mode</td>
-              <td>Non-linear bias curves &amp; variance-explained breakdown per covariate</td>
+              <td>Constant &amp; proportional bias across clinical range</td>
+              <td><strong>Homoscedastic Deming</strong> (<span class="mono">mcr::mcreg</span>) across Tier 3 <span class="mono">&lambda;</span> 95% F-CI (switching to <span class="mono">WDeming</span> only if Tier 3 confirms constant CV) + <strong>Passing-Bablok</strong> with explicit <strong>CUSUM linearity test</strong></td>
+              <td>Slope &amp; intercept 95% CI across &lambda; sensitivity; CUSUM linearity flag</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 3</span></td>
-              <td>Longitudinal delta-concordance during active correction (Tier 2, <span class="mono">n=78</span>)</td>
-              <td><strong>Critchley (2010) 4-Quadrant Trending Concordance</strong> (<span class="mono">0.5&middot;(|&Delta;BGA|+|&Delta;Ser|) &le; 1.0</span> exclusion zone) + <span class="mono">&Delta;Na<sup>+</sup></span> Bland-Altman LoA &amp; <span class="mono">CP(&plusmn;2.0)</span></td>
-              <td>Concordance rate %, directional discordance rate, <span class="mono">&Delta;Na<sup>+</sup></span> LoA</td>
+              <td>Continuous biophysical effect modification</td>
+              <td><strong>REML GAM</strong> (<span class="mono">mgcv::gam</span>) with restricted cubic splines for TP, log(TG)/total lipids, raw glucose, PLT, WBC, pH, Hct + sample type &amp; transport mode</td>
+              <td>Non-linear bias curves &amp; deviance explained per covariate</td>
             </tr>
             <tr>
               <td><span class="meta-pill blue">SECONDARY 4</span></td>
-              <td>Bedside ICU management equivalence</td>
-              <td><strong>Clinical Action-Threshold Misclassification Matrix</strong> anchored to hypertonic saline (<span class="mono">Na&lt;120</span>), free-water/DDAVP (<span class="mono">Na&gt;155</span>), calcium/insulin (<span class="mono">K&ge;6.0</span>), &amp; IV K<sup>+</sup> (<span class="mono">K&lt;3.0</span>)</td>
-              <td>Exact proportion in Zones A, B, C–D with Clopper-Pearson 95% CIs</td>
+              <td>Longitudinal &Delta;Na<sup>+</sup> trending (Tier 2, <span class="mono">n=78</span>)</td>
+              <td><strong>Critchley (2010) 4-Quadrant Concordance</strong> with noise-grounded exclusion zone (<span class="mono">0.5&middot;(|&Delta;BGA|+|&Delta;Ser|) &gt; 2.0</span>; pre-specified <strong>&ge;90%</strong> pass mark) + <span class="mono">&Delta;Na<sup>+</sup></span> LoA &amp; Clopper-Pearson 95% CI</td>
+              <td>Concordance % (95% CI); notes 4-assay noise floor for single-sample &plusmn;2.0 decisions</td>
             </tr>
             <tr>
-              <td><span class="meta-pill">SENSITIVITY 1</span></td>
-              <td>Hemolysis &amp; preanalytical transport impact</td>
-              <td>Repeat Co-Primary estimands in <em>Analytically Clean</em> subset (H-index negative, BGA &le; 10 min, SST &le; 45 min) vs. primary Intention-to-Compare</td>
-              <td>Delta in LoA width &amp; <span class="mono">CP<sub>&delta;</sub></span> attributable to preanalytical artifacts</td>
+              <td><span class="meta-pill blue">SECONDARY 5</span></td>
+              <td>Bedside alert-threshold reclassification</td>
+              <td><strong>Uncensored 3&times;3 Cross-Table</strong> at alert thresholds (<span class="mono">Na &lt;120 / &gt;155</span>, <span class="mono">K &lt;3.0 / &ge;6.0</span>) with exact <strong>Clopper-Pearson 95% CIs</strong> (<span class="mono">binom.test</span>); magnitude-filtered flips reported separately</td>
+              <td>Total raw crossings % (95% CI) + separate magnitude-filtered count</td>
             </tr>
             <tr>
-              <td><span class="meta-pill">SENSITIVITY 2</span></td>
-              <td>Repeated draws within rare strata (<span class="mono">m=2</span>)</td>
-              <td><strong>Repeated-Measures Random-Intercept LoA</strong> (Bland-Altman / Zou 2013 via <span class="mono">lme4::lmer</span>; full Carstensen 2008 method&times;item model for linked replicates)</td>
-              <td>Cluster-adjusted LoA, empirical ICC &amp; Design Effect (DEFF)</td>
-            </tr>
-            <tr>
-              <td><span class="meta-pill">SENSITIVITY 3</span></td>
-              <td>Arterial vs. venous &amp; analyzer-unit heterogeneity</td>
-              <td>Stratified LoA and random-intercept analyzer sensitivity model across ICU/ED BGA cartridges and venous tourniquet duration</td>
-              <td>Inter-unit bias consistency &amp; arterial/venous equivalence check</td>
+              <td><span class="meta-pill">SENSITIVITY 1–3</span></td>
+              <td>Hemolysis, repeated draws &amp; analyzer heterogeneity</td>
+              <td><strong>Sens 1:</strong> Analytically Clean (H-index&minus; on Lab &amp; BGA, on-time) vs. ITC. <strong>Sens 2:</strong> Repeated draws (<span class="mono">lme4</span> + ICC + DEFF + Zou 2013 cluster CI; Carstensen 2008 linked replicates). <strong>Sens 3:</strong> Arterial vs. venous &amp; random-intercept <span class="mono">analyzer_id</span>.</td>
+              <td>Impact of hemolysis, clustering (DEFF), vascular site, and BGA unit spread</td>
             </tr>
           </tbody>
         </table>
@@ -740,10 +774,10 @@
       <div class="callout-box crimson">
         <div class="callout-title">Explicitly Banned Statistical &amp; Clinical Practices (Protocol Prohibition)</div>
         <ul>
-          <li><strong>1. Pearson's Correlation Coefficient (<em>r</em>):</strong> Strictly prohibited as an agreement metric—measures linear association, not identity, and remains high despite massive constant or proportional bias.</li>
-          <li><strong>2. Paired <em>t</em>-Test Alone:</strong> Strictly prohibited as evidence of equivalence—a non-significant mean bias (<span class="mono">p &gt; 0.05</span>) frequently conceals wide, clinically dangerous individual Limits of Agreement.</li>
-          <li><strong>3. Ordinary Least Squares (OLS) Regression:</strong> Strictly prohibited for method comparison—ignores analytical imprecision in the X-axis comparator (Serum iISE), causing systematic slope attenuation bias at extreme electrolyte limits.</li>
-          <li><strong>4. Universal Fixed Bedside Correction Factors (e.g., "add 0.3 mmol/L to BGA K<sup>+</sup>"):</strong> Strictly prohibited—subtracts average cohort bias while leaving individual patient LoA dangerously wide across varying protein, platelet, and WBC strata.</li>
+          <li><strong>1. Pearson's Correlation Coefficient (<em>r</em>):</strong> Prohibited as an agreement metric—measures linear association, not identity.</li>
+          <li><strong>2. Paired <em>t</em>-Test Alone:</strong> Prohibited as evidence of equivalence—non-significant mean bias conceals wide individual LoA.</li>
+          <li><strong>3. Ordinary Least Squares (OLS) Regression:</strong> Prohibited for method comparison—ignores X-axis comparator imprecision.</li>
+          <li><strong>4. Universal Fixed Bedside Correction Factors (e.g., "add 0.3 mmol/L to BGA K<sup>+</sup>"):</strong> Prohibited—fails to narrow individual LoA across varying protein, platelet, and WBC strata.</li>
         </ul>
       </div>
     </section>
@@ -755,16 +789,16 @@
       <div class="module-header">
         <div>
           <div class="module-kicker">Module 8 &bull; Governance, Ethics &amp; Risk Mitigation</div>
-          <h2 class="module-title">IEC / IRB Consent Pathway, Operational Feasibility &amp; Committee Sign-Off</h2>
+          <h2 class="module-title">ICMR 2017 Consent Pathway, Operational Risk Register &amp; Key References</h2>
         </div>
-        <span class="module-tag">ICMR 2017 Minimal-Risk Piggyback Design</span>
+        <span class="module-tag">ICMR 2017 Section 4.8.3, 5.7 (Box 5.2) &amp; 5.8</span>
       </div>
 
       <div class="callout-box emerald" style="margin-top:0;margin-bottom:14px;">
-        <div class="callout-title">IEC / IRB Review &amp; Informed Consent Pathway (ICMR 2017 National Ethical Guidelines / Minimal-Risk Standard)</div>
+        <div class="callout-title">IEC / IRB Review &amp; Informed Consent Pathway (ICMR 2017 National Ethical Guidelines)</div>
         <p style="margin:0;font-size:12.5px;">
-          <strong>Tier 1 (Expedited IEC Review / Waiver of Written Consent):</strong> Qualifies under ICMR 2017 minimal-risk waiver criteria (and equivalent international IRB standards) because all paired specimens piggyback strictly onto clinically indicated, physician-ordered simultaneous BGA and central chemistry draws—requiring <strong>zero additional venipunctures</strong>, zero excess blood volume beyond standard clinical waste, zero alteration of bedside treatment, and de-identified eCRF linkage.<br />
-          <strong>Tier 2 &amp; Tier 3 Consent Trigger:</strong> Whenever a Tier 2 longitudinal follow-up draw (<span class="mono">t₁</span>) or Tier 3 duplicate aliquot requires <em>any</em> non-clinical research blood draw or extra specimen volume beyond routine care, <strong>prospective written informed consent</strong> (or Legally Acceptable Representative [LAR] consent for incapacitated ICU patients, with deferred-reconsent tracking upon clinical recovery) is strictly mandatory prior to sampling.
+          <strong>Review Category (ICMR 2017 Section 4.8.3):</strong> The Institutional Ethics Committee determines the final review category (expedited vs. full board). Because the 3-arm design adds a research <strong>lithium-heparin plasma tube</strong> (~2–3 mL drawn from the same clinically indicated vascular access with zero extra venipuncture), reflex serum osmolality when <span class="mono">|&Delta;Na<sup>+</sup>| &gt; 4.0</span>, and protocolized hand-carrying for WBC &gt; 50, the investigator requests <strong>expedited review</strong> with <strong>prospective written informed consent</strong> (or Legally Acceptable Representative [LAR] consent for incapacitated ICU adults, with mandatory <strong>Section 5.8 re-consent</strong> upon recovery of decision-making capacity).<br />
+          <strong>Waiver Option (ICMR 2017 Section 5.7 &amp; Box 5.2):</strong> A waiver of written consent is requested <em>only</em> if a site runs purely routine two-tube piggyback draws with zero extra blood volume, zero additional research assays, and de-identified linkage qualifying as <strong>"less than minimal risk"</strong> under Box 5.2—subject strictly to IEC approval.
         </p>
       </div>
 
@@ -783,26 +817,26 @@
             <tr>
               <td><strong>1. Liquid Heparin Contamination</strong></td>
               <td><span class="status-pill fail">HIGH</span></td>
-              <td>Dilutional hyponatremia and Na<sup>+</sup>/K<sup>+</sup> binding from non-balanced liquid heparin syringes</td>
-              <td>Hospital-wide lock to commercial dry, electrolyte-balanced Li-heparin syringes; mandatory barcode scan &amp; syringe-type audit field in eCRF.</td>
+              <td>Dilutional hyponatremia and cation binding from non-balanced liquid heparin syringes</td>
+              <td>Lock to commercial dry, electrolyte-balanced Li-heparin syringes; mandatory barcode scan &amp; syringe audit field in eCRF.</td>
             </tr>
             <tr>
-              <td><strong>2. Pneumatic Tube &amp; Venous Hemolysis</strong></td>
+              <td><strong>2. Dual-Side Hemolysis &amp; Shear</strong></td>
               <td><span class="status-pill warn">MODERATE</span></td>
-              <td>Mechanical red-cell/blast shearing or prolonged venous tourniquet/fist-clenching inflates K<sup>+</sup></td>
-              <td>Log transport mode, arterial/venous site, and tourniquet &gt;60s; mandate hand-carry for WBC &gt; 50&times;10⁹/L; retain H-index+ in primary ITC analysis.</td>
+              <td>Pneumatic tube lysis of WBC &gt; 50 in heparin plasma; in-vitro hemolysis in lab or BGA syringe</td>
+              <td>Mandate hand-carry for WBC &gt; 50; log transport mode &amp; H-index on Lab + BGA (via integrated H-index or residual-syringe spin).</td>
             </tr>
             <tr>
-              <td><strong>3. Inter-Analyzer Calibration Drift</strong></td>
+              <td><strong>3. Anticoagulation Clot Delay</strong></td>
               <td><span class="status-pill warn">MODERATE</span></td>
-              <td>Unit-to-unit offset drift across multiple ICU and ED point-of-care BGA machines</td>
-              <td>Daily 2-level Westgard (<span class="mono">1<sub>3s</sub> / 2<sub>2s</sub></span>) QC lock, monthly split-sample cross-check, and analyzer serial ID logged for Sensitivity 3 mixed model.</td>
+              <td>Incomplete SST fibrin clotting at 30 min in heparinized ICU/dialysis adults</td>
+              <td>Log anticoagulation status, extend SST clotting until visual clot completion (or use rapid-clot tubes), and follow exact tube-insert g-force.</td>
             </tr>
             <tr>
-              <td><strong>4. Rare-Stratum Accrual Bottlenecks</strong></td>
+              <td><strong>4. Rare-Stratum Accrual &amp; Calibration Drift</strong></td>
               <td><span class="status-pill warn">MODERATE</span></td>
-              <td>Slow accrual of severe dysnatremia (&lt;125 / &gt;150), high-solids (TP &gt; 8.5 / TG &gt; 500), or PLT &gt; 450</td>
-              <td>Automated weekly LIS quota dashboard + active screening alerts with Hematology, Nephrology, and ICU consult services; cap normo-electrolyte core once target met.</td>
+              <td>Slow accrual of extreme dysnatremia, high-solids, or WBC &gt; 50; inter-analyzer BGA spread</td>
+              <td>Weekly LIS quota dashboard + Hematology/ICU alerts; daily 2-level Westgard QC &amp; analyzer_id mixed-model sensitivity (Sens 3).</td>
             </tr>
           </tbody>
         </table>
@@ -810,15 +844,17 @@
 
       <h3>Key References</h3>
       <div class="card" style="padding:14px 18px;">
-        <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--text-secondary);">
+        <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--ink-secondary);">
           <li style="margin-bottom:5px;">Waugh WH. Utility of expressing serum sodium per unit of water in assessing hyponatremia. <em>Metabolism</em>. 1969;18:706&ndash;712. doi:10.1016/0026-0495(69)90085-7.</li>
           <li style="margin-bottom:5px;">Centers for Medicare &amp; Medicaid Services (CMS), HHS. Clinical Laboratory Improvement Amendments of 1988 (CLIA) Proficiency Testing Regulations Related to Analytes and Acceptable Performance. Final Rule. <em>Federal Register</em>. 2022 Jul 11;87 FR 41194&ndash;41242 (42 CFR Part 493; analyte amendments effective July 11, 2024).</li>
           <li style="margin-bottom:5px;">Clinical and Laboratory Standards Institute (CLSI). <em>Measurement Procedure Comparison and Bias Estimation Using Patient Samples</em>. 3rd ed. CLSI guideline EP09c. Wayne, PA: Clinical and Laboratory Standards Institute; 2018. ISBN 978-1-68440-006-5.</li>
+          <li style="margin-bottom:5px;">Clinical and Laboratory Standards Institute (CLSI). <em>Interference Testing in Clinical Chemistry</em>. 3rd ed. CLSI guideline EP07. Wayne, PA: Clinical and Laboratory Standards Institute; 2018.</li>
           <li style="margin-bottom:5px;">Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. <em>The Lancet</em>. 1986;i:307&ndash;310.</li>
+          <li style="margin-bottom:5px;">Zou GY. Confidence interval estimation for the Bland&ndash;Altman limits of agreement with multiple observations per individual. <em>Statistical Methods in Medical Research</em>. 2013;22(6):630&ndash;642. doi:10.1177/0962280211402548.</li>
           <li style="margin-bottom:5px;">Lu MJ, Zhong WH, Liu YX, Miao HZ, Li YC, Ji MH. Sample size for assessing agreement between two methods of measurement by Bland&ndash;Altman method. <em>The International Journal of Biostatistics</em>. 2016;12(2):1&ndash;8. doi:10.1515/ijb-2015-0039.</li>
+          <li style="margin-bottom:5px;">Carstensen B, Simpson J, Gurrin LC. Statistical models for assessing agreement in method comparison studies with replicate measurements. <em>The International Journal of Biostatistics</em>. 2008;4(1):Article 16.</li>
           <li style="margin-bottom:5px;">Lin LI-K. Total deviation index for measuring individual agreement with applications in laboratory performance and bioequivalence. <em>Statistics in Medicine</em>. 2000;19(2):255&ndash;270.</li>
           <li style="margin-bottom:5px;">Critchley LA, Lee A, Ho AM-H. A critical review of the ability of continuous cardiac output monitors to measure trends in cardiac output. <em>Anesthesia &amp; Analgesia</em>. 2010;111(5):1180&ndash;1192. doi:10.1213/ANE.0b013e3181f08a5b.</li>
-          <li style="margin-bottom:5px;">Zou GY. Confidence interval estimation for the Bland&ndash;Altman limits of agreement with multiple observations per individual. <em>Statistical Methods in Medical Research</em>. 2013;22(6):630&ndash;642. doi:10.1177/0962280211402548.</li>
           <li style="margin-bottom:5px;">Katz MA. Hyperglycemia-induced hyponatremia&mdash;calculation of expected serum sodium depression. <em>New England Journal of Medicine</em>. 1973;289(16):843&ndash;844. doi:10.1056/NEJM197310182891607.</li>
           <li style="margin-bottom:5px;">Hillier TA, Abbott RD, Barrett EJ. Hyponatremia: evaluating the correction factor for hyperglycemia. <em>American Journal of Medicine</em>. 1999;106(4):399&ndash;403. doi:10.1016/s0002-9343(99)00055-8.</li>
           <li style="margin-bottom:0;">Indian Council of Medical Research (ICMR). <em>National Ethical Guidelines for Biomedical and Health Research Involving Human Participants</em>. New Delhi: ICMR; 2017.</li>
@@ -826,24 +862,24 @@
       </div>
 
       <!-- Print-Only Committee Sign-Off Footer -->
-      <div class="print-only" style="margin-top:18pt;">
+      <div class="print-only" style="margin-top:16pt;">
         <h3 style="margin-bottom:6pt;font-size:10.5pt;">Institutional Ethics Committee (IEC / IRB) &amp; Scientific Committee Sign-Off</h3>
         <div class="signoff-grid">
           <div class="signoff-item">
             <div class="signoff-role">Principal Investigator (Signature &amp; Date)</div>
-            <div>Clinical Lead &bull; Protocol Accountability</div>
+            <div>Clinical Lead &bull; Adult 3-Arm Protocol Accountability</div>
           </div>
           <div class="signoff-item">
             <div class="signoff-role">Lead Biostatistician (Signature &amp; Date)</div>
-            <div>SAP, Simulation Verification &amp; Data Lock</div>
+            <div>SAP, Simulation &amp; Reproducible Analysis Lock</div>
           </div>
           <div class="signoff-item">
             <div class="signoff-role">Clinical Chemistry / Lab Director (Signature &amp; Date)</div>
-            <div>Preanalytical SOP, Westgard QC &amp; Osmolality Reflex</div>
+            <div>3-Arm Preanalytical SOP, Westgard QC &amp; Osmolality Reflex</div>
           </div>
           <div class="signoff-item">
             <div class="signoff-role">IEC / IRB Chair (Signature &amp; Date)</div>
-            <div>ICMR 2017 Minimal-Risk Waiver &amp; Tier 2/3 Consent</div>
+            <div>ICMR 2017 Review Category &amp; Consent Determination</div>
           </div>
         </div>
       </div>
@@ -851,7 +887,7 @@
 
   </main>
 
-  <!-- Locked ground-truth JS mirror (ensures file:// works seamlessly alongside fetch() on HTTP) -->
+  <!-- Reproducible baseline JS mirror (ensures file:// works seamlessly alongside fetch() on HTTP) -->
   <script src="data/sim_ground_truth.js"></script>
   <script src="app.js"></script>
 </body>

@@ -754,10 +754,10 @@ td.num, th.num {
   body {
     background: #FFFFFF !important;
     color: #0F172A !important;
-    font-size: 9.5pt !important;
-    line-height: 1.4 !important;
+    font-size: 9pt !important;
+    line-height: 1.38 !important;
   }
-  .no-print {
+  .no-print, .print-hide {
     display: none !important;
   }
   .print-only {
@@ -769,17 +769,42 @@ td.num, th.num {
     margin: 0 !important;
   }
   .module-section {
-    margin-bottom: 14pt !important;
-    padding: 12pt 14pt !important;
+    margin-bottom: 12pt !important;
+    padding: 10pt 12pt !important;
     box-shadow: none !important;
     border: 1px solid #CBD5E1 !important;
     opacity: 1 !important;
   }
-  .card, table, tr, svg, .chart-container, .callout-box {
+  .table-wrap {
+    overflow: visible !important;
+  }
+  table {
+    width: 100% !important;
+    table-layout: auto !important;
+    font-size: 7.4pt !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  thead {
+    display: table-header-group !important;
+  }
+  tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
-  h1, h2, h3 {
+  th, td {
+    padding: 4pt 4.5pt !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  td.num, th.num {
+    white-space: normal !important;
+  }
+  .card, svg, .chart-container, .callout-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  h1, h2, h3, .module-header {
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
@@ -793,18 +818,12 @@ td.num, th.num {
   }
   .two-col-grid, .chart-grid {
     grid-template-columns: 1fr 1fr !important;
-    gap: 10pt !important;
+    gap: 9pt !important;
   }
   .protocol-h1 {
-    font-size: 14.5pt !important;
+    font-size: 14pt !important;
   }
   .module-title {
-    font-size: 12pt !important;
-  }
-  table {
-    font-size: 8.2pt !important;
-  }
-  th, td {
-    padding: 5pt 6pt !important;
+    font-size: 11.5pt !important;
   }
 }

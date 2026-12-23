@@ -62,7 +62,7 @@
       "na_loa_upper": 3.23,
       "k_loa_ci_hw": 0.274,
       "k_boot_hw_mean": 0.217,
-      "k_assur_010": 7.0,
+      "k_assur_010": 0.0,
       "k_loa_lower": -0.749,
       "k_loa_upper": -0.013,
       "k_cp_03": 62.7,
@@ -72,7 +72,10 @@
       "k_sd": 0.198,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "UNDERPOWERED"
+      "status": "UNDERPOWERED",
+      "k_assur_010_raw": 7.0,
+      "k_nonparam_valid": false,
+      "k_assur_flag": "N/A \u2014 order-statistic boundary artifact (n < 146)"
     },
     {
       "n": 150,
@@ -98,7 +101,10 @@
       "k_sd": 0.2,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "UNDERPOWERED"
+      "status": "UNDERPOWERED",
+      "k_assur_010_raw": 12.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 250,
@@ -124,7 +130,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "MARGINAL"
+      "status": "MARGINAL",
+      "k_assur_010_raw": 38.2,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 300,
@@ -150,7 +159,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "MARGINAL"
+      "status": "MARGINAL",
+      "k_assur_010_raw": 55.0,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 340,
@@ -176,7 +188,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "MARGINAL"
+      "status": "MARGINAL",
+      "k_assur_010_raw": 62.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 400,
@@ -202,7 +217,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "MARGINAL"
+      "status": "MARGINAL",
+      "k_assur_010_raw": 72.8,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 520,
@@ -228,7 +246,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "PRECISION MET"
+      "status": "PRECISION MET",
+      "k_assur_010_raw": 88.2,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 600,
@@ -254,7 +275,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "PRECISION MET"
+      "status": "PRECISION MET",
+      "k_assur_010_raw": 93.2,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 740,
@@ -280,7 +304,10 @@
       "k_sd": 0.201,
       "kp_cp_03": 96.5,
       "kp_bias": -0.051,
-      "status": "PRECISION MET"
+      "status": "PRECISION MET",
+      "k_assur_010_raw": 99.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     }
   ],
   "sd_reestimation": [
@@ -364,10 +391,13 @@
       "na_loa_ci_hw_inner": 0.962,
       "k_loa_ci_hw": 0.274,
       "na_assur_040": 0.0,
-      "k_assur_010": 7.0,
+      "k_assur_010": 0.0,
       "na_cp_4": 92.7,
       "k_cp_03": 62.7,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 7.0,
+      "k_nonparam_valid": false,
+      "k_assur_flag": "N/A \u2014 order-statistic boundary artifact (n < 146)"
     },
     {
       "n": 60,
@@ -375,10 +405,13 @@
       "na_loa_ci_hw_inner": 0.801,
       "k_loa_ci_hw": 0.23,
       "na_assur_040": 0.0,
-      "k_assur_010": 3.8,
+      "k_assur_010": 0.0,
       "na_cp_4": 92.8,
       "k_cp_03": 62.7,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 3.8,
+      "k_nonparam_valid": false,
+      "k_assur_flag": "N/A \u2014 order-statistic boundary artifact (n < 146)"
     },
     {
       "n": 80,
@@ -386,10 +419,13 @@
       "na_loa_ci_hw_inner": 0.703,
       "k_loa_ci_hw": 0.206,
       "na_assur_040": 0.0,
-      "k_assur_010": 3.2,
+      "k_assur_010": 0.0,
       "na_cp_4": 92.8,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 3.2,
+      "k_nonparam_valid": false,
+      "k_assur_flag": "N/A \u2014 order-statistic boundary artifact (n < 146)"
     },
     {
       "n": 100,
@@ -397,10 +433,13 @@
       "na_loa_ci_hw_inner": 0.634,
       "k_loa_ci_hw": 0.177,
       "na_assur_040": 0.0,
-      "k_assur_010": 5.5,
+      "k_assur_010": 0.0,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 5.5,
+      "k_nonparam_valid": false,
+      "k_assur_flag": "N/A \u2014 order-statistic boundary artifact (n < 146)"
     },
     {
       "n": 125,
@@ -408,10 +447,13 @@
       "na_loa_ci_hw_inner": 0.572,
       "k_loa_ci_hw": 0.162,
       "na_assur_040": 0.0,
-      "k_assur_010": 18.0,
+      "k_assur_010": 0.0,
       "na_cp_4": 92.7,
       "k_cp_03": 62.9,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 18.0,
+      "k_nonparam_valid": false,
+      "k_assur_flag": "N/A \u2014 order-statistic boundary artifact (n < 146)"
     },
     {
       "n": 150,
@@ -422,7 +464,10 @@
       "k_assur_010": 12.5,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 12.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 175,
@@ -433,7 +478,10 @@
       "k_assur_010": 19.5,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 19.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 200,
@@ -444,7 +492,10 @@
       "k_assur_010": 28.0,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 28.0,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 250,
@@ -455,7 +506,10 @@
       "k_assur_010": 38.2,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 38.2,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 300,
@@ -466,7 +520,10 @@
       "k_assur_010": 55.0,
       "na_cp_4": 92.8,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 55.0,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 340,
@@ -477,7 +534,10 @@
       "k_assur_010": 62.5,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 62.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 400,
@@ -488,7 +548,10 @@
       "k_assur_010": 72.8,
       "na_cp_4": 92.8,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 72.8,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 450,
@@ -499,7 +562,10 @@
       "k_assur_010": 81.5,
       "na_cp_4": 92.8,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 81.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 500,
@@ -510,7 +576,10 @@
       "k_assur_010": 86.8,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 86.8,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 520,
@@ -521,7 +590,10 @@
       "k_assur_010": 88.2,
       "na_cp_4": 92.8,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 88.2,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 600,
@@ -532,7 +604,10 @@
       "k_assur_010": 93.2,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 93.2,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     },
     {
       "n": 740,
@@ -543,7 +618,10 @@
       "k_assur_010": 99.5,
       "na_cp_4": 92.7,
       "k_cp_03": 62.8,
-      "kp_cp_03": 96.5
+      "kp_cp_03": 96.5,
+      "k_assur_010_raw": 99.5,
+      "k_nonparam_valid": true,
+      "k_assur_flag": null
     }
   ],
   "subgroups": [

@@ -459,10 +459,10 @@ def evaluate_mc_for_n(
     k_hi_hw_emp = 0.5 * (np.percentile(k_hi_pcts, 97.5) - np.percentile(k_hi_pcts, 2.5))
     k_pct_hw_emp = float(max(k_lo_hw_emp, k_hi_hw_emp))
 
-    # Real bootstrap K+ assurance across 400 independent simulated studies (200 bootstrap resamples each)
-    # so K+ assurance is reported honestly beside Na+ assurance (C1 fix!)
+    # Real bootstrap K+ assurance across 2,000 independent simulated studies (200 bootstrap resamples each)
+    # using deterministic CRN-friendly seed per n so K+ assurance is low-noise and honest (C1, DEF-ELC-006 fix)
     rng_b = np.random.default_rng(seed + 77777)
-    b_trials = 400
+    b_trials = 2000
     b_resamp = 200
     b_batch = simulate_3arm_batch(
         rng_b, b_trials, n_patients,
@@ -479,7 +479,11 @@ def evaluate_mc_for_n(
         hw_lo = 0.5 * (np.percentile(lo_b, 97.5) - np.percentile(lo_b, 2.5))
         hw_hi = 0.5 * (np.percentile(hi_b, 97.5) - np.percentile(hi_b, 2.5))
         k_boot_hws[t] = max(hw_lo, hw_hi)
-    k_assur_010 = float(np.mean(k_boot_hws <= TARGET_K_PCT_HW) * 100.0)
+    k_nonparam_valid = n_patients >= MIN_N_NONPARAM_LOA
+    k_assur_raw = float(np.mean(k_boot_hws <= TARGET_K_PCT_HW) * 100.0)
+    # Below n = 146, exact nonparametric 2.5th-percentile bounds are undefined (order-statistic boundary artifact).
+    # Report 0.0 assurance for valid nonparametric LoA and preserve raw artifact in k_assur_010_raw.
+    k_assur_010 = k_assur_raw if k_nonparam_valid else 0.0
     k_boot_hw_mean = float(np.mean(k_boot_hws))
 
     na_mean = float(np.mean(na_biases))
@@ -511,6 +515,9 @@ def evaluate_mc_for_n(
         "k_loa_ci_hw": round(k_pct_hw_emp, 3),
         "k_boot_hw_mean": round(k_boot_hw_mean, 3),
         "k_assur_010": round(k_assur_010, 1),
+        "k_assur_010_raw": round(k_assur_raw, 1),
+        "k_nonparam_valid": k_nonparam_valid,
+        "k_assur_flag": None if k_nonparam_valid else "N/A — order-statistic boundary artifact (n < 146)",
         "k_loa_lower": round(float(np.mean(k_lo_pcts)), 3),
         "k_loa_upper": round(float(np.mean(k_hi_pcts)), 3),
         "k_cp_03": round(float(np.mean(k_cp03s)), 1),
@@ -915,6 +922,9 @@ def main() -> None:
             "k_loa_ci_hw": r["k_loa_ci_hw"],
             "na_assur_040": r["na_assur_040"],
             "k_assur_010": r["k_assur_010"],
+            "k_assur_010_raw": r["k_assur_010_raw"],
+            "k_nonparam_valid": r["k_nonparam_valid"],
+            "k_assur_flag": r["k_assur_flag"],
             "na_cp_4": r["na_cp_4"],
             "k_cp_03": r["k_cp_03"],
             "kp_cp_03": r["kp_cp_03"],

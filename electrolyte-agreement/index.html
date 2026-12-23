@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Electrolyte Agreement Protocol</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -610,6 +607,7 @@
             <tbody id="tbody-table-6-1"></tbody>
           </table>
         </div>
+        <p style="font-size:11px;color:var(--ink-muted);margin:-4px 0 8px;"><sup>*</sup><strong>N/A* (n &lt; 146):</strong> Exact two-sided 95% nonparametric bounds for the 2.5th percentile require <span class="mono">n &ge; 146</span> (<span class="mono">MIN_N_NONPARAM_LOA</span>); smaller sample sizes exhibit order-statistic boundary artifacts.</p>
         <div class="callout-box" id="ipw-summary-strip" style="margin-top:8px;margin-bottom:14px;font-size:12px;"></div>
 
         <!-- Table 6.1B: Dual Na+ Sizing Options -->
@@ -698,9 +696,9 @@
           <!-- Graph 6C -->
           <div class="chart-container" id="card-graph-6c">
             <div class="chart-header">
-              <h4 class="chart-title">Graph 6C — Deming (Tier 3 &lambda;) vs. OLS Regression</h4>
+              <h4 class="chart-title">Graph 6C &mdash; Effect Modification: Biophysical Covariates vs. BGA &minus; Lab Difference</h4>
             </div>
-            <p class="chart-sub" id="sub-6c">BGA (dISE) vs. Serum (iISE) across decision range (OLS attenuation is small when range is wide)</p>
+            <p class="chart-sub" id="sub-6c">Total Protein (g/dL) vs. BGA &minus; Serum Na<sup>+</sup> (shows plasma-water exclusion bias shift)</p>
             <div class="chart-svg-slot" id="svg-6c"></div>
             <div class="chart-legend" id="legend-6c"></div>
           </div>
@@ -726,12 +724,12 @@
               <div class="chart-legend" id="legend-6a-print-k"></div>
             </div>
             <div class="chart-container">
-              <div class="chart-header"><h4 class="chart-title">Graph 6C (K<sup>+</sup>) — Deming vs. OLS Regression</h4></div>
+              <div class="chart-header"><h4 class="chart-title">Graph 6C (K<sup>+</sup>) &mdash; Effect Modification: Platelet Count vs. BGA &minus; Lab Difference</h4></div>
               <div class="chart-svg-slot" id="svg-6c-print-k"></div>
               <div class="chart-legend" id="legend-6c-print-k"></div>
             </div>
             <div class="chart-container" style="grid-column: span 2;">
-              <div class="chart-header"><h4 class="chart-title">Graph 6D (K<sup>+</sup>) — Raw Alert-Threshold Crossings (K<sup>+</sup> &lt;3.0 / &ge;6.0) &amp; Tier 2 4Q Trending</h4></div>
+              <div class="chart-header"><h4 class="chart-title">Graph 6D (K<sup>+</sup>) — Raw Alert-Threshold Crossings (K<sup>+</sup> &lt;3.0 / &gt;6.0) &amp; Tier 2 4Q Trending</h4></div>
               <div class="chart-svg-slot" id="svg-6d-print-k"></div>
               <div class="chart-legend" id="legend-6d-print-k"></div>
             </div>
@@ -891,10 +889,10 @@
           <li style="margin-bottom:5px;">Zou GY. Confidence interval estimation for the Bland&ndash;Altman limits of agreement with multiple observations per individual. <em>Statistical Methods in Medical Research</em>. 2013;22(6):630&ndash;642. doi:10.1177/0962280211402548.</li>
           <li style="margin-bottom:5px;">Kottner J, Audig&eacute; L, Brorson S, et al. Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed. <em>Journal of Clinical Epidemiology</em>. 2011;64(1):96&ndash;106. doi:10.1016/j.jclinepi.2010.03.002.</li>
           <li style="margin-bottom:5px;">Passing H, Bablok W. A new biometrical procedure for testing the equality of measurements from two different analytical methods. <em>Journal of Clinical Chemistry and Clinical Biochemistry</em>. 1983;21(11):709&ndash;720. doi:10.1515/cclm.1983.21.11.709.</li>
-          <li style="margin-bottom:5px;">Weld BA, Morgan TJ, Presneill JJ, Cowley DM. Plasma sodium measurements by direct ion selective methods in laboratory and point of care may not be clinically interchangeable. <em>Journal of Clinical Monitoring and Computing</em>. 2017;31(5):1103&ndash;1109. doi:10.1007/s10877-016-9938-1.</li>
+          <li style="margin-bottom:5px;">Weld BA, Morgan TJ, Presneill JJ, Weier S, Cowley DM. Plasma sodium measurements by direct ion selective methods in laboratory and point of care may not be clinically interchangeable. <em>Journal of Clinical Monitoring and Computing</em>. 2017;31(5):1103&ndash;1109. doi:10.1007/s10877-016-9938-1.</li>
           <li style="margin-bottom:5px;">Katrangi W, Baumann NA, Nett RC, Karon BS, Block DR. Prevalence of clinically significant differences in sodium measurements due to abnormal protein concentrations using an indirect ion-selective electrode method. <em>Journal of Applied Laboratory Medicine</em>. 2019;4(3):427&ndash;432. doi:10.1373/jalm.2018.028720.</li>
           <li style="margin-bottom:5px;">Morimatsu H, Rockt&auml;schel J, Bellomo R, Uchino S, Goldsmith D, Gutteridge G. Comparison of point-of-care versus central laboratory measurement of electrolyte concentrations on calculations of the anion gap and the strong ion difference. <em>Anesthesiology</em>. 2003;98(5):1077&ndash;1084.</li>
-          <li style="margin-bottom:5px;">Is there a risk of misinterpretation of potassium concentration from hemolysis using a POCT blood gas analyzer in the emergency department? <em>Medicina (Kaunas)</em>. 2022;59(1):66. doi:10.3390/medicina59010066 (PMCID: PMC9861078).</li>
+          <li style="margin-bottom:5px;">Nigro M, Valli G, Marchionne ML, Sattarini D, Silvestrini F, De Pietro D, Fazzini S, Roselli G, Di Somma S. Is There a Risk of Misinterpretation of Potassium Concentration from Undetectable Hemolysis Using a POCT Blood Gas Analyzer in the Emergency Department? <em>Medicina (Kaunas)</em>. 2023;59(1):66. doi:10.3390/medicina59010066 (PMCID: PMC9861078).</li>
           <li style="margin-bottom:5px;">Carstensen B, Simpson J, Gurrin LC. Statistical models for assessing agreement in method comparison studies with replicate measurements. <em>The International Journal of Biostatistics</em>. 2008;4(1):Article 16.</li>
           <li style="margin-bottom:5px;">Lin LI-K. Total deviation index for measuring individual agreement with applications in laboratory performance and bioequivalence. <em>Statistics in Medicine</em>. 2000;19(2):255&ndash;270.</li>
           <li style="margin-bottom:5px;">Critchley LA, Lee A, Ho AM-H. A critical review of the ability of continuous cardiac output monitors to measure trends in cardiac output. <em>Anesthesia &amp; Analgesia</em>. 2010;111(5):1180&ndash;1192. doi:10.1213/ANE.0b013e3181f08a5b.</li>

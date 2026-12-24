@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,52 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-1"> 
-<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-2"> 
-<span class="menu-text">Track II: Generative Regression</span></a>
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-3"> 
-<span class="menu-text">Track III: Inside MCMC</span></a>
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-4"> 
-<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../"> 
+    <a class="nav-link" href="../../../index.html"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -875,6 +898,21 @@ Manuscript Excerpt Under Review
   </div>
 </details>
 <hr>
+<section class="bs-p3-section" aria-label="Bedside translation and stress-test failure mode">
+  <span class="bs-stage-label">Clinical Synthesis · Translation &amp; Failure-Mode Stress Test</span>
+  <div class="bs-p3-grid">
+    <div class="bs-p3-card bs-p3-card--translate">
+      <div class="bs-p3-title">Bedside / Boardroom Translation</div>
+      <p class="bs-p3-body"><em>"Under our pre-specified asymmetric clinical loss function (weighting false-negative harm 3x higher than overtreatment), the optimal action shifts to early treatment whenever posterior infection risk exceeds 25%."</em></p>
+      <p class="bs-p3-avoid"><strong>Avoid:</strong> Avoid treating p &lt; 0.05 as a universal clinical decision threshold—optimal action depends on the asymmetric cost of false positives versus false negatives, not an arbitrary 5% cutoff.</p>
+    </div>
+    <div class="bs-p3-card bs-p3-card--break">
+      <div class="bs-p3-title">Break This Model (Stress Test)</div>
+      <p class="bs-p3-body">Peek at a sequential trial every 5 patients and stop as soon as p &lt; 0.05 under a null truth: false-positive declarations inflate above 25%. Fix: combine sequential Bayesian updating with a calibrated skeptical prior, ROPE, and explicit utility thresholds.</p>
+      <a class="bs-p3-link" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">Explore in Lab 3: Optional Stopping &amp; Peeking Arena →</a>
+    </div>
+  </div>
+</section>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -885,8 +923,9 @@ Manuscript Excerpt Under Review
 <li>U.S. Food and Drug Administration (FDA). <em>Adaptive Designs for Clinical Trials of Drugs and Biologics: Guidance for Industry</em>. Center for Drug Evaluation and Research (CDER) / CBER; November 2019.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../15-imperfect-data-latent-classes/">← M15 · Imperfect Data &amp; Latent Classes</a>
-  <a href="../../">Studio Hub →</a>
+  <a href="../15-imperfect-data-latent-classes/index.html">← M15 · Imperfect Data &amp; Latent Classes</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../17-distributions-generative-mechanisms/index.html">M17 · Distributions as Generative Mechanisms →</a>
 </nav>
 
 <script>

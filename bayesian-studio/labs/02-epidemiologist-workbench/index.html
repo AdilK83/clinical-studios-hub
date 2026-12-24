@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lab 2: Epidemiologist’s Workbench · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#natural-frequencies-1000-patient-icon-array-log-odds-adding-machine" id="toc-natural-frequencies-1000-patient-icon-array-log-odds-adding-machine" class="nav-link active" data-scroll-target="#natural-frequencies-1000-patient-icon-array-log-odds-adding-machine">1. Natural Frequencies (1,000-Patient Icon Array) &amp; Log-Odds Adding Machine</a></li>
+  <li><a href="#type-m-exaggeration-type-s-sign-error-simulator" id="toc-type-m-exaggeration-type-s-sign-error-simulator" class="nav-link" data-scroll-target="#type-m-exaggeration-type-s-sign-error-simulator">2. Type M (Exaggeration) &amp; Type S (Sign) Error Simulator</a></li>
+  <li><a href="#outbreak-nowcasting-reporting-delay-simulator" id="toc-outbreak-nowcasting-reporting-delay-simulator" class="nav-link" data-scroll-target="#outbreak-nowcasting-reporting-delay-simulator">3. Outbreak Nowcasting &amp; Reporting-Delay Simulator</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Lab 2: The Epidemiologist’s Bayesian Workbench</h1>
+<p class="subtitle lead">Natural Frequencies, Type M/S Exaggeration Errors, and Outbreak Reporting-Delay Nowcasting</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Interactive Lab 02 · Applied Epidemiology · Zero Backend</div>
+  <h1 class="bs-hero-title">The Epidemiologist's Bayesian Workbench</h1>
+  <p class="bs-hero-lead">
+    Three clinical and public-health arenas where naive frequentist intuition routinely misleads practitioners: rare-disease screening, underpowered pilot trials, and right-truncated outbreak curves. Manipulate each simulator directly to build bedside and surveillance reflexes.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior / True Baseline</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Observed / Incomplete Data</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Bayesian Posterior / Nowcast</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> False Positives / Exaggeration / Truncation Zone</span>
+  </div>
+</header>
+<section id="natural-frequencies-1000-patient-icon-array-log-odds-adding-machine" class="level2">
+<h2 class="anchored" data-anchor-id="natural-frequencies-1000-patient-icon-array-log-odds-adding-machine">1. Natural Frequencies (1,000-Patient Icon Array) &amp; Log-Odds Adding Machine</h2>
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Counting People, Then Adding Log-Odds):</strong> Clinicians rarely misjudge diagnostic accuracy when shown 1,000 actual patients instead of abstract percentages. Under the hood, switching to the <strong>log-odds scale</strong> turns Bayes' rule into a simple adding machine: each positive or negative test simply adds its log-likelihood ratio to the prior log-odds.
+</div>
+
+<section class="bs-widget" aria-label="Natural Frequencies and Log-Odds Diagnostic Simulator">
+  <div class="bs-preset-row" role="group" aria-label="Clinical prevalence presets">
+    <span class="bs-preset-label">Scenarios:</span>
+    <button type="button" class="bs-preset-btn bs-preset-btn--alert" id="epi-pre-screen">Rare Screening (Prev 1%)</button>
+    <button type="button" class="bs-preset-btn" id="epi-pre-ward">Hospital Ward (Prev 15%)</button>
+    <button type="button" class="bs-preset-btn" id="epi-pre-outbreak">Outbreak Clinic (Prev 35%)</button>
+    <button type="button" class="bs-preset-btn" id="epi-toggle-t2" aria-pressed="false">+ Add Confirmatory Test 2</button>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-epi-prev">Pre-Test Prevalence (π)</label>
+        <span class="bs-control-val" id="val-epi-prev">2.0%</span>
+      </div>
+      <input type="range" id="sl-epi-prev" min="0.5" max="50" step="0.5" value="2.0">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-epi-sens">Test 1 Sensitivity</label>
+        <span class="bs-control-val" id="val-epi-sens">90%</span>
+      </div>
+      <input type="range" id="sl-epi-sens" min="50" max="99" step="1" value="90">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-epi-spec">Test 1 Specificity</label>
+        <span class="bs-control-val" id="val-epi-spec">94%</span>
+      </div>
+      <input type="range" id="sl-epi-spec" min="70" max="99.5" step="0.5" value="94">
+    </div>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">1,000-Patient Natural Frequency Grid</span>
+        <span class="bs-panel-tag" id="tag-epi-grid">TP vs. FP</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-epi-grid" class="bs-canvas-dual" aria-label="1000-patient icon array showing true positives, false positives, false negatives, and true negatives"></canvas>
+      </div>
+    </div>
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Log-Odds Adding Machine</span>
+        <span class="bs-panel-tag">Prior + log(LR+) = Posterior</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-epi-logodds" class="bs-canvas-dual" aria-label="Horizontal bar showing prior log-odds plus log likelihood ratio equals posterior log-odds"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite" style="margin-top:0.85rem;">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Post-Test Risk (PPV)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-epi-ppv">—</span>
+      <span class="bs-kpi-sub" id="kpi-epi-ppv-sub">Given positive test</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">False Discovery Rate</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-epi-fdr">—</span>
+      <span class="bs-kpi-sub">1 − PPV (false alarms)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Likelihood Ratio (LR+)</span>
+      <span class="bs-kpi-value" id="kpi-epi-lr">—</span>
+      <span class="bs-kpi-sub">Sens / (1 − Spec)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Rule-Out Risk (1 − NPV)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-epi-fnr">—</span>
+      <span class="bs-kpi-sub">Disease risk if negative</span>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+<section id="type-m-exaggeration-type-s-sign-error-simulator" class="level2">
+<h2 class="anchored" data-anchor-id="type-m-exaggeration-type-s-sign-error-simulator">2. Type M (Exaggeration) &amp; Type S (Sign) Error Simulator</h2>
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (The Winner's Curse in Small Trials):</strong> When an underpowered pilot trial achieves <em>p &lt; 0.05</em>, it only cleared the significance hurdle because random sampling noise happened to push the estimate far above the truth. Filtering literature by statistical significance systematically inflates reported effects (Type M exaggeration) and occasionally flips the direction (Type S sign error). A weakly informative skeptical prior automatically dampens these noise spikes.
+</div>
+
+<section class="bs-widget" aria-label="Type M and Type S Error Simulator">
+  <div class="bs-toolbar">
+    <span style="font-size:0.84rem;color:#374151;">Simulating <strong>200 independent clinical trials</strong> around a modest true effect δ<sub>true</sub></span>
+    <button type="button" class="bs-btn" id="btn-ms-rerun">Re-simulate 200 Trials</button>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-ms-true">True Effect Size (δ<sub>true</sub>)</label>
+        <span class="bs-control-val" id="val-ms-true">0.15</span>
+      </div>
+      <input type="range" id="sl-ms-true" min="0.05" max="0.50" step="0.05" value="0.15">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-ms-n">Per-Arm Sample Size (n)</label>
+        <span class="bs-control-val" id="val-ms-n">40</span>
+      </div>
+      <input type="range" id="sl-ms-n" min="15" max="250" step="5" value="40">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-ms-tau">Skeptical Prior SD (τ<sub>0</sub>)</label>
+        <span class="bs-control-val" id="val-ms-tau">0.20</span>
+      </div>
+      <input type="range" id="sl-ms-tau" min="0.10" max="1.00" step="0.05" value="0.20">
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-ms" class="bs-canvas-main" aria-label="Scatter of naive significant estimates versus Bayesian shrunk estimates"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Study Power</span>
+      <span class="bs-kpi-value" id="kpi-ms-pow">—</span>
+      <span class="bs-kpi-sub">Fraction with p &lt; 0.05</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Naive Type M Ratio</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-ms-exag">—</span>
+      <span class="bs-kpi-sub">Mean |est| / truth (when p&lt;0.05)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Naive Type S Rate</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-ms-sign">—</span>
+      <span class="bs-kpi-sub">Wrong-sign rate among p&lt;0.05</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bayesian Shrunk Ratio</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-ms-bayes">—</span>
+      <span class="bs-kpi-sub">Same significant trials after prior</span>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+<section id="outbreak-nowcasting-reporting-delay-simulator" class="level2">
+<h2 class="anchored" data-anchor-id="outbreak-nowcasting-reporting-delay-simulator">3. Outbreak Nowcasting &amp; Reporting-Delay Simulator</h2>
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (The Mirage of a Falling Epidemic Curve):</strong> Every real-time outbreak dashboard looks like cases are plummeting over the past week. Usually, cases are not falling—recent patients simply have not been tested, confirmed, and entered into the surveillance registry yet. Modeling the reporting-delay distribution recovers the true onset curve with honest widening credible intervals near today.
+</div>
+
+<section class="bs-widget" aria-label="Outbreak Nowcasting Simulator">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-now-delay">Mean Reporting Delay (days)</label>
+        <span class="bs-control-val" id="val-now-delay">5.0 days</span>
+      </div>
+      <input type="range" id="sl-now-delay" min="1.0" max="9.0" step="0.5" value="5.0">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-now-r">True Epidemic Growth Rate (r / day)</label>
+        <span class="bs-control-val" id="val-now-r">+0.06 (Growing)</span>
+      </div>
+      <input type="range" id="sl-now-r" min="-0.06" max="0.10" step="0.01" value="0.06">
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-nowcast" class="bs-canvas-main" aria-label="30-day outbreak curve comparing observed truncated reports against Bayesian delay-adjusted nowcast"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Observed Today (Day 30)</span>
+      <span class="bs-kpi-value" style="color:#E69F00;" id="kpi-now-obs">—</span>
+      <span class="bs-kpi-sub">Raw incomplete count</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bayesian Nowcast (Day 30)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-now-est">—</span>
+      <span class="bs-kpi-sub" id="kpi-now-ci">95% Credible Interval</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Reporting Completeness</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-now-comp">—</span>
+      <span class="bs-kpi-sub">Share of Day 30 reported so far</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Naive Trend Illusion</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-now-ill" style="font-size:0.92rem;">—</span>
+      <span class="bs-kpi-sub">Raw Day 30 vs. Day 23</span>
+    </div>
+  </div>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Gigerenzer G, Hoffrage U. How to improve Bayesian reasoning without instruction: frequency formats. <em>Psychological Review</em>. 1995;102(4):684–704.</li>
+<li>Gelman A, Carlin J. Beyond power calculations: assessing Type S (sign) and Type M (magnitude) errors. <em>Perspectives on Psychological Science</em>. 2014;9(6):641–651.</li>
+<li>McGough SF, Johansson MA, Lipsitch M, Menzies NA. Nowcasting by Bayesian Smoothing: a flexible, generalizable model for real-time epidemic tracking. <em>PLOS Computational Biology</em>. 2020;16(4):e1007735.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Lab navigation">
+  <a href="../01-distribution-interplay-atlas/index.html">← Lab 1 · Distribution Atlas</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../03-frequentist-vs-bayesian-arena/index.html">Lab 3 · Freq vs. Bayes Arena →</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    tealFill: "rgba(0, 158, 115, 0.22)",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  function setupCanvas(canvas, heightPx) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = heightPx || Math.max(220, Math.round(rect.height));
+    canvas.style.height = h + "px";
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function randNormal(rng) {
+    const u1 = Math.max(1e-12, rng());
+    const u2 = rng();
+    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  }
+
+  /* ---- 1. NATURAL FREQUENCIES & LOG-ODDS ---- */
+  let useTest2 = false;
+  function renderDiagnostic() {
+    const prev = parseFloat(document.getElementById("sl-epi-prev").value) / 100;
+    const sens = parseFloat(document.getElementById("sl-epi-sens").value) / 100;
+    const spec = parseFloat(document.getElementById("sl-epi-spec").value) / 100;
+    document.getElementById("val-epi-prev").textContent = (prev * 100).toFixed(1) + "%";
+    document.getElementById("val-epi-sens").textContent = Math.round(sens * 100) + "%";
+    document.getElementById("val-epi-spec").textContent = (spec * 100).toFixed(1) + "%";
+
+    const lr1 = sens / Math.max(1e-6, 1 - spec);
+    const lr2 = useTest2 ? (0.88 / (1 - 0.96)) : 1.0; // Confirmatory test (Sens 88%, Spec 96%)
+    const priorLO = Math.log(prev / (1 - prev));
+    const add1 = Math.log(lr1);
+    const add2 = useTest2 ? Math.log(lr2) : 0;
+    const postLO = priorLO + add1 + add2;
+    const ppv = 1 / (1 + Math.exp(-postLO));
+
+    const lrNeg = (1 - sens) / spec;
+    const negLO = priorLO + Math.log(lrNeg);
+    const fnRisk = 1 / (1 + Math.exp(-negLO));
+
+    // Counts out of 1000 for Test 1 (or joint positive if Test 2 enabled)
+    const effSens = useTest2 ? sens * 0.88 : sens;
+    const effFpr = useTest2 ? (1 - spec) * 0.04 : (1 - spec);
+    const tp = Math.round(1000 * prev * effSens);
+    const fn = Math.max(0, Math.round(1000 * prev) - tp);
+    const fp = Math.round(1000 * (1 - prev) * effFpr);
+    const tn = Math.max(0, 1000 - tp - fn - fp);
+
+    document.getElementById("tag-epi-grid").textContent = tp + " TP · " + fp + " FP · " + fn + " FN";
+    document.getElementById("kpi-epi-ppv").textContent = (ppv * 100).toFixed(1) + "%";
+    document.getElementById("kpi-epi-ppv-sub").textContent = useTest2 ? "After 2 positive tests" : "After 1 positive test";
+    document.getElementById("kpi-epi-fdr").textContent = ((1 - ppv) * 100).toFixed(1) + "%";
+    document.getElementById("kpi-epi-lr").textContent = (lr1 * lr2).toFixed(1) + "x";
+    document.getElementById("kpi-epi-fnr").textContent = (fnRisk * 100).toFixed(2) + "%";
+
+    // Draw 40x25 = 1000 dot grid
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-epi-grid"), 230);
+      ctx.clearRect(0, 0, w, h);
+      const cols = 40, rows = 25;
+      const pad = { l: 10, r: 10, t: 10, b: 26 };
+      const cw = (w - pad.l - pad.r) / cols;
+      const ch = (h - pad.t - pad.b) / rows;
+      const r = Math.min(cw, ch) * 0.36;
+
+      let idx = 0;
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          let colFill = "#E5E7EB";
+          if (idx < tp) colFill = C.posterior;
+          else if (idx < tp + fp) colFill = C.alert;
+          else if (idx < tp + fp + fn) colFill = C.likelihood;
+          ctx.fillStyle = colFill;
+          ctx.beginPath();
+          ctx.arc(pad.l + (col + 0.5) * cw, pad.t + (row + 0.5) * ch, r, 0, 2 * Math.PI);
+          ctx.fill();
+          idx++;
+        }
+      }
+      ctx.font = "600 10.5px Inter, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = C.posterior; ctx.fillText("TP (" + tp + ")", pad.l, h - 8);
+      ctx.fillStyle = C.alert; ctx.fillText("FP (" + fp + ")", pad.l + 68, h - 8);
+      ctx.fillStyle = C.likelihood; ctx.fillText("FN (" + fn + ")", pad.l + 136, h - 8);
+      ctx.fillStyle = C.label; ctx.fillText("TN (" + tn + ")", pad.l + 202, h - 8);
+    }
+
+    // Draw Log-Odds Adding Machine
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-epi-logodds"), 230);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 24, r: 24, t: 28, b: 36 };
+      const pw = w - pad.l - pad.r;
+      const xMin = -6, xMax = 6;
+      const toX = v => pad.l + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * pw;
+
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), pad.t); ctx.lineTo(toX(0), h - pad.b);
+      ctx.stroke();
+
+      const drawStep = (y, x0, x1, color, label) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 10;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(toX(x0), y);
+        ctx.lineTo(toX(x1), y);
+        ctx.stroke();
+        ctx.fillStyle = C.ink;
+        ctx.font = "600 11px Inter, -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(label, pad.l, y - 10);
+      };
+
+      drawStep(56, 0, priorLO, C.prior, "Prior log-odds: " + priorLO.toFixed(2));
+      drawStep(104, priorLO, priorLO + add1, C.likelihood, "+ Test 1 log(LR+): +" + add1.toFixed(2));
+      if (useTest2) {
+        drawStep(148, priorLO + add1, postLO, C.teal, "+ Test 2 log(LR+): +" + add2.toFixed(2));
+      }
+      drawStep(184, 0, postLO, C.posterior, "Posterior log-odds: " + postLO.toFixed(2) + " -> PPV " + (ppv * 100).toFixed(1) + "%");
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      [-6, -3, 0, 3, 6].forEach(v => ctx.fillText(String(v), toX(v), h - 14));
+      ctx.fillText("Log-Odds Scale (0 = 50% Risk)", pad.l + pw / 2, h - 2);
+    }
+  }
+
+  document.getElementById("epi-pre-screen").addEventListener("click", () => { document.getElementById("sl-epi-prev").value = "1.0"; renderDiagnostic(); });
+  document.getElementById("epi-pre-ward").addEventListener("click", () => { document.getElementById("sl-epi-prev").value = "15.0"; renderDiagnostic(); });
+  document.getElementById("epi-pre-outbreak").addEventListener("click", () => { document.getElementById("sl-epi-prev").value = "35.0"; renderDiagnostic(); });
+  document.getElementById("epi-toggle-t2").addEventListener("click", function () {
+    useTest2 = !useTest2;
+    this.setAttribute("aria-pressed", String(useTest2));
+    renderDiagnostic();
+  });
+  ["sl-epi-prev", "sl-epi-sens", "sl-epi-spec"].forEach(id => document.getElementById(id).addEventListener("input", renderDiagnostic));
+
+  /* ---- 2. TYPE M & TYPE S SIMULATOR ---- */
+  let msSeed = 202602;
+  function renderTypeMS() {
+    const delta = parseFloat(document.getElementById("sl-ms-true").value);
+    const n = parseFloat(document.getElementById("sl-ms-n").value);
+    const tau0 = parseFloat(document.getElementById("sl-ms-tau").value);
+    document.getElementById("val-ms-true").textContent = delta.toFixed(2);
+    document.getElementById("val-ms-n").textContent = String(n);
+    document.getElementById("val-ms-tau").textContent = tau0.toFixed(2);
+
+    const se = Math.sqrt(2 / n);
+    const shrink = (tau0 * tau0) / (tau0 * tau0 + se * se);
+    const rng = createRng(msSeed);
+    const trials = [];
+    for (let i = 0; i < 200; i++) {
+      const est = delta + randNormal(rng) * se;
+      const sig = Math.abs(est / se) >= 1.96;
+      const bayes = est * shrink;
+      trials.push({ idx: i, est, sig, bayes });
+    }
+
+    const sigs = trials.filter(t => t.sig);
+    const pow = sigs.length / trials.length;
+    const meanExag = sigs.length ? sigs.reduce((a, b) => a + Math.abs(b.est) / delta, 0) / sigs.length : 0;
+    const signErr = sigs.length ? sigs.filter(t => t.est < 0).length / sigs.length : 0;
+    const bayesExag = sigs.length ? sigs.reduce((a, b) => a + Math.abs(b.bayes) / delta, 0) / sigs.length : 0;
+
+    document.getElementById("kpi-ms-pow").textContent = (pow * 100).toFixed(0) + "%";
+    document.getElementById("kpi-ms-exag").textContent = sigs.length ? meanExag.toFixed(2) + "x" : "N/A";
+    document.getElementById("kpi-ms-sign").textContent = sigs.length ? (signErr * 100).toFixed(1) + "%" : "0.0%";
+    document.getElementById("kpi-ms-bayes").textContent = sigs.length ? bayesExag.toFixed(2) + "x" : "N/A";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-ms"), 250);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 48, r: 18, t: 18, b: 36 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const yMin = -0.9, yMax = 1.2;
+    const toX = i => pad.l + (i / 199) * pw;
+    const toY = v => pad.t + ph - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * ph;
+
+    // Zero line & true delta line
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0));
+    ctx.stroke();
+
+    ctx.save();
+    ctx.strokeStyle = C.teal;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, toY(delta)); ctx.lineTo(w - pad.r, toY(delta));
+    ctx.stroke();
+    ctx.restore();
+
+    trials.forEach(t => {
+      const px = toX(t.idx);
+      if (t.sig) {
+        // Connect naive significant estimate down to Bayesian shrunk estimate
+        ctx.strokeStyle = "rgba(0, 114, 178, 0.35)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(px, toY(t.est));
+        ctx.lineTo(px, toY(t.bayes));
+        ctx.stroke();
+
+        ctx.fillStyle = C.alert;
+        ctx.beginPath(); ctx.arc(px, toY(t.est), 3.4, 0, 2 * Math.PI); ctx.fill();
+
+        ctx.fillStyle = C.posterior;
+        ctx.beginPath(); ctx.arc(px, toY(t.bayes), 3.0, 0, 2 * Math.PI); ctx.fill();
+      } else {
+        ctx.fillStyle = "rgba(156, 163, 175, 0.45)";
+        ctx.beginPath(); ctx.arc(px, toY(t.est), 2.1, 0, 2 * Math.PI); ctx.fill();
+      }
+    });
+
+    ctx.fillStyle = C.label;
+    ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    [-0.5, 0.0, 0.5, 1.0].forEach(v => ctx.fillText(v.toFixed(1), pad.l - 6, toY(v) + 4));
+    ctx.textAlign = "center";
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11.5px Inter, -apple-system, sans-serif";
+    ctx.fillText("200 Simulated Trials — Vermilion = Naive p < 0.05 · Blue = Bayesian Shrunk · Dashed = Truth", pad.l + pw / 2, h - 8);
+  }
+
+  ["sl-ms-true", "sl-ms-n", "sl-ms-tau"].forEach(id => document.getElementById(id).addEventListener("input", renderTypeMS));
+  document.getElementById("btn-ms-rerun").addEventListener("click", () => { msSeed += 19; renderTypeMS(); });
+
+  /* ---- 3. OUTBREAK NOWCASTING ---- */
+  function renderNowcast() {
+    const meanD = parseFloat(document.getElementById("sl-now-delay").value);
+    const r = parseFloat(document.getElementById("sl-now-r").value);
+    document.getElementById("val-now-delay").textContent = meanD.toFixed(1) + " days";
+    document.getElementById("val-now-r").textContent = (r >= 0 ? "+" : "") + r.toFixed(2) + (r > 0.01 ? " (Growing)" : (r < -0.01 ? " (Declining)" : " (Flat)"));
+
+    const days = 30;
+    const rng = createRng(202603);
+    const trueN = [], obsN = [], nowMean = [], nowLo = [], nowHi = [], compArr = [];
+    let maxVal = 20;
+
+    // Reporting completeness CDF: Gamma(shape=2, rate=2/meanD) approximated cleanly via Erlang-2 CDF: 1 - (1 + lam*lag)*exp(-lam*lag)
+    const lam = 2.0 / meanD;
+    for (let d = 1; d <= days; d++) {
+      const lag = days - d + 0.5;
+      const comp = Math.max(0.08, 1 - (1 + lam * lag) * Math.exp(-lam * lag));
+      compArr.push(comp);
+      const expected = 28 * Math.exp(r * (d - 1));
+      const tr = Math.max(2, Math.round(expected + randNormal(rng) * Math.sqrt(expected)));
+      const ob = Math.max(0, Math.round(tr * comp + randNormal(rng) * Math.sqrt(tr * comp * (1 - comp))));
+      // Posterior nowcast with delay uncertainty
+      const est = (ob + 1.5) / comp;
+      const sd = Math.sqrt(est * (1 - comp) / comp + est * 0.04);
+      const lo = Math.max(ob, est - 1.96 * sd);
+      const hi = est + 1.96 * sd;
+      trueN.push(tr); obsN.push(ob); nowMean.push(est); nowLo.push(lo); nowHi.push(hi);
+      if (hi > maxVal) maxVal = hi;
+      if (tr > maxVal) maxVal = tr;
+    }
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-nowcast"), 260);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 46, r: 18, t: 20, b: 36 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const slot = pw / days;
+    const toX = d => pad.l + (d - 0.5) * slot;
+    const toY = v => pad.t + ph - (v / (maxVal * 1.05)) * ph;
+
+    // Shade right-truncation zone (last ceil(meanD*1.5) days)
+    const truncStart = Math.max(1, days - Math.ceil(meanD * 1.4));
+    ctx.fillStyle = "rgba(213, 94, 0, 0.07)";
+    ctx.fillRect(toX(truncStart) - slot / 2, pad.t, w - pad.r - (toX(truncStart) - slot / 2), ph);
+
+    // Observed bars (amber)
+    for (let i = 0; i < days; i++) {
+      const bx = pad.l + i * slot + slot * 0.18;
+      const bw = Math.max(2, slot * 0.64);
+      const bh = pad.t + ph - toY(obsN[i]);
+      ctx.fillStyle = "rgba(230, 159, 0, 0.48)";
+      ctx.fillRect(bx, toY(obsN[i]), bw, bh);
+    }
+
+    // 95% Nowcast ribbon
+    ctx.beginPath();
+    for (let i = 0; i < days; i++) {
+      if (i === 0) ctx.moveTo(toX(i + 1), toY(nowHi[i]));
+      else ctx.lineTo(toX(i + 1), toY(nowHi[i]));
+    }
+    for (let i = days - 1; i >= 0; i--) ctx.lineTo(toX(i + 1), toY(nowLo[i]));
+    ctx.closePath();
+    ctx.fillStyle = C.tealFill;
+    ctx.fill();
+
+    // Nowcast mean curve
+    ctx.strokeStyle = C.posterior;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i < days; i++) {
+      if (i === 0) ctx.moveTo(toX(i + 1), toY(nowMean[i]));
+      else ctx.lineTo(toX(i + 1), toY(nowMean[i]));
+    }
+    ctx.stroke();
+
+    // True unobserved onsets (dashed slate)
+    ctx.save();
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    for (let i = 0; i < days; i++) {
+      if (i === 0) ctx.moveTo(toX(i + 1), toY(trueN[i]));
+      else ctx.lineTo(toX(i + 1), toY(trueN[i]));
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = C.label;
+    ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    [1, 5, 10, 15, 20, 25, 30].forEach(d => ctx.fillText("D" + d, toX(d), h - 18));
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 11.5px Inter, -apple-system, sans-serif";
+    ctx.fillText("Symptom Onset Day — Amber Bars = Reported So Far · Blue Ribbon = Bayesian Nowcast", pad.l + pw / 2, h - 4);
+
+    const lastObs = obsN[days - 1];
+    const d23Obs = obsN[22];
+    const pctDrop = d23Obs > 0 ? ((lastObs - d23Obs) / d23Obs) * 100 : 0;
+    document.getElementById("kpi-now-obs").textContent = String(lastObs);
+    document.getElementById("kpi-now-est").textContent = Math.round(nowMean[days - 1]) + " cases";
+    document.getElementById("kpi-now-ci").textContent = "95% CrI: [" + Math.round(nowLo[days - 1]) + ", " + Math.round(nowHi[days - 1]) + "]";
+    document.getElementById("kpi-now-comp").textContent = (compArr[days - 1] * 100).toFixed(0) + "%";
+    document.getElementById("kpi-now-ill").textContent = (pctDrop >= 0 ? "+" : "") + pctDrop.toFixed(0) + "% apparent";
+  }
+
+  ["sl-now-delay", "sl-now-r"].forEach(id => document.getElementById(id).addEventListener("input", renderNowcast));
+
+  function renderAll() {
+    renderDiagnostic();
+    renderTypeMS();
+    renderNowcast();
+  }
+  window.addEventListener("resize", renderAll);
+  renderAll();
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,52 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-1"> 
-<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-2"> 
-<span class="menu-text">Track II: Generative Regression</span></a>
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-3"> 
-<span class="menu-text">Track III: Inside MCMC</span></a>
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-4"> 
-<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../"> 
+    <a class="nav-link" href="../../../index.html"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -1124,6 +1147,21 @@ w_k - w_{k-1} &amp;\sim \mathcal{N}\bigl(0, \tau_w^2\bigr) \quad \text{for } k =
   </details>
 </section>
 <hr>
+<section class="bs-p3-section" aria-label="Bedside translation and stress-test failure mode">
+  <span class="bs-stage-label">Clinical Synthesis · Translation &amp; Failure-Mode Stress Test</span>
+  <div class="bs-p3-grid">
+    <div class="bs-p3-card bs-p3-card--translate">
+      <div class="bs-p3-title">Bedside / Boardroom Translation</div>
+      <p class="bs-p3-body"><em>"After adjusting for the minimal sufficient confounding set identified by our causal DAG and modeling age with a penalized spline, the counterfactual G-computation risk difference is -6.4 percentage points (95% CrI: -10.8 to -2.1)."</em></p>
+      <p class="bs-p3-avoid"><strong>Avoid:</strong> Avoid tossing every available clinical variable into a Bayesian regression 'just to be safe'—adjusting for a collider or post-treatment mediator introduces bias even with N = 10,000.</p>
+    </div>
+    <div class="bs-p3-card bs-p3-card--break">
+      <div class="bs-p3-title">Break This Model (Stress Test)</div>
+      <p class="bs-p3-body">Condition on hospital admission (a collider driven by both exposure and severe symptoms): the posterior cleanly concentrates on a spurious protective effect. Fix: draw the causal DAG first and exclude colliders and mediators from the adjustment set.</p>
+      <a class="bs-p3-link" href="../../modules/18-quantitative-bias-analysis/index.html">Continue in M18: Quantitative Bias Analysis →</a>
+    </div>
+  </div>
+</section>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -1134,9 +1172,9 @@ w_k - w_{k-1} &amp;\sim \mathcal{N}\bigl(0, \tau_w^2\bigr) \quad \text{for } k =
 <li>Cinelli C, Forney A, Pearl J. A Crash Course in Good and Bad Controls. <em>Sociological Methods &amp; Research</em>. 2024;53(3):1071–1104. (Working paper 2022).</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../07-posterior-predictive-checks/">← M07 · Posterior Predictive Checks</a>
-  <a href="../../">Studio Hub</a>
-  <a href="../09-curse-dimensionality-typical-set/">M09 · Curse of Dimensionality &amp; Typical Set →</a>
+  <a href="../07-posterior-predictive-checks/index.html">← M07 · Posterior Predictive Checks</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../09-curse-dimensionality-typical-set/index.html">M09 · Curse of Dimensionality &amp; Typical Set →</a>
 </nav>
 
 <script>
@@ -1625,7 +1663,7 @@ w_k - w_{k-1} &amp;\sim \mathcal{N}\bigl(0, \tau_w^2\bigr) \quad \text{for } k =
     const xs = Array.from({ length: gridN }, (_, i) => 2.8 + (i / (gridN - 1)) * (6.4 - 2.8));
     const basisGrid = xs.map(x => evalBSplineRow(x, fit.knots, 3));
 
-    // Overlay weighted B-spline basis functions (#56B4E9)
+    // Overlay weighted B-spline basis functions
     if (showBasis) {
       for (let k = 0; k < splineK; k++) {
         ctx.beginPath();
@@ -1642,7 +1680,7 @@ w_k - w_{k-1} &amp;\sim \mathcal{N}\bigl(0, \tau_w^2\bigr) \quad \text{for } k =
       ctx.globalAlpha = 1;
     }
 
-    // Naive linear regression baseline (#E69F00 dashed)
+    // Naive linear regression baseline
     if (showLinear) {
       ctx.save();
       ctx.setLineDash([6, 4]);
@@ -1685,7 +1723,7 @@ w_k - w_{k-1} &amp;\sim \mathcal{N}\bigl(0, \tau_w^2\bigr) \quad \text{for } k =
     ctx.fillStyle = C.tealFill;
     ctx.fill();
 
-    // Posterior mean curve (#0072B2)
+    // Posterior mean curve
     ctx.beginPath();
     for (let i = 0; i < gridN; i++) {
       const px = toX(xs[i]), py = toY(preds[i]);

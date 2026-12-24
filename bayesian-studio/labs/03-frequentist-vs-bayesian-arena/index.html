@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lab 3: Frequentist vs.&nbsp;Bayesian Arena · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#study-coverage-arena-confidence-net-vs.-credible-probability" id="toc-study-coverage-arena-confidence-net-vs.-credible-probability" class="nav-link active" data-scroll-target="#study-coverage-arena-confidence-net-vs.-credible-probability">1. 60-Study Coverage Arena: Confidence Net vs.&nbsp;Credible Probability</a></li>
+  <li><a href="#optional-stopping-sequential-peeking-lab" id="toc-optional-stopping-sequential-peeking-lab" class="nav-link" data-scroll-target="#optional-stopping-sequential-peeking-lab">2. Optional Stopping &amp; Sequential Peeking Lab</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Lab 3: Frequentist vs.&nbsp;Bayesian Mental-Model Arena</h1>
+<p class="subtitle lead">Repeated-Sampling Coverage Nets vs.&nbsp;Posterior Probabilities, and Optional Stopping Peeking</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Interactive Lab 03 · Inference Foundations · Zero Backend</div>
+  <h1 class="bs-hero-title">Frequentist vs. Bayesian Mental-Model Arena</h1>
+  <p class="bs-hero-lead">
+    Frequentist and Bayesian statistics answer fundamentally different questions. Watch 60 parallel intervals reveal what "95% confidence" really promises, then run a live sequential clinical trial to see why optional stopping breaks p-values while Bayesian updating remains coherent.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior Belief</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Frequentist CI / p-value</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Bayesian Credible Interval / Posterior</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Missed Truth / False-Positive Peeking</span>
+  </div>
+</header>
+<section id="study-coverage-arena-confidence-net-vs.-credible-probability" class="level2">
+<h2 class="anchored" data-anchor-id="study-coverage-arena-confidence-net-vs.-credible-probability">1. 60-Study Coverage Arena: Confidence Net vs.&nbsp;Credible Probability</h2>
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Ring-Toss Net vs. Map of Plausibility):</strong> A 95% Frequentist Confidence Interval is a long-run guarantee about the <em>procedure</em>: if you repeated the study infinitely many times, 95% of nets would catch the fixed truth. Once you hold one specific study, you still cannot say there is a 95% probability the truth is inside without a prior. A Bayesian posterior directly computes the probability that the treatment beats a clinically meaningful threshold given your data and prior.
+</div>
+
+<section class="bs-widget" aria-label="Frequentist versus Bayesian 60-Study Coverage Simulator">
+  <div class="bs-toolbar">
+    <span style="font-size:0.84rem;color:#374151;">60 replicated trials comparing <strong>95% Frequentist CIs</strong> (left) vs. <strong>95% Bayesian CrIs</strong> (right)</span>
+    <button type="button" class="bs-btn" id="btn-cov-redraw">Draw New 60 Trials</button>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-cov-true">True Benefit (θ<sub>true</sub>)</label>
+        <span class="bs-control-val" id="val-cov-true">+0.25</span>
+      </div>
+      <input type="range" id="sl-cov-true" min="-0.20" max="0.60" step="0.05" value="0.25">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-cov-se">Study Standard Error (SE)</label>
+        <span class="bs-control-val" id="val-cov-se">0.18</span>
+      </div>
+      <input type="range" id="sl-cov-se" min="0.08" max="0.35" step="0.01" value="0.18">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-cov-tau">Prior SD (τ<sub>0</sub> centered at 0)</label>
+        <span class="bs-control-val" id="val-cov-tau">0.30</span>
+      </div>
+      <input type="range" id="sl-cov-tau" min="0.10" max="1.00" step="0.05" value="0.30">
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-cov" class="bs-canvas-main" aria-label="Parallel confidence intervals and credible intervals across 60 trials"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Frequentist Coverage</span>
+      <span class="bs-kpi-value" style="color:#E69F00;" id="kpi-cov-freq">—</span>
+      <span class="bs-kpi-sub">Intervals catching θ<sub>true</sub></span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bayesian Coverage</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-cov-bayes">—</span>
+      <span class="bs-kpi-sub">With skeptical prior N(0, τ<sub>0</sub>²)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Mean Interval Width</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-cov-width">—</span>
+      <span class="bs-kpi-sub">Bayes vs. Freq width ratio</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Avg P(θ &gt; 0.10 | D)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-cov-mcid">—</span>
+      <span class="bs-kpi-sub">Direct clinical benefit prob</span>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+<section id="optional-stopping-sequential-peeking-lab" class="level2">
+<h2 class="anchored" data-anchor-id="optional-stopping-sequential-peeking-lab">2. Optional Stopping &amp; Sequential Peeking Lab</h2>
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Checking the Oven Every Five Minutes):</strong> Under null-hypothesis testing, peeking at the data after every 5 patients and stopping as soon as <em>p &lt; 0.05</em> inflates your false-positive rate above 25%, because the p-value depends on your unseen stopping intention. Under Bayesian updating, the likelihood depends only on the data actually observed; pairing sequential updating with a skeptical prior and a Region of Practical Equivalence (ROPE) keeps decisions calibrated.
+</div>
+
+<section class="bs-widget" aria-label="Sequential Peeking and Optional Stopping Lab">
+  <div class="bs-toolbar">
+    <div class="bs-segmented" role="group" aria-label="Truth regime">
+      <button type="button" class="bs-seg-btn" id="peek-truth-null" aria-pressed="true">Null World (θ = 0.00)</button>
+      <button type="button" class="bs-seg-btn" id="peek-truth-alt" aria-pressed="false">True Benefit (θ = 0.30)</button>
+    </div>
+    <button type="button" class="bs-btn" id="btn-peek-rerun">Simulate New Stream (N = 200)</button>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Running Two-Sided p-value (Peek Every 5 Patients)</span>
+        <span class="bs-panel-tag" id="tag-peek-p">Threshold p = 0.05</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-peek-p" class="bs-canvas-dual" aria-label="Running p-value trajectory showing premature crossing of 0.05"></canvas>
+      </div>
+    </div>
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Running Posterior P(θ &gt; 0.05 ROPE | D)</span>
+        <span class="bs-panel-tag">Skeptical Prior N(0, 0.25²)</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-peek-b" class="bs-canvas-dual" aria-label="Running Bayesian posterior probability of exceeding ROPE"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite" style="margin-top:0.85rem;">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Peeking p &lt; 0.05 Rate (200 sims)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-peek-fpr">—</span>
+      <span class="bs-kpi-sub">Ever crossed p &lt; 0.05 by N = 200</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bayes P(&gt;ROPE) ≥ 95% Rate</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-peek-bpr">—</span>
+      <span class="bs-kpi-sub">Across same 200 peeking streams</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Current Stream Final p</span>
+      <span class="bs-kpi-value" id="kpi-peek-curp">—</span>
+      <span class="bs-kpi-sub">At N = 200 patients</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Current Stream P(&gt;ROPE)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-peek-curb">—</span>
+      <span class="bs-kpi-sub">At N = 200 patients</span>
+    </div>
+  </div>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Berger JO, Wolpert RL. <em>The Likelihood Principle</em>. 2nd ed.&nbsp;Institute of Mathematical Statistics; 1988.</li>
+<li>Kruschke JK. Rejecting or accepting parameter values in Bayesian estimation. <em>Advances in Methods and Practices in Psychological Science</em>. 2018;1(2):270–280.</li>
+<li>Berry DA. Bayesian clinical trials. <em>Nature Reviews Drug Discovery</em>. 2006;5(1):27–36.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Lab navigation">
+  <a href="../02-epidemiologist-workbench/index.html">← Lab 2 · Epidemiologist's Workbench</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../../modules/17-distributions-generative-mechanisms/index.html">Track V · M17 Distributions →</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  function setupCanvas(canvas, heightPx) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = heightPx || Math.max(220, Math.round(rect.height));
+    canvas.style.height = h + "px";
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function randNormal(rng) {
+    const u1 = Math.max(1e-12, rng());
+    const u2 = rng();
+    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  }
+  function normCdf(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989423 * Math.exp(-z * z / 2);
+    let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+
+  /* ---- 1. 60-STUDY COVERAGE ARENA ---- */
+  let covSeed = 202604;
+  function renderCoverage() {
+    const theta = parseFloat(document.getElementById("sl-cov-true").value);
+    const se = parseFloat(document.getElementById("sl-cov-se").value);
+    const tau0 = parseFloat(document.getElementById("sl-cov-tau").value);
+    document.getElementById("val-cov-true").textContent = (theta >= 0 ? "+" : "") + theta.toFixed(2);
+    document.getElementById("val-cov-se").textContent = se.toFixed(2);
+    document.getElementById("val-cov-tau").textContent = tau0.toFixed(2);
+
+    const rng = createRng(covSeed);
+    const nTrials = 60;
+    const precLik = 1 / (se * se);
+    const precPrior = 1 / (tau0 * tau0);
+    const postSd = 1 / Math.sqrt(precLik + precPrior);
+    const shrink = precLik / (precLik + precPrior);
+
+    let freqHits = 0, bayesHits = 0, sumMcid = 0;
+    const rows = [];
+    for (let i = 0; i < nTrials; i++) {
+      const y = theta + randNormal(rng) * se;
+      const fLo = y - 1.96 * se, fHi = y + 1.96 * se;
+      const bMean = y * shrink;
+      const bLo = bMean - 1.96 * postSd, bHi = bMean + 1.96 * postSd;
+      const fHit = fLo <= theta && theta <= fHi;
+      const bHit = bLo <= theta && theta <= bHi;
+      if (fHit) freqHits++;
+      if (bHit) bayesHits++;
+      sumMcid += 1 - normCdf((0.10 - bMean) / postSd);
+      rows.push({ fLo, fHi, fHit, bLo, bHi, bHit });
+    }
+
+    document.getElementById("kpi-cov-freq").textContent = freqHits + " / " + nTrials + " (" + Math.round(100 * freqHits / nTrials) + "%)";
+    document.getElementById("kpi-cov-bayes").textContent = bayesHits + " / " + nTrials + " (" + Math.round(100 * bayesHits / nTrials) + "%)";
+    document.getElementById("kpi-cov-width").textContent = (postSd / se * 100).toFixed(0) + "%";
+    document.getElementById("kpi-cov-mcid").textContent = (sumMcid / nTrials * 100).toFixed(1) + "%";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-cov"), 290);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 18, r: 18, t: 26, b: 28 };
+    const halfW = (w - pad.l - pad.r - 24) / 2;
+    const xMin = -0.85, xMax = 1.15;
+    const drawHalf = (offsetX, title, getLo, getHi, getHit, hitColor) => {
+      const toX = v => offsetX + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * halfW;
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11.5px Inter, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title, offsetX + halfW / 2, 16);
+
+      ctx.strokeStyle = C.teal;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(theta), pad.t);
+      ctx.lineTo(toX(theta), h - pad.b);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const rowH = (h - pad.t - pad.b) / nTrials;
+      rows.forEach((r, idx) => {
+        const y = pad.t + (idx + 0.5) * rowH;
+        ctx.strokeStyle = getHit(r) ? hitColor : C.alert;
+        ctx.lineWidth = getHit(r) ? 1.5 : 2.2;
+        ctx.beginPath();
+        ctx.moveTo(toX(getLo(r)), y);
+        ctx.lineTo(toX(getHi(r)), y);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      [-0.5, 0, 0.5, 1.0].forEach(v => ctx.fillText(v.toFixed(1), toX(v), h - 10));
+    };
+
+    drawHalf(pad.l, "95% Frequentist CIs (Amber = Hit, Vermilion = Miss)", r => r.fLo, r => r.fHi, r => r.fHit, C.likelihood);
+    drawHalf(pad.l + halfW + 24, "95% Bayesian CrIs (Blue = Hit, Vermilion = Miss)", r => r.bLo, r => r.bHi, r => r.bHit, C.posterior);
+  }
+
+  ["sl-cov-true", "sl-cov-se", "sl-cov-tau"].forEach(id => document.getElementById(id).addEventListener("input", renderCoverage));
+  document.getElementById("btn-cov-redraw").addEventListener("click", () => { covSeed += 23; renderCoverage(); });
+
+  /* ---- 2. OPTIONAL STOPPING & PEEKING LAB ---- */
+  let peekTruth = 0.0;
+  let peekSeed = 202605;
+
+  function renderPeeking() {
+    const rng = createRng(peekSeed);
+    const tau0 = 0.25;
+    const rope = 0.05;
+    const Nmax = 200;
+    const step = 5;
+
+    let freqCrossCount = 0;
+    let bayesCrossCount = 0;
+    let firstNs = [], firstPs = [], firstBs = [];
+
+    for (let s = 0; s < 200; s++) {
+      let sum = 0;
+      let fCross = false, bCross = false;
+      for (let n = 1; n <= Nmax; n++) {
+        sum += peekTruth + randNormal(rng);
+        if (n % step === 0 && n >= 10) {
+          const mean = sum / n;
+          const se = 1 / Math.sqrt(n);
+          const z = Math.abs(mean / se);
+          const pval = 2 * (1 - normCdf(z));
+          const precLik = n;
+          const precPr = 1 / (tau0 * tau0);
+          const postMean = (precLik * mean) / (precLik + precPr);
+          const postSd = 1 / Math.sqrt(precLik + precPr);
+          const pRope = 1 - normCdf((rope - postMean) / postSd);
+
+          if (pval < 0.05) fCross = true;
+          if (pRope >= 0.95) bCross = true;
+          if (s === 0) {
+            firstNs.push(n);
+            firstPs.push(pval);
+            firstBs.push(pRope);
+          }
+        }
+      }
+      if (fCross) freqCrossCount++;
+      if (bCross) bayesCrossCount++;
+    }
+
+    document.getElementById("kpi-peek-fpr").textContent = (freqCrossCount / 2).toFixed(1) + "%";
+    document.getElementById("kpi-peek-bpr").textContent = (bayesCrossCount / 2).toFixed(1) + "%";
+    document.getElementById("kpi-peek-curp").textContent = firstPs[firstPs.length - 1].toFixed(3);
+    document.getElementById("kpi-peek-curb").textContent = (firstBs[firstBs.length - 1] * 100).toFixed(1) + "%";
+
+    // Plot p-value stream
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-peek-p"), 215);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 38, r: 14, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = n => pad.l + ((n - 10) / (Nmax - 10)) * pw;
+      const toY = v => pad.t + ph - v * ph;
+
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, toY(0.05)); ctx.lineTo(w - pad.r, toY(0.05));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = C.likelihood;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      firstNs.forEach((n, i) => {
+        if (i === 0) ctx.moveTo(toX(n), toY(firstPs[i]));
+        else ctx.lineTo(toX(n), toY(firstPs[i]));
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      [0, 0.05, 0.5, 1.0].forEach(v => ctx.fillText(v.toFixed(2), pad.l - 5, toY(v) + 3));
+      ctx.textAlign = "center";
+      [10, 50, 100, 150, 200].forEach(n => ctx.fillText("N=" + n, toX(n), h - 10));
+    }
+
+    // Plot Bayes stream
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-peek-b"), 215);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 38, r: 14, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = n => pad.l + ((n - 10) / (Nmax - 10)) * pw;
+      const toY = v => pad.t + ph - v * ph;
+
+      ctx.strokeStyle = C.teal;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, toY(0.95)); ctx.lineTo(w - pad.r, toY(0.95));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      firstNs.forEach((n, i) => {
+        if (i === 0) ctx.moveTo(toX(n), toY(firstBs[i]));
+        else ctx.lineTo(toX(n), toY(firstBs[i]));
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      [0, 0.5, 0.95, 1.0].forEach(v => ctx.fillText(Math.round(v * 100) + "%", pad.l - 5, toY(v) + 3));
+      ctx.textAlign = "center";
+      [10, 50, 100, 150, 200].forEach(n => ctx.fillText("N=" + n, toX(n), h - 10));
+    }
+  }
+
+  document.getElementById("peek-truth-null").addEventListener("click", function () {
+    peekTruth = 0.0;
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("peek-truth-alt").setAttribute("aria-pressed", "false");
+    renderPeeking();
+  });
+  document.getElementById("peek-truth-alt").addEventListener("click", function () {
+    peekTruth = 0.30;
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("peek-truth-null").setAttribute("aria-pressed", "false");
+    renderPeeking();
+  });
+  document.getElementById("btn-peek-rerun").addEventListener("click", () => { peekSeed += 29; renderPeeking(); });
+
+  function renderAll() {
+    renderCoverage();
+    renderPeeking();
+  }
+  window.addEventListener("resize", renderAll);
+  renderAll();
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

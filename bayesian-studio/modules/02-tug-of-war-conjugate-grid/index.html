@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,52 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-1"> 
-<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-2"> 
-<span class="menu-text">Track II: Generative Regression</span></a>
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-3"> 
-<span class="menu-text">Track III: Inside MCMC</span></a>
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-4"> 
-<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../"> 
+    <a class="nav-link" href="../../../index.html"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -1089,6 +1112,21 @@ p(\mu \mid y_{1:n}) &amp;\propto \exp\!\left(-\frac{\tau_0}{2}(\mu - \mu_0)^2\ri
   </p>
 </details>
 <hr>
+<section class="bs-p3-section" aria-label="Bedside translation and stress-test failure mode">
+  <span class="bs-stage-label">Clinical Synthesis · Translation &amp; Failure-Mode Stress Test</span>
+  <div class="bs-p3-grid">
+    <div class="bs-p3-card bs-p3-card--translate">
+      <div class="bs-p3-title">Bedside / Boardroom Translation</div>
+      <p class="bs-p3-body"><em>"Combining our prior belief (equivalent to 10 prior patients) with 40 newly observed ward patients yields a precision-weighted posterior mortality rate of 28% (95% CrI: 17%–41%)."</em></p>
+      <p class="bs-p3-avoid"><strong>Avoid:</strong> Avoid calling a Beta(1, 1) prior 'completely objective' when transforming to log-odds or odds—uniformity is never invariant across nonlinear parameter scales.</p>
+    </div>
+    <div class="bs-p3-card bs-p3-card--break">
+      <div class="bs-p3-title">Break This Model (Stress Test)</div>
+      <p class="bs-p3-body">Set prior strength to 200 pseudo-patients centered at 10% while observing 15/20 events: the stubborn prior drags the posterior far from the data. Fix: audit prior effective sample size before fitting and use heavy-tailed priors when conflict is plausible.</p>
+      <a class="bs-p3-link" href="../../labs/01-distribution-interplay-atlas/index.html">Explore in Lab 1: Pseudo-Patient ESS Translator →</a>
+    </div>
+  </div>
+</section>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -1099,9 +1137,9 @@ p(\mu \mid y_{1:n}) &amp;\propto \exp\!\left(-\frac{\tau_0}{2}(\mu - \mu_0)^2\ri
 <li>Jeffreys H. An invariant form for the prior probability in estimation problems. <em>Proceedings of the Royal Society of London, Series A</em>. 1946;186(1007):453–461.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../01-garden-of-forking-data/">← M01 · Garden of Forking Data</a>
-  <a href="../../">Studio Hub</a>
-  <a href="../03-reading-the-posterior/">M03 · Reading the Posterior →</a>
+  <a href="../01-garden-of-forking-data/index.html">← M01 · Garden of Forking Data</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../03-reading-the-posterior/index.html">M03 · Reading the Posterior →</a>
 </nav>
 <script>
 (function () {

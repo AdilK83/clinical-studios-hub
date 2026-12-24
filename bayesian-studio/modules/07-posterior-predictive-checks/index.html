@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,52 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-1"> 
-<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-2"> 
-<span class="menu-text">Track II: Generative Regression</span></a>
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-3"> 
-<span class="menu-text">Track III: Inside MCMC</span></a>
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-4"> 
-<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../"> 
+    <a class="nav-link" href="../../../index.html"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -909,6 +932,21 @@ Warning
   </details>
 </section>
 <hr>
+<section class="bs-p3-section" aria-label="Bedside translation and stress-test failure mode">
+  <span class="bs-stage-label">Clinical Synthesis · Translation &amp; Failure-Mode Stress Test</span>
+  <div class="bs-p3-grid">
+    <div class="bs-p3-card bs-p3-card--translate">
+      <div class="bs-p3-title">Bedside / Boardroom Translation</div>
+      <p class="bs-p3-body"><em>"Replicated cohorts from our Negative Binomial model match both the observed zero-event days and the 95th-percentile ward surge, whereas the Poisson model systematically under-predicts outbreak tails."</em></p>
+      <p class="bs-p3-avoid"><strong>Avoid:</strong> Avoid treating a Bayesian p-value near 0.50 on the sample mean as proof of good fit—the mean is almost always matched by construction even when variance and skewness fail.</p>
+    </div>
+    <div class="bs-p3-card bs-p3-card--break">
+      <div class="bs-p3-title">Break This Model (Stress Test)</div>
+      <p class="bs-p3-body">Fit a Gaussian linear model to right-skewed hospital length-of-stay data: posterior predictive draws generate negative hospital stays and miss long-stay outliers. Fix: check skewness, zeros, and tail quantiles, then switch to Log-Normal, Gamma, or Student-t.</p>
+      <a class="bs-p3-link" href="../../modules/17-distributions-generative-mechanisms/index.html">Continue in M17: Overdispersion &amp; Heavy Tails →</a>
+    </div>
+  </div>
+</section>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -919,9 +957,9 @@ Warning
 <li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020. Chapters 3 and 12.</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../06-bayesian-linear-logistic/">← M06 · Bayesian Linear &amp; Logistic Regression</a>
-  <a href="../../">Studio Hub</a>
-  <a href="../08-interactions-nonlinearity-dags/">M08 · Interactions, Nonlinearity &amp; DAGs →</a>
+  <a href="../06-bayesian-linear-logistic/index.html">← M06 · Bayesian Linear &amp; Logistic Regression</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../08-interactions-nonlinearity-dags/index.html">M08 · Interactions, Nonlinearity &amp; DAGs →</a>
 </nav>
 
 <script>

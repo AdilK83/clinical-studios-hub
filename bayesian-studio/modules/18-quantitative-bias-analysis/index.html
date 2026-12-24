@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 18: Quantitative Bias Analysis · Bayesian Studio – Bayesian Thinking &amp; Modeling Studio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ce2ce4e0909f0e1dc381d974895757d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../shared/css/bayes-studio.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Studio Hub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">← Clinical Studios Hub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-1-interactive-misclassification-bias-adjustment-simulator" id="toc-stage-1-interactive-misclassification-bias-adjustment-simulator" class="nav-link active" data-scroll-target="#stage-1-interactive-misclassification-bias-adjustment-simulator">Stage 1 — Interactive Misclassification Bias-Adjustment Simulator</a></li>
+  <li><a href="#stage-2-unmeasured-confounding-sensitivity-surface" id="toc-stage-2-unmeasured-confounding-sensitivity-surface" class="nav-link" data-scroll-target="#stage-2-unmeasured-confounding-sensitivity-surface">Stage 2 — Unmeasured Confounding Sensitivity Surface</a></li>
+  <li><a href="#stage-3-intuition-first-algebra" id="toc-stage-3-intuition-first-algebra" class="nav-link" data-scroll-target="#stage-3-intuition-first-algebra">Stage 3 — Intuition-First Algebra</a></li>
+  <li><a href="#stage-4-reproducible-code-r-python" id="toc-stage-4-reproducible-code-r-python" class="nav-link" data-scroll-target="#stage-4-reproducible-code-r-python">Stage 4 — Reproducible Code (R &amp; Python)</a></li>
+  <li><a href="#stage-5-qba-audit-checklist" id="toc-stage-5-qba-audit-checklist" class="nav-link" data-scroll-target="#stage-5-qba-audit-checklist">Stage 5 — QBA Audit Checklist</a></li>
+  <li><a href="#stage-6-clinical-peer-review-mini-case-bedside-translation" id="toc-stage-6-clinical-peer-review-mini-case-bedside-translation" class="nav-link" data-scroll-target="#stage-6-clinical-peer-review-mini-case-bedside-translation">Stage 6 — Clinical Peer-Review Mini-Case &amp; Bedside Translation</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Module 18: Quantitative Bias Analysis (QBA)</h1>
+<p class="subtitle lead">Bayesian Priors on Misclassification, Selection &amp; Unmeasured Confounding</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track V · Module 18 · Applied Epidemiology</div>
+  <h1 class="bs-hero-title">Quantitative Bias Analysis (QBA) &amp; Unmeasured Confounding</h1>
+  <p class="bs-hero-lead">
+    Standard confidence intervals measure only random sampling error—implicitly placing a point-mass prior at zero systematic bias. Bayesian Quantitative Bias Analysis replaces that unrealistic assumption with explicit probability distributions over exposure misclassification and unmeasured confounding.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Bias Parameter Prior</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Naive Observed OR</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Bias-Adjusted Posterior OR</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Systematic Error Alert</span>
+  </div>
+</header>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Clinical Anchor Dataset (<code>bayes_m18_qba.csv</code>, Seed 2026):</strong> An observational case-control study of <code>1,200</code> patients (<code>180</code> cases, <code>1,020</code> controls; observed cells <code>a = 74, b = 290, c = 106, d = 730</code>, naive <span class="math inline">\text{OR} = 1.76</span>) where exposure status comes from an imperfect EHR billing code. <a href="../../shared/data/bayes_m18_qba.csv"><code>shared/data/bayes_m18_qba.csv</code></a> stores <code>400</code> deterministic Monte Carlo QBA posterior draws propagating Beta priors on exposure sensitivity (<span class="math inline">\approx 80\%</span>) and specificity (<span class="math inline">\approx 90\%</span>) alongside random sampling error.</p>
+</div>
+</div>
+</div>
+<hr>
+<section id="stage-1-interactive-misclassification-bias-adjustment-simulator" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-interactive-misclassification-bias-adjustment-simulator">Stage 1 — Interactive Misclassification Bias-Adjustment Simulator</h2>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Unmasking Nondifferential Attenuation</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Static on the Radio):</strong> When an EHR billing code misclassifies truly exposed patients as unexposed (and vice versa) equally among cases and controls, it mixes the two groups together and pulls the observed Odds Ratio toward 1.0. Putting Beta priors on the code's sensitivity and specificity lets Bayes invert the mixing matrix and recover both the corrected effect and its honest, wider total uncertainty.
+</div>
+
+<section class="bs-widget" aria-label="Bayesian QBA Misclassification Simulator">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-se">Prior Mean Exposure Sensitivity (Se)</label>
+        <span class="bs-control-val" id="m18-se-val">80%</span>
+      </div>
+      <input type="range" id="m18-se" min="60" max="99" step="1" value="80">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-sp">Prior Mean Exposure Specificity (Sp)</label>
+        <span class="bs-control-val" id="m18-sp-val">90%</span>
+      </div>
+      <input type="range" id="m18-sp" min="72" max="99" step="1" value="90">
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-m18-qba" class="bs-canvas-main" aria-label="Naive Odds Ratio versus Bayesian Bias-Adjusted Odds Ratio distribution"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Naive Observed OR</span>
+      <span class="bs-kpi-value" style="color:#E69F00;">1.76</span>
+      <span class="bs-kpi-sub">95% CI: [1.27, 2.44]</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">QBA Median OR</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m18-kpi-med">—</span>
+      <span class="bs-kpi-sub">Corrected for EHR noise</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Total 95% CrI</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="m18-kpi-cri">—</span>
+      <span class="bs-kpi-sub">Systematic + random error</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Interval Expansion</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="m18-kpi-exp">—</span>
+      <span class="bs-kpi-sub">Width vs. naive CI</span>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+<section id="stage-2-unmeasured-confounding-sensitivity-surface" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-unmeasured-confounding-sensitivity-surface">Stage 2 — Unmeasured Confounding Sensitivity Surface</h2>
+<span class="bs-stage-label">Stage 2 · Confounding Bias · How Strong Must an Unmeasured Confounder Be?</span>
+<p>Even when measurement is exact, an unmeasured confounder <span class="math inline">U</span> linked to both exposure (<span class="math inline">\text{RR}_{EU}</span>) and disease (<span class="math inline">\text{RR}_{UD}</span>) shifts the observed association by the Ding–VanderWeele bounding factor. Drag the two sliders below to see how an unmeasured confounder erodes an observed <span class="math inline">\text{RR} = 2.0</span>.</p>
+<section class="bs-widget" aria-label="Unmeasured Confounding Sensitivity Toy">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-rreu">Confounder–Exposure Strength (RR<sub>EU</sub>)</label>
+        <span class="bs-control-val" id="m18-rreu-val">2.0</span>
+      </div>
+      <input type="range" id="m18-rreu" min="1.0" max="5.0" step="0.1" value="2.0">
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-rrud">Confounder–Disease Strength (RR<sub>UD</sub>)</label>
+        <span class="bs-control-val" id="m18-rrud-val">2.0</span>
+      </div>
+      <input type="range" id="m18-rrud" min="1.0" max="5.0" step="0.1" value="2.0">
+    </div>
+  </div>
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bias Factor B</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="m18-bf">—</span>
+      <span class="bs-kpi-sub">Max multiplicative distortion</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Confounder-Adjusted RR</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m18-rr-adj">—</span>
+      <span class="bs-kpi-sub">From observed RR = 2.00</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">E-Value for RR = 2.00</span>
+      <span class="bs-kpi-value bs-kpi-value--teal">3.41</span>
+      <span class="bs-kpi-sub">Min equal RR<sub>EU</sub>, RR<sub>UD</sub> to nullify</span>
+    </div>
+  </div>
+</section>
+<hr>
+</section>
+<section id="stage-3-intuition-first-algebra" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra">Stage 3 — Intuition-First Algebra</h2>
+<span class="bs-stage-label">Stage 3 · Exact Bias-Inversion Equations</span>
+<p><em>One-sentence intuition:</em> Each observed exposure prevalence <span class="math inline">p_j^*</span> (for cases <span class="math inline">j=1</span> and controls <span class="math inline">j=0</span>) is a linear mixture of true exposure <span class="math inline">p_j</span> detected with sensitivity <span class="math inline">\text{Se}</span> and unexposed patients misclassified at rate <span class="math inline">1 - \text{Sp}</span>, which inverts cleanly via the Rogan–Gladen identity.</p>
+<p><span class="math display">
+\begin{aligned}
+p_j^* &amp;= p_j \cdot \text{Se} + (1 - p_j)(1 - \text{Sp}) \\[6pt]
+p_j &amp;= \frac{p_j^* + \text{Sp} - 1}{\text{Se} + \text{Sp} - 1}, \qquad \text{OR}_{\text{adj}} = \frac{p_1 / (1 - p_1)}{p_0 / (1 - p_0)} \\[6pt]
+B &amp;= \frac{\text{RR}_{EU} \cdot \text{RR}_{UD}}{\text{RR}_{EU} + \text{RR}_{UD} - 1}, \qquad \text{RR}_{\text{causal}} \ge \frac{\text{RR}_{\text{obs}}}{B}
+\end{aligned}
+</span></p>
+<hr>
+</section>
+<section id="stage-4-reproducible-code-r-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-reproducible-code-r-python">Stage 4 — Reproducible Code (R &amp; Python)</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"../../shared/data/bayes_m18_qba.csv"</span>, <span class="st">"shared/data/bayes_m18_qba.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(paths[<span class="fu">file.exists</span>(paths)][<span class="dv">1</span>])</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Naive Observed OR      : %.2f</span><span class="sc">\n</span><span class="st">"</span>, df<span class="sc">$</span>naive_or[<span class="dv">1</span>]))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"QBA Systematic Median  : %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            <span class="fu">median</span>(df<span class="sc">$</span>qba_or_sys), <span class="fu">quantile</span>(df<span class="sc">$</span>qba_or_sys, <span class="fl">0.025</span>), <span class="fu">quantile</span>(df<span class="sc">$</span>qba_or_sys, <span class="fl">0.975</span>)))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"QBA Total Median       : %.2f (95%% CrI: [%.2f, %.2f])</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="fu">median</span>(df<span class="sc">$</span>qba_or_total), <span class="fu">quantile</span>(df<span class="sc">$</span>qba_or_total, <span class="fl">0.025</span>), <span class="fu">quantile</span>(df<span class="sc">$</span>qba_or_total, <span class="fl">0.975</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> [<span class="st">"../../shared/data/bayes_m18_qba.csv"</span>, <span class="st">"shared/data/bayes_m18_qba.csv"</span>]:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Path(p).exists():</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        df <span class="op">=</span> pd.read_csv(p)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Naive Observed OR      : </span><span class="sc">{</span>df[<span class="st">'naive_or'</span>]<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col, name <span class="kw">in</span> [(<span class="st">"qba_or_sys"</span>, <span class="st">"QBA Systematic"</span>), (<span class="st">"qba_or_total"</span>, <span class="st">"QBA Total"</span>)]:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> np.quantile(df[col], [<span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span>])</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;22}</span><span class="ss"> : </span><span class="sc">{</span>q[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss"> (95% CrI: [</span><span class="sc">{</span>q[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>q[<span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss">])"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="stage-5-qba-audit-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-qba-audit-checklist">Stage 5 — QBA Audit Checklist</h2>
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
+<div class="bs-checklist">
+  <label class="bs-check-item"><input type="checkbox"><div><strong>1. Replace "Limitations Paragraphs" with Bias Priors:</strong> Quantify the plausible range of exposure/outcome misclassification using validation sub-studies or expert Beta priors.</div></label>
+  <label class="bs-check-item"><input type="checkbox"><div><strong>2. Propagate Both Systematic and Random Error:</strong> Report total uncertainty intervals, not just point-adjusted estimates.</div></label>
+  <label class="bs-check-item"><input type="checkbox"><div><strong>3. Guard Against Impossible Inversion Cells:</strong> When $p_j^* &lt; 1 - \text{Sp}$, enforce constraints or fit a full generative Bayesian latent-exposure model (as in Module 15).</div></label>
+</div>
+<hr>
+</section>
+<section id="stage-6-clinical-peer-review-mini-case-bedside-translation" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case-bedside-translation">Stage 6 — Clinical Peer-Review Mini-Case &amp; Bedside Translation</h2>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+<section class="bs-case-box">
+  <h3 style="margin-top:0;" class="anchored">Observational EHR Cohort Claim</h3>
+  <blockquote class="bs-case-excerpt blockquote">
+    "Because our database contains 400,000 patients, our narrow 95% confidence interval (OR 1.76, 95% CI 1.72–1.80) establishes the true effect with extreme precision, and any billing-code misclassification only biases results conservatively toward the null."
+  </blockquote>
+  <p><strong>Bedside / Boardroom Translation:</strong> <em>"Large sample size shrinks random error to near zero, leaving systematic misclassification as the dominant source of uncertainty; under realistic EHR code accuracy, the true Odds Ratio plausibly spans 1.9 to 4.1."</em></p>
+  <details class="bs-rebuttal">
+    <summary>Reveal Technical Critique ▾</summary>
+    <div class="bs-rebuttal-body">
+      <p>Increasing $N$ to 400,000 never shrinks systematic bias—it only makes the biased estimate appear deceptively certain. Moreover, "toward the null" holds only on average under strictly nondifferential misclassification; slight differential coding between cases and controls can easily create spurious associations.</p>
+    </div>
+  </details>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Lash TL, Fox MP, Fink AK. <em>Applying Quantitative Bias Analysis to Epidemiologic Data</em>. 2nd ed.&nbsp;Springer; 2021.</li>
+<li>Gustafson P. <em>Measurement Error and Misclassification in Statistics and Epidemiology</em>. Chapman &amp; Hall/CRC; 2003.</li>
+<li>VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. <em>Annals of Internal Medicine</em>. 2017;167(4):268–274.</li>
+</ol>
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../17-distributions-generative-mechanisms/index.html">← M17 · Distributions</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../19-bayesian-survival-competing-risks/index.html">M19 · Bayesian Survival →</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+  const C = { prior: "#56B4E9", likelihood: "#E69F00", posterior: "#0072B2", tealFill: "rgba(0, 158, 115, 0.22)", alert: "#D55E00", grid: "#E5E7EB", label: "#6B7280", ink: "#111827" };
+  function setupCanvas(canvas, hPx) {
+    const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width)), h = hPx || 235;
+    canvas.style.height = h + "px";
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function randNormal(rng) { return Math.sqrt(-2 * Math.log(Math.max(1e-12, rng()))) * Math.cos(2 * Math.PI * rng()); }
+
+  function renderQBA() {
+    const seMean = parseFloat(document.getElementById("m18-se").value) / 100;
+    const spMean = parseFloat(document.getElementById("m18-sp").value) / 100;
+    document.getElementById("m18-se-val").textContent = Math.round(seMean * 100) + "%";
+    document.getElementById("m18-sp-val").textContent = Math.round(spMean * 100) + "%";
+
+    const p1Obs = 74 / 180, p0Obs = 290 / 1020;
+    const rng = createRng(202618);
+    const draws = [];
+    for (let i = 0; i < 800; i++) {
+      const se = Math.min(0.995, Math.max(0.52, seMean + randNormal(rng) * 0.04));
+      const sp = Math.min(0.995, Math.max(0.70, spMean + randNormal(rng) * 0.03));
+      const den = Math.max(0.10, se + sp - 1);
+      const p1 = Math.min(0.96, Math.max(0.02, (p1Obs + sp - 1) / den));
+      const p0 = Math.min(0.96, Math.max(0.02, (p0Obs + sp - 1) / den));
+      const orSys = (p1 / (1 - p1)) / (p0 / (1 - p0));
+      const orTot = Math.exp(Math.log(orSys) + randNormal(rng) * 0.16);
+      if (orTot < 12) draws.push(orTot);
+    }
+    draws.sort((a, b) => a - b);
+    const q = f => draws[Math.min(draws.length - 1, Math.floor(f * draws.length))];
+    const lo = q(0.025), med = q(0.5), hi = q(0.975);
+    document.getElementById("m18-kpi-med").textContent = med.toFixed(2);
+    document.getElementById("m18-kpi-cri").textContent = "[" + lo.toFixed(2) + ", " + hi.toFixed(2) + "]";
+    document.getElementById("m18-kpi-exp").textContent = ((hi - lo) / (2.44 - 1.27)).toFixed(2) + "x";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-m18-qba"), 235);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 38, r: 18, t: 20, b: 36 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const xMin = 0.5, xMax = 6.5, bins = 36, bw = (xMax - xMin) / bins;
+    const counts = new Array(bins).fill(0);
+    draws.forEach(v => { if (v >= xMin && v < xMax) counts[Math.floor((v - xMin) / bw)]++; });
+    const maxC = Math.max(1, ...counts);
+    const toX = v => pad.l + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * pw;
+
+    for (let i = 0; i < bins; i++) {
+      const bh = (counts[i] / maxC) * ph * 0.88;
+      ctx.fillStyle = C.tealFill; ctx.strokeStyle = C.posterior; ctx.lineWidth = 1.2;
+      const bx = pad.l + (i / bins) * pw;
+      ctx.fillRect(bx, pad.t + ph - bh, pw / bins - 1, bh);
+      ctx.strokeRect(bx, pad.t + ph - bh, pw / bins - 1, bh);
+    }
+    // Naive OR marker (amber)
+    ctx.strokeStyle = C.likelihood; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(toX(1.76), pad.t); ctx.lineTo(toX(1.76), pad.t + ph); ctx.stroke();
+    // Null OR = 1.0 dashed
+    ctx.save(); ctx.strokeStyle = C.label; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(toX(1.0), pad.t); ctx.lineTo(toX(1.0), pad.t + ph); ctx.stroke(); ctx.restore();
+
+    ctx.fillStyle = C.label; ctx.font = "10.5px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+    [1, 2, 3, 4, 5, 6].forEach(v => ctx.fillText(v.toFixed(1), toX(v), h - 18));
+    ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.fillText("Odds Ratio — Amber Line = Naive OR (1.76) · Blue Histogram = Bias-Adjusted Posterior", pad.l + pw / 2, h - 3);
+  }
+
+  function renderConf() {
+    const r1 = parseFloat(document.getElementById("m18-rreu").value);
+    const r2 = parseFloat(document.getElementById("m18-rrud").value);
+    document.getElementById("m18-rreu-val").textContent = r1.toFixed(1);
+    document.getElementById("m18-rrud-val").textContent = r2.toFixed(1);
+    const bf = (r1 * r2) / (r1 + r2 - 1);
+    document.getElementById("m18-bf").textContent = bf.toFixed(2);
+    document.getElementById("m18-rr-adj").textContent = (2.0 / bf).toFixed(2);
+  }
+
+  ["m18-se", "m18-sp"].forEach(id => document.getElementById(id).addEventListener("input", renderQBA));
+  ["m18-rreu", "m18-rrud"].forEach(id => document.getElementById(id).addEventListener("input", renderConf));
+  window.addEventListener("resize", renderQBA);
+  renderQBA(); renderConf();
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

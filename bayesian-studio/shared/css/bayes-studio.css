@@ -2009,3 +2009,65 @@ details.bs-rebuttal[open] > summary {
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
+
+/* Phase 3: Bedside/Boardroom Translation & Break-This-Model Callouts */
+.bs-p3-section {
+  margin: 1.8rem 0 1.4rem;
+}
+
+.bs-p3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 0.65rem;
+}
+
+.bs-p3-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bs-p3-card--translate {
+  border-left: 3.5px solid var(--accent-teal);
+}
+
+.bs-p3-card--break {
+  border-left: 3.5px solid var(--alert);
+}
+
+.bs-p3-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.bs-p3-body {
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.bs-p3-avoid {
+  font-size: 0.81rem;
+  line-height: 1.46;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+  margin: 0.15rem 0 0;
+}
+
+.bs-p3-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: 0.2rem;
+}

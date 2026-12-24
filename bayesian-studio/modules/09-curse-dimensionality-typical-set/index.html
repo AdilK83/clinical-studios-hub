@@ -165,7 +165,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../../">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
     </a>
   </div>
@@ -175,29 +175,52 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Studio Hub</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-1"> 
-<span class="menu-text">Track I: Counting &amp; Updating</span></a>
+    <a class="nav-link" href="../../index.html#track-1"> 
+<span class="menu-text">Track I</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-2"> 
-<span class="menu-text">Track II: Generative Regression</span></a>
+    <a class="nav-link" href="../../index.html#track-2"> 
+<span class="menu-text">Track II</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-3"> 
-<span class="menu-text">Track III: Inside MCMC</span></a>
+    <a class="nav-link" href="../../index.html#track-3"> 
+<span class="menu-text">Track III</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../#track-4"> 
-<span class="menu-text">Track IV: Hierarchy &amp; Decisions</span></a>
+    <a class="nav-link" href="../../index.html#track-4"> 
+<span class="menu-text">Track IV</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#track-5"> 
+<span class="menu-text">Track V: Applied Epi</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Labs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
+        <li>
+    <a class="dropdown-item" href="../../labs/01-distribution-interplay-atlas/index.html">
+ <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/02-epidemiologist-workbench/index.html">
+ <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">
+ <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../../"> 
+    <a class="nav-link" href="../../../index.html"> 
 <span class="menu-text">← Clinical Studios Hub</span></a>
   </li>  
 </ul>
@@ -823,6 +846,21 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
   </details>
 </section>
 <hr>
+<section class="bs-p3-section" aria-label="Bedside translation and stress-test failure mode">
+  <span class="bs-stage-label">Clinical Synthesis · Translation &amp; Failure-Mode Stress Test</span>
+  <div class="bs-p3-grid">
+    <div class="bs-p3-card bs-p3-card--translate">
+      <div class="bs-p3-title">Bedside / Boardroom Translation</div>
+      <p class="bs-p3-body"><em>"In a 20-parameter clinical model, posterior probability mass concentrates in a thin typical-set shell away from the mode, so posterior expectations must be computed by sampling rather than optimizing the peak."</em></p>
+      <p class="bs-p3-avoid"><strong>Avoid:</strong> Avoid equating the Maximum A Posteriori (MAP) point estimate with the 'most typical' clinical parameter vector in high-dimensional hierarchical models.</p>
+    </div>
+    <div class="bs-p3-card bs-p3-card--break">
+      <div class="bs-p3-title">Break This Model (Stress Test)</div>
+      <p class="bs-p3-body">Attempt a 100-point grid approximation across D = 10 parameters: 100^10 grid cells exceed planetary memory, while naive probability multiplication underflows to 0.0. Fix: work strictly on the log-density scale with Log-Sum-Exp and switch to MCMC.</p>
+      <a class="bs-p3-link" href="../../labs/01-distribution-interplay-atlas/index.html">Explore in Lab 1: High-Dimensional Simplex &amp; Priors →</a>
+    </div>
+  </div>
+</section>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -832,9 +870,9 @@ p(r)\, dr &amp;= \underbrace{(2\pi)^{-D/2} e^{-r^2 / 2}}_{\text{Pointwise Densit
 <li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013. Chapter 10 (“Introduction to Bayesian Computation”).</li>
 </ol>
 <nav class="bs-module-nav" aria-label="Module navigation">
-  <a href="../08-interactions-nonlinearity-dags/">← M08 · Interactions, Nonlinearity &amp; DAGs</a>
-  <a href="../../">Studio Hub</a>
-  <a href="../10-metropolis-hastings-random-walk/">M10 · Metropolis–Hastings &amp; Random Walk →</a>
+  <a href="../08-interactions-nonlinearity-dags/index.html">← M08 · Interactions, Nonlinearity &amp; DAGs</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../10-metropolis-hastings-random-walk/index.html">M10 · Metropolis–Hastings &amp; Random Walk →</a>
 </nav>
 
 <script>

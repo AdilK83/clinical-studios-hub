@@ -1,0 +1,441 @@
+---
+title: "Lab 3: Frequentist vs. Bayesian Mental-Model Arena"
+subtitle: "Repeated-Sampling Coverage Nets vs. Posterior Probabilities, and Optional Stopping Peeking"
+pagetitle: "Lab 3: Frequentist vs. Bayesian Arena · Bayesian Studio"
+toc: true
+toc-depth: 3
+---
+
+```{=html}
+<header class="bs-hero">
+  <div class="bs-eyebrow">Interactive Lab 03 · Inference Foundations · Zero Backend</div>
+  <h1 class="bs-hero-title">Frequentist vs. Bayesian Mental-Model Arena</h1>
+  <p class="bs-hero-lead">
+    Frequentist and Bayesian statistics answer fundamentally different questions. Watch 60 parallel intervals reveal what "95% confidence" really promises, then run a live sequential clinical trial to see why optional stopping breaks p-values while Bayesian updating remains coherent.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior Belief</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Frequentist CI / p-value</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Bayesian Credible Interval / Posterior</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Missed Truth / False-Positive Peeking</span>
+  </div>
+</header>
+```
+
+## 1. 60-Study Coverage Arena: Confidence Net vs. Credible Probability
+
+```{=html}
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Ring-Toss Net vs. Map of Plausibility):</strong> A 95% Frequentist Confidence Interval is a long-run guarantee about the <em>procedure</em>: if you repeated the study infinitely many times, 95% of nets would catch the fixed truth. Once you hold one specific study, you still cannot say there is a 95% probability the truth is inside without a prior. A Bayesian posterior directly computes the probability that the treatment beats a clinically meaningful threshold given your data and prior.
+</div>
+
+<section class="bs-widget" aria-label="Frequentist versus Bayesian 60-Study Coverage Simulator">
+  <div class="bs-toolbar">
+    <span style="font-size:0.84rem;color:#374151;">60 replicated trials comparing <strong>95% Frequentist CIs</strong> (left) vs. <strong>95% Bayesian CrIs</strong> (right)</span>
+    <button type="button" class="bs-btn" id="btn-cov-redraw">Draw New 60 Trials</button>
+  </div>
+
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-cov-true">True Benefit (&theta;<sub>true</sub>)</label>
+        <span class="bs-control-val" id="val-cov-true">+0.25</span>
+      </div>
+      <input type="range" id="sl-cov-true" min="-0.20" max="0.60" step="0.05" value="0.25" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-cov-se">Study Standard Error (SE)</label>
+        <span class="bs-control-val" id="val-cov-se">0.18</span>
+      </div>
+      <input type="range" id="sl-cov-se" min="0.08" max="0.35" step="0.01" value="0.18" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="sl-cov-tau">Prior SD (&tau;<sub>0</sub> centered at 0)</label>
+        <span class="bs-control-val" id="val-cov-tau">0.30</span>
+      </div>
+      <input type="range" id="sl-cov-tau" min="0.10" max="1.00" step="0.05" value="0.30" />
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-cov" class="bs-canvas-main" aria-label="Parallel confidence intervals and credible intervals across 60 trials"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Frequentist Coverage</span>
+      <span class="bs-kpi-value" style="color:#E69F00;" id="kpi-cov-freq">—</span>
+      <span class="bs-kpi-sub">Intervals catching &theta;<sub>true</sub></span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bayesian Coverage</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-cov-bayes">—</span>
+      <span class="bs-kpi-sub">With skeptical prior N(0, &tau;<sub>0</sub>&sup2;)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Mean Interval Width</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-cov-width">—</span>
+      <span class="bs-kpi-sub">Bayes vs. Freq width ratio</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Avg P(&theta; &gt; 0.10 | D)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-cov-mcid">—</span>
+      <span class="bs-kpi-sub">Direct clinical benefit prob</span>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+## 2. Optional Stopping & Sequential Peeking Lab
+
+```{=html}
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Checking the Oven Every Five Minutes):</strong> Under null-hypothesis testing, peeking at the data after every 5 patients and stopping as soon as <em>p &lt; 0.05</em> inflates your false-positive rate above 25%, because the p-value depends on your unseen stopping intention. Under Bayesian updating, the likelihood depends only on the data actually observed; pairing sequential updating with a skeptical prior and a Region of Practical Equivalence (ROPE) keeps decisions calibrated.
+</div>
+
+<section class="bs-widget" aria-label="Sequential Peeking and Optional Stopping Lab">
+  <div class="bs-toolbar">
+    <div class="bs-segmented" role="group" aria-label="Truth regime">
+      <button type="button" class="bs-seg-btn" id="peek-truth-null" aria-pressed="true">Null World (&theta; = 0.00)</button>
+      <button type="button" class="bs-seg-btn" id="peek-truth-alt" aria-pressed="false">True Benefit (&theta; = 0.30)</button>
+    </div>
+    <button type="button" class="bs-btn" id="btn-peek-rerun">Simulate New Stream (N = 200)</button>
+  </div>
+
+  <div class="bs-dual-grid">
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Running Two-Sided p-value (Peek Every 5 Patients)</span>
+        <span class="bs-panel-tag" id="tag-peek-p">Threshold p = 0.05</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-peek-p" class="bs-canvas-dual" aria-label="Running p-value trajectory showing premature crossing of 0.05"></canvas>
+      </div>
+    </div>
+    <div class="bs-panel-card">
+      <div class="bs-panel-head">
+        <span class="bs-panel-title">Running Posterior P(&theta; &gt; 0.05 ROPE | D)</span>
+        <span class="bs-panel-tag">Skeptical Prior N(0, 0.25&sup2;)</span>
+      </div>
+      <div class="bs-canvas-frame">
+        <canvas id="canvas-peek-b" class="bs-canvas-dual" aria-label="Running Bayesian posterior probability of exceeding ROPE"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite" style="margin-top:0.85rem;">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Peeking p &lt; 0.05 Rate (200 sims)</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="kpi-peek-fpr">—</span>
+      <span class="bs-kpi-sub">Ever crossed p &lt; 0.05 by N = 200</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bayes P(&gt;ROPE) &ge; 95% Rate</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="kpi-peek-bpr">—</span>
+      <span class="bs-kpi-sub">Across same 200 peeking streams</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Current Stream Final p</span>
+      <span class="bs-kpi-value" id="kpi-peek-curp">—</span>
+      <span class="bs-kpi-sub">At N = 200 patients</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Current Stream P(&gt;ROPE)</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="kpi-peek-curb">—</span>
+      <span class="bs-kpi-sub">At N = 200 patients</span>
+    </div>
+  </div>
+</section>
+```
+
+## References
+
+1. Berger JO, Wolpert RL. *The Likelihood Principle*. 2nd ed. Institute of Mathematical Statistics; 1988.
+2. Kruschke JK. Rejecting or accepting parameter values in Bayesian estimation. *Advances in Methods and Practices in Psychological Science*. 2018;1(2):270–280.
+3. Berry DA. Bayesian clinical trials. *Nature Reviews Drug Discovery*. 2006;5(1):27–36.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Lab navigation">
+  <a href="../02-epidemiologist-workbench/index.html">&larr; Lab 2 · Epidemiologist's Workbench</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../../modules/17-distributions-generative-mechanisms/index.html">Track V · M17 Distributions &rarr;</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827"
+  };
+
+  function setupCanvas(canvas, heightPx) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = heightPx || Math.max(220, Math.round(rect.height));
+    canvas.style.height = h + "px";
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function randNormal(rng) {
+    const u1 = Math.max(1e-12, rng());
+    const u2 = rng();
+    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  }
+  function normCdf(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989423 * Math.exp(-z * z / 2);
+    let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+
+  /* ---- 1. 60-STUDY COVERAGE ARENA ---- */
+  let covSeed = 202604;
+  function renderCoverage() {
+    const theta = parseFloat(document.getElementById("sl-cov-true").value);
+    const se = parseFloat(document.getElementById("sl-cov-se").value);
+    const tau0 = parseFloat(document.getElementById("sl-cov-tau").value);
+    document.getElementById("val-cov-true").textContent = (theta >= 0 ? "+" : "") + theta.toFixed(2);
+    document.getElementById("val-cov-se").textContent = se.toFixed(2);
+    document.getElementById("val-cov-tau").textContent = tau0.toFixed(2);
+
+    const rng = createRng(covSeed);
+    const nTrials = 60;
+    const precLik = 1 / (se * se);
+    const precPrior = 1 / (tau0 * tau0);
+    const postSd = 1 / Math.sqrt(precLik + precPrior);
+    const shrink = precLik / (precLik + precPrior);
+
+    let freqHits = 0, bayesHits = 0, sumMcid = 0;
+    const rows = [];
+    for (let i = 0; i < nTrials; i++) {
+      const y = theta + randNormal(rng) * se;
+      const fLo = y - 1.96 * se, fHi = y + 1.96 * se;
+      const bMean = y * shrink;
+      const bLo = bMean - 1.96 * postSd, bHi = bMean + 1.96 * postSd;
+      const fHit = fLo <= theta && theta <= fHi;
+      const bHit = bLo <= theta && theta <= bHi;
+      if (fHit) freqHits++;
+      if (bHit) bayesHits++;
+      sumMcid += 1 - normCdf((0.10 - bMean) / postSd);
+      rows.push({ fLo, fHi, fHit, bLo, bHi, bHit });
+    }
+
+    document.getElementById("kpi-cov-freq").textContent = freqHits + " / " + nTrials + " (" + Math.round(100 * freqHits / nTrials) + "%)";
+    document.getElementById("kpi-cov-bayes").textContent = bayesHits + " / " + nTrials + " (" + Math.round(100 * bayesHits / nTrials) + "%)";
+    document.getElementById("kpi-cov-width").textContent = (postSd / se * 100).toFixed(0) + "%";
+    document.getElementById("kpi-cov-mcid").textContent = (sumMcid / nTrials * 100).toFixed(1) + "%";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-cov"), 290);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 18, r: 18, t: 26, b: 28 };
+    const halfW = (w - pad.l - pad.r - 24) / 2;
+    const xMin = -0.85, xMax = 1.15;
+    const drawHalf = (offsetX, title, getLo, getHi, getHit, hitColor) => {
+      const toX = v => offsetX + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * halfW;
+      ctx.fillStyle = C.ink;
+      ctx.font = "600 11.5px Inter, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title, offsetX + halfW / 2, 16);
+
+      ctx.strokeStyle = C.teal;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(theta), pad.t);
+      ctx.lineTo(toX(theta), h - pad.b);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const rowH = (h - pad.t - pad.b) / nTrials;
+      rows.forEach((r, idx) => {
+        const y = pad.t + (idx + 0.5) * rowH;
+        ctx.strokeStyle = getHit(r) ? hitColor : C.alert;
+        ctx.lineWidth = getHit(r) ? 1.5 : 2.2;
+        ctx.beginPath();
+        ctx.moveTo(toX(getLo(r)), y);
+        ctx.lineTo(toX(getHi(r)), y);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      [-0.5, 0, 0.5, 1.0].forEach(v => ctx.fillText(v.toFixed(1), toX(v), h - 10));
+    };
+
+    drawHalf(pad.l, "95% Frequentist CIs (Amber = Hit, Vermilion = Miss)", r => r.fLo, r => r.fHi, r => r.fHit, C.likelihood);
+    drawHalf(pad.l + halfW + 24, "95% Bayesian CrIs (Blue = Hit, Vermilion = Miss)", r => r.bLo, r => r.bHi, r => r.bHit, C.posterior);
+  }
+
+  ["sl-cov-true", "sl-cov-se", "sl-cov-tau"].forEach(id => document.getElementById(id).addEventListener("input", renderCoverage));
+  document.getElementById("btn-cov-redraw").addEventListener("click", () => { covSeed += 23; renderCoverage(); });
+
+  /* ---- 2. OPTIONAL STOPPING & PEEKING LAB ---- */
+  let peekTruth = 0.0;
+  let peekSeed = 202605;
+
+  function renderPeeking() {
+    const rng = createRng(peekSeed);
+    const tau0 = 0.25;
+    const rope = 0.05;
+    const Nmax = 200;
+    const step = 5;
+
+    let freqCrossCount = 0;
+    let bayesCrossCount = 0;
+    let firstNs = [], firstPs = [], firstBs = [];
+
+    for (let s = 0; s < 200; s++) {
+      let sum = 0;
+      let fCross = false, bCross = false;
+      for (let n = 1; n <= Nmax; n++) {
+        sum += peekTruth + randNormal(rng);
+        if (n % step === 0 && n >= 10) {
+          const mean = sum / n;
+          const se = 1 / Math.sqrt(n);
+          const z = Math.abs(mean / se);
+          const pval = 2 * (1 - normCdf(z));
+          const precLik = n;
+          const precPr = 1 / (tau0 * tau0);
+          const postMean = (precLik * mean) / (precLik + precPr);
+          const postSd = 1 / Math.sqrt(precLik + precPr);
+          const pRope = 1 - normCdf((rope - postMean) / postSd);
+
+          if (pval < 0.05) fCross = true;
+          if (pRope >= 0.95) bCross = true;
+          if (s === 0) {
+            firstNs.push(n);
+            firstPs.push(pval);
+            firstBs.push(pRope);
+          }
+        }
+      }
+      if (fCross) freqCrossCount++;
+      if (bCross) bayesCrossCount++;
+    }
+
+    document.getElementById("kpi-peek-fpr").textContent = (freqCrossCount / 2).toFixed(1) + "%";
+    document.getElementById("kpi-peek-bpr").textContent = (bayesCrossCount / 2).toFixed(1) + "%";
+    document.getElementById("kpi-peek-curp").textContent = firstPs[firstPs.length - 1].toFixed(3);
+    document.getElementById("kpi-peek-curb").textContent = (firstBs[firstBs.length - 1] * 100).toFixed(1) + "%";
+
+    // Plot p-value stream
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-peek-p"), 215);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 38, r: 14, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = n => pad.l + ((n - 10) / (Nmax - 10)) * pw;
+      const toY = v => pad.t + ph - v * ph;
+
+      ctx.strokeStyle = C.alert;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, toY(0.05)); ctx.lineTo(w - pad.r, toY(0.05));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = C.likelihood;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      firstNs.forEach((n, i) => {
+        if (i === 0) ctx.moveTo(toX(n), toY(firstPs[i]));
+        else ctx.lineTo(toX(n), toY(firstPs[i]));
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      [0, 0.05, 0.5, 1.0].forEach(v => ctx.fillText(v.toFixed(2), pad.l - 5, toY(v) + 3));
+      ctx.textAlign = "center";
+      [10, 50, 100, 150, 200].forEach(n => ctx.fillText("N=" + n, toX(n), h - 10));
+    }
+
+    // Plot Bayes stream
+    {
+      const { ctx, w, h } = setupCanvas(document.getElementById("canvas-peek-b"), 215);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 38, r: 14, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = n => pad.l + ((n - 10) / (Nmax - 10)) * pw;
+      const toY = v => pad.t + ph - v * ph;
+
+      ctx.strokeStyle = C.teal;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, toY(0.95)); ctx.lineTo(w - pad.r, toY(0.95));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = C.posterior;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      firstNs.forEach((n, i) => {
+        if (i === 0) ctx.moveTo(toX(n), toY(firstBs[i]));
+        else ctx.lineTo(toX(n), toY(firstBs[i]));
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = C.label;
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "right";
+      [0, 0.5, 0.95, 1.0].forEach(v => ctx.fillText(Math.round(v * 100) + "%", pad.l - 5, toY(v) + 3));
+      ctx.textAlign = "center";
+      [10, 50, 100, 150, 200].forEach(n => ctx.fillText("N=" + n, toX(n), h - 10));
+    }
+  }
+
+  document.getElementById("peek-truth-null").addEventListener("click", function () {
+    peekTruth = 0.0;
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("peek-truth-alt").setAttribute("aria-pressed", "false");
+    renderPeeking();
+  });
+  document.getElementById("peek-truth-alt").addEventListener("click", function () {
+    peekTruth = 0.30;
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("peek-truth-null").setAttribute("aria-pressed", "false");
+    renderPeeking();
+  });
+  document.getElementById("btn-peek-rerun").addEventListener("click", () => { peekSeed += 29; renderPeeking(); });
+
+  function renderAll() {
+    renderCoverage();
+    renderPeeking();
+  }
+  window.addEventListener("resize", renderAll);
+  renderAll();
+})();
+</script>
+```

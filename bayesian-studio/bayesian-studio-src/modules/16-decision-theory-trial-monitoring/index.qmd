@@ -1,0 +1,1380 @@
+---
+title: "Module 16: Bayesian Decision Theory & Trial Monitoring"
+subtitle: "From Posterior to Action — Asymmetric Loss, PPoS, Adaptive Stopping & EVSI"
+pagetitle: "M16: Decision Theory & Trial Monitoring — Bayesian Thinking & Modeling Studio"
+toc: true
+toc-depth: 3
+title-block-style: none
+engine: markdown
+---
+
+```{=html}
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track IV · Module 16 · Capstone: Decision Theory &amp; Trial Monitoring</div>
+  <h1 class="bs-hero-title">Bayesian Decision Theory &amp; Trial Monitoring: From Posterior to Action</h1>
+  <p class="bs-hero-lead">
+    A posterior distribution tells you what is plausible; it does not by itself tell you what to <em>do</em>. To close our 16-module arc, we couple the posterior with <strong>asymmetric clinical loss functions</strong> to choose optimal bedside actions, and use <strong>Posterior Predictive Probability of Success (PPoS)</strong> to monitor ongoing clinical trials with principled efficacy and futility boundaries.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior Curve &amp; PPoS Trajectory</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> MCID / Decision Threshold p<sub>t</sub></span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Null Reference / Prior Context</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Futility Stop / Harm Loss</span>
+  </div>
+</header>
+```
+
+::: {.bs-callout}
+**Learning Goal.** By the end of this capstone module you will be able to apply **Bayes' Action Rule** to minimize expected clinical loss under asymmetric false-negative vs. false-positive harms, compute and interpret **Posterior Predictive Probability of Success (PPoS)** at interim trial looks, distinguish *current posterior probability of benefit* from *predictive probability of final trial success*, calibrate Bayesian adaptive rules against **frequentist operating characteristics** for FDA/EMA review, and use **Expected Value of Sample Information (EVSI)** to decide whether to act now or collect more data.
+:::
+
+---
+
+## Stage 1 — Interactive Interim Trial Monitor & PPoS Dashboard (Hero Graphic)
+
+Consider a 1:1 randomized clinical trial targeting $N_{\text{final}} = 300$ patients ($150$ per arm) with a binary primary outcome (28-day clinical remission; control baseline $p_{\text{ctrl}} = 0.40$), weakly informative conjugate priors $p_c, p_t \sim \text{Beta}(2, 2)$, Minimal Clinically Important Difference $\Delta_{\text{MCID}} = +0.05$ (+5 percentage points), and final efficacy rule $P(\text{RD} > 0 \mid y_{300}) > 0.975$.
+
+Switch between **`Promising Drug (OR = 1.75)`**, **`Borderline Drug (OR = 1.45)`**, and **`Futile Drug (OR = 1.05)`**—all evaluated on the exact same seed-2026 Common Random Numbers patient cohort—and drag the **Interim Look** slider from `n = 60` to `n = 300`.
+
+Watch **`Promising Drug` at `n = 120`** closely: the current posterior already shows $P(\text{RD} > 0 \mid y_{120}) = 97.9\%$, yet **PPoS is only `84.7%`**—warning the Data and Safety Monitoring Board (DSMB) *not* to stop prematurely because $180$ un-enrolled patients can still regress toward the mean!
+
+```{=html}
+<section aria-label="Interactive Interim Trial Monitor and PPoS Dashboard">
+  <div class="bs-slider-strip">
+    <div class="bs-control" style="flex: 1.35 1 280px;">
+      <div class="bs-control-header">
+        <span>Trial Drug Scenario (Seed 2026 · CRN)</span>
+      </div>
+      <div class="bs-btn-group" role="group" aria-label="Select drug efficacy scenario">
+        <button type="button" class="bs-pill-btn" data-scenario="promising" aria-pressed="true">Promising Drug (OR 1.75)</button>
+        <button type="button" class="bs-pill-btn" data-scenario="borderline" aria-pressed="false">Borderline Drug (OR 1.45)</button>
+        <button type="button" class="bs-pill-btn" data-scenario="futile" aria-pressed="false">Futile Drug (OR 1.05)</button>
+      </div>
+    </div>
+
+    <div class="bs-control" style="flex: 1 1 220px;">
+      <div class="bs-control-header">
+        <label for="s1-look-slider">Interim Look Sample Size (n / 300)</label>
+        <span class="bs-control-val" id="s1-look-val">n = 120</span>
+      </div>
+      <input type="range" id="s1-look-slider" min="60" max="300" step="60" value="120" />
+    </div>
+  </div>
+
+  <div class="bs-plot-frame">
+    <div class="bs-dual-grid">
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Current Posterior of Treatment Effect (RD)</span>
+          <span class="bs-panel-tag" id="s1-left-tag">n = 120 (60/arm)</span>
+        </div>
+        <canvas id="canvas-trial-post" class="bs-plot-canvas" aria-label="Posterior distribution of treatment risk difference relative to zero and MCID"></canvas>
+      </div>
+
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Interim Stopping Trajectory (PPoS)</span>
+          <span class="bs-panel-tag">Futility &lt;10% · Success &gt;95%</span>
+        </div>
+        <canvas id="canvas-trial-ppos" class="bs-plot-canvas" aria-label="Posterior Predictive Probability of Success across interim looks"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-kpi-grid" aria-live="polite" style="margin-top: 0.85rem;">
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">Observed Events (Trt vs Ctrl)</div>
+        <div class="bs-kpi-val" id="s1-counts">—</div>
+        <div class="bs-kpi-sub" id="s1-rem-sub">— remaining patients</div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">Posterior RD (95% CrI)</div>
+        <div class="bs-kpi-val" id="s1-rd-mean">—</div>
+        <div class="bs-kpi-sub" id="s1-rd-ci">—</div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">P(RD &gt; 0 | data)</div>
+        <div class="bs-kpi-val" id="s1-p-gt0" style="color: var(--posterior);">—</div>
+        <div class="bs-kpi-sub">Current posterior benefit</div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">P(RD &gt; MCID | data)</div>
+        <div class="bs-kpi-val" id="s1-p-mcid" style="color: var(--accent-teal);">—</div>
+        <div class="bs-kpi-sub">Exceeds +5% MCID</div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">PPoS (Final Success)</div>
+        <div class="bs-kpi-val" id="s1-ppos">—</div>
+        <div class="bs-kpi-sub">Prob. final P(&gt;0) &gt; 97.5%</div>
+      </div>
+    </div>
+
+    <div class="bs-verdict bs-verdict--inconclusive" id="s1-verdict" role="status" aria-live="polite">
+      <div>
+        <div class="bs-verdict-title" id="s1-verdict-title">DSMB Recommendation: —</div>
+        <p class="bs-verdict-desc" id="s1-verdict-desc">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### Plain-English Clinical Intuition
+
+- **Why `P(RD > 0 | data)` alone is dangerous at early looks:** At `n = 120`, a lucky run of events can push $P(\text{RD} > 0 \mid y_{120})$ above `97.5%` even while the posterior is still wide. If you stop immediately, you lock in an overestimated treatment effect ("winner's curse").
+- **What PPoS adds:** Instead of asking *"Does the drug look good right now?"*, PPoS asks *"Given what we know right now—including our remaining uncertainty—if we enroll the remaining $n_{\text{rem}} = N_{\text{final}} - n$ patients, what is the probability the completed trial will declare efficacy?"*
+- **Ethical power of futility stopping:** In the **`Futile Drug`** and **`Borderline Drug`** trajectories, PPoS drops below `10%` well before `n = 300`, allowing the DSMB to halt enrollment early and spare over 120 patients from an ineffective intervention.
+
+---
+
+## Stage 2 — Asymmetric Loss & Optimal Action Lab
+
+Two hospitals examine the **exact same patient** with the **exact same diagnostic posterior** for occult bacterial sepsis: $p \mid y \sim \text{Beta}(6, 24)$, meaning the posterior mean probability of disease is $\mathbb{E}[p \mid y] = 20.0\%$ (95% CrI: `7.9%` to `36.1%`).
+
+Yet **Hospital A** uses a neutral `1:1` harm ratio and **withholds** empiric broad-spectrum therapy, while **Hospital B** encodes the true clinical asymmetry of sepsis (`10:1` False-Negative : False-Positive harm ratio—missing sepsis is 10× worse than giving one unnecessary antibiotic dose) and **treats immediately**.
+
+Drag the **False-Negative : False-Positive Harm Ratio** slider (or click a clinical profile preset) below. Notice that the **posterior curve on the left never moves a single pixel**—only the decision threshold $p_t$ and the **Expected Loss curves on the right** shift, flipping the optimal bedside decision cleanly!
+
+```{=html}
+<section aria-label="Asymmetric Loss and Optimal Action Lab">
+  <div class="bs-slider-strip" style="flex-direction: column; align-items: stretch; gap: 0.7rem;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+      <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink);">Clinical Action Profiles (Same Posterior E[p | y] = 20.0%):</span>
+      <div class="bs-btn-group" role="group" aria-label="Clinical loss profile presets">
+        <button type="button" class="bs-pill-btn bs-pill-btn--subtle" data-profile="symmetrical" aria-pressed="false">Symmetrical (1:1)</button>
+        <button type="button" class="bs-pill-btn bs-pill-btn--subtle" data-profile="sepsis" aria-pressed="true">Sepsis — High Missed Harm (10:1)</button>
+        <button type="button" class="bs-pill-btn bs-pill-btn--subtle" data-profile="chemo" aria-pressed="false">Toxic Chemo — High Trt Harm (1:4)</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.85rem 1.4rem;">
+      <div class="bs-control" style="flex: 1.4 1 260px;">
+        <div class="bs-control-header">
+          <label for="s2-ratio-slider">False-Negative : False-Positive Harm Ratio (L<sub>FN</sub> : L<sub>FP</sub>)</label>
+          <span class="bs-control-val" id="s2-ratio-val">10.0 : 1</span>
+        </div>
+        <input type="range" id="s2-ratio-slider" min="0.25" max="20" step="0.25" value="10" />
+      </div>
+
+      <div class="bs-control" style="flex: 0.9 1 180px;">
+        <div class="bs-control-header">
+          <label for="s2-post-slider">Patient Posterior Mean E[p | y]</label>
+          <span class="bs-control-val" id="s2-post-val">20.0%</span>
+        </div>
+        <input type="range" id="s2-post-slider" min="5" max="85" step="1" value="20" />
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-plot-frame">
+    <div class="bs-dual-grid">
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Fixed Posterior of Disease Probability p(D | y)</span>
+          <span class="bs-panel-tag" id="s2-left-tag">Beta(6, 24) · Mean 20%</span>
+        </div>
+        <canvas id="canvas-loss-post" class="bs-plot-canvas" aria-label="Posterior distribution of disease probability with decision threshold"></canvas>
+      </div>
+
+      <div class="bs-panel-card">
+        <div class="bs-panel-head">
+          <span class="bs-panel-title">Expected Loss Curves: Treat vs. Withhold</span>
+          <span class="bs-panel-tag" id="s2-right-tag">Cross at p_t = 9.1%</span>
+        </div>
+        <canvas id="canvas-loss-curves" class="bs-plot-canvas" aria-label="Expected clinical loss curves for treating versus withholding"></canvas>
+      </div>
+    </div>
+
+    <div class="bs-kpi-grid" aria-live="polite" style="margin-top: 0.85rem;">
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">Harm Ratio (L<sub>FN</sub> : L<sub>FP</sub>)</div>
+        <div class="bs-kpi-val" id="s2-kpi-ratio">10.0 : 1</div>
+        <div class="bs-kpi-sub">Missed disease vs. overtreatment</div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">Decision Threshold p<sub>t</sub></div>
+        <div class="bs-kpi-val" id="s2-kpi-pt" style="color: var(--likelihood);">9.1%</div>
+        <div class="bs-kpi-sub">p<sub>t</sub> = L<sub>FP</sub> / (L<sub>FN</sub> + L<sub>FP</sub>)</div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">E[Loss | Treat]</div>
+        <div class="bs-kpi-val" id="s2-kpi-el-treat" style="color: var(--accent-teal);">0.80</div>
+        <div class="bs-kpi-sub">(1 &minus; E[p|y]) &times; L<sub>FP</sub></div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">E[Loss | Withhold]</div>
+        <div class="bs-kpi-val" id="s2-kpi-el-wait" style="color: var(--alert);">2.00</div>
+        <div class="bs-kpi-sub">E[p|y] &times; L<sub>FN</sub></div>
+      </div>
+      <div class="bs-kpi">
+        <div class="bs-kpi-label">Bayes Optimal Action d*</div>
+        <div class="bs-kpi-val" id="s2-kpi-action">—</div>
+        <div class="bs-kpi-sub" id="s2-kpi-margin">Loss saved: —</div>
+      </div>
+    </div>
+
+    <div class="bs-verdict bs-verdict--benefit" id="s2-verdict" role="status" aria-live="polite">
+      <div>
+        <div class="bs-verdict-title" id="s2-verdict-title">Optimal Bedside Action: —</div>
+        <p class="bs-verdict-desc" id="s2-verdict-desc">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+## Stage 3 — Intuition-First Algebra & Exact Derivations
+
+### 1. Bayes' Action Rule & Threshold Probability Equivalence
+
+*One-sentence intuition:* The optimal clinical decision is the action whose average harm—weighted across every plausible state of nature in your posterior—is as small as possible.
+
+Let $\theta \in \Theta$ denote the unknown clinical state (e.g., disease presence or true treatment effect), $y$ the observed patient or trial data, $d \in \mathcal{D}$ a candidate clinical action, and $L(d, \theta) \ge 0$ the clinical loss incurred when taking action $d$ under state $\theta$. **Bayes' Action Rule** selects:
+
+$$d^* = \arg\min_{d \in \mathcal{D}} \;\mathbb{E}_{\theta \mid y}\!\big[L(d, \theta)\big] = \arg\min_{d \in \mathcal{D}} \int_{\Theta} L(d, \theta)\, p(\theta \mid y)\, d\theta$$
+
+When we have $S$ posterior draws $\theta^{(1)}, \dots, \theta^{(S)} \sim p(\theta \mid y)$ from MCMC or conjugate sampling, this integral becomes a two-line Monte Carlo average:
+
+$$\widehat{\mathbb{E}}\!\big[L(d, \theta) \mid y\big] = \frac{1}{S} \sum_{s=1}^{S} L\!\big(d, \theta^{(s)}\big)$$
+
+**Exact Threshold Probability Derivation ($p_t$).** For a binary clinical state $D \in \{0, 1\}$ with posterior disease probability $\bar{p} = \mathbb{E}[p \mid y]$:
+
+| Action $d$ | Disease Absent ($D = 0$, prob $1 - \bar{p}$) | Disease Present ($D = 1$, prob $\bar{p}$) | Expected Posterior Loss $\mathbb{E}[L(d, D) \mid y]$ |
+| :--- | :---: | :---: | :--- |
+| **Treat** | False-Positive harm $H = L_{\text{FP}}$ | $0$ (correctly treated) | $(1 - \bar{p}) \cdot L_{\text{FP}}$ |
+| **Withhold** | $0$ (correctly withheld) | False-Negative harm $B = L_{\text{FN}}$ | $\bar{p} \cdot L_{\text{FN}}$ |
+
+Treating is optimal whenever $\mathbb{E}[L(\text{Treat}) \mid y] \le \mathbb{E}[L(\text{Withhold}) \mid y]$:
+
+$$(1 - \bar{p})\, L_{\text{FP}} \le \bar{p}\, L_{\text{FN}} \iff \bar{p} \ge \frac{L_{\text{FP}}}{L_{\text{FN}} + L_{\text{FP}}} = \frac{H}{B + H} \equiv p_t$$
+
+Notice the clinical beauty of this identity: if missing sepsis carries $10\times$ the harm of unnecessary empiric antibiotics ($L_{\text{FN}} = 10, L_{\text{FP}} = 1$), then $p_t = 1 / (10 + 1) = 9.1\%$. Treating at a $20\%$ posterior probability is not "overreacting"—it is mathematically mandatory to minimize expected patient harm.
+
+---
+
+### 2. Posterior Predictive Probability of Success (PPoS)
+
+*One-sentence intuition:* PPoS averages the chance of crossing the final efficacy bar over all plausible futures for the patients not yet enrolled, weighted by our current posterior uncertainty.
+
+At an interim look with $n_{\text{curr}}$ observed patients ($y_{\text{curr}}$) and $n_{\text{rem}} = N_{\text{final}} - n_{\text{curr}}$ un-enrolled patients ($y_{\text{rem}}$), let $\mathcal{S}_{\text{final}}(y_{\text{curr}}, y_{\text{rem}}) = \mathbb{I}\!\big[P(\theta > \Delta_0 \mid y_{\text{curr}}, y_{\text{rem}}) > \gamma_{\text{final}}\big]$ be the indicator that the completed trial declares efficacy (e.g., $\Delta_0 = 0$, $\gamma_{\text{final}} = 0.975$). Then:
+
+$$\text{PPoS} = \int \mathcal{S}_{\text{final}}(y_{\text{curr}}, y_{\text{rem}}) \, p(y_{\text{rem}} \mid y_{\text{curr}}) \, dy_{\text{rem}} = \iint \mathcal{S}_{\text{final}}(y_{\text{curr}}, y_{\text{rem}}) \, p(y_{\text{rem}} \mid \theta) \, p(\theta \mid y_{\text{curr}}) \, d\theta \, dy_{\text{rem}}$$
+
+We evaluate this double integral directly by four-step Monte Carlo simulation:
+
+1. **Draw parameters** from the current posterior: $(p_c^{(s)}, p_t^{(s)}) \sim p(p_c, p_t \mid y_{\text{curr}})$.
+2. **Simulate remaining patients** conditional on those draws: $y_{c,\text{rem}}^{(s)} \sim \text{Binomial}(n_{\text{rem}}/2, p_c^{(s)})$ and $y_{t,\text{rem}}^{(s)} \sim \text{Binomial}(n_{\text{rem}}/2, p_t^{(s)})$.
+3. **Update the posterior** to full sample size $N_{\text{final}}$ using $y_{\text{final}}^{(s)} = y_{\text{curr}} + y_{\text{rem}}^{(s)}$.
+4. **Check final success** and average across $s = 1, \dots, S$: $\widehat{\text{PPoS}} = \frac{1}{S} \sum_{s=1}^S \mathbb{I}\!\big[P(p_t - p_c > 0 \mid y_{\text{final}}^{(s)}) > 0.975\big]$.
+
+---
+
+### 3. The Frequentist Calibration Bridge (Why FDA/EMA Still Simulate Operating Characteristics)
+
+*One-sentence intuition:* Inside the Bayesian likelihood principle, peeking at interim data does not corrupt the posterior—but regulators still require proving that your adaptive stopping rule rarely approves a useless drug across 10,000 hypothetical trials.
+
+By the **Likelihood Principle**, the posterior $p(\theta \mid y_{\text{curr}})$ depends only on the observed data and the prior, not on how many interim looks were planned. Unlike frequentist $p$-values, you do **not** need arbitrary $\alpha$-spending adjustments to interpret $P(\text{RD} > \Delta_{\text{MCID}} \mid y_{\text{curr}})$ honestly.
+
+However, when an adaptive design makes a **binary regulatory decision** (e.g., *"Stop early and approve the drug whenever $P(\text{RD} > 0 \mid y_n) > \gamma_{\text{eff}}$"*), repeated peeking under a true null ($\text{RD} = 0$) creates multiple chances for random noise to cross $\gamma_{\text{eff}}$. Therefore, the **FDA 2019 Adaptive Designs Guidance** requires pre-trial clinical trial simulation (typically $10{,}000$ synthetic trials per scenario) to calibrate and report:
+
+- **Overall Type I Error ($\alpha$):** probability of falsely declaring efficacy at *any* interim or final look when true $\text{RD} = 0$ (typically calibrated to $\le 0.025$ one-sided by tightening $\gamma_{\text{eff}}$ or requiring $\text{PPoS} > 0.95$).
+- **Statistical Power ($1 - \beta$):** probability of declaring efficacy under true $\text{RD} = \Delta_{\text{MCID}}$ and strong-effect scenarios.
+- **Expected Sample Size ($\mathbb{E}[N]$):** average patients enrolled before stopping—quantifying the ethical efficiency gained from early futility and efficacy stops.
+
+---
+
+### 4. Expected Value of Information: EVPI & EVSI (Act Now vs. Fund Another Trial)
+
+*One-sentence intuition:* Before paying for another clinical trial, calculate how much expected clinical loss the new data would actually save—if the trial costs more than the loss it prevents, act now instead.
+
+Suppose we can either **act immediately** using our current posterior (incurring minimum expected loss $\min_d \mathbb{E}_{\theta \mid y}[L(d, \theta)]$) or **collect a new cohort $y_{\text{new}}$ of size $n_{\text{new}}$** first and then choose the optimal action $d^*(y, y_{\text{new}})$ after updating.
+
+- **Expected Value of Perfect Information (EVPI):** the upper bound on the value of *any* future study—what we would gain if an oracle revealed $\theta$ exactly:
+  $$\text{EVPI} = \min_{d} \mathbb{E}_{\theta \mid y}\!\big[L(d, \theta)\big] - \mathbb{E}_{\theta \mid y}\!\Big[\min_{d} L(d, \theta)\Big]$$
+- **Expected Value of Sample Information (EVSI):** the exact expected loss reduction from funding a finite trial of size $n_{\text{new}}$:
+  $$\text{EVSI}(n_{\text{new}}) = \min_{d} \mathbb{E}_{\theta \mid y}\!\big[L(d, \theta)\big] - \mathbb{E}_{y_{\text{new}} \mid y}\!\Big[\min_{d} \mathbb{E}_{\theta \mid y, y_{\text{new}}}\!\big[L(d, \theta)\big]\Big]$$
+
+A new trial of size $n_{\text{new}}$ is rationally worth funding only when its **Expected Net Benefit of Sampling** is positive: $\text{ENBS}(n_{\text{new}}) = N_{\text{pop}} \cdot \text{EVSI}(n_{\text{new}}) - \text{Cost}(n_{\text{new}}) > 0$. This directly unifies Bayesian decision theory with the Value-of-Information health-economics framework in **Module 53** of the Biostatistics Studio hub.
+
+---
+
+## Stage 4 — Dual-Language Code Lab (R & Python)
+
+Both tabs below load `shared/data/bayes_m16_decision_monitoring.csv` (deterministic seed 2026, with a self-contained fallback) and run:
+
+1. A transparent Monte Carlo **PPoS interim monitor** at `n = 120` out of `300` for the Promising (`OR = 1.75`) and Futile (`OR = 1.05`) trials, plus exact Bayes optimal decision verification across our three clinical loss profiles.
+2. A **"Break It" cell** demonstrating what happens when an investigator sets an over-aggressive early success rule (`P(RD > 0) > 0.90` starting at `n = 30` with repeated peeking) under a **strictly null drug (`p_ctrl = p_trt = 0.40`)** over `500` simulated trials!
+
+::: {.panel-tabset}
+
+### R
+```r
+# Load deterministic seed-2026 Module 16 dataset (with standalone fallback)
+csv_path <- "../../shared/data/bayes_m16_decision_monitoring.csv"
+if (file.exists(csv_path)) {
+  raw_df <- read.csv(csv_path, stringsAsFactors = FALSE)
+  stream <- subset(raw_df, dataset == "trial_stream")
+} else {
+  stream <- data.frame(
+    scenario = c("promising", "futile"),
+    n_total  = c(120, 120),
+    n_arm    = c(60, 60),
+    y_ctrl   = c(18, 18),
+    y_trt    = c(29, 15)
+  )
+}
+
+# Exact analytical P(Beta(a_t, b_t) - Beta(a_c, b_c) > thresh) via Normal match
+beta_diff_prob <- function(a_t, b_t, a_c, b_c, thresh = 0) {
+  mu_t <- a_t / (a_t + b_t); var_t <- (a_t * b_t) / ((a_t + b_t)^2 * (a_t + b_t + 1))
+  mu_c <- a_c / (a_c + b_c); var_c <- (a_c * b_c) / ((a_c + b_c)^2 * (a_c + b_c + 1))
+  1 - pnorm((thresh - (mu_t - mu_c)) / sqrt(var_t + var_c))
+}
+
+# Transparent Monte Carlo PPoS monitor at interim look n_curr out of N_final = 300
+compute_ppos <- function(y_c, y_t, n_arm, n_final_arm = 150,
+                         a0 = 2, b0 = 2, gamma_final = 0.975, S = 4000, seed = 2026) {
+  set.seed(seed)
+  a_c <- a0 + y_c; b_c <- b0 + (n_arm - y_c)
+  a_t <- a0 + y_t; b_t <- b0 + (n_arm - y_t)
+  n_rem <- n_final_arm - n_arm
+
+  # Step 1: Draw (p_c, p_t) from current posteriors
+  p_c <- rbeta(S, a_c, b_c)
+  p_t <- rbeta(S, a_t, b_t)
+
+  # Step 2: Simulate remaining un-enrolled patients
+  yc_rem <- rbinom(S, n_rem, p_c)
+  yt_rem <- rbinom(S, n_rem, p_t)
+
+  # Step 3 & 4: Update to N_final and check final efficacy threshold
+  p_final <- beta_diff_prob(a_t + yt_rem, b_t + (n_rem - yt_rem),
+                            a_c + yc_rem, b_c + (n_rem - yc_rem), thresh = 0)
+  list(
+    prob_gt_0    = beta_diff_prob(a_t, b_t, a_c, b_c, 0),
+    prob_gt_mcid = beta_diff_prob(a_t, b_t, a_c, b_c, 0.05),
+    ppos         = mean(p_final > gamma_final)
+  )
+}
+
+cat("=== Interim PPoS Monitor at n = 120 / 300 ===\n")
+for (sc in c("promising", "borderline", "futile")) {
+  row <- subset(stream, scenario == sc & n_total == 120)
+  if (nrow(row) == 0) next
+  res <- compute_ppos(row$y_ctrl[1], row$y_trt[1], row$n_arm[1])
+  verdict <- if (res$ppos >= 0.95) "STOP: SUCCESS" else if (res$ppos <= 0.10) "STOP: FUTILITY" else "CONTINUE"
+  cat(sprintf("%-10s | y_c=%2d/60, y_t=%2d/60 | P(>0)=%5.1f%% | P(>MCID)=%5.1f%% | PPoS=%5.1f%% -> %s\n",
+              sc, row$y_ctrl[1], row$y_trt[1],
+              100 * res$prob_gt_0, 100 * res$prob_gt_mcid, 100 * res$ppos, verdict))
+}
+
+# Bayes Optimal Action across 3 clinical profiles for the EXACT SAME posterior Beta(6, 24)
+set.seed(2026)
+p_draws <- rbeta(10000, 6, 24) # E[p | y] = 20.0%
+profiles <- data.frame(
+  name = c("Symmetrical (1:1)", "Sepsis (10:1 FN:FP)", "Toxic Chemo (1:4 FN:FP)"),
+  L_FN = c(1, 10, 1),
+  L_FP = c(1, 1, 4)
+)
+cat("\n=== Bayes Action Rule on Fixed Posterior Beta(6, 24) (Mean p = 20.0%) ===\n")
+for (i in seq_len(nrow(profiles))) {
+  el_treat <- mean((1 - p_draws) * profiles$L_FP[i])
+  el_wait  <- mean(p_draws * profiles$L_FN[i])
+  pt <- profiles$L_FP[i] / (profiles$L_FN[i] + profiles$L_FP[i])
+  act <- ifelse(el_treat <= el_wait, "TREAT", "WITHHOLD")
+  cat(sprintf("%-24s | p_t=%5.1f%% | E[L|Treat]=%.2f | E[L|Wait]=%.2f -> %s\n",
+              profiles$name[i], 100 * pt, el_treat, el_wait, act))
+}
+```
+
+#### "Break It" Cell: Aggressive Early Stopping Under a Null Drug (R)
+
+```r
+# Self-contained guard so this cell runs standalone
+if (!exists("beta_diff_prob")) {
+  beta_diff_prob <- function(a1, b1, a2, b2, delta = 0, S = 2000L) {
+    mean(rbeta(S, a1, b1) - rbeta(S, a2, b2) > delta)
+  }
+}
+
+# Simulate 500 trials of a COMPLETELY NULL drug (p_ctrl = p_trt = 0.40)
+# Compare:
+#   (A) Over-aggressive early rule: stop & declare efficacy if P(RD > 0) > 0.90 at n = 30, 60, 120, 180, 240, 300
+#   (B) Calibrated final-only rule: declare efficacy only at N = 300 if P(RD > 0) > 0.975
+set.seed(2026)
+n_trials <- 500
+looks_arm <- c(15, 30, 60, 90, 120, 150) # total n = 30, 60, 120, 180, 240, 300
+false_pos_aggressive <- 0
+false_pos_at_n30     <- 0
+false_pos_calibrated <- 0
+
+for (tr in seq_len(n_trials)) {
+  yc_stream <- cumsum(rbinom(150, 1, 0.40))
+  yt_stream <- cumsum(rbinom(150, 1, 0.40))
+
+  # Check aggressive peeking rule P(RD > 0) > 0.90
+  hit_early <- FALSE
+  for (k in looks_arm) {
+    p_gt0 <- beta_diff_prob(2 + yt_stream[k], 2 + k - yt_stream[k],
+                            2 + yc_stream[k], 2 + k - yc_stream[k], 0)
+    if (k == 15 && p_gt0 > 0.90) false_pos_at_n30 <- false_pos_at_n30 + 1
+    if (p_gt0 > 0.90) { hit_early <- TRUE; break }
+  }
+  if (hit_early) false_pos_aggressive <- false_pos_aggressive + 1
+
+  # Check calibrated rule at N = 300
+  p_fin <- beta_diff_prob(2 + yt_stream[150], 2 + 150 - yt_stream[150],
+                          2 + yc_stream[150], 2 + 150 - yc_stream[150], 0)
+  if (p_fin > 0.975) false_pos_calibrated <- false_pos_calibrated + 1
+}
+
+cat("=== Operating Characteristics Under NULL Drug (True RD = 0, 500 Trials) ===\n")
+cat(sprintf("Early rule P(RD>0) > 0.90 at n=30 alone         : %5.1f%% false positives\n",
+            100 * false_pos_at_n30 / n_trials))
+cat(sprintf("Aggressive peeking P(RD>0) > 0.90 (n=30..300)   : %5.1f%% false positives  <-- SEVERELY INFLATED!\n",
+            100 * false_pos_aggressive / n_trials))
+cat(sprintf("Calibrated rule P(RD>0) > 0.975 at N=300        : %5.1f%% false positives  (target ~2.5%%)\n",
+            100 * false_pos_calibrated / n_trials))
+```
+
+### Python
+```python
+import csv, math, random
+from pathlib import Path
+
+def normal_cdf(x):
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+def beta_diff_prob(a_t, b_t, a_c, b_c, thresh=0.0):
+    mu_t = a_t / (a_t + b_t)
+    var_t = (a_t * b_t) / ((a_t + b_t) ** 2 * (a_t + b_t + 1.0))
+    mu_c = a_c / (a_c + b_c)
+    var_c = (a_c * b_c) / ((a_c + b_c) ** 2 * (a_c + b_c + 1.0))
+    return 1.0 - normal_cdf((thresh - (mu_t - mu_c)) / math.sqrt(var_t + var_c))
+
+def rbinom(rng, n, p):
+    return sum(1 for _ in range(n) if rng.random() < p)
+
+def compute_ppos(y_c, y_t, n_arm, n_final_arm=150, a0=2.0, b0=2.0,
+                 gamma_final=0.975, S=4000, seed=2026):
+    rng = random.Random(seed)
+    a_c, b_c = a0 + y_c, b0 + (n_arm - y_c)
+    a_t, b_t = a0 + y_t, b0 + (n_arm - y_t)
+    n_rem = n_final_arm - n_arm
+
+    hits = 0
+    for _ in range(S):
+        p_c = rng.betavariate(a_c, b_c)
+        p_t = rng.betavariate(a_t, b_t)
+        yc_rem = rbinom(rng, n_rem, p_c)
+        yt_rem = rbinom(rng, n_rem, p_t)
+        p_fin = beta_diff_prob(a_t + yt_rem, b_t + (n_rem - yt_rem),
+                               a_c + yc_rem, b_c + (n_rem - yc_rem), 0.0)
+        if p_fin > gamma_final:
+            hits += 1
+    return {
+        "prob_gt_0": beta_diff_prob(a_t, b_t, a_c, b_c, 0.0),
+        "prob_gt_mcid": beta_diff_prob(a_t, b_t, a_c, b_c, 0.05),
+        "ppos": hits / S,
+    }
+
+# Load seed-2026 CSV (with standalone fallback)
+csv_path = Path("../../shared/data/bayes_m16_decision_monitoring.csv")
+stream_120 = {}
+if csv_path.exists():
+    with csv_path.open() as f:
+        for r in csv.DictReader(f):
+            if r["dataset"] == "trial_stream" and int(r["n_total"]) == 120:
+                stream_120[r["scenario"]] = (int(r["y_ctrl"]), int(r["y_trt"]), int(r["n_arm"]))
+else:
+    stream_120 = {"promising": (18, 29, 60), "borderline": (18, 22, 60), "futile": (18, 15, 60)}
+
+print("=== Interim PPoS Monitor at n = 120 / 300 ===")
+for sc in ["promising", "borderline", "futile"]:
+    y_c, y_t, n_arm = stream_120[sc]
+    res = compute_ppos(y_c, y_t, n_arm)
+    verdict = "STOP: SUCCESS" if res["ppos"] >= 0.95 else ("STOP: FUTILITY" if res["ppos"] <= 0.10 else "CONTINUE")
+    print(f"{sc:10s} | y_c={y_c:2d}/60, y_t={y_t:2d}/60 | P(>0)={100*res['prob_gt_0']:5.1f}% | "
+          f"P(>MCID)={100*res['prob_gt_mcid']:5.1f}% | PPoS={100*res['ppos']:5.1f}% -> {verdict}")
+
+# Bayes Optimal Action across 3 clinical profiles on fixed posterior Beta(6, 24)
+rng = random.Random(2026)
+p_draws = [rng.betavariate(6, 24) for _ in range(10000)]
+profiles = [
+    ("Symmetrical (1:1)", 1.0, 1.0),
+    ("Sepsis (10:1 FN:FP)", 10.0, 1.0),
+    ("Toxic Chemo (1:4 FN:FP)", 1.0, 4.0),
+]
+print("\n=== Bayes Action Rule on Fixed Posterior Beta(6, 24) (Mean p = 20.0%) ===")
+for name, l_fn, l_fp in profiles:
+    el_treat = sum((1.0 - p) * l_fp for p in p_draws) / len(p_draws)
+    el_wait = sum(p * l_fn for p in p_draws) / len(p_draws)
+    pt = l_fp / (l_fn + l_fp)
+    act = "TREAT" if el_treat <= el_wait else "WITHHOLD"
+    print(f"{name:24s} | p_t={100*pt:5.1f}% | E[L|Treat]={el_treat:.2f} | E[L|Wait]={el_wait:.2f} -> {act}")
+```
+
+#### "Break It" Cell: Aggressive Early Stopping Under a Null Drug (Python)
+
+```python
+import random
+
+# Self-contained guard so this cell runs standalone
+if "beta_diff_prob" not in globals():
+    def beta_diff_prob(a1, b1, a2, b2, delta=0.0, S=1500):
+        _r = random.Random(int(a1 * 1009 + b1 * 37 + a2 * 13 + b2))
+        return sum(1 for _ in range(S) if (_r.betavariate(a1, b1) - _r.betavariate(a2, b2)) > delta) / S
+
+rng = random.Random(2026)
+n_trials = 500
+looks_arm = [15, 30, 60, 90, 120, 150]  # total n = 30, 60, 120, 180, 240, 300
+fp_n30 = 0
+fp_aggressive = 0
+fp_calibrated = 0
+
+for _ in range(n_trials):
+    yc, yt = 0, 0
+    yc_at, yt_at = {}, {}
+    for i in range(1, 151):
+        yc += 1 if rng.random() < 0.40 else 0
+        yt += 1 if rng.random() < 0.40 else 0
+        if i in looks_arm:
+            yc_at[i], yt_at[i] = yc, yt
+
+    hit_early = False
+    for k in looks_arm:
+        p_gt0 = beta_diff_prob(2 + yt_at[k], 2 + k - yt_at[k],
+                               2 + yc_at[k], 2 + k - yc_at[k], 0.0)
+        if k == 15 and p_gt0 > 0.90:
+            fp_n30 += 1
+        if p_gt0 > 0.90:
+            hit_early = True
+            break
+    if hit_early:
+        fp_aggressive += 1
+
+    p_fin = beta_diff_prob(2 + yt_at[150], 2 + 150 - yt_at[150],
+                           2 + yc_at[150], 2 + 150 - yc_at[150], 0.0)
+    if p_fin > 0.975:
+        fp_calibrated += 1
+
+print("=== Operating Characteristics Under NULL Drug (True RD = 0, 500 Trials) ===")
+print(f"Early rule P(RD>0) > 0.90 at n=30 alone         : {100*fp_n30/n_trials:5.1f}% false positives")
+print(f"Aggressive peeking P(RD>0) > 0.90 (n=30..300)   : {100*fp_aggressive/n_trials:5.1f}% false positives  <-- SEVERELY INFLATED!")
+print(f"Calibrated rule P(RD>0) > 0.975 at N=300        : {100*fp_calibrated/n_trials:5.1f}% false positives  (target ~2.5%)")
+```
+
+:::
+
+---
+
+::: {.callout-tip}
+### Capstone Bridge: Bayesian Dynamic Borrowing (Power & RMAP Priors) & Assurance
+When designing Phase II/III adaptive trials with historical control data or external registries (aligned with **FDA 2019 Adaptive Designs** and **FDA 2026 Draft Guidance on Bayesian Methodology in Clinical Trials**):
+
+- **Power Priors & Robust Meta-Analytic Predictive (RMAP) Priors:** Never pool historical controls naively ($w = 1$). Use a **Robust MAP prior**—a mixture $(1 - w_{	ext{rob}})\,\text{MAP}(\theta) + w_{	ext{rob}}\,\text{Vague}(\theta)$ (typically $w_{	ext{rob}} \in [0.10, 0.25]$)—so borrowing automatically discounts itself (*dynamic borrowing*) whenever the concurrent control arm drifts from historical outcomes.
+- **Bayesian Assurance (Hybrid Prior-Averaged Power):** Classical power conditions on a single optimistic point estimate $\theta = \theta_{\text{target}}$. **Bayesian assurance** integrates the trial's probability of success across your realistic pre-trial prior $\theta \sim p_{\text{design}}(\theta)$, exposing over-optimistic sample sizes before enrollment begins.
+:::
+
+---
+
+## Stage 5 — Bayesian Trial & Decision Governance Checklist
+
+Before enrolling the first patient—or deploying a Bayesian decision rule at the bedside—lock every item below into the study protocol and DSMB charter:
+
+```{=html}
+<ol class="bs-checklist">
+  <li>
+    <span class="bs-check-num">1</span>
+    <div><strong>Pre-specify prior, MCID, loss/utility ratio, and stopping thresholds before enrollment.</strong> Post-hoc choice of priors or stopping cutoffs turns Bayesian flexibility into uncalibrated cherry-picking. Document clinical justification for &Delta;<sub>MCID</sub> and the FN:FP harm ratio up front.</div>
+  </li>
+  <li>
+    <span class="bs-check-num">2</span>
+    <div><strong>Simulate full operating characteristics across null, moderate, and strong effect sizes.</strong> Run &ge;10,000 synthetic trials under true RD = 0, RD = MCID, and RD = target effect to verify overall Type I error, power, early stopping rates, and expected sample size E[N] (FDA 2019 Adaptive Designs Guidance).</div>
+  </li>
+  <li>
+    <span class="bs-check-num">3</span>
+    <div><strong>Distinguish current posterior probability of benefit from PPoS.</strong> Report <em>both</em> P(RD &gt; &Delta;<sub>MCID</sub> | data) and PPoS at every DSMB review. Never stop early for efficacy on a small sample merely because P(RD &gt; 0 | data) crossed a naive threshold while PPoS remains modest.</div>
+  </li>
+  <li>
+    <span class="bs-check-num">4</span>
+    <div><strong>Pair every primary prior with a skeptical sensitivity prior.</strong> Especially for early-stopping claims, demonstrate whether the efficacy conclusion survives under a skeptical prior centered at zero (e.g., excluding implausibly large treatment effects).</div>
+  </li>
+  <li>
+    <span class="bs-check-num">5</span>
+    <div><strong>Separate inference from clinical utility explicitly.</strong> Publish the full posterior distribution (so any clinician or health system can apply their own harm ratio L<sub>FN</sub>:L<sub>FP</sub>) alongside your primary Bayes optimal action.</div>
+  </li>
+  <li>
+    <span class="bs-check-num">6</span>
+    <div><strong>Evaluate EVSI before launching follow-on cohorts.</strong> When a trial ends inconclusive, compute whether the expected loss reduction from additional enrollment exceeds the financial, temporal, and patient-burden cost of continuing.</div>
+  </li>
+</ol>
+```
+
+---
+
+## Stage 6 — Clinical Peer-Review Mini-Case
+
+You are serving as the statistical reviewer for a high-impact clinical journal evaluating an adaptive Phase II/III acute-care trial (planned $N = 240$). Read the authors' Abstract excerpt below and diagnose **every** methodological flaw before opening the rebuttal.
+
+::: {.bs-callout .bs-callout--warn}
+<div class="bs-callout-title">Manuscript Excerpt Under Review</div>
+
+> *"Using a Bayesian adaptive design with an enthusiastic prior derived from our single-center open-label pilot ($P_{\text{prior}}(\text{RD} > +0.15) = 0.80$), we conducted unblinded interim analyses after every 12 patients. At **$n = 48$**, the posterior probability of benefit reached **$P(\text{RD} > 0 \mid \text{data}) = 0.924$**, exceeding our efficacy boundary of $0.92$. Because Bayesian inference obeys the Likelihood Principle and does not require frequentist $\alpha$-spending penalties, the trial was terminated early for definitive efficacy and the therapy is recommended for immediate guideline adoption."*
+:::
+
+```{=html}
+<details class="bs-rebuttal">
+  <summary>Peer-Review Rebuttal &amp; Corrected Governance Plan</summary>
+  <div class="bs-rebuttal-body">
+    <p><strong>Major Critique 1 — Uncalibrated Early Stopping Inflates False-Positive Risk (&gt;20%):</strong></p>
+    <ul>
+      <li>While the Likelihood Principle means the posterior at <code>n = 48</code> is mathematically coherent given the stated prior, using a loose binary stopping rule (<code>P(RD &gt; 0) &gt; 0.92</code> checked every 12 patients starting in very small samples) produces severe frequentist Type I error inflation under a null drug—as demonstrated in our Stage 4 "Break It" simulation.</li>
+      <li><strong>Fix:</strong> Require pre-trial simulation of operating characteristics (Type I error, power, E[N]) across 10,000 synthetic trials, enforce a minimum burn-in sample size before early efficacy stopping is permitted, and base early stopping on calibrated <strong>PPoS (&gt; 95%)</strong> or strict posterior thresholds (e.g., <code>&gt; 0.99</code> early).</li>
+    </ul>
+
+    <p><strong>Major Critique 2 — Enthusiastic Prior Driving an Early Stop Without Skeptical Sensitivity Analysis:</strong></p>
+    <ul>
+      <li>At <code>n = 48</code> (24 patients per arm), the likelihood is weak and an enthusiastic pilot prior (<code>P_prior(RD &gt; +0.15) = 0.80</code>) heavily dominates the posterior. An open-label single-center pilot is notoriously prone to selection bias and regression to the mean.</li>
+      <li><strong>Fix:</strong> Following Spiegelhalter et al., early efficacy stopping should be evaluated under a <strong>skeptical prior</strong> centered at zero (or at minimum report a full prior-sensitivity table comparing neutral, skeptical, and enthusiastic priors). If <code>P(RD &gt; 0 | data)</code> collapses under a skeptical prior, early termination is indefensible.</li>
+    </ul>
+
+    <p><strong>Major Critique 3 — Testing <code>RD &gt; 0</code> Instead of <code>RD &gt; MCID</code> and Omitting PPoS:</strong></p>
+    <ul>
+      <li>Declaring "definitive efficacy" from <code>P(RD &gt; 0) = 0.924</code> ignores both clinical magnitude (&Delta;<sub>MCID</sub>) and the 192 un-enrolled patients. At <code>n = 48</code> with <code>P(RD &gt; 0) = 0.924</code>, the Posterior Predictive Probability of Success at full <code>N = 240</code> is often well below <code>70%</code>.</li>
+      <li><strong>Fix:</strong> Report the posterior median, 95% CrI, <code>P(RD &gt; MCID | data)</code>, and <code>PPoS</code>; do not recommend guideline adoption from an uncalibrated, prior-driven early stop.</li>
+    </ul>
+  </div>
+</details>
+```
+
+---
+
+
+```{=html}
+<section class="bs-p3-section" aria-label="Bedside translation and stress-test failure mode">
+  <span class="bs-stage-label">Clinical Synthesis · Translation &amp; Failure-Mode Stress Test</span>
+  <div class="bs-p3-grid">
+    <div class="bs-p3-card bs-p3-card--translate">
+      <div class="bs-p3-title">Bedside / Boardroom Translation</div>
+      <p class="bs-p3-body"><em>"Under our pre-specified asymmetric clinical loss function (weighting false-negative harm 3x higher than overtreatment), the optimal action shifts to early treatment whenever posterior infection risk exceeds 25%."</em></p>
+      <p class="bs-p3-avoid"><strong>Avoid:</strong> Avoid treating p < 0.05 as a universal clinical decision threshold—optimal action depends on the asymmetric cost of false positives versus false negatives, not an arbitrary 5% cutoff.</p>
+    </div>
+    <div class="bs-p3-card bs-p3-card--break">
+      <div class="bs-p3-title">Break This Model (Stress Test)</div>
+      <p class="bs-p3-body">Peek at a sequential trial every 5 patients and stop as soon as p < 0.05 under a null truth: false-positive declarations inflate above 25%. Fix: combine sequential Bayesian updating with a calibrated skeptical prior, ROPE, and explicit utility thresholds.</p>
+      <a class="bs-p3-link" href="../../labs/03-frequentist-vs-bayesian-arena/index.html">Explore in Lab 3: Optional Stopping & Peeking Arena &rarr;</a>
+    </div>
+  </div>
+</section>
+```
+
+## References
+
+1. Spiegelhalter DJ, Abrams KR, Myles JP. *Bayesian Approaches to Clinical Trials and Health-Care Evaluation*. John Wiley & Sons; 2004.
+2. Berry SM, Carlin BP, Lee JJ, Müller P. *Bayesian Adaptive Methods for Clinical Trials*. CRC Press; 2010.
+3. Saville BR, Connor JT, Ayers GD, Alvarez J. The utility of Bayesian predictive probabilities for interim monitoring of clinical trials. *Clinical Trials*. 2014;11(4):485–493.
+4. U.S. Food and Drug Administration (FDA). *Adaptive Designs for Clinical Trials of Drugs and Biologics: Guidance for Industry*. Center for Drug Evaluation and Research (CDER) / CBER; November 2019.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../15-imperfect-data-latent-classes/index.html">&larr; M15 · Imperfect Data & Latent Classes</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../17-distributions-generative-mechanisms/index.html">M17 · Distributions as Generative Mechanisms &rarr;</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const COLORS = {
+    prior: "#56B4E9",
+    likelihood: "#E69F00",
+    posterior: "#0072B2",
+    teal: "#009E73",
+    alert: "#D55E00",
+    grid: "#E5E7EB",
+    label: "#6B7280",
+    ink: "#111827",
+    surface: "#F9FAFB"
+  };
+
+  /* Deterministic seed-2026 trial stream (synced with shared/data/bayes_m16_decision_monitoring.csv) */
+  const TRIAL_DATA = {
+    promising: {
+      label: "Promising Drug (OR = 1.75)",
+      trueRD: 0.1385,
+      looks: [
+        { n: 60,  nArm: 30,  yc: 11, yt: 14, rdMean:  0.08824, rdSd: 0.11780, ciLo: -0.1419, ciHi: 0.3177, pGt0: 0.7731, pMcid: 0.6273, ppos: 0.4230, status: "Continue Enrolling" },
+        { n: 120, nArm: 60,  yc: 18, yt: 29, rdMean:  0.17188, rdSd: 0.08448, ciLo:  0.0056, ciHi: 0.3358, pGt0: 0.9790, pMcid: 0.9255, ppos: 0.8473, status: "Continue Enrolling" },
+        { n: 180, nArm: 90,  yc: 32, yt: 45, rdMean:  0.13830, rdSd: 0.07113, ciLo: -0.0033, ciHi: 0.2775, pGt0: 0.9741, pMcid: 0.8928, ppos: 0.7558, status: "Continue Enrolling" },
+        { n: 240, nArm: 120, yc: 43, yt: 59, rdMean:  0.12903, rdSd: 0.06204, ciLo:  0.0063, ciHi: 0.2491, pGt0: 0.9812, pMcid: 0.8987, ppos: 0.7745, status: "Continue Enrolling" },
+        { n: 300, nArm: 150, yc: 56, yt: 73, rdMean:  0.11039, rdSd: 0.05586, ciLo: -0.0007, ciHi: 0.2194, pGt0: 0.9759, pMcid: 0.8602, ppos: 1.0000, status: "Final Efficacy Declared" }
+      ]
+    },
+    borderline: {
+      label: "Borderline Drug (OR = 1.45)",
+      trueRD: 0.0915,
+      looks: [
+        { n: 60,  nArm: 30,  yc: 11, yt: 11, rdMean:  0.00000, rdSd: 0.11621, ciLo: -0.2286, ciHi: 0.2279, pGt0: 0.5000, pMcid: 0.3335, ppos: 0.1438, status: "Continue Enrolling" },
+        { n: 120, nArm: 60,  yc: 18, yt: 22, rdMean:  0.06250, rdSd: 0.08309, ciLo: -0.1003, ciHi: 0.2249, pGt0: 0.7740, pMcid: 0.5598, ppos: 0.2490, status: "Continue Enrolling" },
+        { n: 180, nArm: 90,  yc: 32, yt: 35, rdMean:  0.03191, rdSd: 0.07034, ciLo: -0.1052, ciHi: 0.1695, pGt0: 0.6750, pMcid: 0.3985, ppos: 0.0480, status: "Stop for Futility" },
+        { n: 240, nArm: 120, yc: 43, yt: 47, rdMean:  0.03226, rdSd: 0.06127, ciLo: -0.0887, ciHi: 0.1516, pGt0: 0.7007, pMcid: 0.3861, ppos: 0.0020, status: "Stop for Futility" },
+        { n: 300, nArm: 150, yc: 56, yt: 60, rdMean:  0.02597, rdSd: 0.05543, ciLo: -0.0825, ciHi: 0.1342, pGt0: 0.6803, pMcid: 0.3324, ppos: 0.0000, status: "Final Trial Negative" }
+      ]
+    },
+    futile: {
+      label: "Futile Drug (OR = 1.05)",
+      trueRD: 0.0118,
+      looks: [
+        { n: 60,  nArm: 30,  yc: 11, yt: 8,  rdMean: -0.08824, rdSd: 0.11258, ciLo: -0.3081, ciHi: 0.1328, pGt0: 0.2166, pMcid: 0.1096, ppos: 0.0280, status: "Stop for Futility" },
+        { n: 120, nArm: 60,  yc: 18, yt: 15, rdMean: -0.04688, rdSd: 0.07937, ciLo: -0.2016, ciHi: 0.1091, pGt0: 0.2774, pMcid: 0.1111, ppos: 0.0080, status: "Stop for Futility" },
+        { n: 180, nArm: 90,  yc: 32, yt: 26, rdMean: -0.06383, rdSd: 0.06808, ciLo: -0.1972, ciHi: 0.0694, pGt0: 0.1742, pMcid: 0.0472, ppos: 0.0000, status: "Stop for Futility" },
+        { n: 240, nArm: 120, yc: 43, yt: 36, rdMean: -0.05645, rdSd: 0.05962, ciLo: -0.1731, ciHi: 0.0605, pGt0: 0.1719, pMcid: 0.0371, ppos: 0.0000, status: "Stop for Futility" },
+        { n: 300, nArm: 150, yc: 56, yt: 47, rdMean: -0.05844, rdSd: 0.05400, ciLo: -0.1642, ciHi: 0.0472, pGt0: 0.1396, pMcid: 0.0223, ppos: 0.0000, status: "Final Trial Negative" }
+      ]
+    }
+  };
+
+  /* Math utilities */
+  function normalPdf(x, mu, sd) {
+    const z = (x - mu) / sd;
+    return Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
+  }
+
+  function logGamma(z) {
+    const g = 7;
+    const p = [
+      0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    z -= 1;
+    let x = p[0];
+    for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function betaPdf(x, a, b) {
+    if (x <= 0.0005 || x >= 0.9995) return 0;
+    const logB = logGamma(a) + logGamma(b) - logGamma(a + b);
+    return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - logB);
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = Math.max(220, Math.round(rect.height || 260));
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* ========================================================================
+     STAGE 1: INTERIM TRIAL MONITOR & PPoS DASHBOARD
+     ======================================================================== */
+  let s1Scenario = "promising";
+  let s1LookN = 120;
+  const MCID = 0.05;
+
+  const s1Buttons = document.querySelectorAll("[data-scenario]");
+  const s1Slider = document.getElementById("s1-look-slider");
+  const s1LookVal = document.getElementById("s1-look-val");
+
+  function drawStage1() {
+    const sc = TRIAL_DATA[s1Scenario];
+    const idx = sc.looks.findIndex(d => d.n === s1LookN);
+    const cur = sc.looks[idx >= 0 ? idx : 1];
+
+    s1LookVal.textContent = `n = ${cur.n}`;
+    document.getElementById("s1-left-tag").textContent = `n = ${cur.n} (${cur.nArm}/arm)`;
+    document.getElementById("s1-counts").textContent = `${cur.yt}/${cur.nArm} vs ${cur.yc}/${cur.nArm}`;
+    document.getElementById("s1-rem-sub").textContent = cur.n < 300 ? `${300 - cur.n} remaining patients` : "Full target N = 300 reached";
+    document.getElementById("s1-rd-mean").textContent = `${cur.rdMean >= 0 ? "+" : ""}${(100 * cur.rdMean).toFixed(1)}%`;
+    document.getElementById("s1-rd-ci").textContent = `95% CrI [${(100 * cur.ciLo).toFixed(1)}%, ${(100 * cur.ciHi).toFixed(1)}%]`;
+    document.getElementById("s1-p-gt0").textContent = `${(100 * cur.pGt0).toFixed(1)}%`;
+    document.getElementById("s1-p-mcid").textContent = `${(100 * cur.pMcid).toFixed(1)}%`;
+
+    const pposEl = document.getElementById("s1-ppos");
+    pposEl.textContent = `${(100 * cur.ppos).toFixed(1)}%`;
+    pposEl.style.color = cur.ppos >= 0.95 ? COLORS.teal : (cur.ppos <= 0.10 ? COLORS.alert : COLORS.posterior);
+
+    /* Update DSMB Verdict Banner */
+    const verdictBox = document.getElementById("s1-verdict");
+    const vTitle = document.getElementById("s1-verdict-title");
+    const vDesc = document.getElementById("s1-verdict-desc");
+    verdictBox.className = "bs-verdict";
+
+    if (cur.n === 300) {
+      if (cur.pGt0 > 0.975) {
+        verdictBox.classList.add("bs-verdict--benefit");
+        vTitle.textContent = "Final Trial Verdict: Efficacy Declared at N = 300";
+        vDesc.textContent = `Completed trial achieves P(RD > 0 | y_300) = ${(100 * cur.pGt0).toFixed(1)}% (> 97.5% threshold), with ${(100 * cur.pMcid).toFixed(1)}% posterior probability of exceeding the +5% MCID.`;
+      } else {
+        verdictBox.classList.add("bs-verdict--harm");
+        vTitle.textContent = "Final Trial Verdict: Efficacy Not Demonstrated at N = 300";
+        vDesc.textContent = `Completed trial reaches P(RD > 0 | y_300) = ${(100 * cur.pGt0).toFixed(1)}%, failing to cross the pre-specified 97.5% efficacy threshold.`;
+      }
+    } else if (cur.ppos >= 0.95) {
+      verdictBox.classList.add("bs-verdict--benefit");
+      vTitle.textContent = `DSMB Recommendation at n = ${cur.n}: Stop Early for Success`;
+      vDesc.textContent = `PPoS = ${(100 * cur.ppos).toFixed(1)}% exceeds the 95% success-stop boundary: enrolling the remaining ${300 - cur.n} patients is overwhelmingly likely to confirm efficacy.`;
+    } else if (cur.ppos <= 0.10) {
+      verdictBox.classList.add("bs-verdict--harm");
+      vTitle.textContent = `DSMB Recommendation at n = ${cur.n}: Stop Early for Futility`;
+      vDesc.textContent = `PPoS has fallen to ${(100 * cur.ppos).toFixed(1)}% (< 10% futility boundary). Even though P(RD > 0 | data) is ${(100 * cur.pGt0).toFixed(1)}%, the trial has virtually no chance of crossing 97.5% at N = 300—halting now spares ${300 - cur.n} patients.`;
+    } else {
+      verdictBox.classList.add("bs-verdict--inconclusive");
+      vTitle.textContent = `DSMB Recommendation at n = ${cur.n}: Continue Enrolling`;
+      if (cur.pGt0 > 0.975) {
+        vDesc.textContent = `Notice the PPoS safeguard! Current P(RD > 0 | data) is already ${(100 * cur.pGt0).toFixed(1)}%, yet PPoS is only ${(100 * cur.ppos).toFixed(1)}% (< 95%) because ${300 - cur.n} un-enrolled patients can still regress toward the mean. Continue enrolling.`;
+      } else {
+        vDesc.textContent = `PPoS = ${(100 * cur.ppos).toFixed(1)}% lies inside the continuation zone (10% to 95%). Uncertainty remains substantial with ${300 - cur.n} patients still to enroll.`;
+      }
+    }
+
+    drawPosteriorCanvas(cur);
+    drawPposCanvas(sc.looks, cur.n);
+  }
+
+  function drawPosteriorCanvas(cur) {
+    const canvas = document.getElementById("canvas-trial-post");
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 42, r: 18, t: 22, b: 38 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const xMin = -0.35, xMax = 0.45;
+    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+
+    /* Compute curve points */
+    const N = 220;
+    const xs = [], ys = [];
+    let yMax = 0;
+    for (let i = 0; i <= N; i++) {
+      const x = xMin + (i / N) * (xMax - xMin);
+      const y = normalPdf(x, cur.rdMean, cur.rdSd);
+      xs.push(x); ys.push(y);
+      if (y > yMax) yMax = y;
+    }
+    yMax *= 1.16;
+    const toY = y => pad.t + ph - (y / yMax) * ph;
+
+    /* Subtle horizontal grid */
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 3; g++) {
+      const gy = pad.t + (g / 3) * ph;
+      ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+    }
+
+    /* Shade P(RD > 0) in translucent posterior blue */
+    ctx.beginPath();
+    let started0 = false;
+    for (let i = 0; i <= N; i++) {
+      if (xs[i] >= 0) {
+        if (!started0) {
+          ctx.moveTo(toX(0), toY(0));
+          ctx.lineTo(toX(0), toY(normalPdf(0, cur.rdMean, cur.rdSd)));
+          started0 = true;
+        }
+        ctx.lineTo(toX(xs[i]), toY(ys[i]));
+      }
+    }
+    if (started0) {
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(0, 114, 178, 0.16)";
+      ctx.fill();
+    }
+
+    /* Shade P(RD > MCID) in translucent teal */
+    ctx.beginPath();
+    let startedM = false;
+    for (let i = 0; i <= N; i++) {
+      if (xs[i] >= MCID) {
+        if (!startedM) {
+          ctx.moveTo(toX(MCID), toY(0));
+          ctx.lineTo(toX(MCID), toY(normalPdf(MCID, cur.rdMean, cur.rdSd)));
+          startedM = true;
+        }
+        ctx.lineTo(toX(xs[i]), toY(ys[i]));
+      }
+    }
+    if (startedM) {
+      ctx.lineTo(toX(xMax), toY(0));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(0, 158, 115, 0.25)";
+      ctx.fill();
+    }
+
+    /* Vertical line at RD = 0 */
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = COLORS.prior;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(toX(0), pad.t); ctx.lineTo(toX(0), pad.t + ph); ctx.stroke();
+    ctx.restore();
+
+    /* Vertical line at MCID = +0.05 */
+    ctx.strokeStyle = COLORS.likelihood;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(toX(MCID), pad.t); ctx.lineTo(toX(MCID), pad.t + ph); ctx.stroke();
+
+    /* Posterior curve stroke */
+    ctx.strokeStyle = COLORS.posterior;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const px = toX(xs[i]), py = toY(ys[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    /* 95% CrI bar along baseline */
+    const yBar = pad.t + ph - 5;
+    ctx.strokeStyle = COLORS.posterior;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(toX(Math.max(xMin, cur.ciLo)), yBar);
+    ctx.lineTo(toX(Math.min(xMax, cur.ciHi)), yBar);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.posterior;
+    ctx.beginPath();
+    ctx.arc(toX(cur.rdMean), yBar, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Axis labels */
+    ctx.fillStyle = COLORS.label;
+    ctx.font = "11px Inter, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    [-0.30, -0.15, 0, 0.15, 0.30, 0.45].forEach(tick => {
+      const tx = toX(tick);
+      ctx.fillText(`${tick >= 0 ? "+" : ""}${Math.round(tick * 100)}%`, tx, h - 18);
+    });
+    ctx.fillStyle = COLORS.ink;
+    ctx.font = "600 11px Inter, system-ui, sans-serif";
+    ctx.fillText("Risk Difference (p_trt − p_ctrl)", pad.l + pw / 2, h - 4);
+
+    /* Direct line annotations */
+    ctx.font = "600 10.5px ui-monospace, monospace";
+    ctx.textAlign = "right";
+    ctx.fillStyle = COLORS.prior;
+    ctx.fillText("Null (0%)", toX(0) - 4, pad.t + 12);
+    ctx.textAlign = "left";
+    ctx.fillStyle = COLORS.likelihood;
+    ctx.fillText("MCID (+5%)", toX(MCID) + 4, pad.t + 12);
+  }
+
+  function drawPposCanvas(looks, currentN) {
+    const canvas = document.getElementById("canvas-trial-ppos");
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 44, r: 18, t: 22, b: 38 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const toX = n => pad.l + ((n - 60) / (300 - 60)) * pw;
+    const toY = p => pad.t + ph - p * ph;
+
+    /* Success Stop band (> 95%) */
+    ctx.fillStyle = "rgba(0, 158, 115, 0.13)";
+    ctx.fillRect(pad.l, toY(1.0), pw, toY(0.95) - toY(1.0));
+    ctx.strokeStyle = COLORS.teal;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(pad.l, toY(0.95)); ctx.lineTo(pad.l + pw, toY(0.95)); ctx.stroke();
+
+    /* Futility Stop band (< 10%) */
+    ctx.fillStyle = "rgba(213, 94, 0, 0.12)";
+    ctx.fillRect(pad.l, toY(0.10), pw, toY(0.0) - toY(0.10));
+    ctx.strokeStyle = COLORS.alert;
+    ctx.beginPath(); ctx.moveTo(pad.l, toY(0.10)); ctx.lineTo(pad.l + pw, toY(0.10)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Horizontal reference grid */
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    [0.25, 0.50, 0.75].forEach(p => {
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(p)); ctx.lineTo(pad.l + pw, toY(p)); ctx.stroke();
+    });
+
+    /* Full future trajectory (subtle dashed) */
+    ctx.save();
+    ctx.strokeStyle = "#CBD5E1";
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    looks.forEach((d, i) => {
+      const px = toX(d.n), py = toY(d.ppos);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.restore();
+
+    /* Observed trajectory up to currentN (bold posterior blue) */
+    ctx.strokeStyle = COLORS.posterior;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    let started = false;
+    looks.forEach(d => {
+      if (d.n <= currentN) {
+        const px = toX(d.n), py = toY(d.ppos);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+    });
+    ctx.stroke();
+
+    /* Points */
+    looks.forEach(d => {
+      const px = toX(d.n), py = toY(d.ppos);
+      const isActive = d.n === currentN;
+      const isPast = d.n <= currentN;
+      ctx.beginPath();
+      ctx.arc(px, py, isActive ? 6 : 3.8, 0, Math.PI * 2);
+      if (isActive) {
+        ctx.fillStyle = d.ppos >= 0.95 ? COLORS.teal : (d.ppos <= 0.10 ? COLORS.alert : COLORS.posterior);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+      } else if (isPast) {
+        ctx.fillStyle = COLORS.posterior;
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#94A3B8";
+        ctx.stroke();
+      }
+    });
+
+    /* Band labels */
+    ctx.font = "600 10px ui-monospace, monospace";
+    ctx.textAlign = "right";
+    ctx.fillStyle = COLORS.teal;
+    ctx.fillText("Success Stop (>95%)", pad.l + pw - 4, toY(0.95) - 3);
+    ctx.fillStyle = COLORS.alert;
+    ctx.fillText("Futility Stop (<10%)", pad.l + pw - 4, toY(0.10) + 12);
+
+    /* Axes */
+    ctx.fillStyle = COLORS.label;
+    ctx.font = "11px Inter, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    [0, 0.25, 0.50, 0.75, 1.0].forEach(p => {
+      ctx.fillText(`${Math.round(p * 100)}%`, pad.l - 6, toY(p) + 4);
+    });
+    ctx.textAlign = "center";
+    looks.forEach(d => {
+      ctx.fillText(`${d.n}`, toX(d.n), h - 18);
+    });
+    ctx.fillStyle = COLORS.ink;
+    ctx.font = "600 11px Inter, system-ui, sans-serif";
+    ctx.fillText("Interim Sample Size (n)", pad.l + pw / 2, h - 4);
+  }
+
+  s1Buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      s1Scenario = btn.dataset.scenario;
+      s1Buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      drawStage1();
+    });
+  });
+  s1Slider.addEventListener("input", () => {
+    s1LookN = parseInt(s1Slider.value, 10);
+    drawStage1();
+  });
+
+  /* ========================================================================
+     STAGE 2: ASYMMETRIC LOSS & OPTIMAL ACTION LAB
+     ======================================================================== */
+  let s2Ratio = 10.0; // L_FN / L_FP
+  let s2PostMean = 0.20; // E[p | y]
+  const S2_ESS = 30; // Effective sample size for fixed-precision Beta posterior
+
+  const s2RatioSlider = document.getElementById("s2-ratio-slider");
+  const s2PostSlider = document.getElementById("s2-post-slider");
+  const s2ProfileBtns = document.querySelectorAll("[data-profile]");
+
+  function formatRatio(r) {
+    if (r >= 1) return `${r.toFixed(r % 1 === 0 ? 0 : 2)} : 1`;
+    const inv = 1 / r;
+    return `1 : ${inv.toFixed(inv % 1 === 0 ? 0 : 1)}`;
+  }
+
+  function drawStage2() {
+    const lFN = s2Ratio >= 1 ? s2Ratio : 1.0;
+    const lFP = s2Ratio >= 1 ? 1.0 : (1.0 / s2Ratio);
+    const pt = lFP / (lFN + lFP);
+
+    const aPost = s2PostMean * S2_ESS;
+    const bPost = (1 - s2PostMean) * S2_ESS;
+
+    const elTreat = (1 - s2PostMean) * lFP;
+    const elWait = s2PostMean * lFN;
+    const treatWins = elTreat <= elWait;
+    const lossSaved = Math.abs(elWait - elTreat);
+
+    document.getElementById("s2-ratio-val").textContent = formatRatio(s2Ratio);
+    document.getElementById("s2-post-val").textContent = `${(100 * s2PostMean).toFixed(1)}%`;
+    document.getElementById("s2-left-tag").textContent = `Beta(${aPost.toFixed(1)}, ${bPost.toFixed(1)}) · Mean ${(100 * s2PostMean).toFixed(0)}%`;
+    document.getElementById("s2-right-tag").textContent = `Cross at p_t = ${(100 * pt).toFixed(1)}%`;
+
+    document.getElementById("s2-kpi-ratio").textContent = formatRatio(s2Ratio);
+    document.getElementById("s2-kpi-pt").textContent = `${(100 * pt).toFixed(1)}%`;
+    document.getElementById("s2-kpi-el-treat").textContent = elTreat.toFixed(2);
+    document.getElementById("s2-kpi-el-wait").textContent = elWait.toFixed(2);
+
+    const actEl = document.getElementById("s2-kpi-action");
+    actEl.textContent = treatWins ? "TREAT" : "WITHHOLD";
+    actEl.style.color = treatWins ? COLORS.teal : COLORS.alert;
+    document.getElementById("s2-kpi-margin").textContent = `Saves ${lossSaved.toFixed(2)} loss units`;
+
+    const vBox = document.getElementById("s2-verdict");
+    const vTitle = document.getElementById("s2-verdict-title");
+    const vDesc = document.getElementById("s2-verdict-desc");
+    vBox.className = "bs-verdict " + (treatWins ? "bs-verdict--benefit" : "bs-verdict--harm");
+
+    if (treatWins) {
+      vTitle.textContent = `Optimal Bedside Action: TREAT IMMEDIATELY (E[p | y] = ${(100 * s2PostMean).toFixed(1)}% ≥ p_t = ${(100 * pt).toFixed(1)}%)`;
+      vDesc.textContent = `Under a ${formatRatio(s2Ratio)} FN:FP harm ratio, treating yields lower expected loss (${elTreat.toFixed(2)}) than withholding (${elWait.toFixed(2)}). Notice that even when disease probability is below 50%, asymmetric harm makes treatment Bayes-optimal.`;
+    } else {
+      vTitle.textContent = `Optimal Bedside Action: WITHHOLD / OBSERVE (E[p | y] = ${(100 * s2PostMean).toFixed(1)}% < p_t = ${(100 * pt).toFixed(1)}%)`;
+      vDesc.textContent = `Under a ${formatRatio(s2Ratio)} FN:FP harm ratio, withholding yields lower expected loss (${elWait.toFixed(2)}) than treating (${elTreat.toFixed(2)}). The posterior must exceed p_t = ${(100 * pt).toFixed(1)}% before treatment benefits outweigh treatment harm.`;
+    }
+
+    drawLossPosteriorCanvas(aPost, bPost, s2PostMean, pt);
+    drawLossCurvesCanvas(lFN, lFP, s2PostMean, pt, elTreat, elWait);
+  }
+
+  function drawLossPosteriorCanvas(a, b, meanP, pt) {
+    const canvas = document.getElementById("canvas-loss-post");
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 40, r: 18, t: 22, b: 38 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const toX = p => pad.l + p * pw;
+
+    const N = 200;
+    const xs = [], ys = [];
+    let yMax = 0;
+    for (let i = 0; i <= N; i++) {
+      const p = i / N;
+      const y = betaPdf(p, a, b);
+      xs.push(p); ys.push(y);
+      if (y > yMax) yMax = y;
+    }
+    yMax *= 1.15;
+    const toY = y => pad.t + ph - (y / yMax) * ph;
+
+    /* Grid */
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 3; g++) {
+      const gy = pad.t + (g / 3) * ph;
+      ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+    }
+
+    /* Shade region above p_t in teal */
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= N; i++) {
+      if (xs[i] >= pt) {
+        if (!started) {
+          ctx.moveTo(toX(pt), toY(0));
+          ctx.lineTo(toX(pt), toY(betaPdf(pt, a, b)));
+          started = true;
+        }
+        ctx.lineTo(toX(xs[i]), toY(ys[i]));
+      }
+    }
+    if (started) {
+      ctx.lineTo(toX(1), toY(0));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(0, 158, 115, 0.22)";
+      ctx.fill();
+    }
+
+    /* Full posterior curve */
+    ctx.strokeStyle = COLORS.posterior;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const px = toX(xs[i]), py = toY(ys[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    /* Posterior mean dashed line */
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = COLORS.posterior;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(toX(meanP), pad.t); ctx.lineTo(toX(meanP), pad.t + ph); ctx.stroke();
+    ctx.restore();
+
+    /* Moving decision threshold p_t (amber) */
+    ctx.strokeStyle = COLORS.likelihood;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(toX(pt), pad.t); ctx.lineTo(toX(pt), pad.t + ph); ctx.stroke();
+
+    /* Labels */
+    ctx.font = "600 10.5px ui-monospace, monospace";
+    ctx.fillStyle = COLORS.likelihood;
+    ctx.textAlign = pt > 0.72 ? "right" : "left";
+    ctx.fillText(`p_t=${(100 * pt).toFixed(1)}%`, toX(pt) + (pt > 0.72 ? -5 : 5), pad.t + 12);
+
+    ctx.fillStyle = COLORS.posterior;
+    ctx.textAlign = meanP > 0.75 ? "right" : "left";
+    ctx.fillText(`E[p|y]=${(100 * meanP).toFixed(0)}%`, toX(meanP) + (meanP > 0.75 ? -5 : 5), pad.t + 26);
+
+    /* X axis */
+    ctx.fillStyle = COLORS.label;
+    ctx.font = "11px Inter, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(t => {
+      ctx.fillText(`${Math.round(t * 100)}%`, toX(t), h - 18);
+    });
+    ctx.fillStyle = COLORS.ink;
+    ctx.font = "600 11px Inter, system-ui, sans-serif";
+    ctx.fillText("Posterior Disease Probability p", pad.l + pw / 2, h - 4);
+  }
+
+  function drawLossCurvesCanvas(lFN, lFP, meanP, pt, elTreat, elWait) {
+    const canvas = document.getElementById("canvas-loss-curves");
+    const { ctx, w, h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 44, r: 18, t: 22, b: 38 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const yMax = Math.max(lFN, lFP) * 1.08;
+    const toX = p => pad.l + p * pw;
+    const toY = v => pad.t + ph - (v / yMax) * ph;
+
+    /* Grid */
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const gy = pad.t + (g / 4) * ph;
+      ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+    }
+
+    /* Highlight optimal region right of p_t */
+    ctx.fillStyle = "rgba(0, 158, 115, 0.06)";
+    ctx.fillRect(toX(pt), pad.t, toX(1) - toX(pt), ph);
+
+    /* Line 1: Expected Loss of Treating = (1 - p) * lFP (Teal) */
+    ctx.strokeStyle = COLORS.teal;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(toX(0), toY(lFP));
+    ctx.lineTo(toX(1), toY(0));
+    ctx.stroke();
+
+    /* Line 2: Expected Loss of Withholding = p * lFN (Vermilion) */
+    ctx.strokeStyle = COLORS.alert;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(toX(0), toY(0));
+    ctx.lineTo(toX(1), toY(lFN));
+    ctx.stroke();
+
+    /* Crossing point at p_t */
+    const crossLoss = pt * lFN;
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = COLORS.likelihood;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(toX(pt), pad.t); ctx.lineTo(toX(pt), pad.t + ph); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = COLORS.likelihood;
+    ctx.beginPath(); ctx.arc(toX(pt), toY(crossLoss), 4.5, 0, Math.PI * 2); ctx.fill();
+
+    /* Current patient vertical marker at meanP */
+    ctx.strokeStyle = COLORS.posterior;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(toX(meanP), pad.t); ctx.lineTo(toX(meanP), pad.t + ph); ctx.stroke();
+
+    /* Dots at current patient's expected losses */
+    ctx.fillStyle = COLORS.teal;
+    ctx.beginPath(); ctx.arc(toX(meanP), toY(elTreat), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = COLORS.alert;
+    ctx.beginPath(); ctx.arc(toX(meanP), toY(elWait), 5, 0, Math.PI * 2); ctx.fill();
+
+    /* Direct curve labels */
+    ctx.font = "600 10.5px Inter, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillStyle = COLORS.alert;
+    ctx.fillText("E[Loss | Withhold]", pad.l + pw - 4, toY(lFN * 0.92));
+    ctx.textAlign = "left";
+    ctx.fillStyle = COLORS.teal;
+    ctx.fillText("E[Loss | Treat]", pad.l + 6, Math.max(pad.t + 14, toY(lFP) - 6));
+
+    /* Axes */
+    ctx.fillStyle = COLORS.label;
+    ctx.font = "11px Inter, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    for (let g = 0; g <= 4; g++) {
+      const val = (yMax * (4 - g)) / 4;
+      ctx.fillText(val.toFixed(1), pad.l - 6, pad.t + (g / 4) * ph + 4);
+    }
+    ctx.textAlign = "center";
+    [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(t => {
+      ctx.fillText(`${Math.round(t * 100)}%`, toX(t), h - 18);
+    });
+    ctx.fillStyle = COLORS.ink;
+    ctx.font = "600 11px Inter, system-ui, sans-serif";
+    ctx.fillText("Posterior Disease Probability p", pad.l + pw / 2, h - 4);
+  }
+
+  s2ProfileBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const prof = btn.dataset.profile;
+      s2ProfileBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      if (prof === "symmetrical") s2Ratio = 1.0;
+      else if (prof === "sepsis") s2Ratio = 10.0;
+      else if (prof === "chemo") s2Ratio = 0.25;
+      s2RatioSlider.value = String(s2Ratio);
+      drawStage2();
+    });
+  });
+
+  s2RatioSlider.addEventListener("input", () => {
+    s2Ratio = parseFloat(s2RatioSlider.value);
+    s2ProfileBtns.forEach(b => b.setAttribute("aria-pressed", "false"));
+    drawStage2();
+  });
+
+  s2PostSlider.addEventListener("input", () => {
+    s2PostMean = parseFloat(s2PostSlider.value) / 100;
+    drawStage2();
+  });
+
+  /* Initial render + responsive resize */
+  function renderAll() {
+    drawStage1();
+    drawStage2();
+  }
+  window.addEventListener("resize", renderAll);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderAll);
+  } else {
+    renderAll();
+  }
+})();
+</script>
+```

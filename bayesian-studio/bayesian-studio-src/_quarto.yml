@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: ..
+  render:
+    - "*.qmd"
+    - "modules/*/*.qmd"
+    - "labs/*/*.qmd"
+  resources:
+    - "shared/data/*.csv"
+
+website:
+  title: "Bayesian Thinking & Modeling Studio"
+  description: "Zero-backend, visual-first Bayesian statistics course using Okabe-Ito visual grammar."
+  navbar:
+    background: "#FFFFFF"
+    foreground: "#111827"
+    search: false
+    left:
+      - text: "Studio Hub"
+        href: index.qmd
+      - text: "Track I"
+        href: index.qmd#track-1
+      - text: "Track II"
+        href: index.qmd#track-2
+      - text: "Track III"
+        href: index.qmd#track-3
+      - text: "Track IV"
+        href: index.qmd#track-4
+      - text: "Track V: Applied Epi"
+        href: index.qmd#track-5
+      - text: "Interactive Labs"
+        menu:
+          - text: "Lab 1: Distribution Interplay Atlas"
+            href: labs/01-distribution-interplay-atlas/index.qmd
+          - text: "Lab 2: Epidemiologist's Workbench"
+            href: labs/02-epidemiologist-workbench/index.qmd
+          - text: "Lab 3: Freq vs. Bayes Arena"
+            href: labs/03-frequentist-vs-bayesian-arena/index.qmd
+    right:
+      - text: "← Clinical Studios Hub"
+        href: ../index.html
+  page-footer:
+    background: "#FFFFFF"
+    border: true
+    left: "Bayesian Thinking & Modeling Studio · Client-side only · Zero PHI transmitted"
+    right: "Okabe–Ito Visual Grammar · Deterministic Seed 2026"
+
+format:
+  html:
+    theme: cosmo
+    css: shared/css/bayes-studio.css
+    toc: true
+    toc-depth: 3
+    smooth-scroll: true
+    link-external-newwindow: false
+    html-math-method: katex
+    code-copy: true
+    grid:
+      body-width: 980px
+      margin-width: 220px

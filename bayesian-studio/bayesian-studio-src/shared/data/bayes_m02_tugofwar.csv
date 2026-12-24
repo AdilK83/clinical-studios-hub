@@ -1,0 +1,11 @@
+"family","scenario_id","clinical_context","sample_size_or_exposure","exposure_unit","observed_count_or_sum","observed_mean_or_rate","known_sd","sample_sd","reference_param","seed"
+"beta_binomial","binom_n2","Targeted therapy 12-week clinical response",2,"patients",1,0.5,NA,NA,0.65,2026
+"beta_binomial","binom_n10","Targeted therapy 12-week clinical response",10,"patients",7,0.7,NA,NA,0.65,2026
+"beta_binomial","binom_n50","Targeted therapy 12-week clinical response",50,"patients",33,0.66,NA,NA,0.65,2026
+"beta_binomial","binom_n200","Targeted therapy 12-week clinical response",200,"patients",130,0.65,NA,NA,0.65,2026
+"gamma_poisson","clabsi_d100","ICU ward CLABSI surveillance (rate per 1,000 line-days)",100,"person_days",1,10,NA,NA,4,2026
+"gamma_poisson","clabsi_d500","ICU ward CLABSI surveillance (rate per 1,000 line-days)",500,"person_days",2,4,NA,NA,4,2026
+"gamma_poisson","clabsi_d2000","ICU ward CLABSI surveillance (rate per 1,000 line-days)",2000,"person_days",5,2.5,NA,NA,4,2026
+"normal_normal","sbp_n5","Antihypertensive 8-week SBP reduction (mmHg)",5,"patients",52.6633,10.5327,10,11.742,12,2026
+"normal_normal","sbp_n25","Antihypertensive 8-week SBP reduction (mmHg)",25,"patients",171.7244,6.869,10,11.3392,12,2026
+"normal_normal","sbp_n120","Antihypertensive 8-week SBP reduction (mmHg)",120,"patients",1351.0948,11.2591,10,9.4336,12,2026

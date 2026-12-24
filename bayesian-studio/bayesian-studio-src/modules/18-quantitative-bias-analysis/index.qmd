@@ -1,0 +1,326 @@
+---
+title: "Module 18: Quantitative Bias Analysis (QBA)"
+subtitle: "Bayesian Priors on Misclassification, Selection & Unmeasured Confounding"
+pagetitle: "Module 18: Quantitative Bias Analysis · Bayesian Studio"
+toc: true
+toc-depth: 3
+---
+
+```{=html}
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track V · Module 18 · Applied Epidemiology</div>
+  <h1 class="bs-hero-title">Quantitative Bias Analysis (QBA) &amp; Unmeasured Confounding</h1>
+  <p class="bs-hero-lead">
+    Standard confidence intervals measure only random sampling error—implicitly placing a point-mass prior at zero systematic bias. Bayesian Quantitative Bias Analysis replaces that unrealistic assumption with explicit probability distributions over exposure misclassification and unmeasured confounding.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Bias Parameter Prior</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Naive Observed OR</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Bias-Adjusted Posterior OR</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Systematic Error Alert</span>
+  </div>
+</header>
+```
+
+::: {.callout-note appearance="minimal"}
+**Clinical Anchor Dataset (`bayes_m18_qba.csv`, Seed 2026):** An observational case-control study of `1,200` patients (`180` cases, `1,020` controls; observed cells `a = 74, b = 290, c = 106, d = 730`, naive $\text{OR} = 1.76$) where exposure status comes from an imperfect EHR billing code. [`shared/data/bayes_m18_qba.csv`](../../shared/data/bayes_m18_qba.csv) stores `400` deterministic Monte Carlo QBA posterior draws propagating Beta priors on exposure sensitivity ($\approx 80\%$) and specificity ($\approx 90\%$) alongside random sampling error.
+:::
+
+---
+
+## Stage 1 — Interactive Misclassification Bias-Adjustment Simulator
+
+```{=html}
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Unmasking Nondifferential Attenuation</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Static on the Radio):</strong> When an EHR billing code misclassifies truly exposed patients as unexposed (and vice versa) equally among cases and controls, it mixes the two groups together and pulls the observed Odds Ratio toward 1.0. Putting Beta priors on the code's sensitivity and specificity lets Bayes invert the mixing matrix and recover both the corrected effect and its honest, wider total uncertainty.
+</div>
+
+<section class="bs-widget" aria-label="Bayesian QBA Misclassification Simulator">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-se">Prior Mean Exposure Sensitivity (Se)</label>
+        <span class="bs-control-val" id="m18-se-val">80%</span>
+      </div>
+      <input type="range" id="m18-se" min="60" max="99" step="1" value="80" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-sp">Prior Mean Exposure Specificity (Sp)</label>
+        <span class="bs-control-val" id="m18-sp-val">90%</span>
+      </div>
+      <input type="range" id="m18-sp" min="72" max="99" step="1" value="90" />
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-m18-qba" class="bs-canvas-main" aria-label="Naive Odds Ratio versus Bayesian Bias-Adjusted Odds Ratio distribution"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Naive Observed OR</span>
+      <span class="bs-kpi-value" style="color:#E69F00;">1.76</span>
+      <span class="bs-kpi-sub">95% CI: [1.27, 2.44]</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">QBA Median OR</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m18-kpi-med">—</span>
+      <span class="bs-kpi-sub">Corrected for EHR noise</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Total 95% CrI</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="m18-kpi-cri">—</span>
+      <span class="bs-kpi-sub">Systematic + random error</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Interval Expansion</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="m18-kpi-exp">—</span>
+      <span class="bs-kpi-sub">Width vs. naive CI</span>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+## Stage 2 — Unmeasured Confounding Sensitivity Surface
+
+```{=html}
+<span class="bs-stage-label">Stage 2 · Confounding Bias · How Strong Must an Unmeasured Confounder Be?</span>
+```
+
+Even when measurement is exact, an unmeasured confounder $U$ linked to both exposure ($\text{RR}_{EU}$) and disease ($\text{RR}_{UD}$) shifts the observed association by the Ding–VanderWeele bounding factor. Drag the two sliders below to see how an unmeasured confounder erodes an observed $\text{RR} = 2.0$.
+
+```{=html}
+<section class="bs-widget" aria-label="Unmeasured Confounding Sensitivity Toy">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-rreu">Confounder–Exposure Strength (RR<sub>EU</sub>)</label>
+        <span class="bs-control-val" id="m18-rreu-val">2.0</span>
+      </div>
+      <input type="range" id="m18-rreu" min="1.0" max="5.0" step="0.1" value="2.0" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m18-rrud">Confounder–Disease Strength (RR<sub>UD</sub>)</label>
+        <span class="bs-control-val" id="m18-rrud-val">2.0</span>
+      </div>
+      <input type="range" id="m18-rrud" min="1.0" max="5.0" step="0.1" value="2.0" />
+    </div>
+  </div>
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Bias Factor B</span>
+      <span class="bs-kpi-value bs-kpi-value--alert" id="m18-bf">—</span>
+      <span class="bs-kpi-sub">Max multiplicative distortion</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Confounder-Adjusted RR</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m18-rr-adj">—</span>
+      <span class="bs-kpi-sub">From observed RR = 2.00</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">E-Value for RR = 2.00</span>
+      <span class="bs-kpi-value bs-kpi-value--teal">3.41</span>
+      <span class="bs-kpi-sub">Min equal RR<sub>EU</sub>, RR<sub>UD</sub> to nullify</span>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+## Stage 3 — Intuition-First Algebra
+
+```{=html}
+<span class="bs-stage-label">Stage 3 · Exact Bias-Inversion Equations</span>
+```
+
+*One-sentence intuition:* Each observed exposure prevalence $p_j^*$ (for cases $j=1$ and controls $j=0$) is a linear mixture of true exposure $p_j$ detected with sensitivity $\text{Se}$ and unexposed patients misclassified at rate $1 - \text{Sp}$, which inverts cleanly via the Rogan–Gladen identity.
+
+$$
+\begin{aligned}
+p_j^* &= p_j \cdot \text{Se} + (1 - p_j)(1 - \text{Sp}) \\[6pt]
+p_j &= \frac{p_j^* + \text{Sp} - 1}{\text{Se} + \text{Sp} - 1}, \qquad \text{OR}_{\text{adj}} = \frac{p_1 / (1 - p_1)}{p_0 / (1 - p_0)} \\[6pt]
+B &= \frac{\text{RR}_{EU} \cdot \text{RR}_{UD}}{\text{RR}_{EU} + \text{RR}_{UD} - 1}, \qquad \text{RR}_{\text{causal}} \ge \frac{\text{RR}_{\text{obs}}}{B}
+\end{aligned}
+$$
+
+---
+
+## Stage 4 — Reproducible Code (R & Python)
+
+::: {.panel-tabset}
+
+#### R
+```r
+paths <- c("../../shared/data/bayes_m18_qba.csv", "shared/data/bayes_m18_qba.csv")
+df <- read.csv(paths[file.exists(paths)][1])
+
+cat(sprintf("Naive Observed OR      : %.2f\n", df$naive_or[1]))
+cat(sprintf("QBA Systematic Median  : %.2f (95%% CrI: [%.2f, %.2f])\n",
+            median(df$qba_or_sys), quantile(df$qba_or_sys, 0.025), quantile(df$qba_or_sys, 0.975)))
+cat(sprintf("QBA Total Median       : %.2f (95%% CrI: [%.2f, %.2f])\n",
+            median(df$qba_or_total), quantile(df$qba_or_total, 0.025), quantile(df$qba_or_total, 0.975)))
+```
+
+#### Python
+```python
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+for p in ["../../shared/data/bayes_m18_qba.csv", "shared/data/bayes_m18_qba.csv"]:
+    if Path(p).exists():
+        df = pd.read_csv(p)
+        break
+
+print(f"Naive Observed OR      : {df['naive_or'].iloc[0]:.2f}")
+for col, name in [("qba_or_sys", "QBA Systematic"), ("qba_or_total", "QBA Total")]:
+    q = np.quantile(df[col], [0.025, 0.5, 0.975])
+    print(f"{name:<22} : {q[1]:.2f} (95% CrI: [{q[0]:.2f}, {q[2]:.2f}])")
+```
+
+:::
+
+---
+
+## Stage 5 — QBA Audit Checklist
+
+```{=html}
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
+<div class="bs-checklist">
+  <label class="bs-check-item"><input type="checkbox" /><div><strong>1. Replace "Limitations Paragraphs" with Bias Priors:</strong> Quantify the plausible range of exposure/outcome misclassification using validation sub-studies or expert Beta priors.</div></label>
+  <label class="bs-check-item"><input type="checkbox" /><div><strong>2. Propagate Both Systematic and Random Error:</strong> Report total uncertainty intervals, not just point-adjusted estimates.</div></label>
+  <label class="bs-check-item"><input type="checkbox" /><div><strong>3. Guard Against Impossible Inversion Cells:</strong> When $p_j^* < 1 - \text{Sp}$, enforce constraints or fit a full generative Bayesian latent-exposure model (as in Module 15).</div></label>
+</div>
+```
+
+---
+
+## Stage 6 — Clinical Peer-Review Mini-Case & Bedside Translation
+
+```{=html}
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+<section class="bs-case-box">
+  <h3 style="margin-top:0;">Observational EHR Cohort Claim</h3>
+  <blockquote class="bs-case-excerpt">
+    "Because our database contains 400,000 patients, our narrow 95% confidence interval (OR 1.76, 95% CI 1.72–1.80) establishes the true effect with extreme precision, and any billing-code misclassification only biases results conservatively toward the null."
+  </blockquote>
+  <p><strong>Bedside / Boardroom Translation:</strong> <em>"Large sample size shrinks random error to near zero, leaving systematic misclassification as the dominant source of uncertainty; under realistic EHR code accuracy, the true Odds Ratio plausibly spans 1.9 to 4.1."</em></p>
+  <details class="bs-rebuttal">
+    <summary>Reveal Technical Critique &#9662;</summary>
+    <div class="bs-rebuttal-body">
+      <p>Increasing $N$ to 400,000 never shrinks systematic bias—it only makes the biased estimate appear deceptively certain. Moreover, "toward the null" holds only on average under strictly nondifferential misclassification; slight differential coding between cases and controls can easily create spurious associations.</p>
+    </div>
+  </details>
+</section>
+```
+
+## References
+
+1. Lash TL, Fox MP, Fink AK. *Applying Quantitative Bias Analysis to Epidemiologic Data*. 2nd ed. Springer; 2021.
+2. Gustafson P. *Measurement Error and Misclassification in Statistics and Epidemiology*. Chapman & Hall/CRC; 2003.
+3. VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. *Annals of Internal Medicine*. 2017;167(4):268–274.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../17-distributions-generative-mechanisms/index.html">&larr; M17 · Distributions</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../19-bayesian-survival-competing-risks/index.html">M19 · Bayesian Survival &rarr;</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+  const C = { prior: "#56B4E9", likelihood: "#E69F00", posterior: "#0072B2", tealFill: "rgba(0, 158, 115, 0.22)", alert: "#D55E00", grid: "#E5E7EB", label: "#6B7280", ink: "#111827" };
+  function setupCanvas(canvas, hPx) {
+    const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width)), h = hPx || 235;
+    canvas.style.height = h + "px";
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+  function createRng(seed) {
+    let a = seed >>> 0;
+    return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function randNormal(rng) { return Math.sqrt(-2 * Math.log(Math.max(1e-12, rng()))) * Math.cos(2 * Math.PI * rng()); }
+
+  function renderQBA() {
+    const seMean = parseFloat(document.getElementById("m18-se").value) / 100;
+    const spMean = parseFloat(document.getElementById("m18-sp").value) / 100;
+    document.getElementById("m18-se-val").textContent = Math.round(seMean * 100) + "%";
+    document.getElementById("m18-sp-val").textContent = Math.round(spMean * 100) + "%";
+
+    const p1Obs = 74 / 180, p0Obs = 290 / 1020;
+    const rng = createRng(202618);
+    const draws = [];
+    for (let i = 0; i < 800; i++) {
+      const se = Math.min(0.995, Math.max(0.52, seMean + randNormal(rng) * 0.04));
+      const sp = Math.min(0.995, Math.max(0.70, spMean + randNormal(rng) * 0.03));
+      const den = Math.max(0.10, se + sp - 1);
+      const p1 = Math.min(0.96, Math.max(0.02, (p1Obs + sp - 1) / den));
+      const p0 = Math.min(0.96, Math.max(0.02, (p0Obs + sp - 1) / den));
+      const orSys = (p1 / (1 - p1)) / (p0 / (1 - p0));
+      const orTot = Math.exp(Math.log(orSys) + randNormal(rng) * 0.16);
+      if (orTot < 12) draws.push(orTot);
+    }
+    draws.sort((a, b) => a - b);
+    const q = f => draws[Math.min(draws.length - 1, Math.floor(f * draws.length))];
+    const lo = q(0.025), med = q(0.5), hi = q(0.975);
+    document.getElementById("m18-kpi-med").textContent = med.toFixed(2);
+    document.getElementById("m18-kpi-cri").textContent = "[" + lo.toFixed(2) + ", " + hi.toFixed(2) + "]";
+    document.getElementById("m18-kpi-exp").textContent = ((hi - lo) / (2.44 - 1.27)).toFixed(2) + "x";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-m18-qba"), 235);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 38, r: 18, t: 20, b: 36 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const xMin = 0.5, xMax = 6.5, bins = 36, bw = (xMax - xMin) / bins;
+    const counts = new Array(bins).fill(0);
+    draws.forEach(v => { if (v >= xMin && v < xMax) counts[Math.floor((v - xMin) / bw)]++; });
+    const maxC = Math.max(1, ...counts);
+    const toX = v => pad.l + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * pw;
+
+    for (let i = 0; i < bins; i++) {
+      const bh = (counts[i] / maxC) * ph * 0.88;
+      ctx.fillStyle = C.tealFill; ctx.strokeStyle = C.posterior; ctx.lineWidth = 1.2;
+      const bx = pad.l + (i / bins) * pw;
+      ctx.fillRect(bx, pad.t + ph - bh, pw / bins - 1, bh);
+      ctx.strokeRect(bx, pad.t + ph - bh, pw / bins - 1, bh);
+    }
+    // Naive OR marker (amber)
+    ctx.strokeStyle = C.likelihood; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(toX(1.76), pad.t); ctx.lineTo(toX(1.76), pad.t + ph); ctx.stroke();
+    // Null OR = 1.0 dashed
+    ctx.save(); ctx.strokeStyle = C.label; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(toX(1.0), pad.t); ctx.lineTo(toX(1.0), pad.t + ph); ctx.stroke(); ctx.restore();
+
+    ctx.fillStyle = C.label; ctx.font = "10.5px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+    [1, 2, 3, 4, 5, 6].forEach(v => ctx.fillText(v.toFixed(1), toX(v), h - 18));
+    ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.fillText("Odds Ratio — Amber Line = Naive OR (1.76) · Blue Histogram = Bias-Adjusted Posterior", pad.l + pw / 2, h - 3);
+  }
+
+  function renderConf() {
+    const r1 = parseFloat(document.getElementById("m18-rreu").value);
+    const r2 = parseFloat(document.getElementById("m18-rrud").value);
+    document.getElementById("m18-rreu-val").textContent = r1.toFixed(1);
+    document.getElementById("m18-rrud-val").textContent = r2.toFixed(1);
+    const bf = (r1 * r2) / (r1 + r2 - 1);
+    document.getElementById("m18-bf").textContent = bf.toFixed(2);
+    document.getElementById("m18-rr-adj").textContent = (2.0 / bf).toFixed(2);
+  }
+
+  ["m18-se", "m18-sp"].forEach(id => document.getElementById(id).addEventListener("input", renderQBA));
+  ["m18-rreu", "m18-rrud"].forEach(id => document.getElementById(id).addEventListener("input", renderConf));
+  window.addEventListener("resize", renderQBA);
+  renderQBA(); renderConf();
+})();
+</script>
+```

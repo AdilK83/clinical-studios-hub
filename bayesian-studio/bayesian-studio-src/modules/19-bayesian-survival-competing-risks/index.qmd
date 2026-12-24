@@ -1,0 +1,350 @@
+---
+title: "Module 19: Bayesian Survival & Competing Risks"
+subtitle: "Right-Censoring as Partial Information, Weibull Hazards & Cumulative Incidence"
+pagetitle: "Module 19: Bayesian Survival & Competing Risks · Bayesian Studio"
+toc: true
+toc-depth: 3
+---
+
+```{=html}
+<header class="bs-hero">
+  <div class="bs-eyebrow">Track V · Module 19 · Applied Epidemiology</div>
+  <h1 class="bs-hero-title">Bayesian Survival &amp; Competing Risks</h1>
+  <p class="bs-hero-lead">
+    In clinical follow-up studies, a patient who leaves the study event-free at Day 28 is neither a failure nor missing data—they contribute the exact survival probability $S(28)$ to the likelihood. Bayesian survival models combine censored observations, parametric hazards, and competing events transparently.
+  </p>
+  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Control Arm / Naive 1 &minus; KM</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Competing Event Risk</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Treatment Arm / True CIF</span>
+    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Censoring / Competing-Risk Bias</span>
+  </div>
+</header>
+```
+
+::: {.callout-note appearance="minimal"}
+**Clinical Anchor Dataset (`bayes_m19_survival.csv`, Seed 2026):** A two-arm 28-day ICU randomized cohort (`n = 160`, 80 control vs. 80 treatment) with Weibull primary-event times (shape $k = 1.35$, true $\text{HR} = 0.65$), a competing clinical event (`status = 2`), and administrative right-censoring at Day 28 (`status = 0`) in [`shared/data/bayes_m19_survival.csv`](../../shared/data/bayes_m19_survival.csv).
+:::
+
+---
+
+## Stage 1 — Interactive Weibull Hazard & Survival Curve Explorer
+
+```{=html}
+<span class="bs-stage-label">Stage 1 · Hero Experiment · How Shape k and Hazard Ratio Drive Clinical Survival</span>
+
+<div class="bs-analogy">
+  <strong>Plain-English Analogy (Wear-Out vs. Early-Shock Risk):</strong> An exponential survival model assumes a patient's instantaneous hazard never changes over time (memoryless). A <strong>Weibull</strong> hazard bends with shape parameter <em>k</em>: <em>k &lt; 1</em> captures early post-admission shock that settles over time, while <em>k &gt; 1</em> captures escalating risk from progressive organ failure.
+</div>
+
+<section class="bs-widget" aria-label="Bayesian Weibull Survival Explorer">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m19-k">Weibull Shape (k; 1 = constant hazard)</label>
+        <span class="bs-control-val" id="m19-k-val">1.35 (Rising hazard)</span>
+      </div>
+      <input type="range" id="m19-k" min="0.5" max="2.5" step="0.05" value="1.35" />
+    </div>
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m19-hr">Treatment Hazard Ratio (HR)</label>
+        <span class="bs-control-val" id="m19-hr-val">0.65</span>
+      </div>
+      <input type="range" id="m19-hr" min="0.35" max="1.20" step="0.05" value="0.65" />
+    </div>
+  </div>
+
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-m19-surv" class="bs-canvas-main" aria-label="Control versus Treatment survival curves with 95% credible ribbon"></canvas>
+  </div>
+
+  <div class="bs-kpi-grid" aria-live="polite">
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Control 28-Day Survival</span>
+      <span class="bs-kpi-value" style="color:#56B4E9;" id="m19-kpi-s0">—</span>
+      <span class="bs-kpi-sub">Baseline arm</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">Treatment 28-Day Survival</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m19-kpi-s1">—</span>
+      <span class="bs-kpi-sub">With posterior HR</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">28-Day Absolute Gain</span>
+      <span class="bs-kpi-value bs-kpi-value--teal" id="m19-kpi-arr">—</span>
+      <span class="bs-kpi-sub">S<sub>trt</sub>(28) &minus; S<sub>ctrl</sub>(28)</span>
+    </div>
+    <div class="bs-kpi">
+      <span class="bs-kpi-label">RMST Gain (0–28 d)</span>
+      <span class="bs-kpi-value bs-kpi-value--posterior" id="m19-kpi-rmst">—</span>
+      <span class="bs-kpi-sub">Extra event-free days</span>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+## Stage 2 — Competing Risks: Why Naive 1 − Kaplan–Meier Overestimates Risk
+
+```{=html}
+<span class="bs-stage-label">Stage 2 · Competing Risks · Censoring Competing Deaths Inflates Cumulative Incidence</span>
+```
+
+When patients can experience a competing event (such as non-target mortality or hospital discharge) that prevents the primary outcome from ever occurring, treating the competing event as ordinary right-censoring biases $1 - \text{KM}(t)$ upward. Drag the **Competing Event Rate** slider below to see how quickly naive $1 - \text{KM}$ diverges from the true Cumulative Incidence Function (CIF).
+
+```{=html}
+<section class="bs-widget" aria-label="Competing Risk Overestimation Toy">
+  <div class="bs-slider-strip">
+    <div class="bs-control">
+      <div class="bs-control-header">
+        <label for="m19-comp">Competing Event Hazard (&lambda;<sub>comp</sub> / day)</label>
+        <span class="bs-control-val" id="m19-comp-val">0.025 / day</span>
+      </div>
+      <input type="range" id="m19-comp" min="0.00" max="0.08" step="0.005" value="0.025" />
+    </div>
+  </div>
+  <div class="bs-canvas-frame">
+    <canvas id="canvas-m19-cif" class="bs-canvas-main" aria-label="Naive 1 minus Kaplan-Meier versus True Cumulative Incidence Function"></canvas>
+  </div>
+</section>
+```
+
+---
+
+## Stage 3 — Intuition-First Algebra
+
+```{=html}
+<span class="bs-stage-label">Stage 3 · Exact Likelihood with Right-Censoring &amp; Competing Causes</span>
+```
+
+*One-sentence intuition:* Every patient who experiences the event at time $t_i$ contributes the exact density $f(t_i) = h(t_i) S(t_i)$, while every patient censored event-free at $t_i$ contributes only the survival probability $S(t_i)$ that their event lies strictly after $t_i$.
+
+$$
+\begin{aligned}
+L(\theta \mid t, \delta) &= \prod_{i=1}^{n} \Big[h(t_i \mid \theta)\, S(t_i \mid \theta)\Big]^{\delta_i} \Big[S(t_i \mid \theta)\Big]^{1 - \delta_i} \\[6pt]
+&= \prod_{i=1}^{n} h(t_i \mid \theta)^{\delta_i} \exp\!\left(-H(t_i \mid \theta)\right) \\[6pt]
+\text{CIF}_1(t) &= \int_{0}^{t} h_1(u)\,\exp\!\Big(-\big[H_1(u) + H_2(u)\big]\Big)\,du \;\le\; 1 - \exp\!\big(-H_1(t)\big)
+\end{aligned}
+$$
+
+---
+
+## Stage 4 — Reproducible Code (R & Python)
+
+::: {.panel-tabset}
+
+#### R
+```r
+paths <- c("../../shared/data/bayes_m19_survival.csv", "shared/data/bayes_m19_survival.csv")
+df <- read.csv(paths[file.exists(paths)][1])
+
+for (arm_val in c(0, 1)) {
+  sub <- df[df$arm == arm_val, ]
+  events <- sum(sub$status == 1)
+  comp   <- sum(sub$status == 2)
+  py     <- sum(sub$time_days)
+  # Conjugate Gamma(1, 30) prior on primary hazard rate
+  a_post <- 1 + events
+  b_post <- 30 + py
+  rate   <- a_post / b_post
+  cat(sprintf("Arm %d | Primary: %2d | Competing: %2d | Total Days: %6.1f | Post Hazard: %.4f /day\n",
+              arm_val, events, comp, py, rate))
+}
+```
+
+#### Python
+```python
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+for p in ["../../shared/data/bayes_m19_survival.csv", "shared/data/bayes_m19_survival.csv"]:
+    if Path(p).exists():
+        df = pd.read_csv(p)
+        break
+
+rng = np.random.default_rng(2026)
+rates = {}
+for arm_val in [0, 1]:
+    sub = df[df["arm"] == arm_val]
+    ev = int((sub["status"] == 1).sum())
+    comp = int((sub["status"] == 2).sum())
+    days = float(sub["time_days"].sum())
+    draws = rng.gamma(1.0 + ev, 1.0 / (30.0 + days), size=4000)
+    rates[arm_val] = draws
+    print(f"Arm {arm_val} | Primary: {ev:2d} | Competing: {comp:2d} | Post Hazard: {draws.mean():.4f} /day")
+
+hr = rates[1] / rates[0]
+q = np.quantile(hr, [0.025, 0.5, 0.975])
+print(f"Posterior Hazard Ratio: {q[1]:.2f} (95% CrI: [{q[0]:.2f}, {q[2]:.2f}]) | P(HR < 1): {np.mean(hr < 1):.3f}")
+```
+
+:::
+
+---
+
+## Stage 5 — Survival Modeling Checklist
+
+```{=html}
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
+<div class="bs-checklist">
+  <label class="bs-check-item"><input type="checkbox" /><div><strong>1. Never Drop Censored Patients:</strong> Excluding censored patients throws away follow-up time and severely underestimates survival.</div></label>
+  <label class="bs-check-item"><input type="checkbox" /><div><strong>2. Report Absolute Risk &amp; RMST Alongside Hazard Ratios:</strong> A 35% relative hazard reduction means very different clinical benefit at 5% vs. 50% baseline mortality.</div></label>
+  <label class="bs-check-item"><input type="checkbox" /><div><strong>3. Check for Competing Events:</strong> Whenever non-target death or discharge exceeds 10%, estimate cause-specific Cumulative Incidence Functions instead of 1 &minus; KM.</div></label>
+</div>
+```
+
+---
+
+## Stage 6 — Clinical Peer-Review Mini-Case & Bedside Translation
+
+```{=html}
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
+<section class="bs-case-box">
+  <h3 style="margin-top:0;">ICU Fungal-Infection Cohort Analysis</h3>
+  <blockquote class="bs-case-excerpt">
+    "We estimated the 28-day cumulative incidence of invasive candidiasis using 1 minus the Kaplan–Meier curve, censoring patients who died of bacterial septic shock or were discharged alive."
+  </blockquote>
+  <p><strong>Bedside / Boardroom Translation:</strong> <em>"Using a competing-risks Bayesian model that accounts for early ICU discharge and non-fungal mortality, the true 28-day probability of developing invasive candidiasis is 14% rather than the inflated 26% produced by 1 &minus; KM."</em></p>
+  <details class="bs-rebuttal">
+    <summary>Reveal Technical Critique &#9662;</summary>
+    <div class="bs-rebuttal-body">
+      <p>Kaplan–Meier assumes censored patients remain at the same future risk of candidiasis as patients still in the ICU. A patient who has already died of bacterial shock has zero future risk of candidiasis; treating them as censored artificially inflates the cumulative incidence curve.</p>
+    </div>
+  </details>
+</section>
+```
+
+## References
+
+1. Ibrahim JG, Chen MH, Sinha D. *Bayesian Survival Analysis*. Springer; 2001.
+2. Austin PC, Lee DS, Fine JP. Introduction to the analysis of survival data in the presence of competing risks. *Circulation*. 2016;133(6):601–609.
+3. Brilleman SL, Elci EM, Novik JB, Wolfe R. Bayesian survival analysis using the rstanarm R package. *arXiv preprint arXiv:2002.09633*. 2020.
+
+```{=html}
+<nav class="bs-module-nav" aria-label="Module navigation">
+  <a href="../18-quantitative-bias-analysis/index.html">&larr; M18 · Quantitative Bias Analysis</a>
+  <a href="../../index.html">Studio Hub</a>
+  <a href="../20-nowcasting-spatial-mapping/index.html">M20 · Nowcasting &amp; Spatial Mapping &rarr;</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+  const C = { prior: "#56B4E9", likelihood: "#E69F00", posterior: "#0072B2", tealFill: "rgba(0, 158, 115, 0.22)", alert: "#D55E00", grid: "#E5E7EB", label: "#6B7280", ink: "#111827" };
+  function setupCanvas(canvas, hPx) {
+    const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width)), h = hPx || 235;
+    canvas.style.height = h + "px";
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function renderSurv() {
+    const k = parseFloat(document.getElementById("m19-k").value);
+    const hr = parseFloat(document.getElementById("m19-hr").value);
+    document.getElementById("m19-k-val").textContent = k.toFixed(2) + (k < 0.95 ? " (Falling)" : (k > 1.05 ? " (Rising)" : " (Constant)"));
+    document.getElementById("m19-hr-val").textContent = hr.toFixed(2);
+
+    const scale0 = 24.0;
+    const S0 = t => Math.exp(-Math.pow(t / scale0, k));
+    const S1 = t => Math.exp(-hr * Math.pow(t / scale0, k));
+    const S1Lo = t => Math.exp(-(hr * 1.32) * Math.pow(t / scale0, k));
+    const S1Hi = t => Math.exp(-(hr * 0.75) * Math.pow(t / scale0, k));
+
+    let rmst0 = 0, rmst1 = 0;
+    const N = 140, dt = 28 / N;
+    for (let i = 0; i < N; i++) {
+      const tm = (i + 0.5) * dt;
+      rmst0 += S0(tm) * dt;
+      rmst1 += S1(tm) * dt;
+    }
+
+    document.getElementById("m19-kpi-s0").textContent = (S0(28) * 100).toFixed(1) + "%";
+    document.getElementById("m19-kpi-s1").textContent = (S1(28) * 100).toFixed(1) + "%";
+    const arr = (S1(28) - S0(28)) * 100;
+    document.getElementById("m19-kpi-arr").textContent = (arr >= 0 ? "+" : "") + arr.toFixed(1) + " pp";
+    document.getElementById("m19-kpi-rmst").textContent = (rmst1 - rmst0 >= 0 ? "+" : "") + (rmst1 - rmst0).toFixed(2) + " d";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-m19-surv"), 235);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 42, r: 16, t: 18, b: 34 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const toX = t => pad.l + (t / 28) * pw;
+    const toY = s => pad.t + ph - s * ph;
+
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    [0, 0.25, 0.5, 0.75, 1].forEach(v => { ctx.beginPath(); ctx.moveTo(pad.l, toY(v)); ctx.lineTo(w - pad.r, toY(v)); ctx.stroke(); });
+
+    // Treatment 95% credible ribbon
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i * dt; i === 0 ? ctx.moveTo(toX(t), toY(S1Hi(t))) : ctx.lineTo(toX(t), toY(S1Hi(t))); }
+    for (let i = N; i >= 0; i--) { const t = i * dt; ctx.lineTo(toX(t), toY(S1Lo(t))); }
+    ctx.closePath(); ctx.fillStyle = C.tealFill; ctx.fill();
+
+    // Control dashed
+    ctx.save(); ctx.strokeStyle = C.prior; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i * dt; i === 0 ? ctx.moveTo(toX(t), toY(S0(t))) : ctx.lineTo(toX(t), toY(S0(t))); }
+    ctx.stroke(); ctx.restore();
+
+    // Treatment solid
+    ctx.strokeStyle = C.posterior; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i * dt; i === 0 ? ctx.moveTo(toX(t), toY(S1(t))) : ctx.lineTo(toX(t), toY(S1(t))); }
+    ctx.stroke();
+
+    ctx.fillStyle = C.label; ctx.font = "10.5px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "right"; [0, 0.5, 1].forEach(v => ctx.fillText(Math.round(v * 100) + "%", pad.l - 6, toY(v) + 4));
+    ctx.textAlign = "center"; [0, 7, 14, 21, 28].forEach(d => ctx.fillText("Day " + d, toX(d), h - 16));
+    ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.fillText("Follow-Up Time — Dashed = Control · Solid Blue + Ribbon = Treatment", pad.l + pw / 2, h - 2);
+  }
+
+  function renderCIF() {
+    const h2 = parseFloat(document.getElementById("m19-comp").value);
+    const h1 = 0.020; // Primary event rate = 0.02/day
+    document.getElementById("m19-comp-val").textContent = h2.toFixed(3) + " / day";
+
+    const { ctx, w, h } = setupCanvas(document.getElementById("canvas-m19-cif"), 215);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 42, r: 16, t: 18, b: 34 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const toX = t => pad.l + (t / 28) * pw;
+    const toY = p => pad.t + ph - (p / 0.65) * ph;
+
+    const naive = t => 1 - Math.exp(-h1 * t);
+    const cif = t => (h1 / (h1 + h2)) * (1 - Math.exp(-(h1 + h2) * t));
+
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    [0, 0.2, 0.4, 0.6].forEach(v => { ctx.beginPath(); ctx.moveTo(pad.l, toY(v)); ctx.lineTo(w - pad.r, toY(v)); ctx.stroke(); });
+
+    // Shaded upward bias
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) { const t = (i / 100) * 28; i === 0 ? ctx.moveTo(toX(t), toY(naive(t))) : ctx.lineTo(toX(t), toY(naive(t))); }
+    for (let i = 100; i >= 0; i--) { const t = (i / 100) * 28; ctx.lineTo(toX(t), toY(cif(t))); }
+    ctx.closePath(); ctx.fillStyle = "rgba(213, 94, 0, 0.16)"; ctx.fill();
+
+    ctx.strokeStyle = C.alert; ctx.lineWidth = 2.2; ctx.setLineDash([5, 3]); ctx.beginPath();
+    for (let i = 0; i <= 100; i++) { const t = (i / 100) * 28; i === 0 ? ctx.moveTo(toX(t), toY(naive(t))) : ctx.lineTo(toX(t), toY(naive(t))); }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.strokeStyle = C.posterior; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) { const t = (i / 100) * 28; i === 0 ? ctx.moveTo(toX(t), toY(cif(t))) : ctx.lineTo(toX(t), toY(cif(t))); }
+    ctx.stroke();
+
+    ctx.fillStyle = C.label; ctx.font = "10.5px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "right"; [0, 0.2, 0.4, 0.6].forEach(v => ctx.fillText(Math.round(v * 100) + "%", pad.l - 6, toY(v) + 4));
+    ctx.textAlign = "center"; [0, 7, 14, 21, 28].forEach(d => ctx.fillText("D" + d, toX(d), h - 16));
+    ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.fillText("Day 28: Naive 1-KM = " + (naive(28) * 100).toFixed(1) + "% vs. True CIF = " + (cif(28) * 100).toFixed(1) + "%", pad.l + pw / 2, h - 2);
+  }
+
+  ["m19-k", "m19-hr"].forEach(id => document.getElementById(id).addEventListener("input", renderSurv));
+  document.getElementById("m19-comp").addEventListener("input", renderCIF);
+  window.addEventListener("resize", () => { renderSurv(); renderCIF(); });
+  renderSurv(); renderCIF();
+})();
+</script>
+```

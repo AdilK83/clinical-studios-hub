@@ -1,0 +1,10 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+.quarto
+.quarto/**
+.DS_Store
+**/.DS_Store
+.gitignore
+wrangler.jsonc

@@ -465,7 +465,18 @@ N_{t, d} \mid \lambda_t, p_d &amp;\sim \text{NegBin}\!\left(\lambda_t\, p_d,\; \
     return "rgba(0, 114, 178, 0.45)";
   }
 
-  function drawGrid(canvasId, vals) {
+  function gammaPoissonExceed(alphaPost, betaPost, thresh) {
+    // Wilson-Hilferty cube-root normal approximation for Gamma(alpha, beta) exceedance P(RR > thresh)
+    if (alphaPost <= 0 || betaPost <= 0) return 0;
+    const x = thresh * betaPost;
+    const z = (Math.pow(x / alphaPost, 1 / 3) - (1 - 1 / (9 * alphaPost))) / Math.sqrt(1 / (9 * alphaPost));
+    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+    const sign = z < 0 ? -1 : 1, az = Math.abs(z) / Math.SQRT2;
+    const tt = 1 / (1 + p * az);
+    const erf = sign * (1 - (((((a5 * tt + a4) * tt) + a3) * tt + a2) * tt + a1) * tt * Math.exp(-az * az));
+    return 1 - 0.5 * (1 + erf);
+  }
+  function drawGrid(canvasId, vals, excArr) {
     const { ctx, w, h } = setupCanvas(document.getElementById(canvasId), 235);
     ctx.clearRect(0, 0, w, h);
     const pad = 10, cw = (w - 2 * pad) / 4, ch = (h - 2 * pad) / 4;
@@ -480,7 +491,7 @@ N_{t, d} \mid \lambda_t, p_d &amp;\sim \text{NegBin}\!\left(\lambda_t\, p_d,\; \
       ctx.font = "700 12px ui-monospace, Menlo, monospace";
       ctx.fillText(vals[i].toFixed(2), x + cw / 2, y + ch / 2 + 2);
       ctx.font = "10px Inter, sans-serif"; ctx.fillStyle = "#374151";
-      ctx.fillText("D" + (i + 1) + " (E=" + expected[i] + ")", x + cw / 2, y + ch / 2 + 16);
+      ctx.fillText(excArr ? "D" + (i + 1) + " · P>1.5=" + Math.round(excArr[i] * 100) + "%" : "D" + (i + 1) + " (E=" + expected[i] + ")", x + cw / 2, y + ch / 2 + 16);
     }
   }
 
@@ -490,6 +501,7 @@ N_{t, d} \mid \lambda_t, p_d &amp;\sim \text{NegBin}\!\left(\lambda_t\, p_d,\; \
 
     const raw = obs.map((y, i) => y / expected[i]);
     const bym = [];
+    const exc = [];
     for (let i = 0; i < 16; i++) {
       const r = Math.floor(i / 4), c = i % 4;
       let sumY = 0, sumE = 0;
@@ -501,12 +513,15 @@ N_{t, d} \mid \lambda_t, p_d &amp;\sim \text{NegBin}\!\left(\lambda_t\, p_d,\; \
         }
       });
       const nbr = sumY / Math.max(1, sumE);
+      const priorMean = 0.72 * nbr + 0.28 * 1.0;
       const wt = expected[i] / (expected[i] + kappa);
-      bym.push(wt * raw[i] + (1 - wt) * (0.72 * nbr + 0.28 * 1.0));
+      bym.push(wt * raw[i] + (1 - wt) * priorMean);
+      // Exact Gamma-Poisson posterior: RR_i | y_i ~ Gamma(y_i + kappa * priorMean, E_i + kappa)
+      exc.push(gammaPoissonExceed(obs[i] + kappa * priorMean, expected[i] + kappa, 1.5));
     }
 
     drawGrid("canvas-m20-raw", raw);
-    drawGrid("canvas-m20-bym", bym);
+    drawGrid("canvas-m20-bym", bym, exc);
 
     const truth = trueU.map(u => Math.exp(u));
     const rmseRaw = Math.sqrt(raw.reduce((a, v, i) => a + Math.pow(v - truth[i], 2), 0) / 16);

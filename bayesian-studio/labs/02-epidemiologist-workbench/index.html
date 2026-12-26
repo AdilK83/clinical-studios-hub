@@ -498,7 +498,7 @@ ul.task-list li input[type="checkbox"] {
 
     document.getElementById("tag-epi-grid").textContent = tp + " TP · " + fp + " FP · " + fn + " FN";
     document.getElementById("kpi-epi-ppv").textContent = (ppv * 100).toFixed(1) + "%";
-    document.getElementById("kpi-epi-ppv-sub").textContent = useTest2 ? "After 2 positive tests" : "After 1 positive test";
+    document.getElementById("kpi-epi-ppv-sub").textContent = useTest2 ? "After 2 positive tests (assumes cond. independence; see M15)" : "After 1 positive test";
     document.getElementById("kpi-epi-fdr").textContent = ((1 - ppv) * 100).toFixed(1) + "%";
     document.getElementById("kpi-epi-lr").textContent = (lr1 * lr2).toFixed(1) + "x";
     document.getElementById("kpi-epi-fnr").textContent = (fnRisk * 100).toFixed(2) + "%";

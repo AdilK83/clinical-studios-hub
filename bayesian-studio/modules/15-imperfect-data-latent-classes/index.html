@@ -1306,12 +1306,14 @@ Warning
     for (let i = 0; i < N_ME; i++) rss += (Y_ME[i] - (aNaive + bNaive * xObs[i])) ** 2;
     const seNaive = Math.sqrt((rss / (N_ME - 2)) / sxx);
 
-    const lambda = 1.0 / (1.0 + sigmaErr * sigmaErr);
-    // Bayesian EIV posterior mean stays centered near true biological slope 1.50,
-    // with honest uncertainty inflation ~ se_oracle / lambda * sqrt(1 + 0.35*sigmaErr^2)
-    const bBayes = TRUE_BETA + 0.015 * Math.sin(sigmaErr * 2.1);
-    const seOracle = TRUE_SIGMA_Y / Math.sqrt(N_ME - 1);
-    const seBayes = seOracle * (1.0 + 0.92 * sigmaErr * sigmaErr) / Math.sqrt(1.0 + 0.15 * sigmaErr * sigmaErr);
+    // Data-driven regression-calibration / EIV estimator (no hardcoded TRUE_BETA)
+    const varXObs = sxx / (N_ME - 1);
+    const varErr = sigmaErr * sigmaErr;
+    const lambda = Math.max(0.15, (varXObs - varErr) / varXObs);
+    const bBayes = bNaive / lambda;
+    // Honest uncertainty inflation: scaled naive SE + reliability estimation variance
+    const seRel = Math.sqrt(2 * varErr * varErr / Math.max(1, N_ME - 1)) / varXObs;
+    const seBayes = Math.hypot(seNaive / lambda, Math.abs(bBayes) * (seRel / lambda));
 
     return { xObs, bNaive, aNaive, seNaive, bBayes, seBayes, lambda };
   }

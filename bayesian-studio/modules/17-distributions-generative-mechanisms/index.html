@@ -588,6 +588,8 @@ p(Y_i \mid \mu, \sigma, \nu) &amp;= \frac{\Gamma\!\left(\frac{\nu+1}{2}\right)}{
     const pN = logN.map(v => Math.exp(v - maxLN)), pT = logT.map(v => Math.exp(v - maxLT));
     const sN = pN.reduce((a, b) => a + b * dx, 0), sT = pT.reduce((a, b) => a + b * dx, 0);
     for (let i = 0; i <= N; i++) { pN[i] /= sN; pT[i] /= sT; }
+    const meanN = xs.reduce((a, x, i) => a + x * pN[i] * dx, 0);
+    const meanT = xs.reduce((a, x, i) => a + x * pT[i] * dx, 0);
     const maxY = Math.max(...pN, ...pT);
 
     const { ctx, w, h } = setupCanvas(document.getElementById("canvas-m17-rob"), 215);
@@ -616,7 +618,7 @@ p(Y_i \mid \mu, \sigma, \nu) &amp;= \frac{\Gamma\!\left(\frac{\nu+1}{2}\right)}{
     ctx.fillStyle = C.label; ctx.font = "10.5px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
     [-1, 0, 1, 2].forEach(v => ctx.fillText(v.toFixed(1), toX(v), h - 16));
     ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
-    ctx.fillText("Posterior Mean — Amber = Gaussian · Blue = Student-t (fixed scale σ = 1; resists extreme outliers)", pad.l + pw / 2, h - 2);
+    ctx.fillText("Mean — Gaussian (Amber): " + (meanN >= 0 ? "+" : "") + meanN.toFixed(2) + " · Student-t (Blue, σ=1): " + (meanT >= 0 ? "+" : "") + meanT.toFixed(2), pad.l + pw / 2, h - 2);
   }
 
   ["m17-mu", "m17-k"].forEach(id => document.getElementById(id).addEventListener("input", renderMix));

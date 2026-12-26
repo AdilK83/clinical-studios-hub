@@ -263,7 +263,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Module 03: Reading the Posterior</h1></header>
 
-<header id="title-block-header">
+<header id="title-block-header-inner">
 
 <p class="subtitle lead">HPDI, ETI, ROPE &amp; Decision Summaries</p>
 
@@ -277,11 +277,11 @@ window.Quarto = {
     Computing a posterior distribution is only half of Bayesian inference. The other half is reading, summarizing, and communicating that entire curve honestly—never collapsing a skewed or bimodal posterior into a misleading single number, and never confusing <em>statistically non-zero</em> with <em>clinically meaningful</em>.
   </p>
   <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior &amp; Credible Region</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Mean / Threshold Marker</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> ROPE / Reference Zone</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Excluded Tails / Warnings</span>
-  </div>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> ROPE / Reference Zone</span>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Mean / Threshold Marker</span>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior &amp; Credible Region</span>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Excluded Tails / Warnings</span>
+</div>
 </header>
 <div class="bs-callout">
 <p><strong>Learning Goal.</strong> By the end of this module you will be able to choose the right point summary (Mean, Median, or MAP) for a given clinical loss function, distinguish Equal-Tailed Intervals (ETI) from Highest Posterior Density Intervals (HPDI) on skewed and bimodal curves, separate <em>existence</em> from <em>clinical importance</em> using <code>pd</code> and ROPE, and avoid transformation traps when converting log-odds to odds ratios.</p>

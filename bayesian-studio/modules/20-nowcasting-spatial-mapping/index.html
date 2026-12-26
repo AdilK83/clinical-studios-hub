@@ -308,7 +308,7 @@ window.Quarto = {
     <div class="bs-control">
       <div class="bs-control-header">
         <label for="m20-smooth">Spatial Prior Strength (Equivalent Expected Count κ)</label>
-        <span class="bs-control-val" id="m20-smooth-val">κ = 8.0 (Balanced BYM)</span>
+        <span class="bs-control-val" id="m20-smooth-val">κ = 8.0 (Balanced EB Shrinkage)</span>
       </div>
       <input type="range" id="m20-smooth" min="0" max="30" step="1" value="8">
     </div>
@@ -327,9 +327,10 @@ window.Quarto = {
     <div class="bs-panel-card">
       <div class="bs-panel-head">
         <span class="bs-panel-title">Bayesian BYM Smoothed Relative Risk</span>
-        <span class="bs-panel-tag">Borrows from 4-neighbors</span>
+        <span class="bs-panel-tag">Borrows from 2–4 Rook neighbors</span>
       </div>
       <div class="bs-canvas-frame">
+        <div class="bs-muted" style="font-size:0.78rem;margin-top:0.5rem;text-align:center;">RR Color Scale: <span style="background:rgba(0,114,178,0.45);padding:1px 6px;border-radius:3px;">&lt;0.85</span> &nbsp; <span style="background:rgba(229,231,235,0.75);padding:1px 6px;border-radius:3px;">0.85–1.19</span> &nbsp; <span style="background:rgba(230,159,0,0.55);padding:1px 6px;border-radius:3px;">1.20–1.54</span> &nbsp; <span style="background:rgba(213,94,0,0.72);padding:1px 6px;border-radius:3px;">≥1.55</span> &nbsp;·&nbsp; Synced to <code>bayes_m20_nowcast_spatial.csv</code></div>
         <canvas id="canvas-m20-bym" class="bs-canvas-dual" aria-label="4x4 grid of spatially smoothed posterior relative risks"></canvas>
       </div>
     </div>
@@ -454,8 +455,8 @@ N_{t, d} \mid \lambda_t, p_d &amp;\sim \text{NegBin}\!\left(\lambda_t\, p_d,\; \
 
   // Deterministic 16-district grid matching bayes_m20_nowcast_spatial.csv
   const expected = [4, 18, 7, 25, 12, 32, 6, 15, 22, 5, 19, 9, 30, 8, 14, 6];
-  const trueU = [0.55, 0.48, 0.20, -0.10, 0.42, 0.35, 0.05, -0.25, 0.10, -0.05, -0.22, -0.40, -0.15, -0.28, -0.35, -0.52];
-  const obs = [9, 28, 11, 21, 19, 44, 3, 12, 23, 10, 14, 5, 25, 4, 11, 2];
+  const trueU = [0.5499, 0.48, 0.1997, -0.0998, 0.42, 0.35, 0.0497, -0.2497, 0.0998, -0.0502, -0.2194, -0.4005, -0.1497, -0.2797, -0.3496, -0.5192];
+  const obs = [6, 27, 10, 25, 16, 58, 7, 12, 18, 7, 8, 5, 30, 5, 13, 5];
 
   function rrToColor(rr) {
     if (rr >= 1.55) return "rgba(213, 94, 0, 0.72)";
@@ -485,7 +486,7 @@ N_{t, d} \mid \lambda_t, p_d &amp;\sim \text{NegBin}\!\left(\lambda_t\, p_d,\; \
 
   function renderSpatial() {
     const kappa = parseFloat(document.getElementById("m20-smooth").value);
-    document.getElementById("m20-smooth-val").textContent = "kappa = " + kappa.toFixed(0) + (kappa === 0 ? " (Unpooled Raw)" : (kappa > 18 ? " (Strong Smoothing)" : " (Balanced BYM)"));
+    document.getElementById("m20-smooth-val").textContent = "kappa = " + kappa.toFixed(0) + (kappa === 0 ? " (Unpooled Raw)" : (kappa > 18 ? " (Strong Smoothing)" : " (Balanced EB Shrinkage)"));
 
     const raw = obs.map((y, i) => y / expected[i]);
     const bym = [];

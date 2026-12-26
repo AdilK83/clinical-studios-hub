@@ -616,7 +616,7 @@ p(Y_i \mid \mu, \sigma, \nu) &amp;= \frac{\Gamma\!\left(\frac{\nu+1}{2}\right)}{
     ctx.fillStyle = C.label; ctx.font = "10.5px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
     [-1, 0, 1, 2].forEach(v => ctx.fillText(v.toFixed(1), toX(v), h - 16));
     ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
-    ctx.fillText("Posterior Mean — Amber = Gaussian (pulled right) · Blue = Student-t (anchored at 0)", pad.l + pw / 2, h - 2);
+    ctx.fillText("Posterior Mean — Amber = Gaussian · Blue = Student-t (fixed scale σ = 1; resists extreme outliers)", pad.l + pw / 2, h - 2);
   }
 
   ["m17-mu", "m17-k"].forEach(id => document.getElementById(id).addEventListener("input", renderMix));

@@ -545,7 +545,7 @@ L(\theta \mid t, \delta) &amp;= \prod_{i=1}^{n} \Big[h(t_i \mid \theta)\, S(t_i 
     ctx.textAlign = "right"; [0, 0.5, 1].forEach(v => ctx.fillText(Math.round(v * 100) + "%", pad.l - 6, toY(v) + 4));
     ctx.textAlign = "center"; [0, 7, 14, 21, 28].forEach(d => ctx.fillText("Day " + d, toX(d), h - 16));
     ctx.fillStyle = C.ink; ctx.font = "600 11.5px Inter, sans-serif";
-    ctx.fillText("Follow-Up Time — Dashed = Control · Solid Blue + Ribbon = Treatment", pad.l + pw / 2, h - 2);
+    ctx.fillText("Follow-Up Time — Dashed = Control · Solid Blue + Illustrative ±0.28 log-HR Band = Treatment", pad.l + pw / 2, h - 2);
   }
 
   function renderCIF() {

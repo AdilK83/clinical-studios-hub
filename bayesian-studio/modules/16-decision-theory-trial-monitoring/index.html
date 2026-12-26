@@ -261,7 +261,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Module 16: Bayesian Decision Theory &amp; Trial Monitoring</h1></header>
 
-<header id="title-block-header">
+<header id="title-block-header-inner">
 
 <p class="subtitle lead">From Posterior to Action — Asymmetric Loss, PPoS, Adaptive Stopping &amp; EVSI</p>
 
@@ -272,14 +272,14 @@ window.Quarto = {
   <div class="bs-eyebrow">Track IV · Module 16 · Capstone: Decision Theory &amp; Trial Monitoring</div>
   <h1 class="bs-hero-title">Bayesian Decision Theory &amp; Trial Monitoring: From Posterior to Action</h1>
   <p class="bs-hero-lead">
-    A posterior distribution tells you what is plausible; it does not by itself tell you what to <em>do</em>. To close our 16-module arc, we couple the posterior with <strong>asymmetric clinical loss functions</strong> to choose optimal bedside actions, and use <strong>Posterior Predictive Probability of Success (PPoS)</strong> to monitor ongoing clinical trials with principled efficacy and futility boundaries.
+    A posterior distribution tells you what is plausible; it does not by itself tell you what to <em>do</em>. To close Track IV (and bridge into Track V’s applied epidemiology modules), we couple the posterior with <strong>asymmetric clinical loss functions</strong> to choose optimal bedside actions, and use <strong>Posterior Predictive Probability of Success (PPoS)</strong> to monitor ongoing clinical trials with principled efficacy and futility boundaries.
   </p>
   <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior Curve &amp; PPoS Trajectory</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> MCID / Decision Threshold p<sub>t</sub></span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Null Reference / Prior Context</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Futility Stop / Harm Loss</span>
-  </div>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Null Reference / Prior Context</span>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> MCID / Decision Threshold p<sub>t</sub></span>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior Curve &amp; PPoS Trajectory</span>
+  <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Futility Stop / Harm Loss</span>
+</div>
 </header>
 <div class="bs-callout">
 <p><strong>Learning Goal.</strong> By the end of this capstone module you will be able to apply <strong>Bayes’ Action Rule</strong> to minimize expected clinical loss under asymmetric false-negative vs.&nbsp;false-positive harms, compute and interpret <strong>Posterior Predictive Probability of Success (PPoS)</strong> at interim trial looks, distinguish <em>current posterior probability of benefit</em> from <em>predictive probability of final trial success</em>, calibrate Bayesian adaptive rules against <strong>frequentist operating characteristics</strong> for FDA/EMA review, and use <strong>Expected Value of Sample Information (EVSI)</strong> to decide whether to act now or collect more data.</p>
@@ -325,7 +325,7 @@ window.Quarto = {
       <div class="bs-panel-card">
         <div class="bs-panel-head">
           <span class="bs-panel-title">Interim Stopping Trajectory (PPoS)</span>
-          <span class="bs-panel-tag">Futility &lt;10% · Success &gt;95%</span>
+          <span class="bs-panel-tag">PPoS Futility &lt;10% · Final P(RD&gt;0) &gt;95%</span>
         </div>
         <canvas id="canvas-trial-ppos" class="bs-plot-canvas" aria-label="Posterior Predictive Probability of Success across interim looks"></canvas>
       </div>

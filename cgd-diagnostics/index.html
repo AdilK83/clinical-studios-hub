@@ -2531,6 +2531,7 @@ function renderModule1(container) {
 
   // 1A state
   const dhrState = {
+    mode: 'preset', // preset | bench
     preset: 'healthy',
     stimulus: 'pma', // pma | particulate | fmlp
     channel: 'fl1',  // fl1 | fl2
@@ -2541,6 +2542,10 @@ function renderModule1(container) {
     pmtGain: 1.0,     // 0.6..2.8
     deadPct: 0,       // 0..60%
     apapSuppress: 0,  // 0..85%
+    benchBasal: 85,
+    benchStim: 12000,
+    benchPctPos: 98,
+    benchPattern: 'unimodal', // unimodal | broad | bimodal
   };
 
   // 1B state
@@ -2621,11 +2626,34 @@ function renderModule1(container) {
           </div>
         </div>
         <div class="kpi-row" id="dhr-kpis"></div>
+        <div id="dhr-reflex" style="margin-top:8px;padding:9px 12px;border-radius:6px;border-left:3px solid var(--bio-blue);background:var(--surface);font-size:12.5px;line-height:1.45;"></div>
         <div class="clinical-callout" id="dhr-interp"></div>
       `,
       l6: `
         <div class="control-card" style="margin-bottom:10px;">
-          <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">CLINICAL PRESETS (13 ARCHETYPES)</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);">${dhrState.mode === 'bench' ? 'CUSTOM BENCH DHR CALCULATOR' : 'CLINICAL PRESETS (13 ARCHETYPES)'}</div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="preset-btn ${dhrState.mode === 'preset' ? 'active' : ''}" data-dhr-mode="preset" style="padding:3px 9px;font-size:11.5px;">Simulated Presets</button>
+              <button type="button" class="preset-btn ${dhrState.mode === 'bench' ? 'active' : ''}" data-dhr-mode="bench" style="padding:3px 9px;font-size:11.5px;">Custom Bench Input</button>
+            </div>
+          </div>
+          <div id="dhr-bench-panel" style="display:${dhrState.mode === 'bench' ? 'block' : 'none'};margin-bottom:10px;padding:10px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">
+            <div class="controls-grid">
+              <div class="ctrl-group"><label class="ctrl-label"><span>Basal MFI</span></label><input type="number" id="dhr-b-basal" min="1" max="50000" step="1" value="${dhrState.benchBasal}"></div>
+              <div class="ctrl-group"><label class="ctrl-label"><span>Stimulated MFI</span></label><input type="number" id="dhr-b-stim" min="1" max="100000" step="10" value="${dhrState.benchStim}"></div>
+              <div class="ctrl-group"><label class="ctrl-label"><span>%DHR+ Neutrophils</span></label><input type="number" id="dhr-b-pct" min="0" max="100" step="0.5" value="${dhrState.benchPctPos}"></div>
+              <div class="ctrl-group">
+                <label class="ctrl-label"><span>Histogram Morphology</span></label>
+                <select id="dhr-b-pat">
+                  <option value="unimodal" ${dhrState.benchPattern === 'unimodal' ? 'selected' : ''}>Narrow Unimodal (CV &lt; 60%)</option>
+                  <option value="broad" ${dhrState.benchPattern === 'broad' ? 'selected' : ''}>Broad Left-Shifted (CV &gt;= 70%)</option>
+                  <option value="bimodal" ${dhrState.benchPattern === 'bimodal' ? 'selected' : ''}>Bimodal (2 Populations)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="dhr-preset-panel" style="display:${dhrState.mode === 'preset' ? 'block' : 'none'};">
           <div class="preset-row" id="dhr-presets">
             ${Object.entries(DHR_PRESETS)
               .map(([k, v]) => `<button type="button" class="preset-btn ${k === dhrState.preset ? 'active' : ''}" data-dhr-preset="${k}">${v.label}</button>`)
@@ -2678,6 +2706,16 @@ function renderModule1(container) {
               <input type="range" id="dhr-apap" min="0" max="85" step="5" value="${dhrState.apapSuppress}">
             </div>
           </div>
+          </div>
+          <details style="margin-top:10px;border:1px solid var(--border);border-radius:6px;padding:7px 10px;background:var(--surface);font-size:12.5px;">
+            <summary style="cursor:pointer;font-weight:700;color:var(--ink-primary);">Pre-Analytical Traps Causing False-Abnormal DHR (4 High-Yield Checks)</summary>
+            <ul style="margin:6px 0 2px;padding-left:18px;line-height:1.5;color:var(--ink-secondary);">
+              <li><strong>Specimen age &gt;24–48 h or cold/heat shipping:</strong> Apoptotic neutrophils lose burst capacity and create a false unshifted subpopulation mimicking XL-carrier or null CGD — always run a shipped healthy travel control.</li>
+              <li><strong>Acetaminophen within 24 h (Almutairi 2020):</strong> 100% (15/15) healthy adults turned abnormal at 2 h post-dose; 22.1% (43/195) hospitalized patients had false-abnormal DHR. Repeat after &gt;=24 h washout.</li>
+              <li><strong>Non-CGD enzyme mimics:</strong> Complete <strong>MPO deficiency</strong> (flat PMN DHR despite normal O2.-; bright eosinophils; rescued by 1 kU/L rhMPO) and <strong>Class I G6PD deficiency</strong> (&lt;5% enzyme starving NADPH alongside hemolysis).</li>
+              <li><strong>Exogenous / chimeric neutrophils:</strong> Recent <strong>granulocyte transfusion</strong> (~15–20% bright donor peak) or <strong>post-HSCT / PM359 mixed chimerism</strong> produces a bimodal histogram mimicking a skewed XL-carrier.</li>
+            </ul>
+          </details>
         </div>
         <div class="viz-frame">
           <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">Inter-Laboratory Stimulation Index (SI) Spread — Why Cutoffs Never Transfer Blindly</div>
@@ -2807,8 +2845,25 @@ function renderModule1(container) {
     const basalMfi = p.basal * dhrState.basalPreAct * dhrState.pmtGain * (dhrState.channel === 'fl2' ? 0.45 : 1.0);
     const basalLog = Math.min(4.95, Math.max(0.4, Math.log10(Math.max(1, basalMfi))));
 
+    const isBench = dhrState.mode === 'bench';
+    let effBasalMfi = basalMfi;
+    let effBasalLog = basalLog;
     let activePeaks = [];
-    if (p.isCarrier) {
+    if (isBench) {
+      effBasalMfi = Math.max(1, Number(dhrState.benchBasal) || 85);
+      effBasalLog = Math.min(4.95, Math.max(0.4, Math.log10(effBasalMfi)));
+      const bStim = Math.max(1, Number(dhrState.benchStim) || 12000);
+      const bStimLog = Math.min(5.0, Math.max(effBasalLog, Math.log10(bStim)));
+      const bFrac = Math.min(0.99, Math.max(0.01, (Number(dhrState.benchPctPos) || 0) / 100));
+      if (dhrState.benchPattern === 'bimodal') {
+        activePeaks = [
+          { mu: effBasalLog + 0.06, sd: 0.14, w: 1 - bFrac },
+          { mu: bStimLog, sd: 0.16, w: bFrac },
+        ];
+      } else {
+        activePeaks = [{ mu: bStimLog, sd: dhrState.benchPattern === 'broad' ? 0.38 : 0.16, w: 1.0 }];
+      }
+    } else if (p.isCarrier) {
       const fPos = dhrState.lyonPct / 100;
       activePeaks = [
         { mu: 1.98, sd: 0.14, w: 1 - fPos },
@@ -2825,14 +2880,14 @@ function renderModule1(container) {
     }
 
     // Apply dead cell fraction (adds an unshifted dead subpopulation)
-    const deadFrac = dhrState.deadPct / 100;
+    const deadFrac = isBench ? 0 : dhrState.deadPct / 100;
     const shiftedPeaks = [];
     for (const pk of activePeaks) {
-      const effMu = Math.max(basalLog, pk.mu + stimShift + chanShift + gainShift + apapShift);
+      const effMu = isBench ? pk.mu : Math.max(effBasalLog, pk.mu + stimShift + chanShift + gainShift + apapShift);
       shiftedPeaks.push({ mu: effMu, sd: pk.sd, w: pk.w * (1 - deadFrac) });
     }
     if (deadFrac > 0) {
-      shiftedPeaks.push({ mu: Math.max(1.4, basalLog), sd: 0.15, w: deadFrac });
+      shiftedPeaks.push({ mu: Math.max(1.4, effBasalLog), sd: 0.15, w: deadFrac });
     }
 
     // Compute dynamic histogram distribution, %DHR+, linear CV, and peak-specific SI
@@ -2841,7 +2896,7 @@ function renderModule1(container) {
       if (pk.mu >= 4.92) anyClipped = true;
     }
     const isBimodal = shiftedPeaks.length > 1;
-    const posGateLog = Math.min(4.85, basalLog + 0.65);
+    const posGateLog = Math.min(4.85, effBasalLog + 0.65);
 
     let sumW = 0, sumX = 0, sumX2 = 0, sumLog = 0, posW = 0;
     const ys = [];
@@ -2980,16 +3035,54 @@ function renderModule1(container) {
     if (dhrState.deadPct >= 10) flags.push(`${dhrState.deadPct}% dead/apoptotic PMNs create an artifactual unshifted subpopulation mimicking an XL-carrier`);
     if (dhrState.apapSuppress > 0) flags.push(`Acetaminophen exposure suppresses burst (${dhrState.apapSuppress}% shift loss; repeat after >=24 h washout)`);
 
+    const dispBasal = isBench ? effBasalMfi : basalMfi;
+    const dispStim = isBench ? Math.max(1, Number(dhrState.benchStim) || 12000) : siObj.effectiveStim;
+    const dispPctPos = isBench ? Math.min(100, Math.max(0, Number(dhrState.benchPctPos) || 0)) : pctDhrPos;
+    const dispSi = isBench ? dispStim / dispBasal : siObj.si;
+    const dispCv = isBench ? (dhrState.benchPattern === 'broad' ? 82 : dhrState.benchPattern === 'bimodal' ? 115 : 28) : dynamicCv;
+    const dispAbnormal = isBench ? (dispSi < 60 || dispPctPos < 85) : isAbnormal;
+
+    let reflexText = '';
+    let reflexBorder = 'var(--bio-teal)';
+    if (!isBench && (dhrState.apapSuppress > 0 || dhrState.deadPct >= 15 || dhrState.basalPreAct > 2.0 || clipped)) {
+      reflexBorder = 'var(--bio-amber)';
+      reflexText = 'Pre-analytical / instrument confounder active — resolve artifact first (repeat after >=24 h acetaminophen washout, fresh <24 h sample with travel control, or lower PMT gain / switch FL-2) before ordering genetics.';
+    } else if (!isBench && dhrState.preset === 'mpo' && !dhrState.rhMpo) {
+      reflexBorder = 'var(--bio-amber)';
+      reflexText = 'Flat PMN burst with bright eosinophils — reflex to rhMPO (1 kU/L) rescue, MPO stain, or ferricytochrome c O2.- assay to rule out complete MPO deficiency before calling CGD.';
+    } else if (isBimodal || (isBench && dhrState.benchPattern === 'bimodal')) {
+      reflexBorder = dispPctPos < 20 ? 'var(--bio-crimson)' : 'var(--bio-blue)';
+      reflexText = dispPctPos < 20
+        ? `Skewed bimodal DHR (${fmtNum(dispPctPos, 1)}% DHR+ < 20% threshold; infection OR=12, <10% OR=99) — confirm XL-CGD carrier (CYBB) vs post-HSCT/PM359 chimerism or recent granulocyte transfusion; evaluate antimicrobial prophylaxis.`
+        : `Bimodal DHR (${fmtNum(dispPctPos, 1)}% DHR+) — classic XL-CGD carrier (CYBB), post-HSCT/PM359 chimerism, or granulocyte transfusion; verify clinical history & maternal/proband CYBB sequencing.`;
+    } else if (dispCv >= 70 && dispSi >= 1.5 && dispSi < 60) {
+      reflexBorder = 'var(--bio-crimson)';
+      reflexText = 'Broad left-shifted peak (CV >= 70) with residual SI — reflex to intracellular p47phox flow + NCF1 ddPCR / pseudogene-masked NGS (also verify maternal DHR to exclude X91- CYBB hypomorphs like Y41D).';
+    } else if (dispSi < 5) {
+      reflexBorder = 'var(--bio-crimson)';
+      reflexText = 'Null/severe burst failure (SI < 5) — reflex urgently to 7D5 (gp91/p22) + p47/p67 phox flow, rule out MPO/G6PD deficiency, and proceed to CYBB/CYBA/NCF2/CYBC1 + paralog-aware NCF1 testing.';
+    } else if (dispAbnormal) {
+      reflexBorder = 'var(--bio-crimson)';
+      reflexText = 'Partial/residual burst defect (SI 5–60) — reflex to quantitative ferricytochrome c O2.- + phox flow + full NOX2 panel (captures X91-/X91+ CYBB hypomorphs such as Y41D/C537R and atypical NCF1/NCF2).';
+    } else {
+      reflexBorder = 'var(--bio-teal)';
+      reflexText = 'Normal PMA burst (SI >= 60, >= 85% DHR+) — if clinical CGD/hyperinflammation suspicion persists, reflex to opsonized E. coli/S. aureus (NCF4/p40phox) and fMLP (RAC2 DN) DHR before excluding oxidase deficiency.';
+    }
+
     container.querySelector('#dhr-kpis').innerHTML = `
-      <div class="kpi-box"><div class="kpi-label">Basal MFI</div><div class="kpi-val">${fmtNum(basalMfi, 1)}</div><div class="kpi-sub">Unstimulated PMNs</div></div>
-      <div class="kpi-box"><div class="kpi-label">Stimulated MFI / %DHR+</div><div class="kpi-val">${fmtNum(siObj.effectiveStim, 0)} <span style="font-size:12px;color:var(--ink-secondary);">(${fmtNum(pctDhrPos, 1)}%)</span></div><div class="kpi-sub">${clipped ? 'Clipped at 10^5' : 'On scale'}</div></div>
-      <div class="kpi-box"><div class="kpi-label">${isBimodal ? 'Bimodal Peak SIs (Low / High)' : 'Stimulation Index'}</div><div class="kpi-val" style="color:${isAbnormal ? 'var(--bio-crimson)' : 'var(--bio-teal)'};">${isBimodal ? `${fmtNum(lowPeakSi, 1)} / ${fmtNum(highPeakSi, 1)}` : fmtNum(siObj.si, 1)}</div><div class="kpi-sub">Dynamic CV ${fmtNum(dynamicCv, 0)}% ${dynamicCv >= 70 ? '(Broad >=70)' : ''}</div></div>
-      <div class="kpi-box"><div class="kpi-label">Channel / Stimulus</div><div class="kpi-val" style="font-size:14px;">${dhrState.channel.toUpperCase()} / ${dhrState.stimulus.toUpperCase()}</div><div class="kpi-sub">${dhrState.rhMpo ? '+ rhMPO 1 kU/L' : 'No rhMPO'}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Basal MFI</div><div class="kpi-val">${fmtNum(dispBasal, 1)}</div><div class="kpi-sub">${isBench ? 'Custom bench input' : 'Unstimulated PMNs'}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Stimulated MFI / %DHR+</div><div class="kpi-val">${fmtNum(dispStim, 0)} <span style="font-size:12px;color:var(--ink-secondary);">(${fmtNum(dispPctPos, 1)}%)</span></div><div class="kpi-sub">${!isBench && clipped ? 'Clipped at 10^5' : 'On scale'}</div></div>
+      <div class="kpi-box"><div class="kpi-label">${isBimodal && !isBench ? 'Bimodal Peak SIs (Low / High)' : 'Stimulation Index'}</div><div class="kpi-val" style="color:${dispAbnormal ? 'var(--bio-crimson)' : 'var(--bio-teal)'};">${isBimodal && !isBench ? `${fmtNum(lowPeakSi, 1)} / ${fmtNum(highPeakSi, 1)}` : fmtNum(dispSi, 1)}</div><div class="kpi-sub">${isBench ? `Pattern CV ~${dispCv}%` : `Dynamic CV ${fmtNum(dispCv, 0)}%`} ${dispCv >= 70 ? '(Broad >=70)' : ''}</div></div>
+      <div class="kpi-box"><div class="kpi-label">${isBench ? 'Inter-Lab Screen Call' : 'Channel / Stimulus'}</div><div class="kpi-val" style="font-size:14px;">${isBench ? (dispSi >= 60 && dispPctPos >= 95 ? 'Normal (Mayo/NIH)' : dispSi < 5 ? 'Null CGD / MPO' : 'Abnormal / Residual') : `${dhrState.channel.toUpperCase()} / ${dhrState.stimulus.toUpperCase()}`}</div><div class="kpi-sub">${isBench ? 'Mayo >=95% / >=60 MFI' : (dhrState.rhMpo ? '+ rhMPO 1 kU/L' : 'No rhMPO')}</div></div>
     `;
-    container.querySelector('#dhr-interp').innerHTML = `
-      <strong>Interpretation (${p.label}):</strong> ${p.note}
-      ${flags.length ? `<br/><span style="color:var(--bio-crimson);font-weight:600;">Active Artifact Warnings: ${flags.join(' | ')}.</span>` : ''}
-    `;
+    const refEl = container.querySelector('#dhr-reflex');
+    if (refEl) {
+      refEl.style.borderLeftColor = reflexBorder;
+      refEl.innerHTML = `<strong style="color:${reflexBorder};">Automated Clinical Reflex:</strong> ${reflexText}`;
+    }
+    container.querySelector('#dhr-interp').innerHTML = isBench
+      ? `<strong>Custom Bench Summary:</strong> Entered Basal MFI = <code>${fmtNum(dispBasal, 1)}</code>, Stimulated MFI = <code>${fmtNum(dispStim, 0)}</code>, SI = <code>${fmtNum(dispSi, 1)}</code>, %DHR+ = <code>${fmtNum(dispPctPos, 1)}%</code>. Always compare against your laboratory's local reference range and daily healthy travel control.`
+      : `<strong>Interpretation (${p.label}):</strong> ${p.note}${flags.length ? `<br/><span style="color:var(--bio-crimson);font-weight:600;">Active Artifact Warnings: ${flags.join(' | ')}.</span>` : ''}`;
   }
 
   function renderSub1B() {
@@ -3421,10 +3514,23 @@ function renderModule1(container) {
           drawDhrVisuals();
         });
       });
+      container.querySelectorAll('[data-dhr-mode]').forEach((b) => {
+        b.addEventListener('click', () => {
+          dhrState.mode = b.getAttribute('data-dhr-mode');
+          render();
+        });
+      });
       const bind = (id, fn) => {
         const el = container.querySelector(id);
-        if (el) el.addEventListener('input', () => { fn(el); drawDhrVisuals(); });
+        if (!el) return;
+        const handler = () => { fn(el); drawDhrVisuals(); };
+        el.addEventListener('input', handler);
+        el.addEventListener('change', handler);
       };
+      bind('#dhr-b-basal', (e) => (dhrState.benchBasal = Number(e.value)));
+      bind('#dhr-b-stim', (e) => (dhrState.benchStim = Number(e.value)));
+      bind('#dhr-b-pct', (e) => (dhrState.benchPctPos = Number(e.value)));
+      bind('#dhr-b-pat', (e) => (dhrState.benchPattern = e.value));
       bind('#dhr-stim', (e) => (dhrState.stimulus = e.value));
       bind('#dhr-chan', (e) => (dhrState.channel = e.value));
       bind('#dhr-lyon', (e) => { dhrState.lyonPct = Number(e.value); container.querySelector('#dhr-lyon-v').textContent = `${e.value}%`; });
@@ -4124,6 +4230,16 @@ function renderModule3(container, { empirical1000G }) {
                 <label style="font-size:12.5px;padding-top:5px;"><input type="checkbox" id="m3-ast" ${onlyAsterisk ? 'checked' : ''}> Only 20 asterisk (*) rows</label>
               </div>
             </div>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:10px;font-size:11.5px;">
+              <span style="font-weight:700;color:var(--ink-secondary);margin-right:2px;">HGVS Quick-Jump:</span>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="74777266">delGT (c.75_76del)</button>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="74779296">p.R90H (c.269G&gt;A)</button>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="74777145">Ex2 PSV (74777145)</button>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="74776509">PSV-High (74776509)</button>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="74783799">In5 Alu Region (74783799)</button>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="74788998">Ex11 Anchor (74788998)</button>
+              <button type="button" class="preset-btn" style="padding:2px 8px;font-size:11px;" data-m3-jump="">Clear</button>
+            </div>
             <div class="viz-frame" id="m3-g1k-svg">${g1k.svgHtml}</div>
             <div id="m3-g1k-tbl" style="margin-top:10px;">${g1k.tableHtml}</div>
           </div>
@@ -4168,6 +4284,24 @@ function renderModule3(container, { empirical1000G }) {
     container.querySelector('#m3-cnt').addEventListener('input', (e) => { minCount = Number(e.target.value); container.querySelector('#m3-cnt-v').textContent = minCount; refresh1000G(); });
     container.querySelector('#m3-search').addEventListener('input', (e) => { searchPos = e.target.value; refresh1000G(); });
     container.querySelector('#m3-ast').addEventListener('change', (e) => { onlyAsterisk = e.target.checked; refresh1000G(); });
+    container.querySelectorAll('[data-m3-jump]').forEach((b) => {
+      b.addEventListener('click', () => {
+        searchPos = b.getAttribute('data-m3-jump');
+        const sInp = container.querySelector('#m3-search');
+        if (sInp) sInp.value = searchPos;
+        if (searchPos) {
+          minCount = 0;
+          onlyAsterisk = false;
+          const cntEl = container.querySelector('#m3-cnt');
+          if (cntEl) cntEl.value = 0;
+          const cntV = container.querySelector('#m3-cnt-v');
+          if (cntV) cntV.textContent = '0';
+          const astEl = container.querySelector('#m3-ast');
+          if (astEl) astEl.checked = false;
+        }
+        refresh1000G();
+      });
+    });
   }
 
   render();
@@ -4349,12 +4483,26 @@ function renderModule4(container, { verifiedVectors }) {
     const pGe5 = 100 - pLe4;
     const psvExpected = intron5Cross ? 'Shifted after intron 5 AluJr/AluSx1 (normalized AltAB jumps 1.5 -> 1.0)' : 'Flat 2/6 (0.333) across exons 1-11 (no recombination breakpoint)';
 
+    let minDepthSep = 200;
+    for (let n = 20; n <= 300; n++) {
+      const ci1 = wilsonCI(n / 6, n);
+      const ci2 = wilsonCI((2 * n) / 6, n);
+      if (ci1.high < ci2.low) { minDepthSep = n; break; }
+    }
+    const curCi1 = wilsonCI(pooledDepth / 6, pooledDepth);
+    const curCi2 = wilsonCI((2 * pooledDepth) / 6, pooledDepth);
+    const qcSeparated = curCi1.high < curCi2.low;
+
     return `
       <div class="kpi-row">
         <div class="kpi-box"><div class="kpi-label">Expected delGT AltAB</div><div class="kpi-val">${fmtNum(delFrac, 3)}</div><div class="kpi-sub">Wilson 95% CI: [${fmtNum(delCi.low, 3)}, ${fmtNum(delCi.high, 3)}]</div></div>
         <div class="kpi-box"><div class="kpi-label">1/${p.totalCn} SNV Expected Reads</div><div class="kpi-val">${fmtNum(pooledDepth * snvFrac, 2)}</div><div class="kpi-sub">Out of N = ${pooledDepth}x pooled depth</div></div>
         <div class="kpi-box"><div class="kpi-label">Miss Risk P(&lt;=2 / &lt;=4 reads)</div><div class="kpi-val" style="color:${pLe4 > 5 ? 'var(--bio-crimson)' : 'var(--bio-teal)'};">${fmtNum(pLe2, 2)}% / ${fmtNum(pLe4, 2)}%</div><div class="kpi-sub">Detection P(&gt;=5 reads): ${fmtNum(pGe5, 2)}%</div></div>
         <div class="kpi-box"><div class="kpi-label">Intron 5 PSV Checksum</div><div class="kpi-val" style="font-size:12.5px;">${intron5Cross ? 'Breakpoint Active' : 'Intact Locus'}</div><div class="kpi-sub">${psvExpected}</div></div>
+      </div>
+      <div id="m4-qc-strip" style="margin-top:8px;padding:8px 12px;border-radius:6px;border-left:3px solid ${qcSeparated ? 'var(--bio-teal)' : 'var(--bio-amber)'};background:var(--surface);font-size:12.5px;">
+        <strong style="color:${qcSeparated ? 'var(--bio-teal)' : 'var(--bio-amber)'};">Bioinformatics Depth QC (${qcSeparated ? 'SEPARATED' : 'CI OVERLAP WARNING'}):</strong>
+        At <code>N = ${pooledDepth}x</code>, Wilson 95% CIs for <code>1/6</code> (<code>[${fmtNum(curCi1.low, 3)}, ${fmtNum(curCi1.high, 3)}]</code>) vs <code>2/6</code> (<code>[${fmtNum(curCi2.low, 3)}, ${fmtNum(curCi2.high, 3)}]</code>) ${qcSeparated ? 'are cleanly separated' : `overlap — increase pooled masked coverage to &gt;= <strong>${minDepthSep}x</strong> (minimum exact N for non-overlapping 95% CIs across 6 copies)`}.
       </div>
       <div class="clinical-callout"><strong>Genotype Note (${p.label}):</strong> ${p.note}</div>
     `;
@@ -4693,12 +4841,17 @@ function renderModule5(container) {
  * - Kuhns 2019 Table 2 cohort CNV distribution breakdown (n=246 normals, n=135 p47phox CGD)
  */
 function renderModule6(container) {
+  let ddMode = 'sim'; // sim | bench
   let totalCn = 6;
   let gtgtCopies = 2;
   let nTotal = 20000;
   let baseLamPerCopy = 0.10; // at 2 GTGT : 4 delGT -> lam1 = 0.200, lam2 = 0.400 (exact benchmark)
   let famThresh = 4200;
   let hexThresh = 3800;
+  let benchFamPos = 3625;
+  let benchHexPos = 6594;
+  let benchNTotal = 20000;
+  let benchCn = 6;
 
   function normalSurvival(thresh, mean, sd) {
     // Accurate Abramowitz & Stegun approximation for P(N(mean, sd^2) >= thresh)
@@ -4710,6 +4863,30 @@ function renderModule6(container) {
   }
 
   function computeMetrics() {
+    if (ddMode === 'bench') {
+      const nB = Math.max(100, Number(benchNTotal) || 20000);
+      const p1B = Math.min(nB, Math.max(0, Number(benchFamPos) || 0));
+      const p2B = Math.min(nB, Math.max(0, Number(benchHexPos) || 0));
+      const cnB = Math.max(1, Number(benchCn) || 6);
+      const rec = ddpcrPoissonRecovery(p1B, p2B, nB);
+      const estGtgt = rec.saturated || !Number.isFinite(rec.poissonPct) ? NaN : Math.round((rec.poissonPct / 100) * cnB);
+      const delCopies = Number.isFinite(estGtgt) ? Math.max(0, cnB - estGtgt) : NaN;
+      return {
+        isBench: true,
+        cnB,
+        estGtgt,
+        delCopies,
+        lam1True: rec.lambda1 ?? rec.lam1 ?? (p1B < nB ? -Math.log(1 - p1B / nB) : NaN),
+        lam2True: rec.lambda2 ?? rec.lam2 ?? (p2B < nB ? -Math.log(1 - p2B / nB) : NaN),
+        p1True: p1B / nB,
+        p2True: p2B / nB,
+        p1Pos: p1B,
+        p2Pos: p2B,
+        nB,
+        rec,
+        truePct: rec.poissonPct,
+      };
+    }
     const delCopies = Math.max(0, totalCn - gtgtCopies);
     const lam1True = gtgtCopies * baseLamPerCopy;
     const lam2True = delCopies * baseLamPerCopy;
@@ -4825,12 +5002,26 @@ function renderModule6(container) {
     // Update KPI cards
     const kpis = container.querySelector('#ddpcr-kpis');
     if (kpis) {
-      kpis.innerHTML = `
-        <div class="kpi-box"><div class="kpi-label">True Genotype Fraction</div><div class="kpi-val">${gtgtCopies}/${totalCn} (${fmtNum(m.truePct, 2)}%)</div><div class="kpi-sub">lambda1=${fmtNum(m.lam1True, 3)}, lambda2=${fmtNum(m.lam2True, 3)}</div></div>
-        <div class="kpi-box"><div class="kpi-label">Naive Count Ratio</div><div class="kpi-val" style="color:var(--bio-amber);">${fmtNum(m.rec.naivePct, 2)}%</div><div class="kpi-sub">P1 / (P1 + P2) — Biased by co-occupancy</div></div>
-        <div class="kpi-box"><div class="kpi-label">Poisson-Corrected %GTGT</div><div class="kpi-val" style="color:${m.rec.saturated ? 'var(--bio-crimson)' : 'var(--bio-teal)'};">${m.rec.saturated ? 'SATURATED' : fmtNum(m.rec.poissonPct, 2) + '%'}</div><div class="kpi-sub">${m.rec.saturated ? 'Zero empty droplets — dilute DNA' : 'Exact recovery via -ln(1 - P/N)'}</div></div>
-        <div class="kpi-box"><div class="kpi-label">Assay 2 (Exon 11 / TERT)</div><div class="kpi-val">CN = ${totalCn}.0</div><div class="kpi-sub">${gtgtCopies} GTGT + ${m.delCopies} delGT copies</div></div>
-      `;
+      if (m.isBench) {
+        const callStr = m.rec.saturated ? 'Saturated — dilute DNA'
+          : m.estGtgt === 0 ? (m.cnB === 5 ? '0/5 WBS/Del CGD' : `0/${m.cnB} Homozygous delGT CGD`)
+          : m.estGtgt === 1 ? `1/${m.cnB} Carrier OR Comp-Het CGD`
+          : m.estGtgt === 2 ? `2/${m.cnB} Normal OR Non-delGT CGD`
+          : `${m.estGtgt}/${m.cnB} Reciprocal Conversion`;
+        kpis.innerHTML = `
+          <div class="kpi-box"><div class="kpi-label">Poisson Copy-Number Call</div><div class="kpi-val" style="font-size:15px;color:${m.estGtgt === 0 ? 'var(--bio-crimson)' : m.estGtgt === 1 ? 'var(--bio-violet)' : 'var(--bio-teal)'};">${callStr}</div><div class="kpi-sub">lambda1=${fmtNum(m.lam1True, 3)}, lambda2=${fmtNum(m.lam2True, 3)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Naive Count Ratio</div><div class="kpi-val" style="color:var(--bio-amber);">${fmtNum(m.rec.naivePct, 2)}%</div><div class="kpi-sub">P1 / (P1 + P2) — Uncorrected</div></div>
+          <div class="kpi-box"><div class="kpi-label">Poisson-Corrected %GTGT</div><div class="kpi-val" style="color:${m.rec.saturated ? 'var(--bio-crimson)' : 'var(--bio-teal)'};">${m.rec.saturated ? 'SATURATED' : fmtNum(m.rec.poissonPct, 2) + '%'}</div><div class="kpi-sub">${m.rec.saturated ? 'Zero empty droplets — dilute DNA' : `From ${m.p1Pos.toLocaleString()} FAM+ / ${m.p2Pos.toLocaleString()} HEX+ (N=${m.nB.toLocaleString()})`}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Assay 2 (Exon 11 / TERT)</div><div class="kpi-val">CN = ${m.cnB}.0</div><div class="kpi-sub">${Number.isFinite(m.estGtgt) ? `Est. ${m.estGtgt} GTGT + ${m.delCopies} delGT` : 'Dilute & repeat'}</div></div>
+        `;
+      } else {
+        kpis.innerHTML = `
+          <div class="kpi-box"><div class="kpi-label">True Genotype Fraction</div><div class="kpi-val">${gtgtCopies}/${totalCn} (${fmtNum(m.truePct, 2)}%)</div><div class="kpi-sub">lambda1=${fmtNum(m.lam1True, 3)}, lambda2=${fmtNum(m.lam2True, 3)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Naive Count Ratio</div><div class="kpi-val" style="color:var(--bio-amber);">${fmtNum(m.rec.naivePct, 2)}%</div><div class="kpi-sub">P1 / (P1 + P2) — Biased by co-occupancy</div></div>
+          <div class="kpi-box"><div class="kpi-label">Poisson-Corrected %GTGT</div><div class="kpi-val" style="color:${m.rec.saturated ? 'var(--bio-crimson)' : 'var(--bio-teal)'};">${m.rec.saturated ? 'SATURATED' : fmtNum(m.rec.poissonPct, 2) + '%'}</div><div class="kpi-sub">${m.rec.saturated ? 'Zero empty droplets — dilute DNA' : 'Exact recovery via -ln(1 - P/N)'}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Assay 2 (Exon 11 / TERT)</div><div class="kpi-val">CN = ${totalCn}.0</div><div class="kpi-sub">${gtgtCopies} GTGT + ${m.delCopies} delGT copies</div></div>
+        `;
+      }
     }
   }
 
@@ -4887,20 +5078,37 @@ function renderModule6(container) {
         `,
         l6: `
           <div class="control-card">
-            <div class="preset-row">
-              <button type="button" class="preset-btn" data-dd-preset="bench">Benchmark 2:4 (N=20k, lam=0.2/0.4)</button>
-              <button type="button" class="preset-btn" data-dd-preset="hom06">Classic CGD 0/6</button>
-              <button type="button" class="preset-btn" data-dd-preset="wbs05">WBS Del CGD 0/5</button>
-              <button type="button" class="preset-btn" data-dd-preset="car16">Carrier / Comp Het 1/6</button>
-              <button type="button" class="preset-btn" data-dd-preset="sat">Break Assay: DNA Saturation</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);">${ddMode === 'bench' ? 'CUSTOM BENCH ddPCR POISSON CALCULATOR' : 'SIMULATED ddPCR PRESETS &amp; THRESHOLDS'}</div>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="preset-btn ${ddMode === 'sim' ? 'active' : ''}" data-dd-mode="sim" style="padding:3px 9px;font-size:11.5px;">Simulated Presets</button>
+                <button type="button" class="preset-btn ${ddMode === 'bench' ? 'active' : ''}" data-dd-mode="bench" style="padding:3px 9px;font-size:11.5px;">Custom Bench Input</button>
+              </div>
             </div>
-            <div class="controls-grid">
-              <div class="ctrl-group"><label class="ctrl-label"><span>Total Copies (CN 3-7)</span><span class="val" id="dd-cn-v">${totalCn}</span></label><input type="range" id="dd-cn" min="3" max="7" step="1" value="${totalCn}"></div>
-              <div class="ctrl-group"><label class="ctrl-label"><span>GTGT Copies (0..CN)</span><span class="val" id="dd-gt-v">${gtgtCopies}</span></label><input type="range" id="dd-gt" min="0" max="7" step="1" value="${gtgtCopies}"></div>
-              <div class="ctrl-group"><label class="ctrl-label"><span>Valid Droplets N</span><span class="val" id="dd-n-v">${nTotal.toLocaleString()}</span></label><input type="range" id="dd-n" min="10000" max="25000" step="1000" value="${nTotal}"></div>
-              <div class="ctrl-group"><label class="ctrl-label"><span>Loading lambda / copy</span><span class="val" id="dd-lam-v">${baseLamPerCopy.toFixed(2)}</span></label><input type="range" id="dd-lam" min="0.05" max="3.00" step="0.05" value="${baseLamPerCopy}"></div>
-              <div class="ctrl-group"><label class="ctrl-label"><span>FAM Threshold (Ch1)</span><span class="val" id="dd-ft-v">${famThresh}</span></label><input type="range" id="dd-ft" min="1200" max="10500" step="200" value="${famThresh}"></div>
-              <div class="ctrl-group"><label class="ctrl-label"><span>HEX Threshold (Ch2)</span><span class="val" id="dd-ht-v">${hexThresh}</span></label><input type="range" id="dd-ht" min="1200" max="10500" step="200" value="${hexThresh}"></div>
+            <div style="display:${ddMode === 'bench' ? 'block' : 'none'};">
+              <div class="controls-grid">
+                <div class="ctrl-group"><label class="ctrl-label"><span>Ch1 FAM+ Droplets (GTGT)</span></label><input type="number" id="dd-b-fam" min="0" max="30000" step="1" value="${benchFamPos}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>Ch2 HEX+ Droplets (delGT)</span></label><input type="number" id="dd-b-hex" min="0" max="30000" step="1" value="${benchHexPos}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>Total Valid Droplets (N)</span></label><input type="number" id="dd-b-n" min="100" max="30000" step="100" value="${benchNTotal}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>Assay 2 Exon 11 / TERT CN</span></label><input type="number" id="dd-b-cn" min="3" max="8" step="1" value="${benchCn}"></div>
+              </div>
+            </div>
+            <div style="display:${ddMode === 'sim' ? 'block' : 'none'};">
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-dd-preset="bench">Benchmark 2:4 (N=20k, lam=0.2/0.4)</button>
+                <button type="button" class="preset-btn" data-dd-preset="hom06">Classic CGD 0/6</button>
+                <button type="button" class="preset-btn" data-dd-preset="wbs05">WBS Del CGD 0/5</button>
+                <button type="button" class="preset-btn" data-dd-preset="car16">Carrier / Comp Het 1/6</button>
+                <button type="button" class="preset-btn" data-dd-preset="sat">Break Assay: DNA Saturation</button>
+              </div>
+              <div class="controls-grid">
+                <div class="ctrl-group"><label class="ctrl-label"><span>Total Copies (CN 3-7)</span><span class="val" id="dd-cn-v">${totalCn}</span></label><input type="range" id="dd-cn" min="3" max="7" step="1" value="${totalCn}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>GTGT Copies (0..CN)</span><span class="val" id="dd-gt-v">${gtgtCopies}</span></label><input type="range" id="dd-gt" min="0" max="7" step="1" value="${gtgtCopies}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>Valid Droplets N</span><span class="val" id="dd-n-v">${nTotal.toLocaleString()}</span></label><input type="range" id="dd-n" min="10000" max="25000" step="1000" value="${nTotal}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>Loading lambda / copy</span><span class="val" id="dd-lam-v">${baseLamPerCopy.toFixed(2)}</span></label><input type="range" id="dd-lam" min="0.05" max="3.00" step="0.05" value="${baseLamPerCopy}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>FAM Threshold (Ch1)</span><span class="val" id="dd-ft-v">${famThresh}</span></label><input type="range" id="dd-ft" min="1200" max="10500" step="200" value="${famThresh}"></div>
+                <div class="ctrl-group"><label class="ctrl-label"><span>HEX Threshold (Ch2)</span><span class="val" id="dd-ht-v">${hexThresh}</span></label><input type="range" id="dd-ht" min="1200" max="10500" step="200" value="${hexThresh}"></div>
+              </div>
             </div>
           </div>
         `,
@@ -4947,6 +5155,20 @@ function renderModule6(container) {
     container.querySelector('#dd-lam').addEventListener('input', (e) => { baseLamPerCopy = Number(e.target.value); syncControls(); });
     container.querySelector('#dd-ft').addEventListener('input', (e) => { famThresh = Number(e.target.value); container.querySelector('#dd-ft-v').textContent = famThresh; drawDropletPlot(); });
     container.querySelector('#dd-ht').addEventListener('input', (e) => { hexThresh = Number(e.target.value); container.querySelector('#dd-ht-v').textContent = hexThresh; drawDropletPlot(); });
+    container.querySelectorAll('[data-dd-mode]').forEach((b) => {
+      b.addEventListener('click', () => { ddMode = b.getAttribute('data-dd-mode'); render(); });
+    });
+    const bindDdBench = (id, fn) => {
+      const el = container.querySelector(id);
+      if (!el) return;
+      const h = () => { fn(el); drawDropletPlot(); };
+      el.addEventListener('input', h);
+      el.addEventListener('change', h);
+    };
+    bindDdBench('#dd-b-fam', (e) => (benchFamPos = Number(e.value)));
+    bindDdBench('#dd-b-hex', (e) => (benchHexPos = Number(e.value)));
+    bindDdBench('#dd-b-n', (e) => (benchNTotal = Number(e.value)));
+    bindDdBench('#dd-b-cn', (e) => (benchCn = Number(e.value)));
   }
 
   render();
@@ -5911,7 +6133,7 @@ function initStudioApp(bootData) {
       <div class="mobile-bar no-print">
         <button type="button" class="action-btn" id="mobile-menu-btn">Modules</button>
         <strong style="font-size:13.5px;">CGD Diagnostics Studio</strong>
-        <button type="button" class="action-btn" id="mobile-print-btn">A4 Print</button>
+        <button type="button" class="action-btn" id="mobile-print-btn">Print Summary</button>
       </div>
       <div class="app-shell">
         <aside class="sidebar no-print" id="sidebar">

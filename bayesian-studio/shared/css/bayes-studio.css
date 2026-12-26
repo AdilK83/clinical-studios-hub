@@ -580,22 +580,7 @@ a:hover {
    Module Interactive Widgets, Readouts, Callouts & Peer-Review Case
    ========================================================================== */
 
-.bs-stage-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--posterior);
-  background: rgba(0, 114, 178, 0.08);
-  border: 1px solid rgba(0, 114, 178, 0.22);
-  border-radius: 999px;
-  padding: 0.16rem 0.62rem;
-  margin-bottom: 0.45rem;
-}
+.bs-stage-label,
 
 .bs-analogy {
   background: var(--surface);
@@ -1655,20 +1640,6 @@ details.bs-rebuttal[open] > summary {
    Module Interactive Widgets & Shared Pedagogy Components
    ========================================================================== */
 
-.bs-stage-tag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--posterior);
-  background: rgba(0, 114, 178, 0.08);
-  border: 1px solid rgba(0, 114, 178, 0.22);
-  border-radius: 999px;
-  padding: 0.14rem 0.58rem;
-  margin-bottom: 0.35rem;
-}
 
 .bs-analogy-box {
   background: var(--surface);

@@ -288,6 +288,7 @@ window.Quarto = {
 </div>
 <hr>
 <section id="stage-1-interactive-posterior-slicer-hero-graphic" class="level2">
+<div class="bs-stage-label">Stage 1 · Hero Experiment · Summarizing the Posterior</div>
 <h2 class="anchored" data-anchor-id="stage-1-interactive-posterior-slicer-hero-graphic">Stage 1 — Interactive Posterior Slicer (Hero Graphic)</h2>
 <p>Before touching a single equation, explore how the <strong>same</strong> posterior distribution looks under different summary choices. Switch between <strong><code>Symmetric</code></strong>, <strong><code>Strongly Skewed</code></strong>, and <strong><code>Bimodal</code></strong> posteriors, drag the <strong>Credible Level</strong> slider from <code>50%</code> to <code>99%</code>, and toggle between <strong><code>ETI (Equal-Tailed)</code></strong> and <strong><code>HPDI (Highest Density)</code></strong>.</p>
 <p>Watch closely when you switch to <strong><code>Bimodal</code></strong>: the Posterior Mean lands squarely in an empty valley where the parameter has almost zero plausibility, while <strong><code>HPDI</code></strong> automatically splits into <strong>two disjoint credible islands</strong> instead of bridging dead space.</p>
@@ -371,6 +372,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="stage-2-interactive-rope-probability-of-direction-pd-dashboard" class="level2">
+<div class="bs-stage-label">Stage 2 · ROPE &amp; Probability of Direction (pd)</div>
 <h2 class="anchored" data-anchor-id="stage-2-interactive-rope-probability-of-direction-pd-dashboard">Stage 2 — Interactive ROPE &amp; Probability-of-Direction (<code>pd</code>) Dashboard</h2>
 <p>A parameter can be <strong>99.5% likely to be greater than zero</strong>—yet still be too tiny to matter to a patient. In clinical medicine, <em>statistical non-zero</em> is not <em>clinical importance</em>.</p>
 <p>To separate the two, we pre-specify a <strong>Region of Practical Equivalence (ROPE)</strong> <span class="math inline">[-\Delta, +\Delta]</span> representing the Minimal Clinically Important Difference (MCID)—for example, an absolute risk difference of <span class="math inline">\pm 2\%</span> (<span class="math inline">\Delta = 0.02</span>). Drag the sliders or click a preset below to see how Bayesian inference naturally yields a <strong>four-way clinical verdict</strong>, cleanly separating <em>“evidence of no meaningful effect”</em> from <em>“insufficient evidence (more data needed).”</em></p>
@@ -521,6 +523,7 @@ Requires separate equivalence procedures (e.g., TOST); a non-significant <span c
 </section>
 </section>
 <section id="stage-3-intuition-first-algebra-loss-function-proofs" class="level2">
+<div class="bs-stage-label">Stage 3 · Exact Derivations &amp; Loss-Function Proofs</div>
 <h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-loss-function-proofs">Stage 3 — Intuition-First Algebra &amp; Loss-Function Proofs</h2>
 <section id="point-summaries-as-implicit-loss-functions" class="level3">
 <h3 class="anchored" data-anchor-id="point-summaries-as-implicit-loss-functions">1. Point Summaries as Implicit Loss Functions</h3>
@@ -583,6 +586,7 @@ Fellow Bridge: Why ETI Is Strictly Monotone-Transformation Invariant, While HPDI
 </section>
 </section>
 <section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<div class="bs-stage-label">Stage 4 · Reproducible Workflow (R &amp; Python)</div>
 <h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <p>Every summary in Stages 1–3 can be computed from raw posterior draws in ~20 lines of base R or pure Python—no black-box libraries required. Both tabs below load <code>shared/data/bayes_m03_summaries.csv</code> (deterministic seed 2026, <span class="math inline">n = 4{,}000</span> draws per posterior) with a self-contained fallback generator, then run a <strong>“Break It” cell</strong> exposing the <code>log-OR</code> <span class="math inline">\to</span> <code>OR</code> transformation asymmetry.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
@@ -800,6 +804,7 @@ Fellow Bridge: Why ETI Is Strictly Monotone-Transformation Invariant, While HPDI
 <hr>
 </section>
 <section id="stage-5-reporting-checklist-how-to-summarize-a-posterior-in-a-paper" class="level2">
+<div class="bs-stage-label">Stage 5 · Clinical Reporting Checklist</div>
 <h2 class="anchored" data-anchor-id="stage-5-reporting-checklist-how-to-summarize-a-posterior-in-a-paper">Stage 5 — Reporting Checklist (How to Summarize a Posterior in a Paper)</h2>
 <p>When writing the Results section of a clinical or translational manuscript, follow these six rules so readers can reconstruct the full posterior honestly:</p>
 <ol class="bs-checklist">
@@ -831,6 +836,7 @@ Fellow Bridge: Why ETI Is Strictly Monotone-Transformation Invariant, While HPDI
 <hr>
 </section>
 <section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<div class="bs-stage-label">Stage 6 · Peer-Review Critique</div>
 <h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
 <p>You are peer-reviewing a Phase II single-arm rare-disease trial (<span class="math inline">n = 18</span> patients) evaluating a targeted kinase inhibitor. Read the authors’ Results excerpt below and identify <strong>both</strong> fatal posterior summarization errors before opening the rebuttal.</p>
 <div class="bs-callout bs-callout--warn">

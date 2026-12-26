@@ -309,7 +309,7 @@ window.Quarto = {
 <hr>
 <section id="stage-1-interactive-ppc-overlay-gallery-hero-graphic" class="level2">
 <h2 class="anchored" data-anchor-id="stage-1-interactive-ppc-overlay-gallery-hero-graphic">Stage 1 — Interactive PPC Overlay Gallery (Hero Graphic)</h2>
-<span class="bs-stage-tag">Stage 1 · Hero Experiment · Putting the Fitted Model on Trial</span>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Putting the Fitted Model on Trial</span>
 
 <div class="bs-analogy-box">
   <strong>Plain-English Analogy (The Police Sketch Artist):</strong> If a witness truly remembers a suspect, a sketch drawn from their memory should look like the person standing in front of you. In a Posterior Predictive Check, your fitted model is the witness, the 50 translucent blue curves (<em>y</em><sub>rep</sub>) are its sketches of what the cohort <em>should</em> look like, and the bold vermilion curve (<em>y</em>) is the real clinical cohort. If the sketches look nothing like the real patients, the model's likelihood story is broken.
@@ -374,7 +374,7 @@ window.Quarto = {
 </section>
 <section id="stage-2-test-quantity-ty-detective-lab" class="level2">
 <h2 class="anchored" data-anchor-id="stage-2-test-quantity-ty-detective-lab">Stage 2 — Test-Quantity (<code>T(y)</code>) Detective Lab</h2>
-<span class="bs-stage-tag">Stage 2 · Quantitative Audit · Why Global Means Hide Model Failure</span>
+<span class="bs-stage-label">Stage 2 · Quantitative Audit · Why Global Means Hide Model Failure</span>
 <p>Visual overlays catch broad shape mismatches immediately, while <strong>targeted test quantities</strong> <span class="math inline">T(y)</span> let us audit specific clinical features—tail extremes, dispersion, or zero spikes—by comparing the single observed statistic <span class="math inline">T(y)</span> against the distribution of <span class="math inline">T(y_{\text{rep}}^{(s)})</span> across simulated cohorts.</p>
 <p>Select any scenario, model, and test quantity below. Watch how <strong><code>Sample Mean (blind to skew!)</code></strong> hands out a fake-reassuring <strong><code>p_B ≈ 0.50</code></strong> even on catastrophically mis-specified models—while switching to <strong><code>Max Observed Value</code></strong>, <strong><code>Proportion of Zeros</code></strong>, or <strong><code>Min Observed Value</code></strong> immediately triggers a vermilion <strong><code>p_B = 0.000</code></strong> alarm.</p>
 <section class="bs-widget" aria-label="Test-Quantity T(y) Detective Lab">
@@ -439,7 +439,7 @@ window.Quarto = {
 </section>
 <section id="stage-3-intuition-first-algebra-ppc-foundations" class="level2">
 <h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-ppc-foundations">Stage 3 — Intuition-First Algebra &amp; PPC Foundations</h2>
-<span class="bs-stage-tag">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
+<span class="bs-stage-label">Stage 3 · Exact Derivations &amp; Advanced Fellow Bridge</span>
 <section id="the-posterior-predictive-distribution-two-step-recipe" class="level3">
 <h3 class="anchored" data-anchor-id="the-posterior-predictive-distribution-two-step-recipe">3.1 The Posterior Predictive Distribution &amp; Two-Step Recipe</h3>
 <p><em>One-sentence intuition:</em> To ask what data our fitted model predicts for a repeat of today’s study, we average its simulated datasets over every plausible parameter value in the posterior—propagating both parameter uncertainty and outcome randomness.</p>
@@ -629,7 +629,7 @@ Warning
 </section>
 <section id="stage-4-dual-language-code-lab-r-python" class="level2">
 <h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
-<span class="bs-stage-tag">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
+<span class="bs-stage-label">Stage 4 · Reproducible Workflow &amp; Break-It Lab</span>
 <section id="lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-complete-ppc-workflow-fit-naive-to-simulate-200-y_rep-matrices-to-upgrade-verify">Lab 4A — Complete PPC Workflow: Fit Naive <span class="math inline">\to</span> Simulate <code>200</code> <code>y_rep</code> Matrices <span class="math inline">\to</span> Upgrade &amp; Verify</h3>
 <p>Run the full Posterior Predictive Check pipeline on <code>shared/data/bayes_m07_ppc.csv</code>: fit a Naive Normal model to Skewed LOS, generate <code>200</code> posterior predictive datasets, audit <code>mean</code>, <code>sd</code>, <code>min</code>, <code>max</code>, and <code>prop_zero</code>, then upgrade to a shifted Log-Normal likelihood and confirm that every test quantity snaps into harmony.</p>
@@ -825,7 +825,7 @@ Warning
 </section>
 <section id="stage-5-visual-model-checking-checklist" class="level2">
 <h2 class="anchored" data-anchor-id="stage-5-visual-model-checking-checklist">Stage 5 — Visual Model-Checking Checklist</h2>
-<span class="bs-stage-tag">Stage 5 · Clinical Verification Checklist</span>
+<span class="bs-stage-label">Stage 5 · Clinical Verification Checklist</span>
 
 <ul class="bs-checklist" aria-label="Visual model-checking checklist">
   <li>
@@ -863,7 +863,7 @@ Warning
 </section>
 <section id="stage-6-clinical-peer-review-mini-case" class="level2">
 <h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
-<span class="bs-stage-tag">Stage 6 · Peer-Review Critique</span>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
 
 <section class="bs-case-box" aria-label="Clinical peer-review mini-case">
   <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>

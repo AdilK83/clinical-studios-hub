@@ -489,7 +489,7 @@ window.Quarto = {
 <hr>
 <section id="stage-1-live-2d-hmc-puck-simulator" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="stage-1-live-2d-hmc-puck-simulator">Stage 1 — Live 2D HMC Puck Simulator</h2>
-<span class="bs-stage-tag">Stage 1 · Hero Experiment · Frictionless Physics &amp; Gradient Surfing</span>
+<span class="bs-stage-label">Stage 1 · Hero Experiment · Frictionless Physics &amp; Gradient Surfing</span>
 
 <div class="bs-analogy-box">
   <strong>Plain-English Analogy (Air-Hockey Puck in a Marble Bowl):</strong> Turn the mountain-shaped posterior upside down so the highest-probability region sits at the bottom of a smooth bowl. Place a frictionless puck at your current parameter draw, give it a random flick (momentum <em>p</em>), and let gravity (the gradient of the log-posterior) curve its glide around the valley. When the puck stops after <em>L</em> leapfrog hops, it lands far across the posterior—yet at nearly the exact same total energy <em>H</em>, so the proposal is accepted almost every time.
@@ -597,7 +597,7 @@ window.Quarto = {
 </section>
 <section id="stage-2-metropolis-vs.-hmc-head-to-head-race" class="level2">
 <h2 class="anchored" data-anchor-id="stage-2-metropolis-vs.-hmc-head-to-head-race">Stage 2 — Metropolis vs.&nbsp;HMC Head-to-Head Race</h2>
-<span class="bs-stage-tag">Stage 2 · Simultaneous Race · Random-Walk Zig-Zags vs. Gradient Surfing</span>
+<span class="bs-stage-label">Stage 2 · Simultaneous Race · Random-Walk Zig-Zags vs. Gradient Surfing</span>
 <p>Both samplers below start at the exact same point <span class="math inline">(0, 0)</span> inside the same <span class="math inline">\rho = 0.94</span> correlated valley and run for <strong>100 draws</strong>. Random-Walk Metropolis proposes blind circular steps (<code>sd = 0.55</code>): if it steps too wide, it slams into the steep walls and gets rejected; if it steps narrow enough to be accepted, it crawls along the ridge in tiny correlated zig-zags. HMC uses the valley’s own slope to accelerate along the ridge and turn corners smoothly.</p>
 <section class="bs-widget" aria-label="Metropolis vs HMC Head-to-Head Race">
   <div class="bs-widget-toolbar">
@@ -655,7 +655,7 @@ window.Quarto = {
 </section>
 <section id="stage-3-intuition-first-algebra-symplectic-physics" class="level2">
 <h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-symplectic-physics">Stage 3 — Intuition-First Algebra &amp; Symplectic Physics</h2>
-<span class="bs-stage-tag">Stage 3 · Exact Derivations · Symplectic Integration &amp; NUTS</span>
+<span class="bs-stage-label">Stage 3 · Exact Derivations · Symplectic Integration &amp; NUTS</span>
 <section id="turning-the-log-posterior-upside-down-hamiltonian-dynamics" class="level3">
 <h3 class="anchored" data-anchor-id="turning-the-log-posterior-upside-down-hamiltonian-dynamics">3.1 Turning the Log-Posterior Upside Down: Hamiltonian Dynamics</h3>
 <p><em>One-sentence intuition:</em> Assign every parameter vector <span class="math inline">q</span> an auxiliary random momentum <span class="math inline">p</span>, convert high probability into low elevation <span class="math inline">U(q)</span>, and slide along a contour of constant total energy <span class="math inline">H(q, p)</span>.</p>
@@ -825,7 +825,7 @@ p(t + \epsilon) &amp;= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}
 </section>
 <section id="stage-4-dual-language-code-lab-r-python" class="level2">
 <h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
-<span class="bs-stage-tag">Stage 4 · From-Scratch Leapfrog HMC &amp; Break-It Lab</span>
+<span class="bs-stage-label">Stage 4 · From-Scratch Leapfrog HMC &amp; Break-It Lab</span>
 <section id="lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression" class="level3">
 <h3 class="anchored" data-anchor-id="lab-4a-40-line-from-scratch-leapfrog-hmc-correlated-2d-gaussian-bayesian-logistic-regression">Lab 4A — 40-Line From-Scratch Leapfrog HMC (Correlated 2D Gaussian + Bayesian Logistic Regression)</h3>
 <p>This self-contained implementation runs the exact Leapfrog integrator on our <span class="math inline">\rho = 0.94</span> correlated valley (logging <span class="math inline">\Delta H</span>, acceptance rate, and ESS vs.&nbsp;Metropolis) and shows how dropping in any differentiable clinical log-posterior—such as Bayesian logistic regression—requires changing only two functions (<code>U</code> and <code>grad_U</code>).</p>
@@ -1022,7 +1022,7 @@ p(t + \epsilon) &amp;= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}
 </section>
 <section id="stage-5-hmc-geometry-intuition-checklist" class="level2">
 <h2 class="anchored" data-anchor-id="stage-5-hmc-geometry-intuition-checklist">Stage 5 — HMC Geometry Intuition Checklist</h2>
-<span class="bs-stage-tag">Stage 5 · Clinical Modeling Verification Checklist</span>
+<span class="bs-stage-label">Stage 5 · Clinical Modeling Verification Checklist</span>
 
 <div class="bs-checklist-grid" aria-label="HMC geometry intuition checklist">
   <div class="bs-check-card">
@@ -1049,7 +1049,7 @@ p(t + \epsilon) &amp;= p\!\left(t + \tfrac{\epsilon}{2}\right) - \frac{\epsilon}
 </section>
 <section id="stage-6-clinical-peer-review-mini-case" class="level2">
 <h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
-<span class="bs-stage-tag">Stage 6 · Peer-Review Critique</span>
+<span class="bs-stage-label">Stage 6 · Peer-Review Critique</span>
 
 <section class="bs-case-box" aria-label="Clinical peer-review mini-case">
   <h3 style="margin-top:0;" class="anchored">Manuscript Excerpt Under Review</h3>

@@ -286,6 +286,7 @@ window.Quarto = {
 </div>
 <hr>
 <section id="stage-1-interactive-interim-trial-monitor-ppos-dashboard-hero-graphic" class="level2">
+<div class="bs-stage-label">Stage 1 · Hero Experiment · Interim Trial Monitor &amp; PPoS</div>
 <h2 class="anchored" data-anchor-id="stage-1-interactive-interim-trial-monitor-ppos-dashboard-hero-graphic">Stage 1 — Interactive Interim Trial Monitor &amp; PPoS Dashboard (Hero Graphic)</h2>
 <p>Consider a 1:1 randomized clinical trial targeting <span class="math inline">N_{\text{final}} = 300</span> patients (<span class="math inline">150</span> per arm) with a binary primary outcome (28-day clinical remission; control baseline <span class="math inline">p_{\text{ctrl}} = 0.40</span>), weakly informative conjugate priors <span class="math inline">p_c, p_t \sim \text{Beta}(2, 2)</span>, Minimal Clinically Important Difference <span class="math inline">\Delta_{\text{MCID}} = +0.05</span> (+5 percentage points), and final efficacy rule <span class="math inline">P(\text{RD} &gt; 0 \mid y_{300}) &gt; 0.975</span>.</p>
 <p>Switch between <strong><code>Promising Drug (OR = 1.75)</code></strong>, <strong><code>Borderline Drug (OR = 1.45)</code></strong>, and <strong><code>Futile Drug (OR = 1.05)</code></strong>—all evaluated on the exact same seed-2026 Common Random Numbers patient cohort—and drag the <strong>Interim Look</strong> slider from <code>n = 60</code> to <code>n = 300</code>.</p>
@@ -378,6 +379,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="stage-2-asymmetric-loss-optimal-action-lab" class="level2">
+<div class="bs-stage-label">Stage 2 · Asymmetric Loss &amp; Optimal Action</div>
 <h2 class="anchored" data-anchor-id="stage-2-asymmetric-loss-optimal-action-lab">Stage 2 — Asymmetric Loss &amp; Optimal Action Lab</h2>
 <p>Two hospitals examine the <strong>exact same patient</strong> with the <strong>exact same diagnostic posterior</strong> for occult bacterial sepsis: <span class="math inline">p \mid y \sim \text{Beta}(6, 24)</span>, meaning the posterior mean probability of disease is <span class="math inline">\mathbb{E}[p \mid y] = 20.0\%</span> (95% CrI: <code>7.9%</code> to <code>36.1%</code>).</p>
 <p>Yet <strong>Hospital A</strong> uses a neutral <code>1:1</code> harm ratio and <strong>withholds</strong> empiric broad-spectrum therapy, while <strong>Hospital B</strong> encodes the true clinical asymmetry of sepsis (<code>10:1</code> False-Negative : False-Positive harm ratio—missing sepsis is 10× worse than giving one unnecessary antibiotic dose) and <strong>treats immediately</strong>.</p>
@@ -470,6 +472,7 @@ window.Quarto = {
 <hr>
 </section>
 <section id="stage-3-intuition-first-algebra-exact-derivations" class="level2">
+<div class="bs-stage-label">Stage 3 · Exact Derivations &amp; Decision Theory</div>
 <h2 class="anchored" data-anchor-id="stage-3-intuition-first-algebra-exact-derivations">Stage 3 — Intuition-First Algebra &amp; Exact Derivations</h2>
 <section id="bayes-action-rule-threshold-probability-equivalence" class="level3">
 <h3 class="anchored" data-anchor-id="bayes-action-rule-threshold-probability-equivalence">1. Bayes’ Action Rule &amp; Threshold Probability Equivalence</h3>
@@ -553,6 +556,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="stage-4-dual-language-code-lab-r-python" class="level2">
+<div class="bs-stage-label">Stage 4 · Reproducible Workflow (R &amp; Python)</div>
 <h2 class="anchored" data-anchor-id="stage-4-dual-language-code-lab-r-python">Stage 4 — Dual-Language Code Lab (R &amp; Python)</h2>
 <p>Both tabs below load <code>shared/data/bayes_m16_decision_monitoring.csv</code> (deterministic seed 2026, with a self-contained fallback) and run:</p>
 <ol type="1">
@@ -834,6 +838,7 @@ window.Quarto = {
 <hr>
 </section>
 <section id="stage-5-bayesian-trial-decision-governance-checklist" class="level2">
+<div class="bs-stage-label">Stage 5 · Trial Governance Checklist</div>
 <h2 class="anchored" data-anchor-id="stage-5-bayesian-trial-decision-governance-checklist">Stage 5 — Bayesian Trial &amp; Decision Governance Checklist</h2>
 <p>Before enrolling the first patient—or deploying a Bayesian decision rule at the bedside—lock every item below into the study protocol and DSMB charter:</p>
 <ol class="bs-checklist">
@@ -865,6 +870,7 @@ window.Quarto = {
 <hr>
 </section>
 <section id="stage-6-clinical-peer-review-mini-case" class="level2">
+<div class="bs-stage-label">Stage 6 · Peer-Review Critique</div>
 <h2 class="anchored" data-anchor-id="stage-6-clinical-peer-review-mini-case">Stage 6 — Clinical Peer-Review Mini-Case</h2>
 <p>You are serving as the statistical reviewer for a high-impact clinical journal evaluating an adaptive Phase II/III acute-care trial (planned <span class="math inline">N = 240</span>). Read the authors’ Abstract excerpt below and diagnose <strong>every</strong> methodological flaw before opening the rebuttal.</p>
 <div class="bs-callout bs-callout--warn">

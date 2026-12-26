@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
 <title>Bayesian Thinking &amp; Modeling Studio</title>
 <style>
 /* Default styles provided by pandoc.
@@ -27,26 +24,24 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 </style>
-
-
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
+<meta content="./" name="quarto:offset"/>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3fe937b1ea94af919d4c2795f502e8b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-3fe937b1ea94af919d4c2795f502e8b8.min.css" id="quarto-bootstrap" rel="stylesheet"/>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,9 +70,8 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
  for (var i = 0; i < mathElements.length; i++) {
@@ -91,8 +85,7 @@ ul.task-list li input[type="checkbox"] {
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
-
+<script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" rel="stylesheet"/>
 <script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
@@ -119,474 +112,453 @@ window.Quarto = {
   typesetMath
 };
 </script>
-
-<link rel="stylesheet" href="shared/css/bayes-studio.css">
+<link href="shared/css/bayes-studio.css" rel="stylesheet"/>
 </head>
-
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
-
+<body class="nav-fixed fullcontent quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
-    </a>
-  </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Studio Hub</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html#track-1"> 
-<span class="menu-text">Track I</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html#track-2"> 
-<span class="menu-text">Track II</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html#track-3"> 
-<span class="menu-text">Track III</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html#track-4"> 
-<span class="menu-text">Track IV</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html#track-5"> 
-<span class="menu-text">Track V: Applied Epi</span></a>
-  </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Interactive Labs</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-labs">    
-        <li>
-    <a class="dropdown-item" href="./labs/01-distribution-interplay-atlas/index.html">
- <span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./labs/02-epidemiologist-workbench/index.html">
- <span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./labs/03-frequentist-vs-bayesian-arena/index.html">
- <span class="dropdown-text">Lab 3: Freq vs.&nbsp;Bayes Arena</span></a>
-  </li>  
-    </ul>
-  </li>
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./../index.html"> 
-<span class="menu-text">← Clinical Studios Hub</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+<header class="headroom fixed-top" id="quarto-header">
+<nav aria-label="Site" class="navbar navbar-expand-lg" data-bs-theme="dark">
+<div class="navbar-container container-fluid">
+<div class="navbar-brand-container mx-auto">
+<a class="navbar-brand" href="./index.html">
+<span class="navbar-title">Bayesian Thinking &amp; Modeling Studio</span>
+</a>
 </div>
-      </div> <!-- /container-fluid -->
-    </nav>
+<button aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarCollapse" data-bs-toggle="collapse" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarCollapse">
+<ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+<a aria-current="page" class="nav-link active" href="./index.html">
+<span class="menu-text">Studio Hub</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="./index.html#track-1">
+<span class="menu-text">Track I</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="./index.html#track-2">
+<span class="menu-text">Track II</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="./index.html#track-3">
+<span class="menu-text">Track III</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="./index.html#track-4">
+<span class="menu-text">Track IV</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="./index.html#track-5">
+<span class="menu-text">Track V: Applied Epi</span></a>
+</li>
+<li class="nav-item dropdown">
+<a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="nav-menu-interactive-labs" role="link">
+<span class="menu-text">Interactive Labs</span>
+</a>
+<ul aria-labelledby="nav-menu-interactive-labs" class="dropdown-menu">
+<li>
+<a class="dropdown-item" href="./labs/01-distribution-interplay-atlas/index.html">
+<span class="dropdown-text">Lab 1: Distribution Interplay Atlas</span></a>
+</li>
+<li>
+<a class="dropdown-item" href="./labs/02-epidemiologist-workbench/index.html">
+<span class="dropdown-text">Lab 2: Epidemiologist’s Workbench</span></a>
+</li>
+<li>
+<a class="dropdown-item" href="./labs/03-frequentist-vs-bayesian-arena/index.html">
+<span class="dropdown-text">Lab 3: Freq vs. Bayes Arena</span></a>
+</li>
+</ul>
+</li>
+</ul>
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item">
+<a class="nav-link" href="./../index.html">
+<span class="menu-text">← Clinical Studios Hub</span></a>
+</li>
+</ul>
+</div> <!-- /navcollapse -->
+<div class="quarto-navbar-tools">
+</div>
+</div> <!-- /container-fluid -->
+</nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div class="quarto-container page-columns page-rows-contents page-layout-article page-navbar" id="quarto-content">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Bayesian Thinking &amp; Modeling Studio</h1></header>
-
+<main class="content" id="quarto-document-content" tabindex="-1"><header class="quarto-title-block" id="title-block-header"><h1 class="title display-7">Bayesian Thinking &amp; Modeling Studio</h1></header>
 <header id="title-block-header-inner">
-
-
 </header>
-
-
 <header class="bs-hero">
-  <div class="bs-eyebrow">20-Module Visual-First Course · 3 Interactive Labs · R &amp; Python · Zero Backend</div>
-  <h1 class="bs-hero-title">Bayesian Thinking &amp; Modeling Studio</h1>
-  <p class="bs-hero-lead">
+<div class="bs-eyebrow">20-Module Visual-First Course · 3 Interactive Labs · R &amp; Python · Zero Backend</div>
+<h1 class="bs-hero-title">Bayesian Thinking &amp; Modeling Studio</h1>
+<p class="bs-hero-lead">
     A self-contained, story-first interactive curriculum bridging intuitive probability counting and full hierarchical Bayesian inference. Every module opens with a live visual experiment, builds plain-English clinical intuition before introducing algebra, and pairs exact derivations with browser-executable R and Python code.
   </p>
-  <div class="bs-legend-bar" aria-label="Okabe-Ito visual grammar key">
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior</span>
-    <span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Data / Warnings</span>
-  </div>
+<div aria-label="Okabe-Ito visual grammar key" class="bs-legend-bar">
+<span class="bs-badge"><span class="bs-swatch bs-swatch--prior"></span> Prior</span>
+<span class="bs-badge"><span class="bs-swatch bs-swatch--likelihood"></span> Likelihood</span>
+<span class="bs-badge"><span class="bs-swatch bs-swatch--posterior"></span> Posterior</span>
+<span class="bs-badge"><span class="bs-swatch bs-swatch--alert"></span> Data / Warnings</span>
+</div>
 </header>
-<section id="visual-grammar-legend" class="level2">
+<section class="level2" id="visual-grammar-legend">
 <h2 class="anchored" data-anchor-id="visual-grammar-legend">1. Visual Grammar Legend</h2>
 <p>Every figure across all 20 modules and 3 labs uses one locked color and stroke grammar derived from the colorblind-safe Okabe–Ito palette. Move either slider below to watch how prior belief and observed clinical data combine into a posterior distribution in real time.</p>
 <section aria-label="Interactive visual grammar demonstration">
-  <div class="bs-slider-strip">
-    <div class="bs-control">
-      <div class="bs-control-header">
-        <label for="vg-prior-mean">Prior expected response rate</label>
-        <span class="bs-control-val" id="vg-prior-val">30% (Beta 3, 7)</span>
-      </div>
-      <input type="range" id="vg-prior-mean" min="10" max="90" step="5" value="30">
-    </div>
-    <div class="bs-control">
-      <div class="bs-control-header">
-        <label for="vg-obs-k">Observed responders (out of n = 20)</label>
-        <span class="bs-control-val" id="vg-obs-val">k = 13 (65%)</span>
-      </div>
-      <input type="range" id="vg-obs-k" min="0" max="20" step="1" value="13">
-    </div>
-  </div>
-
-  <div class="bs-grammar-grid">
-    <div class="bs-grammar-card">
-      <div class="bs-grammar-head">
-        <span class="bs-grammar-name">Prior</span>
-      </div>
-      <canvas id="canvas-prior" class="bs-grammar-canvas" aria-label="Prior distribution curve"></canvas>
-      <p class="bs-grammar-desc">Plausibility assigned to each parameter value before seeing the current dataset.</p>
-    </div>
-
-    <div class="bs-grammar-card">
-      <div class="bs-grammar-head">
-        <span class="bs-grammar-name">Likelihood</span>
-      </div>
-      <canvas id="canvas-likelihood" class="bs-grammar-canvas" aria-label="Likelihood curve"></canvas>
-      <p class="bs-grammar-desc">Relative support that the observed data provide across candidate parameter values.</p>
-    </div>
-
-    <div class="bs-grammar-card">
-      <div class="bs-grammar-head">
-        <span class="bs-grammar-name">Posterior</span>
-      </div>
-      <canvas id="canvas-posterior" class="bs-grammar-canvas" aria-label="Posterior distribution curve"></canvas>
-      <p class="bs-grammar-desc" id="vg-post-caption">Compromise between prior and data, weighted by their respective sample sizes.</p>
-    </div>
-
-    <div class="bs-grammar-card">
-      <div class="bs-grammar-head">
-        <span class="bs-grammar-name">Data &amp; Warnings</span>
-      </div>
-      <canvas id="canvas-alert" class="bs-grammar-canvas" aria-label="Observed data and prior-data conflict indicator"></canvas>
-      <p class="bs-grammar-desc" id="vg-alert-caption">Observed summary ticks, tail conflicts, and MCMC divergent transitions.</p>
-    </div>
-  </div>
+<div class="bs-slider-strip">
+<div class="bs-control">
+<div class="bs-control-header">
+<label for="vg-prior-mean">Prior expected response rate</label>
+<span class="bs-control-val" id="vg-prior-val">30% (Beta 3, 7)</span>
+</div>
+<input id="vg-prior-mean" max="90" min="10" step="5" type="range" value="30"/>
+</div>
+<div class="bs-control">
+<div class="bs-control-header">
+<label for="vg-obs-k">Observed responders (out of n = 20)</label>
+<span class="bs-control-val" id="vg-obs-val">k = 13 (65%)</span>
+</div>
+<input id="vg-obs-k" max="20" min="0" step="1" type="range" value="13"/>
+</div>
+</div>
+<div class="bs-grammar-grid">
+<div class="bs-grammar-card">
+<div class="bs-grammar-head">
+<span class="bs-grammar-name">Prior</span>
+</div>
+<canvas aria-label="Prior distribution curve" class="bs-grammar-canvas" id="canvas-prior"></canvas>
+<p class="bs-grammar-desc">Plausibility assigned to each parameter value before seeing the current dataset.</p>
+</div>
+<div class="bs-grammar-card">
+<div class="bs-grammar-head">
+<span class="bs-grammar-name">Likelihood</span>
+</div>
+<canvas aria-label="Likelihood curve" class="bs-grammar-canvas" id="canvas-likelihood"></canvas>
+<p class="bs-grammar-desc">Relative support that the observed data provide across candidate parameter values.</p>
+</div>
+<div class="bs-grammar-card">
+<div class="bs-grammar-head">
+<span class="bs-grammar-name">Posterior</span>
+</div>
+<canvas aria-label="Posterior distribution curve" class="bs-grammar-canvas" id="canvas-posterior"></canvas>
+<p class="bs-grammar-desc" id="vg-post-caption">Compromise between prior and data, weighted by their respective sample sizes.</p>
+</div>
+<div class="bs-grammar-card">
+<div class="bs-grammar-head">
+<span class="bs-grammar-name">Data &amp; Warnings</span>
+</div>
+<canvas aria-label="Observed data and prior-data conflict indicator" class="bs-grammar-canvas" id="canvas-alert"></canvas>
+<p class="bs-grammar-desc" id="vg-alert-caption">Observed summary ticks, tail conflicts, and MCMC divergent transitions.</p>
+</div>
+</div>
 </section>
 </section>
-<section id="quick-diagnostic-self-placement" class="level2">
+<section class="level2" id="quick-diagnostic-self-placement">
 <h2 class="anchored" data-anchor-id="quick-diagnostic-self-placement">2. Quick Diagnostic Self-Placement</h2>
 <p>Answer three short questions to jump directly to the track that matches your current background.</p>
-<section class="bs-diag-box" aria-label="Self-placement diagnostic">
-  <div class="bs-diag-list">
-    <div class="bs-diag-item">
-      <span class="bs-diag-q"><strong>Q1</strong>Can you compute a Beta–Binomial or Normal–Normal conjugate update and interpret the posterior as a precision-weighted average?</span>
-      <div class="bs-yn-group" role="group" aria-label="Question 1 answer">
-        <button type="button" class="bs-yn-btn" data-q="q1" data-val="yes" aria-pressed="false">Yes</button>
-        <button type="button" class="bs-yn-btn" data-q="q1" data-val="no" aria-pressed="false">No</button>
-      </div>
-    </div>
-
-    <div class="bs-diag-item">
-      <span class="bs-diag-q"><strong>Q2</strong>Have you fit Bayesian regression models (linear, logistic, or Poisson) and evaluated prior and posterior predictive checks?</span>
-      <div class="bs-yn-group" role="group" aria-label="Question 2 answer">
-        <button type="button" class="bs-yn-btn" data-q="q2" data-val="yes" aria-pressed="false">Yes</button>
-        <button type="button" class="bs-yn-btn" data-q="q2" data-val="no" aria-pressed="false">No</button>
-      </div>
-    </div>
-
-    <div class="bs-diag-item">
-      <span class="bs-diag-q"><strong>Q3</strong>Do you routinely diagnose Hamiltonian Monte Carlo chains using rank-normalized R-hat, bulk/tail ESS, and non-centered parameterizations?</span>
-      <div class="bs-yn-group" role="group" aria-label="Question 3 answer">
-        <button type="button" class="bs-yn-btn" data-q="q3" data-val="yes" aria-pressed="false">Yes</button>
-        <button type="button" class="bs-yn-btn" data-q="q3" data-val="no" aria-pressed="false">No</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="bs-diag-result" id="diag-result" role="status" aria-live="polite">
-    <div class="bs-diag-result-title" id="diag-title">Select Yes or No above to see your recommended starting track.</div>
-    <p class="bs-diag-result-body" id="diag-body">
+<section aria-label="Self-placement diagnostic" class="bs-diag-box">
+<div class="bs-diag-list">
+<div class="bs-diag-item">
+<span class="bs-diag-q"><strong>Q1</strong>Can you compute a Beta–Binomial or Normal–Normal conjugate update and interpret the posterior as a precision-weighted average?</span>
+<div aria-label="Question 1 answer" class="bs-yn-group" role="group">
+<button aria-pressed="false" class="bs-yn-btn" data-q="q1" data-val="yes" type="button">Yes</button>
+<button aria-pressed="false" class="bs-yn-btn" data-q="q1" data-val="no" type="button">No</button>
+</div>
+</div>
+<div class="bs-diag-item">
+<span class="bs-diag-q"><strong>Q2</strong>Have you fit Bayesian regression models (linear, logistic, or Poisson) and evaluated prior and posterior predictive checks?</span>
+<div aria-label="Question 2 answer" class="bs-yn-group" role="group">
+<button aria-pressed="false" class="bs-yn-btn" data-q="q2" data-val="yes" type="button">Yes</button>
+<button aria-pressed="false" class="bs-yn-btn" data-q="q2" data-val="no" type="button">No</button>
+</div>
+</div>
+<div class="bs-diag-item">
+<span class="bs-diag-q"><strong>Q3</strong>Do you routinely diagnose Hamiltonian Monte Carlo chains using rank-normalized R-hat, bulk/tail ESS, and non-centered parameterizations?</span>
+<div aria-label="Question 3 answer" class="bs-yn-group" role="group">
+<button aria-pressed="false" class="bs-yn-btn" data-q="q3" data-val="yes" type="button">Yes</button>
+<button aria-pressed="false" class="bs-yn-btn" data-q="q3" data-val="no" type="button">No</button>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="bs-diag-result" id="diag-result" role="status">
+<div class="bs-diag-result-title" id="diag-title">Select Yes or No above to see your recommended starting track.</div>
+<p class="bs-diag-result-body" id="diag-body">
       Beginners with no prior Bayesian background should start at Track I (Module 01); clinicians with regression experience may enter at Track II; fellows comfortable with regression and sampling can jump straight to Track III or Track IV.
     </p>
-  </div>
+</div>
 </section>
 </section>
-<section id="five-track-progression-map-interactive-labs" class="level2">
+<section class="level2" id="five-track-progression-map-interactive-labs">
 <h2 class="anchored" data-anchor-id="five-track-progression-map-interactive-labs">3. Five-Track Progression Map &amp; Interactive Labs</h2>
 <p>The curriculum spans 20 modules organized into five progressive tracks, paired with three standalone interactive sandboxes. Each module is self-contained: Stages 1–2 require zero calculus, while Stages 3–6 deliver full derivations, boundary edge cases, and reproducible R and Python implementations using deterministic seed-2026 datasets.</p>
-<section class="bs-track-section" id="track-1" aria-labelledby="track-1-heading">
-  <div class="bs-track-header">
-    <div class="bs-track-title-group">
-      <span class="bs-track-num">Track I · Modules 01–04</span>
-      <h3 class="bs-track-title anchored" id="track-1-heading">Counting &amp; Updating</h3>
-    </div>
-    <span class="bs-entry-badge bs-entry--beginner">Beginner Entry</span>
-  </div>
-  <div class="bs-module-grid">
-    <a class="bs-module-card bs-module-card--link" href="modules/01-garden-of-forking-data/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M01</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Garden of Forking Data &amp; Counting</div>
-      <p class="bs-module-desc">Plausibility as counting paths consistent with observed clinical data, without calculus.</p>
-    </a>
-    <a class="bs-module-card-link" href="modules/02-tug-of-war-conjugate-grid/index.html">
-      <article class="bs-module-card">
-        <div class="bs-module-top">
-          <span class="bs-module-code">M02</span>
-          <span class="bs-status bs-status--live">Live</span>
-        </div>
-        <div class="bs-module-name">The Tug-of-War: Conjugate Priors &amp; Grid Approximation</div>
-        <p class="bs-module-desc">Prior–likelihood negotiation across Beta–Binomial, Gamma–Poisson, and Normal–Normal families, grid resolution, and log-odds transformation traps.</p>
-      </article>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/03-reading-the-posterior/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M03</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Reading the Posterior: ETI, HPDI, ROPE &amp; Decision Summaries</div>
-      <p class="bs-module-desc">Slicing posteriors cleanly with ETI vs. HPDI, Probability of Direction (pd), ROPE, and nonlinear transform traps.</p>
-    </a>
-    <article class="bs-module-card">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M04</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name"><a href="modules/04-sampling-from-the-posterior/index.html">Sampling from the Posterior</a></div>
-      <p class="bs-module-desc">Turning curves into simulated futures: Monte Carlo draws, derived estimands (RD, RR, OR, NNT), MCSE, and posterior predictive checks.</p>
-    </article>
-  </div>
+<section aria-labelledby="track-1-heading" class="bs-track-section" id="track-1">
+<div class="bs-track-header">
+<div class="bs-track-title-group">
+<span class="bs-track-num">Track I · Modules 01–04</span>
+<h3 class="bs-track-title anchored" id="track-1-heading">Counting &amp; Updating</h3>
+</div>
+<span class="bs-entry-badge bs-entry--beginner">Beginner Entry</span>
+</div>
+<div class="bs-module-grid">
+<a class="bs-module-card bs-module-card--link" href="modules/01-garden-of-forking-data/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M01</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Garden of Forking Data &amp; Counting</div>
+<p class="bs-module-desc">Plausibility as counting paths consistent with observed clinical data, without calculus.</p>
+</a>
+<a class="bs-module-card-link" href="modules/02-tug-of-war-conjugate-grid/index.html">
+<a class="bs-module-card bs-module-card--link" href="modules/02-tug-of-war-conjugate-grid/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M02</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">The Tug-of-War: Conjugate Priors &amp; Grid Approximation</div>
+<p class="bs-module-desc">Prior–likelihood negotiation across Beta–Binomial, Gamma–Poisson, and Normal–Normal families, grid resolution, and log-odds transformation traps.</p>
+</a>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/03-reading-the-posterior/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M03</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Reading the Posterior: ETI, HPDI, ROPE &amp; Decision Summaries</div>
+<p class="bs-module-desc">Slicing posteriors cleanly with ETI vs. HPDI, Probability of Direction (pd), ROPE, and nonlinear transform traps.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/04-sampling-from-the-posterior/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M04</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Sampling from the Posterior</div>
+<p class="bs-module-desc">Turning curves into simulated futures: Monte Carlo draws, derived estimands (RD, RR, OR, NNT), MCSE, and posterior predictive checks.</p>
+</a>
+</div>
 </section>
-
-<section class="bs-track-section" id="track-2" aria-labelledby="track-2-heading">
-  <div class="bs-track-header">
-    <div class="bs-track-title-group">
-      <span class="bs-track-num">Track II · Modules 05–08</span>
-      <h3 class="bs-track-title anchored" id="track-2-heading">Generative Regression</h3>
-    </div>
-    <span class="bs-entry-badge bs-entry--practitioner">Practitioner Entry</span>
-  </div>
-  <div class="bs-module-grid">
-    <a class="bs-module-card bs-module-card--link" href="modules/05-prior-predictive-checks/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M05</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Prior Predictive Checks: Simulating Worlds Before Seeing Data</div>
-      <p class="bs-module-desc">Running models forward before touching real outcomes: line-cloud checks, log-odds pile-up, clinical prior archetypes, and structural bug screening.</p>
-    </a>
-    <article class="bs-module-card">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M06</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name"><a href="modules/06-bayesian-linear-logistic/index.html">Bayesian Linear &amp; Logistic Regression</a></div>
-      <p class="bs-module-desc">Posterior line clouds, mean vs. prediction ribbons, log-odds prior shifts, individualized ARR curves, and solving separation.</p>
-    </article>
-    <a class="bs-module-card-link" href="modules/07-posterior-predictive-checks/index.html">
-      <article class="bs-module-card">
-        <div class="bs-module-top">
-          <span class="bs-module-code">M07</span>
-          <span class="bs-status bs-status--live">Live</span>
-        </div>
-        <div class="bs-module-name">Posterior Predictive Checks: Auditing Where the Model Breaks Reality</div>
-        <p class="bs-module-desc">Overlaying simulated y<sub>rep</sub> cohorts against real clinical data to catch skewness, zero-inflation, heavy tails, and double-dipping traps.</p>
-      </article>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/08-interactions-nonlinearity-dags/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M08</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Interactions, Nonlinearity &amp; Causal Clarity</div>
-      <p class="bs-module-desc">Interactive four-junction DAG switchboard, penalized cubic B-splines, regularized interactions, and Bayesian counterfactual G-computation.</p>
-    </a>
-  </div>
+<section aria-labelledby="track-2-heading" class="bs-track-section" id="track-2">
+<div class="bs-track-header">
+<div class="bs-track-title-group">
+<span class="bs-track-num">Track II · Modules 05–08</span>
+<h3 class="bs-track-title anchored" id="track-2-heading">Generative Regression</h3>
+</div>
+<span class="bs-entry-badge bs-entry--practitioner">Practitioner Entry</span>
+</div>
+<div class="bs-module-grid">
+<a class="bs-module-card bs-module-card--link" href="modules/05-prior-predictive-checks/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M05</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Prior Predictive Checks: Simulating Worlds Before Seeing Data</div>
+<p class="bs-module-desc">Running models forward before touching real outcomes: line-cloud checks, log-odds pile-up, clinical prior archetypes, and structural bug screening.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/06-bayesian-linear-logistic/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M06</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Bayesian Linear &amp; Logistic Regression</div>
+<p class="bs-module-desc">Posterior line clouds, mean vs. prediction ribbons, log-odds prior shifts, individualized ARR curves, and solving separation.</p>
+</a>
+<a class="bs-module-card-link" href="modules/07-posterior-predictive-checks/index.html">
+<a class="bs-module-card bs-module-card--link" href="modules/07-posterior-predictive-checks/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M07</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Posterior Predictive Checks: Auditing Where the Model Breaks Reality</div>
+<p class="bs-module-desc">Overlaying simulated y<sub>rep</sub> cohorts against real clinical data to catch skewness, zero-inflation, heavy tails, and double-dipping traps.</p>
+</a>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/08-interactions-nonlinearity-dags/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M08</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Interactions, Nonlinearity &amp; Causal Clarity</div>
+<p class="bs-module-desc">Interactive four-junction DAG switchboard, penalized cubic B-splines, regularized interactions, and Bayesian counterfactual G-computation.</p>
+</a>
+</div>
 </section>
-
-<section class="bs-track-section" id="track-3" aria-labelledby="track-3-heading">
-  <div class="bs-track-header">
-    <div class="bs-track-title-group">
-      <span class="bs-track-num">Track III · Modules 09–12</span>
-      <h3 class="bs-track-title anchored" id="track-3-heading">Inside MCMC</h3>
-    </div>
-    <span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
-  </div>
-  <div class="bs-module-grid">
-    <a class="bs-module-card bs-module-card--link" href="modules/09-curse-dimensionality-typical-set/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M09</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Why We Sample: Curse of Dimensionality &amp; The Typical Set</div>
-      <p class="bs-module-desc">Grid explosion (100^D), Density × Volume concentration into the Typical Set shell near √D, Log-Sum-Exp stability, and why MAP misleads in high dimensions.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/10-metropolis-hastings-random-walk/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M10</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Metropolis–Hastings &amp; Random-Walk MCMC</div>
-      <p class="bs-module-desc">Animated proposal tuning, Goldilocks acceptance rates, autocorrelation, and multimodal trapping.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/11-hmc-and-nuts/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M11</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Hamiltonian Monte Carlo &amp; NUTS</div>
-      <p class="bs-module-desc">Leapfrog integration, momentum trajectories, and why gradient geometry scales to high dimensions.</p>
-    </a>
-    <article class="bs-module-card">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M12</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name"><a href="modules/12-diagnostics-neals-funnel/index.html">Diagnostics That Talk: Trace, Trank, R-hat, ESS &amp; Neal's Funnel</a></div>
-      <p class="bs-module-desc">Split rank-normalized R-hat, Bulk/Tail ESS, trank plots, divergent transitions, and the Centered vs. Non-Centered Neal's Funnel repair.</p>
-    </article>
-  </div>
+<section aria-labelledby="track-3-heading" class="bs-track-section" id="track-3">
+<div class="bs-track-header">
+<div class="bs-track-title-group">
+<span class="bs-track-num">Track III · Modules 09–12</span>
+<h3 class="bs-track-title anchored" id="track-3-heading">Inside MCMC</h3>
+</div>
+<span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
+</div>
+<div class="bs-module-grid">
+<a class="bs-module-card bs-module-card--link" href="modules/09-curse-dimensionality-typical-set/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M09</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Why We Sample: Curse of Dimensionality &amp; The Typical Set</div>
+<p class="bs-module-desc">Grid explosion (100^D), Density × Volume concentration into the Typical Set shell near √D, Log-Sum-Exp stability, and why MAP misleads in high dimensions.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/10-metropolis-hastings-random-walk/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M10</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Metropolis–Hastings &amp; Random-Walk MCMC</div>
+<p class="bs-module-desc">Animated proposal tuning, Goldilocks acceptance rates, autocorrelation, and multimodal trapping.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/11-hmc-and-nuts/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M11</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Hamiltonian Monte Carlo &amp; NUTS</div>
+<p class="bs-module-desc">Leapfrog integration, momentum trajectories, and why gradient geometry scales to high dimensions.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/12-diagnostics-neals-funnel/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M12</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Diagnostics That Talk: Trace, Trank, R-hat, ESS &amp; Neal's Funnel</div>
+<p class="bs-module-desc">Split rank-normalized R-hat, Bulk/Tail ESS, trank plots, divergent transitions, and the Centered vs. Non-Centered Neal's Funnel repair.</p>
+</a>
+</div>
 </section>
-
-<section class="bs-track-section" id="track-4" aria-labelledby="track-4-heading">
-  <div class="bs-track-header">
-    <div class="bs-track-title-group">
-      <span class="bs-track-num">Track IV · Modules 13–16</span>
-      <h3 class="bs-track-title anchored" id="track-4-heading">Hierarchy &amp; Decisions</h3>
-    </div>
-    <span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
-  </div>
-  <div class="bs-module-grid">
-    <a class="bs-module-card bs-module-card--link" href="modules/13-partial-pooling-shrinkage/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M13</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Partial Pooling &amp; Shrinkage</div>
-      <p class="bs-module-desc">The rubber-band model of multi-center data: borrowing strength across hospitals while respecting small-sample uncertainty.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/14-overfitting-psis-loo-stacking/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M14</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Overfitting, PSIS-LOO &amp; Stacking</div>
-      <p class="bs-module-desc">Out-of-sample predictive accuracy, importance-sampling Pareto-k warnings, and Bayesian model stacking.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/15-imperfect-data-latent-classes/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M15</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Imperfect Data &amp; Bayesian Latent Class Analysis (BLCA)</div>
-      <p class="bs-module-desc">Measurement error, MAR missingness, and estimating diagnostic sensitivity and specificity without a gold standard.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/16-decision-theory-trial-monitoring/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M16</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Decision Theory &amp; Adaptive Trial Monitoring</div>
-      <p class="bs-module-desc">Asymmetric clinical loss functions, expected utility maximization, PPoS, and Bayesian trial stopping rules.</p>
-    </a>
-  </div>
+<section aria-labelledby="track-4-heading" class="bs-track-section" id="track-4">
+<div class="bs-track-header">
+<div class="bs-track-title-group">
+<span class="bs-track-num">Track IV · Modules 13–16</span>
+<h3 class="bs-track-title anchored" id="track-4-heading">Hierarchy &amp; Decisions</h3>
+</div>
+<span class="bs-entry-badge bs-entry--fellow">Fellow / Advanced Entry</span>
+</div>
+<div class="bs-module-grid">
+<a class="bs-module-card bs-module-card--link" href="modules/13-partial-pooling-shrinkage/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M13</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Partial Pooling &amp; Shrinkage</div>
+<p class="bs-module-desc">The rubber-band model of multi-center data: borrowing strength across hospitals while respecting small-sample uncertainty.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/14-overfitting-psis-loo-stacking/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M14</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Overfitting, PSIS-LOO &amp; Stacking</div>
+<p class="bs-module-desc">Out-of-sample predictive accuracy, importance-sampling Pareto-k warnings, and Bayesian model stacking.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/15-imperfect-data-latent-classes/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M15</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Imperfect Data &amp; Bayesian Latent Class Analysis (BLCA)</div>
+<p class="bs-module-desc">Measurement error, MAR missingness, and estimating diagnostic sensitivity and specificity without a gold standard.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/16-decision-theory-trial-monitoring/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M16</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Decision Theory &amp; Adaptive Trial Monitoring</div>
+<p class="bs-module-desc">Asymmetric clinical loss functions, expected utility maximization, PPoS, and Bayesian trial stopping rules.</p>
+</a>
+</div>
 </section>
-
-<section class="bs-track-section" id="track-5" aria-labelledby="track-5-heading">
-  <div class="bs-track-header">
-    <div class="bs-track-title-group">
-      <span class="bs-track-num">Track V · Modules 17–20</span>
-      <h3 class="bs-track-title anchored" id="track-5-heading">Applied Epidemiology &amp; Modeling Craft</h3>
-    </div>
-    <span class="bs-entry-badge bs-entry--practitioner">Applied Epi Track</span>
-  </div>
-  <div class="bs-module-grid">
-    <a class="bs-module-card bs-module-card--link" href="modules/17-distributions-generative-mechanisms/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M17</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Distributions as Generative Mechanisms</div>
-      <p class="bs-module-desc">Gamma–Poisson overdispersion mixtures, Student-t outlier resistance, and pseudo-patient effective sample size.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/18-quantitative-bias-analysis/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M18</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Quantitative Bias Analysis (QBA)</div>
-      <p class="bs-module-desc">Bayesian Beta priors on exposure misclassification, total-error intervals, and unmeasured confounding bounds.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/19-bayesian-survival-competing-risks/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M19</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Bayesian Survival &amp; Competing Risks</div>
-      <p class="bs-module-desc">Right-censoring as partial likelihood information, Weibull hazards, RMST, and cause-specific cumulative incidence.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="modules/20-nowcasting-spatial-mapping/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">M20</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Outbreak Nowcasting &amp; Spatial Disease Mapping</div>
-      <p class="bs-module-desc">Right-truncated surveillance reporting delays and Besag/BYM spatial shrinkage across neighboring districts.</p>
-    </a>
-  </div>
+<section aria-labelledby="track-5-heading" class="bs-track-section" id="track-5">
+<div class="bs-track-header">
+<div class="bs-track-title-group">
+<span class="bs-track-num">Track V · Modules 17–20</span>
+<h3 class="bs-track-title anchored" id="track-5-heading">Applied Epidemiology &amp; Modeling Craft</h3>
+</div>
+<span class="bs-entry-badge bs-entry--practitioner">Applied Epi Track</span>
+</div>
+<div class="bs-module-grid">
+<a class="bs-module-card bs-module-card--link" href="modules/17-distributions-generative-mechanisms/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M17</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Distributions as Generative Mechanisms</div>
+<p class="bs-module-desc">Gamma–Poisson overdispersion mixtures, Student-t outlier resistance, and pseudo-patient effective sample size.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/18-quantitative-bias-analysis/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M18</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Quantitative Bias Analysis (QBA)</div>
+<p class="bs-module-desc">Bayesian Beta priors on exposure misclassification, total-error intervals, and unmeasured confounding bounds.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/19-bayesian-survival-competing-risks/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M19</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Bayesian Survival &amp; Competing Risks</div>
+<p class="bs-module-desc">Right-censoring as partial likelihood information, Weibull hazards, RMST, and cause-specific cumulative incidence.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="modules/20-nowcasting-spatial-mapping/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">M20</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Outbreak Nowcasting &amp; Spatial Disease Mapping</div>
+<p class="bs-module-desc">Right-truncated surveillance reporting delays and Besag/BYM spatial shrinkage across neighboring districts.</p>
+</a>
+</div>
 </section>
-
-<section class="bs-track-section" id="interactive-labs" aria-labelledby="labs-heading">
-  <div class="bs-track-header">
-    <div class="bs-track-title-group">
-      <span class="bs-track-num">Standalone Sandboxes · Labs 01–03</span>
-      <h3 class="bs-track-title anchored" id="labs-heading">Interactive Intuition Labs</h3>
-    </div>
-    <span class="bs-entry-badge bs-entry--beginner">Open Playground</span>
-  </div>
-  <div class="bs-module-grid">
-    <a class="bs-module-card bs-module-card--link" href="labs/01-distribution-interplay-atlas/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">LAB 01</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Distribution Interplay &amp; Mechanism Atlas</div>
-      <p class="bs-module-desc">Poisson–Gamma overdispersion, Pseudo-Patient prior translator, Normal vs. Student-t tug-of-war, and Dirichlet simplex.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="labs/02-epidemiologist-workbench/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">LAB 02</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">The Epidemiologist's Bayesian Workbench</div>
-      <p class="bs-module-desc">1,000-patient natural frequency icon grid, log-odds adding machine, Type M/S exaggeration simulator, and outbreak nowcasting.</p>
-    </a>
-    <a class="bs-module-card bs-module-card--link" href="labs/03-frequentist-vs-bayesian-arena/index.html">
-      <div class="bs-module-top">
-        <span class="bs-module-code">LAB 03</span>
-        <span class="bs-status bs-status--live">Live</span>
-      </div>
-      <div class="bs-module-name">Frequentist vs. Bayesian Mental-Model Arena</div>
-      <p class="bs-module-desc">60-study coverage net vs. credible probability, and sequential trial peeking under p-values vs. skeptical ROPE updating.</p>
-    </a>
-  </div>
+<section aria-labelledby="labs-heading" class="bs-track-section" id="interactive-labs">
+<div class="bs-track-header">
+<div class="bs-track-title-group">
+<span class="bs-track-num">Standalone Sandboxes · Labs 01–03</span>
+<h3 class="bs-track-title anchored" id="labs-heading">Interactive Intuition Labs</h3>
+</div>
+<span class="bs-entry-badge bs-entry--beginner">Open Playground</span>
+</div>
+<div class="bs-module-grid">
+<a class="bs-module-card bs-module-card--link" href="labs/01-distribution-interplay-atlas/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">LAB 01</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Distribution Interplay &amp; Mechanism Atlas</div>
+<p class="bs-module-desc">Poisson–Gamma overdispersion, Pseudo-Patient prior translator, Normal vs. Student-t tug-of-war, and Dirichlet simplex.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="labs/02-epidemiologist-workbench/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">LAB 02</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">The Epidemiologist's Bayesian Workbench</div>
+<p class="bs-module-desc">1,000-patient natural frequency icon grid, log-odds adding machine, Type M/S exaggeration simulator, and outbreak nowcasting.</p>
+</a>
+<a class="bs-module-card bs-module-card--link" href="labs/03-frequentist-vs-bayesian-arena/index.html">
+<div class="bs-module-top">
+<span class="bs-module-code">LAB 03</span>
+<span class="bs-status bs-status--live">Live</span>
+</div>
+<div class="bs-module-name">Frequentist vs. Bayesian Mental-Model Arena</div>
+<p class="bs-module-desc">60-study coverage net vs. credible probability, and sequential trial peeking under p-values vs. skeptical ROPE updating.</p>
+</a>
+</div>
 </section>
 </section>
-<section id="clinical-question-to-model-recipe" class="level2">
+<section class="level2" id="clinical-question-to-model-recipe">
 <h2 class="anchored" data-anchor-id="clinical-question-to-model-recipe">4. Clinical Question to Model Recipe</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
 </colgroup>
 <thead>
 <tr class="header">
@@ -625,7 +597,7 @@ window.Quarto = {
 <td style="text-align: left;">Time-to-event with competing risks</td>
 <td style="text-align: left;">Weibull / Piecewise-Exp</td>
 <td style="text-align: left;">Log-HR <span class="math inline">\mathcal{N}(0, 0.7^2)</span>; shape <span class="math inline">\text{LogNormal}(0, 0.5^2)</span></td>
-<td style="text-align: left;">Cause-specific CIF vs.&nbsp;<span class="math inline">1 - \text{KM}</span> (M19)</td>
+<td style="text-align: left;">Cause-specific CIF vs. <span class="math inline">1 - \text{KM}</span> (M19)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Multi-center or spatial surveillance</td>
@@ -636,7 +608,7 @@ window.Quarto = {
 </tbody>
 </table>
 </section>
-<section id="pedagogical-design" class="level2">
+<section class="level2" id="pedagogical-design">
 <h2 class="anchored" data-anchor-id="pedagogical-design">5. Pedagogical Design</h2>
 <p>Every module follows the same five-step sequence so learners can move seamlessly between visual intuition and formal computation:</p>
 <ul>
@@ -647,11 +619,11 @@ window.Quarto = {
 <li><strong>Runnable R and Python tabsets:</strong> reproduce every figure and table client-side with deterministic seed-2026 datasets.</li>
 </ul>
 </section>
-<section id="references" class="level2">
+<section class="level2" id="references">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
-<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed.&nbsp;CRC Press; 2020.</li>
-<li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed.&nbsp;CRC Press; 2013.</li>
+<li>McElreath R. <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2nd ed. CRC Press; 2020.</li>
+<li>Gelman A, Carlin JB, Stern HS, Dunson DB, Vehtari A, Rubin DB. <em>Bayesian Data Analysis</em>. 3rd ed. CRC Press; 2013.</li>
 <li>Vehtari A, Gelman A, Simpson D, Carpenter B, Bürkner PC. Rank-normalization, folding, and localization: An improved <span class="math inline">\widehat{R}</span> for assessing convergence of MCMC. <em>Bayesian Analysis</em>. 2021;16(2):667–718.</li>
 <li>Okabe M, Ito K. Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people. J*FLY; 2008.</li>
 </ol>
@@ -1004,10 +976,7 @@ window.Quarto = {
   });
 })();
 </script>
-
-
 </section>
-
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1482,26 +1451,22 @@ window.Quarto = {
     }
   });
   </script>
-  <script type="application/javascript">
+<script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
+<div class="nav-footer">
+<div class="nav-footer-left">
 <p>Bayesian Thinking &amp; Modeling Studio · Client-side only · Zero PHI transmitted</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
+</div>
+<div class="nav-footer-center">
+       
     </div>
-    <div class="nav-footer-right">
+<div class="nav-footer-right">
 <p>Okabe–Ito Visual Grammar · Deterministic Seed 2026</p>
 </div>
-  </div>
+</div>
 </footer>
-
-
-
-
 <script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

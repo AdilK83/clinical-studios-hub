@@ -2042,3 +2042,20 @@ details.bs-rebuttal[open] > summary {
   margin-top: auto;
   padding-top: 0.2rem;
 }
+
+/* Single-line compact navbar refinement (prevent wrapping & clipping on laptop viewports) */
+.navbar .navbar-brand,
+.navbar .navbar-title {
+  white-space: nowrap;
+  font-size: 0.96rem;
+}
+.navbar .nav-item,
+.navbar .nav-link {
+  white-space: nowrap;
+}
+@media (min-width: 992px) {
+  .navbar .nav-link {
+    font-size: 0.82rem;
+    padding: 0.35rem 0.48rem !important;
+  }
+}
